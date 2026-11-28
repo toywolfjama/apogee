@@ -9,8 +9,9 @@ def pool(rows, kata=False):
     return attr_json(p)
 def drill(rows, kata=False): return f"<div class='kdrill' data-pool='{pool(rows, kata)}'></div>"
 
-def pair(a, b, ea, eb):
-    return f'<div class="ph pair"><div class="ph-t">{S(a)}{J(a)}<span class="vs">vs</span>{S(b)}{J(b)}</div><div class="ph-en"><b>{ea}</b> vs <b>{eb}</b></div></div>'
+def pair(a, b, ea, eb, hum=None):
+    h = (lambda k: f'<button type="button" class="hum" data-hum="{hum[k]}" aria-label="Hum the melody">♪</button>') if hum else (lambda k: "")
+    return f'<div class="ph pair"><div class="ph-t">{S(a)}{J(a)}{h(0)}<span class="vs">vs</span>{S(b)}{J(b)}{h(1)}</div><div class="ph-en"><b>{ea}</b> vs <b>{eb}</b></div></div>'
 
 U = dict(n=0, title="Sounds and kana", stage="Start here",
   h1="Read [[ひらがな]] and [[カタカナ]] in a week",
@@ -35,7 +36,8 @@ U = dict(n=0, title="Sounds and kana", stage="Start here",
 """),
     ("html", "Pitch: the melody of words", f"""
 <p>Japanese doesn't stress syllables like English; it uses <b>high and low pitch</b>. You don't need to master it now, but listen for it, because a few pairs differ only in melody:</p>
-<div class="ph-list">{pair("箸", "橋", "chopsticks (HA-shi, high-low)", "bridge (ha-SHI, low-high)")}{pair("雨", "飴", "rain (A-me, high-low)", "candy (a-ME, low-high)")}</div>
+<div class="ph-list">{pair("箸", "橋", "chopsticks (HA-shi, high-low)", "bridge (ha-SHI, low-high)", ("HL", "LH"))}{pair("雨", "飴", "rain (A-me, high-low)", "candy (a-ME, low-high)", ("HL", "LH"))}</div>
+<p>Tap <b>♪</b> to hear just the melody, hummed with no consonants, so you can hear exactly which beat is high. Then tap 🔊 and listen for the same shape in the word.</p>
 <p>Context almost always makes it clear, so don't panic. The best habit is to copy the audio of every phrase you learn, melody and all. Natives will understand flat pitch, but the melody is what makes you sound local.</p>
 """),
     ("ch", "Hiragana", "Hiragana"),

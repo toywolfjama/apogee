@@ -94,8 +94,16 @@ def attr_json(o):
     """JSON for a single-quoted data attribute, safe from the [[...]] markup pass."""
     return json.dumps(o, ensure_ascii=False).replace("&", "&amp;").replace("'", "&#39;").replace("[", "&#91;").replace("]", "&#93;")
 
+def syl_num(py):
+    from zhutil import strip_tones, tone_of
+    return strip_tones(py).replace("ü", "v") + str(tone_of(py))
+
 def say_btn(text, lang):
-    return f'<button type="button" class="say" data-say="{H.escape(plain(text))}" data-lang="{"ja-JP" if lang == "ja" else "zh-TW"}" aria-label="Play audio"></button>'
+    extra = ""
+    if lang != "ja":
+        rd = [(c, p) for c, p in _zh_chars(text) if p]
+        if len(rd) == 1 and len(plain(text).strip("，。！？、 ")) == 1: extra = f' data-s="{syl_num(rd[0][1])}"'
+    return f'<button type="button" class="say" data-say="{H.escape(plain(text))}" data-lang="{"ja-JP" if lang == "ja" else "zh-TW"}"{extra} aria-label="Play audio"></button>'
 
 # ---------------- blocks ----------------
 def scene(lang, title, setting, lines, note=""):
@@ -140,7 +148,7 @@ def zhuyin_chart():
     groups = [("Initials (consonants)", "initial"), ("Medials", "medial"), ("Finals (vowels)", "final")]
     out = ""
     for title, g in groups:
-        cells = "".join(f'<button type="button" class="kc zc" data-say="{w}" data-lang="zh-TW"><b>{z}</b><small>{p}</small><em lang="zh-TW">{w} {wp}</em></button>' for z, p, w, wp, m, gg in ZHUYIN if gg == g)
+        cells = "".join(f'<button type="button" class="kc zc" data-say="{w}" data-lang="zh-TW" data-s="{syl_num(wp)}"><b>{z}</b><small>{p}</small><em lang="zh-TW">{w} {wp}</em></button>' for z, p, w, wp, m, gg in ZHUYIN if gg == g)
         out += f"<h4>{title}</h4><div class='zy-grid'>{cells}</div>"
     return f'<div class="kana-wrap">{out}</div>'
 
@@ -198,7 +206,7 @@ def build_unit(U, lang):
     stage = f" · {U['stage']}" if U.get("stage") else ""
     out = page(slug, f"{name} Unit {U['n']}: {U['title']}", f"{name} · Unit {U['n']}{stage}", rich(U["h1"], lang), rich(U["intro"], lang),
                U.get("desc", f"{name} unit {U['n']}: {U['title']}"), chapters, {f"quiz-{slug}": qs}, course=course,
-               footer=f"Margin · {name} · Tap 🔊 to hear anything", extra_js=("lang.js",))
+               footer=f"Margin · {name} · Tap 🔊 to hear anything", extra_js=("lang-data.js", "lang.js"))
     out = out.replace('<link rel="stylesheet" href="../../assets/css/site.css">', FONTS + '<link rel="stylesheet" href="../../assets/css/site.css">')
     out = out.replace('<script src="../../assets/js/sims.js"></script>\n', "").replace('<script src="../../assets/js/exam.js"></script>\n', "")
     d = f"../../courses/{course}"; os.makedirs(d, exist_ok=True)

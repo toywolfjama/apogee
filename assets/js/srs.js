@@ -37,9 +37,9 @@
   function allDecks() { return [...DECKS, customDeck()]; }
   function shownDecks() { return tab === "all" ? allDecks() : DECKS.filter(d => groupOf(d) === tab).concat([customDeck()]); }
   const langOf = d => ({ ja: "ja-JP", zh: "zh-TW" })[d.lang] || d.lang || "fr-FR";
-  function sayIt(text, lang, btn) {
+  function sayIt(text, lang, btn, syl) {
     if (!text) return;
-    if (!/^fr/.test(lang) && window.Speak) window.Speak(text, lang, { btn });
+    if (!/^fr/.test(lang) && window.Speak) window.Speak(text, lang, { btn, syl: syl || (btn && btn.dataset.s) });
     else if (window.FR) window.FR.say(text, btn);
   }
   const cid = (d, c) => d.id + "::" + c.id;
@@ -107,7 +107,8 @@
         back: `<div class="fc-conj" lang="fr">${rows.map(r => `<div>${esc(r)}</div>`).join("")}</div>${say(rows.join(", "))}`, sayBack: rows.join(", ") };
     }
     const L = langOf(d), cj = L === "ja-JP" ? ' lang="ja"' : ' lang="zh-TW"';
-    const sb = (t, l = L) => `<button type="button" class="fc-say" data-say="${esc(t)}" data-lang="${l}" aria-label="Hear it"></button>`;
+    const one = p => { const w = String(p || "").trim().split(/\s+/); return w.length === 1 && w[0] && window.PY ? window.PY.num(w[0]) : ""; };
+    const sb = (t, l = L, syl = "") => `<button type="button" class="fc-say" data-say="${esc(t)}" data-lang="${l}"${syl ? ` data-s="${syl}"` : ""} aria-label="Hear it"></button>`;
     const kata = t => t.replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 96));
     const kun = t => esc(t).replace(/\.(.+)$/, '<i>$1</i>');
     if (d.kind === "kana") return { front: `<div class="fc-big fc-cjk"${cj}>${esc(c.k)}</div><div class="fc-tag">How do you read it?</div>`,
@@ -120,11 +121,11 @@
       back: `<div class="fc-ans">${esc(c.m)}</div><div class="fc-kr"${cj}>${c.on.length ? `<div><b>音</b>${c.on.map(x => esc(kata(x))).join("、")}</div>` : ""}${c.kun.length ? `<div><b>訓</b>${c.kun.map(kun).join("、")}</div>` : ""}</div>
         ${c.ex.length ? `<ul class="fc-ex">${c.ex.map(([w, r, m]) => `<li><span${cj}>${esc(w)}</span> <span class="fc-exr"${cj}>${esc(r)}</span> <small>${esc(m)}</small>${sb(r)}</li>`).join("")}</ul>` : ""}<div class="fc-tag">${c.s} strokes</div>` };
     if (d.kind === "zh") return { front: `<div class="fc-big fc-cjk"${cj}>${esc(c.w)}</div><div class="fc-tag">${esc(c.pos || "")}</div>`,
-      back: `<div class="fc-read"><span class="fc-py">${esc(c.p)}</span><span class="fc-zy"${cj}>${esc(c.z)}</span></div><div class="fc-ans">${esc(c.m)}</div>${c.mw ? `<div class="fc-tag"${cj}>量詞 measure word: ${esc(c.mw)}</div>` : ""}${c.alt ? `<div class="fc-tag"${cj}>also ${esc(c.alt)}</div>` : ""}${sb(c.w)}`, sayBack: c.w };
+      back: `<div class="fc-read"><span class="fc-py">${esc(c.p)}</span><span class="fc-zy"${cj}>${esc(c.z)}</span></div><div class="fc-ans">${esc(c.m)}</div>${c.mw ? `<div class="fc-tag"${cj}>量詞 measure word: ${esc(c.mw)}</div>` : ""}${c.alt ? `<div class="fc-tag"${cj}>also ${esc(c.alt)}</div>` : ""}${sb(c.w, L, one(c.p))}`, sayBack: c.w, sylBack: one(c.p) };
     if (d.kind === "zh-rev") return { front: `<div class="fc-q">${esc(c.m)}</div><div class="fc-tag">${esc(c.pos || "")} · say it in Chinese</div>`,
-      back: `<div class="fc-big fc-cjk"${cj}>${esc(c.w)}</div><div class="fc-read"><span class="fc-py">${esc(c.p)}</span><span class="fc-zy"${cj}>${esc(c.z)}</span></div>${sb(c.w)}`, sayBack: c.w };
+      back: `<div class="fc-big fc-cjk"${cj}>${esc(c.w)}</div><div class="fc-read"><span class="fc-py">${esc(c.p)}</span><span class="fc-zy"${cj}>${esc(c.z)}</span></div>${sb(c.w, L, one(c.p))}`, sayBack: c.w, sylBack: one(c.p) };
     if (d.kind === "zhuyin") return { front: `<div class="fc-big fc-cjk"${cj}>${esc(c.z)}</div><div class="fc-tag">What sound does it make?</div>`,
-      back: `<div class="fc-ans fc-big">${esc(c.p)}</div><div class="fc-read"><span${cj}>${esc(c.w)}</span> <span class="fc-py">${esc(c.wp)}</span> · ${esc(c.m)}</div>${sb(c.w)}`, sayBack: c.w };
+      back: `<div class="fc-ans fc-big">${esc(c.p)}</div><div class="fc-read"><span${cj}>${esc(c.w)}</span> <span class="fc-py">${esc(c.wp)}</span> · ${esc(c.m)}</div>${sb(c.w, L, one(c.wp))}`, sayBack: c.w, sylBack: one(c.wp) };
     if (d.kind === "phrase") return { front: `<div class="fc-phr fc-cjk"${cj}>${esc(c.s)}</div>${sb(c.s)}<div class="fc-tag">Listen. What does it mean, and when would you say it?</div>`,
       back: `${c.r && c.r !== c.s ? `<div class="fc-read"${cj}>${esc(c.r)}</div>` : ""}<div class="fc-ans">${esc(c.e)}</div>${c.n ? `<div class="fc-note">${esc(c.n)}</div>` : ""}`, sayFront: c.s };
     return { front: `<div class="fc-q">${fmt(c.f)}</div>`, back: `<div class="fc-ans">${fmt(c.b)}</div>` };
@@ -205,7 +206,7 @@
     const st = S.cards[cid(deck, cur)], now = Date.now();
     const lab = ["Again", "Hard", "Good", "Easy"];
     app.querySelector(".fc-ctl").innerHTML = lab.map((l, i) => `<button type="button" class="srs-grade g${i + 1}" data-g="${i + 1}"><span>${human(preview(st, i + 1).due - now)}</span>${l} <kbd>${i + 1}</kbd></button>`).join("");
-    const F = faces(deck, cur); if (F.sayBack && S.settings.autoAudio) setTimeout(() => sayIt(F.sayBack, langOf(deck)), 250);
+    const F = faces(deck, cur); if (F.sayBack && S.settings.autoAudio) setTimeout(() => sayIt(F.sayBack, langOf(deck), null, F.sylBack), 250);
   }
   function grade(g) {
     if (!shown || !cur) return;

@@ -44,7 +44,7 @@ The course menu, home page list, chapter buttons, previous/next buttons and quiz
 ```
 cd tools/pages
 python3 lang_data.py     # word and kanji decks (needs the data files listed in LANG_PLAN.md)
-python3 build_lang.py    # unit pages from ja_units/ and zh_units/, plus the phrase decks
+python3 build_lang.py    # unit pages from ja_units/ and zh_units/, the phrase decks, and assets/js/lang-data.js
 python3 gen_lang_hub.py  # languages/index.html
 ```
 
@@ -56,6 +56,7 @@ Python packages: pypinyin, opencc-python-reimplemented, pykakasi, wordfreq. `che
 - Kanji data: [kanji-data](https://github.com/davidluzgouveia/kanji-data) (MIT), with readings and meanings from KANJIDIC (EDRDG, CC BY-SA 4.0)
 - TOCFL vocabulary: [tocfl](https://github.com/ivankra/tocfl), from the Steering Committee for the Test of Proficiency–Huayu (SC-TOP)
 - Chinese glosses: [CC-CEDICT](https://cc-cedict.org/) (CC BY-SA 4.0)
+- Mandarin syllable recordings (`assets/audio/cmn/`): [audio-cmn](https://github.com/hugolpz/audio-cmn), syllables recorded by Chen Wang (CC BY-SA)
 - Word frequency ordering: [wordfreq](https://github.com/rspeer/wordfreq) (Apache 2.0, data CC BY-SA 4.0)
 
 ## Hosting

@@ -22,7 +22,8 @@ U = dict(n=0, title="Tones and zhuyin", stage="Start here",
     ("html", "One syllable, four meanings", f"""<p>Every Mandarin syllable has a <b>tone</b>, a pitch shape, and changing it changes the word. The classic example: <i>ma</i>.</p>
 {tone_svg()}
 {mini([("媽", "<b>mā</b> (1st, high and flat): mom"), ("麻", "<b>má</b> (2nd, rising like a question: \"huh?\"): hemp, numb"), ("馬", "<b>mǎ</b> (3rd, dips low): horse"), ("罵", "<b>mà</b> (4th, sharp fall, like a command: \"No!\"): to scold"), ("嗎", "<b>ma</b> (neutral, light and quick): question particle")])}
-<p>So [[媽媽罵馬嗎？]] (mā ma mà mǎ ma?) means \"Is mom scolding the horse?\" Tap and listen until the four shapes feel different.</p>"""),
+<p>So [[媽媽罵馬嗎？]] (mā ma mà mǎ ma?) means \"Is mom scolding the horse?\" Tap and listen until the four shapes feel different.</p>
+<p><b>Real recordings:</b> single syllables on this site play a native speaker, not a computer voice, so the tones are exactly right. On any lesson page you can also <b>tap any character</b> to hear its syllable on its own. Whole sentences use your device's Chinese voice.</p>"""),
     ("html", "Tone trainer", f"""<p>Hear a syllable, pick its tone. Most learners mix up 2 and 3 at first; in real speech the 3rd tone usually just stays <b>low</b> without rising back up, which makes it easier to tell apart.</p>
 <div class="tonegame" data-sets='{attr_json(SETS)}'></div>"""),
     ("html", "Tone changes (sandhi) you'll hear everywhere", f"""<p>Tones shift a little in connected speech. Three rules cover nearly everything, and on this site the pinyin and zhuyin already show the changed tone:</p>
