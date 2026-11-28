@@ -34,6 +34,7 @@ window.SITE_COURSES = [
   },
   {
     id: "french-1",
+    section: "languages",
     name: "French",
     blurb: "From your first bonjour to college-level grammar: the basics, then the subjunctive, si clauses and essay writing.",
     units: [
@@ -133,6 +134,51 @@ window.SITE_COURSES = [
       { id: "act-6", name: "Science (optional)", path: "courses/act/act-6.html", ready: true },
       { id: "act-7", name: "Writing (optional essay)", path: "courses/act/act-7.html", ready: true },
       { id: "act-test", name: "Half-length practice test", path: "courses/act/act-test.html", ready: true }
+    ]
+  },
+  {
+    id: "japanese",
+    section: "languages",
+    name: "Japanese",
+    blurb: "From kana to JLPT N3, the way people really talk: konbini, trains, friends, part-time jobs, slang and Kansai-ben.",
+    units: [
+      { id: "anki", group: "Flashcards", name: "Anki: every word, kanji and phrase", path: "languages/anki.html", ready: true },
+      { id: "ja-0", group: "Start here", name: "Unit 0: Sounds and kana", path: "courses/japanese/ja-0.html", ready: true },
+      { id: "ja-1", group: "JLPT N5", name: "Unit 1: Meeting people", path: "courses/japanese/ja-1.html", ready: true },
+      { id: "ja-2", group: "JLPT N5", name: "Unit 2: At the konbini", path: "courses/japanese/ja-2.html", ready: true },
+      { id: "ja-3", group: "JLPT N5", name: "Unit 3: Eating out", path: "courses/japanese/ja-3.html", ready: true },
+      { id: "ja-4", group: "JLPT N5", name: "Unit 4: Getting around", path: "courses/japanese/ja-4.html", ready: true },
+      { id: "ja-5", group: "JLPT N5", name: "Unit 5: Making plans (casual speech)", path: "courses/japanese/ja-5.html", ready: true },
+      { id: "ja-6", group: "JLPT N4", name: "Unit 6: Daily life and the te-form", path: "courses/japanese/ja-6.html", ready: true },
+      { id: "ja-7", group: "JLPT N4", name: "Unit 7: Stories, experiences, opinions", path: "courses/japanese/ja-7.html", ready: true },
+      { id: "ja-8", group: "JLPT N4", name: "Unit 8: Comparing and guessing", path: "courses/japanese/ja-8.html", ready: true },
+      { id: "ja-9", group: "JLPT N4", name: "Unit 9: Favors, ability and “if”", path: "courses/japanese/ja-9.html", ready: true },
+      { id: "ja-10", group: "JLPT N3", name: "Unit 10: Part-time job keigo", path: "courses/japanese/ja-10.html", ready: true },
+      { id: "ja-11", group: "JLPT N3", name: "Unit 11: Feelings, passive, causative", path: "courses/japanese/ja-11.html", ready: true },
+      { id: "ja-12", group: "JLPT N3", name: "Unit 12: Slang and Kansai-ben", path: "courses/japanese/ja-12.html", ready: true },
+      { id: "ja-13", group: "JLPT N3", name: "Unit 13: The N3 toolkit", path: "courses/japanese/ja-13.html", ready: true }
+    ]
+  },
+  {
+    id: "chinese",
+    section: "languages",
+    name: "Mandarin (Taiwan)",
+    blurb: "Traditional characters, zhuyin and Taiwan-style Mandarin, Novice to TOCFL B1: 7-Eleven, night markets, the MRT, LINE and real slang.",
+    units: [
+      { id: "anki", group: "Flashcards", name: "Anki: every word, kanji and phrase", path: "languages/anki.html", ready: true },
+      { id: "zh-0", group: "Start here", name: "Unit 0: Tones and zhuyin", path: "courses/chinese/zh-0.html", ready: true },
+      { id: "zh-1", group: "TOCFL Novice–A1", name: "Unit 1: First words", path: "courses/chinese/zh-1.html", ready: true },
+      { id: "zh-2", group: "TOCFL Novice–A1", name: "Unit 2: 7-Eleven and money", path: "courses/chinese/zh-2.html", ready: true },
+      { id: "zh-3", group: "TOCFL Novice–A1", name: "Unit 3: The night market", path: "courses/chinese/zh-3.html", ready: true },
+      { id: "zh-4", group: "TOCFL Novice–A1", name: "Unit 4: MRT and getting around", path: "courses/chinese/zh-4.html", ready: true },
+      { id: "zh-5", group: "TOCFL Novice–A1", name: "Unit 5: Plans and LINE", path: "courses/chinese/zh-5.html", ready: true },
+      { id: "zh-6", group: "TOCFL A2", name: "Unit 6: Daily routine and time", path: "courses/chinese/zh-6.html", ready: true },
+      { id: "zh-7", group: "TOCFL A2", name: "Unit 7: Describing and comparing", path: "courses/chinese/zh-7.html", ready: true },
+      { id: "zh-8", group: "TOCFL A2", name: "Unit 8: Shopping and deals", path: "courses/chinese/zh-8.html", ready: true },
+      { id: "zh-9", group: "TOCFL A2", name: "Unit 9: At the clinic (把 and 被)", path: "courses/chinese/zh-9.html", ready: true },
+      { id: "zh-10", group: "TOCFL B1", name: "Unit 10: Work, school, polite speech", path: "courses/chinese/zh-10.html", ready: true },
+      { id: "zh-11", group: "TOCFL B1", name: "Unit 11: Sound Taiwanese", path: "courses/chinese/zh-11.html", ready: true },
+      { id: "zh-12", group: "TOCFL B1", name: "Unit 12: The B1 toolkit", path: "courses/chinese/zh-12.html", ready: true }
     ]
   }
   // Example for later:

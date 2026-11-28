@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Margin | Free study guides with practice exams</title>
-<meta name="description" content="Free study guides for physics, computer science, computer engineering, machine learning, French, math, SAT and ACT: explanations, interactive labs and practice exams.">
+<meta name="description" content="Free study guides for physics, computer science, computer engineering, machine learning, math, SAT and ACT, plus French, Japanese and Taiwan Mandarin: explanations, interactive labs, audio and flashcards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
     </div>
     <div class="home-cont" id="homeCont"></div>
   </div>
-  <div class="hero-stats"><span><b data-to="8">8</b> courses</span><span><b data-to="62">62</b> units</span><span><b data-to="63">63</b> workshop missions</span><span><b data-to="1000" data-plus="1">1,000+</b> French words</span></div>
+  <div class="hero-stats"><span><b data-to="10">10</b> courses</span><span><b data-to="89">89</b> units</span><span><b data-to="63">63</b> workshop missions</span><span><b data-to="10000" data-plus="1">10,000+</b> flashcards</span></div>
   <a class="hero-cta" href="review.html">Study with flashcards <span>→</span></a>
 </div>
 
@@ -81,6 +81,59 @@
     <p>Java from the ground up: trace code line by line, try it in the labs, and check every answer against real Java output.</p>
     <div class="units" id="units-cs"></div>
   </section>
+  <section class="portal grid" aria-labelledby="p-math">
+    <div class="gbar"><span class="fx">ƒ(x)</span><span>Math: algebra → AP Precalc</span><span class="sig">Interactive graphs</span></div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 360 236" id="mathArt"></svg>
+    </div>
+    <span class="tag">Course 03 · Math</span>
+    <h2 id="p-math">AP <span>Precalculus</span></h2>
+    <p>Start with the algebra you need to know, then the AP Precalc units. Drag sliders on live graphs and watch every step of the algebra animate.</p>
+    <div class="units" id="units-math"></div>
+  </section>
+  <section class="portal pcb" aria-labelledby="p-ce">
+    <div class="cbar"><span class="gnd">⏚</span><span>Computer Engineering</span><span class="sig">transistors → CPU</span></div>
+    <div class="art" aria-hidden="true"><svg viewBox="0 0 360 236" id="ceArt"></svg></div>
+    <span class="tag">Course 04 · Hardware</span>
+    <h2 id="p-ce">Intro to <span>Computer Engineering</span></h2>
+    <p>From a single transistor to a working processor: binary, logic gates, adders, flip-flops, assembly and caches, with circuits you can click.</p>
+    <div class="units" id="units-ce"></div>
+  </section>
+  <section class="portal neuro" aria-labelledby="p-ml">
+    <div class="nbar"><span class="nab">∇</span><span>Machine Learning</span><span class="sig" id="mlSig">epoch 0 · loss 0.69</span></div>
+    <div class="art" aria-hidden="true"><svg viewBox="0 0 360 236" id="mlArt"></svg></div>
+    <span class="tag">Course 05 · AI</span>
+    <h2 id="p-ml">Machine <span>Learning</span></h2>
+    <p>Regression, classification, neural networks and transformers, built up from first principles with models you can train in the page.</p>
+    <div class="units" id="units-ml"></div>
+  </section>
+  <section class="portal tprep sat" aria-labelledby="p-sat">
+    <div class="xbar"><span class="pen">✎</span><span>SAT · Digital</span><span class="sig">98 questions · 2 h 14 min</span></div>
+    <div class="art" aria-hidden="true"><svg viewBox="0 0 360 236" id="satArt"></svg></div>
+    <span class="tag">Test prep · SAT</span>
+    <h2 id="p-sat">The <span>SAT</span></h2>
+    <p>Strategy, Reading and Writing, all four Math domains, grid-ins and a full-length practice test.</p>
+    <div class="units" id="units-sat"></div>
+  </section>
+  <section class="portal tprep act" aria-labelledby="p-act">
+    <div class="xbar"><span class="pen">✎</span><span>ACT · Enhanced</span><span class="sig">English · Math · Reading · Science</span></div>
+    <div class="art" aria-hidden="true"><svg viewBox="0 0 360 236" id="actArt"></svg></div>
+    <span class="tag">Test prep · ACT</span>
+    <h2 id="p-act">The <span>ACT</span></h2>
+    <p>Every section, including optional Science and Writing, with passage sets and a half-length practice test.</p>
+    <div class="units" id="units-act"></div>
+  </section>
+</main>
+
+<section class="lang-sec" aria-labelledby="h-lang">
+  <div class="lang-head">
+    <div>
+      <h3 id="h-lang">Languages</h3>
+      <p>Learn the way people actually talk: real conversations with audio, the textbook phrase next to what locals say, and Anki-style flashcards for every word.</p>
+    </div>
+    <div class="lang-links"><a class="lang-btn" href="languages/index.html">All languages</a><a class="lang-btn solid" href="languages/anki.html">Language Anki</a></div>
+  </div>
+  <div class="portals lang-portals">
   <section class="portal paris" aria-labelledby="p-fr">
     <div class="mbar"><span class="rd">M</span><span>Direction&nbsp;: Français</span><span class="sig">Basics → college</span></div>
     <div class="art" aria-hidden="true">
@@ -103,54 +156,65 @@
         </g>
       </svg>
     </div>
-    <span class="tag">Course 03 · Basics → college</span>
+    <span class="tag">Language 01 · Basics → college</span>
     <h2 id="p-fr">French <span>(Français)</span></h2>
     <p>Start with your first bonjour, finish with the subjunctive and essay writing. Audio for every word and labs for every rule.</p>
     <div class="units" id="units-fr"></div>
   </section>
-  <section class="portal grid" aria-labelledby="p-math">
-    <div class="gbar"><span class="fx">ƒ(x)</span><span>Math: algebra → AP Precalc</span><span class="sig">Interactive graphs</span></div>
+  <section class="portal jp" aria-labelledby="p-ja">
+    <div class="jbar"><span class="jy">JY</span><span>日本語 · Japanese</span><span class="sig">Kana → JLPT N3</span></div>
     <div class="art" aria-hidden="true">
-      <svg viewBox="0 0 360 236" id="mathArt"></svg>
+      <svg viewBox="0 0 360 236">
+        <rect x="30" y="18" width="300" height="136" rx="10" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>
+        <text x="180" y="48" text-anchor="middle" font-family="Noto Sans JP,Hiragino Sans,sans-serif" font-size="15" font-weight="700" fill="#334155">原宿</text>
+        <text x="180" y="92" text-anchor="middle" font-family="Noto Sans JP,Hiragino Sans,sans-serif" font-size="40" font-weight="700" fill="#0F172A">はらじゅく</text>
+        <text x="180" y="113" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="600" fill="#475569">Harajuku</text>
+        <rect x="30" y="122" width="300" height="16" fill="#7AC143"/><rect x="167" y="118" width="26" height="24" rx="4" fill="#fff" stroke="#3F7D20" stroke-width="2.5"/>
+        <text x="180" y="134" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" font-weight="800" fill="#1E293B">JY19</text>
+        <text x="44" y="150" font-family="Noto Sans JP,sans-serif" font-size="11" font-weight="600" fill="#475569">← よよぎ</text>
+        <text x="316" y="150" text-anchor="end" font-family="Noto Sans JP,sans-serif" font-size="11" font-weight="600" fill="#475569">しぶや →</text>
+        <g class="jbub" font-family="Noto Sans JP,Hiragino Sans,sans-serif" font-size="17" font-weight="700">
+          <g><rect x="40" y="170" width="280" height="46" rx="10" fill="#1E2A4F"/><text x="180" y="199" text-anchor="middle" fill="#FB923C">次は　渋谷です</text></g>
+          <g><rect x="40" y="170" width="280" height="46" rx="10" fill="#1E2A4F"/><text x="180" y="199" text-anchor="middle" fill="#fff">いらっしゃいませ！</text></g>
+          <g><rect x="40" y="170" width="280" height="46" rx="10" fill="#1E2A4F"/><text x="180" y="199" text-anchor="middle" fill="#FB923C">とりあえず生！</text></g>
+          <g><rect x="40" y="170" width="280" height="46" rx="10" fill="#1E2A4F"/><text x="180" y="199" text-anchor="middle" fill="#fff">なんでやねん！</text></g>
+        </g>
+      </svg>
     </div>
-    <span class="tag">Course 04 · Math</span>
-    <h2 id="p-math">AP <span>Precalculus</span></h2>
-    <p>Start with the algebra you need to know, then the AP Precalc units. Drag sliders on live graphs and watch every step of the algebra animate.</p>
-    <div class="units" id="units-math"></div>
+    <span class="tag">Language 02 · Kana → JLPT N3</span>
+    <h2 id="p-ja">Japanese <span>(日本語)</span></h2>
+    <p>Konbini, trains, izakaya, friends, part-time jobs, slang and Kansai-ben. Furigana on every kanji, audio for every line, 5,000+ flashcards.</p>
+    <div class="units" id="units-ja"></div>
   </section>
-  <section class="portal pcb" aria-labelledby="p-ce">
-    <div class="cbar"><span class="gnd">⏚</span><span>Computer Engineering</span><span class="sig">transistors → CPU</span></div>
-    <div class="art" aria-hidden="true"><svg viewBox="0 0 360 236" id="ceArt"></svg></div>
-    <span class="tag">Course 05 · Hardware</span>
-    <h2 id="p-ce">Intro to <span>Computer Engineering</span></h2>
-    <p>From a single transistor to a working processor: binary, logic gates, adders, flip-flops, assembly and caches, with circuits you can click.</p>
-    <div class="units" id="units-ce"></div>
+  <section class="portal tw" aria-labelledby="p-zh">
+    <div class="tbar"><span class="zy">ㄅ</span><span>華語 · Taiwan Mandarin</span><span class="sig">Zhuyin → TOCFL B1</span></div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 360 236" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="twSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A0E1A"/><stop offset="1" stop-color="#5B0E14"/></linearGradient></defs>
+        <rect width="360" height="236" fill="url(#twSky)"/>
+        <path d="M0 16 Q180 50 360 16" stroke="#111827" stroke-width="2" fill="none"/>
+        <g class="tbulb"><circle cx="14" cy="17" r="4"/><circle cx="36" cy="20" r="4"/><circle cx="58" cy="23" r="4"/><circle cx="80" cy="26" r="4"/><circle cx="102" cy="28" r="4"/><circle cx="124" cy="30" r="4"/><circle cx="146" cy="32" r="4"/><circle cx="168" cy="33" r="4"/><circle cx="190" cy="33" r="4"/><circle cx="212" cy="33" r="4"/><circle cx="234" cy="32" r="4"/><circle cx="256" cy="30" r="4"/><circle cx="278" cy="28" r="4"/><circle cx="300" cy="26" r="4"/><circle cx="322" cy="23" r="4"/><circle cx="344" cy="20" r="4"/><circle cx="366" cy="17" r="4"/></g>
+        <g font-family="Noto Sans TC,PingFang TC,sans-serif" font-weight="700" text-anchor="middle">
+          <rect x="34" y="44" width="44" height="150" rx="6" fill="#B91C1C"/><text x="56" y="80" font-size="26" fill="#FDE68A">珍</text><text x="56" y="114" font-size="26" fill="#FDE68A">珠</text><text x="56" y="148" font-size="26" fill="#FDE68A">奶</text><text x="56" y="182" font-size="26" fill="#FDE68A">茶</text>
+          <rect x="96" y="60" width="44" height="116" rx="6" fill="#F59E0B"/><text x="118" y="96" font-size="26" fill="#7F1D1D">滷</text><text x="118" y="130" font-size="26" fill="#7F1D1D">肉</text><text x="118" y="164" font-size="26" fill="#7F1D1D">飯</text>
+          <g class="tneon"><rect x="158" y="52" width="44" height="84" rx="6" fill="#0F766E"/><text x="180" y="88" font-size="26" fill="#FCE7F3">雞</text><text x="180" y="122" font-size="26" fill="#FCE7F3">排</text></g>
+        </g>
+        <g class="tbub" font-family="Noto Sans TC,PingFang TC,sans-serif" font-size="16" font-weight="700" text-anchor="middle">
+          <g><rect x="218" y="78" width="124" height="54" rx="12" fill="#fff"/><text x="280" y="111" fill="#B91C1C">真的假的？</text></g>
+          <g><rect x="218" y="78" width="124" height="54" rx="12" fill="#fff"/><text x="280" y="111" fill="#111827">半糖少冰！</text></g>
+          <g><rect x="218" y="78" width="124" height="54" rx="12" fill="#fff"/><text x="280" y="111" fill="#B91C1C">歡迎光臨～</text></g>
+          <g><rect x="218" y="78" width="124" height="54" rx="12" fill="#fff"/><text x="280" y="111" fill="#111827">好好吃喔！</text></g>
+        </g>
+        <rect x="0" y="194" width="360" height="42" fill="#1F2937"/><text x="16" y="216" font-family="Noto Sans TC,sans-serif" font-size="12" fill="#FBBF24">ㄓㄣ ˙ㄉㄜ ㄐㄧㄚˇ ˙ㄉㄜ · zhēn de jiǎ de · no way!</text>
+      </svg>
+    </div>
+    <span class="tag">Language 03 · Zhuyin → TOCFL B1</span>
+    <h2 id="p-zh">Mandarin <span>(華語)</span></h2>
+    <p>Traditional characters, zhuyin and pinyin, Taiwan readings. 7-Eleven, night markets, the MRT, LINE, slang and Taiwanese Hokkien words. 3,000+ flashcards.</p>
+    <div class="units" id="units-zh"></div>
   </section>
-  <section class="portal neuro" aria-labelledby="p-ml">
-    <div class="nbar"><span class="nab">∇</span><span>Machine Learning</span><span class="sig" id="mlSig">epoch 0 · loss 0.69</span></div>
-    <div class="art" aria-hidden="true"><svg viewBox="0 0 360 236" id="mlArt"></svg></div>
-    <span class="tag">Course 06 · AI</span>
-    <h2 id="p-ml">Machine <span>Learning</span></h2>
-    <p>Regression, classification, neural networks and transformers, built up from first principles with models you can train in the page.</p>
-    <div class="units" id="units-ml"></div>
-  </section>
-  <section class="portal tprep sat" aria-labelledby="p-sat">
-    <div class="xbar"><span class="pen">✎</span><span>SAT · Digital</span><span class="sig">98 questions · 2 h 14 min</span></div>
-    <div class="art" aria-hidden="true"><svg viewBox="0 0 360 236" id="satArt"></svg></div>
-    <span class="tag">Test prep · SAT</span>
-    <h2 id="p-sat">The <span>SAT</span></h2>
-    <p>Strategy, Reading and Writing, all four Math domains, grid-ins and a full-length practice test.</p>
-    <div class="units" id="units-sat"></div>
-  </section>
-  <section class="portal tprep act" aria-labelledby="p-act">
-    <div class="xbar"><span class="pen">✎</span><span>ACT · Enhanced</span><span class="sig">English · Math · Reading · Science</span></div>
-    <div class="art" aria-hidden="true"><svg viewBox="0 0 360 236" id="actArt"></svg></div>
-    <span class="tag">Test prep · ACT</span>
-    <h2 id="p-act">The <span>ACT</span></h2>
-    <p>Every section, including optional Science and Writing, with passage sets and a half-length practice test.</p>
-    <div class="units" id="units-act"></div>
-  </section>
-</main>
+  </div>
+</section>
 
 <footer>Margin · Not affiliated with the College Board.</footer>
 <script src="assets/js/courses.js"></script>
@@ -311,6 +375,10 @@
       ["Computer Engineering", "A K-map group of 4 cells in a 4-variable map leaves how many literals in its term?", ["1", "2", "3", "4"], 1, "A group of 2ᵏ cells removes k variables: 4 − 2 = 2.", "courses/comp-eng/ce-3.html"],
       ["Machine Learning", "Softmax of the logits (0, 0, 0, 0) gives each class probability…", ["0", "0.25", "1", "0.5"], 1, "Equal logits → equal probabilities.", "courses/ml/ml-3.html"],
       ["AP Physics 1", "Doubling a car's speed multiplies its braking distance by…", ["2", "4", "√2", "8"], 1, "Distance ∝ v² for the same braking force.", "courses/ap-physics-1/unit-3.html"],
+      ["Japanese", "At the konbini the clerk asks if you need a bag. The natural polite \"no thanks\"?", ["大丈夫です", "いいえ", "袋をください", "わかりません"], 0, "大丈夫です is how everyone declines politely.", "courses/japanese/ja-2.html"],
+      ["Mandarin", "A Taiwan store sign says 八折. What do you pay?", ["80% of the price", "20% of the price", "8 dollars less", "8% less"], 0, "Taiwan discounts show what you pay: 八折 = 20% off.", "courses/chinese/zh-8.html"],
+      ["Japanese", "Fill in: 猫＿好きです (I like cats)", ["が", "を", "に", "で"], 0, "好き marks the thing you like with が.", "courses/japanese/ja-1.html"],
+      ["Mandarin", "Someone thanks you. Which reply sounds most Taiwanese?", ["不會", "不是", "沒有錢", "對不起"], 0, "不會 (it's no trouble) is the everyday Taiwan reply to thanks.", "courses/chinese/zh-0.html"],
       ["French", "Which verb takes être in the passé composé?", ["manger", "faire", "partir", "voir"], 2, "Movement verbs like partir use être.", "courses/french-1/unit-5.html"],
       ["AP CSA", "After list = [3, 6, 9] and list.add(1, 4), what is list?", ["[3, 4, 6, 9]", "[4, 3, 6, 9]", "[3, 6, 9, 4]", "[3, 4, 9]"], 0, "add(index, value) inserts and shifts the rest right.", "courses/ap-csa/unit-2.html"],
       ["Computer Engineering", "Which gate outputs 1 only when its two inputs differ?", ["AND", "OR", "XOR", "NAND"], 2, "Exclusive OR.", "courses/comp-eng/ce-3.html"],
@@ -354,6 +422,8 @@
   units("ap-physics-1", "units-phys", false);
   units("ap-csa", "units-cs", true);
   units("french-1", "units-fr", false);
+  units("japanese", "units-ja", false);
+  units("chinese", "units-zh", false);
   units("math", "units-math", false);
   units("comp-eng", "units-ce", false);
   units("ml", "units-ml", false);

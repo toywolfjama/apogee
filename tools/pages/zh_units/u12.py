@@ -1,0 +1,86 @@
+from lang_common import q
+def Q(*a, **k): return q(*a, lang="zh", **k)
+
+U = dict(n=12, title="The B1 toolkit", stage="TOCFL B1",
+  h1="The B1 toolkit: nuance, surprise and reading",
+  intro="TOCFL Level 3 (B1) is where you can follow real conversations and short articles. These patterns carry the attitude in a sentence: surprise, emphasis, \"so that's why\", \"barely\", \"even\". Then put it all together with real-style reading.",
+  desc="Mandarin (Taiwan) Unit 12 (B1): 連…都, 才 vs 就, 再 vs 又, 竟然, 原來, 難怪, 到底, 反而, 差點, 終於, 只好, 不得不, 甚至, 否則, 免得, 簡直, and three reading passages.",
+  blocks=[
+    ("ch", "Time and timing", "Timing"),
+    ("gram", "才 vs 就: later than expected vs sooner than expected", "[[time + 才 + verb]] (only then, late) · [[time + 就 + verb]] (already, early)",
+     "Same structure, opposite feelings. <b>才</b> = not until (later, harder, more than expected). <b>就</b> = already (sooner, easier than expected). Note: 才 sentences don't take 了.",
+     [("他十點才起床。", "He didn't get up until 10. (late!)"),
+      ("他六點就起床了。", "He was up by 6. (early!)"),
+      ("我學了三年才敢開口。", "It took me three years before I dared to speak."),
+      ("你怎麼現在才來？", "Why are you only getting here now?")]),
+    ("gram", "再 vs 又: again (future) vs again (past)", "[[再 + verb]] (will… again) · [[又 + verb + 了]] (did… again)",
+     "<b>再</b> = again, for something that hasn't happened yet (or a request). <b>又</b> = again, for something that already happened, often with annoyance.",
+     [("可以再說一次嗎？", "Could you say it again?"),
+      ("我們明天再聊。", "Let's talk again tomorrow."),
+      ("他又遲到了！", "He's late again!"),
+      ("又下雨了…", "It's raining again…")]),
+    ("gram", "終於, 差點, 只好: finally, almost, had no choice", "[[終於]] · [[差點(兒)]] · [[只好]] · [[不得不]]",
+     "<b>終於</b> = finally (after waiting). <b>差點</b> = almost (but didn't). <b>只好</b> = had no choice but to. <b>不得不</b> = had to (formal).",
+     [("我終於考過 TOCFL 了！", "I finally passed the TOCFL!"),
+      ("我差點錯過末班車。", "I almost missed the last train."),
+      ("捷運停駛，我只好坐計程車。", "The MRT stopped, so I had no choice but to take a taxi."),
+      ("因為颱風，活動不得不取消。", "Because of the typhoon, the event had to be cancelled.")]),
+    ("ch", "Surprise and realization", "Surprise"),
+    ("gram", "竟然, 原來, 難怪: surprise and \"so that's why\"", "[[竟然]] (unexpectedly) · [[原來]] (it turns out) · [[難怪]] (no wonder)",
+     "<b>竟然</b> marks something surprising. <b>原來</b> = so it turns out / so that's it. <b>難怪</b> = no wonder (now I understand why).",
+     [("他竟然沒來！", "He actually didn't come! (I can't believe it)"),
+      ("原來你是台南人！", "Oh, so you're from Tainan!"),
+      ("難怪你那麼會吃辣。", "No wonder you can handle spicy food so well."),
+      ("原來如此。", "I see. / So that's how it is.")]),
+    ("gram", "連…都/也: even", "[[連 A 都/也 + verb]]",
+     "<b>連</b> marks something extreme; <b>都</b> or <b>也</b> follows. \"Even my grandma…\".",
+     [("連我阿嬤都會用 LINE。", "Even my grandma can use LINE."),
+      ("他忙到連飯都沒吃。", "He was so busy he didn't even eat."),
+      ("這個字連台灣人也不會寫。", "Even Taiwanese people can't write this character.")]),
+    ("gram", "到底: what on earth / in the end", "[[到底 + question]]",
+     "In questions, <b>到底</b> adds impatience: \"what on earth / so which is it?\".",
+     [("你到底要不要去？", "So are you going or not?!"),
+      ("這到底是什麼？", "What on earth is this?"),
+      ("到底發生什麼事了？", "What exactly happened?")]),
+    ("gram", "反而, 甚至, 簡直: on the contrary, even, simply", "[[反而]] · [[甚至]] · [[簡直]]",
+     "<b>反而</b> = instead, on the contrary (opposite of what you'd expect). <b>甚至</b> = even, going so far as. <b>簡直</b> = simply, practically (exaggeration).",
+     [("吃了藥反而更不舒服。", "After the medicine I actually felt worse."),
+      ("他很喜歡台灣，甚至想在這裡結婚。", "He loves Taiwan, he even wants to get married here."),
+      ("今天簡直熱死了！", "Today is just unbearably hot!")]),
+    ("gram", "否則 and 免得: otherwise, so as not to", "[[A，否則 B]] · [[A，免得 B]]",
+     "<b>否則</b> (formal) / <b>不然</b> (spoken) = otherwise. <b>免得</b> = so as to avoid.",
+     [("快一點，不然會遲到。", "Hurry up, or we'll be late."),
+      ("你最好先訂位，否則可能沒位子。", "You'd better book first, otherwise there may be no seats."),
+      ("帶把傘，免得淋雨。", "Bring an umbrella so you don't get rained on.")]),
+    ("ch", "Reading practice", "Reading"),
+    ("html", "Reading 1: a blog post about living in Taiwan", """<p>Read it first with pinyin or zhuyin off (use the toggle). Then check with readings on.</p>
+<div class="gp-pat" style="display:block;font-weight:500;line-height:2.4">[[剛來台灣的時候，我連在早餐店點餐都很緊張。]]<br>[[老闆說話很快，我常常只聽懂一半，只好指著菜單說「這個」。]]<br>[[後來我發現，台灣人其實很有耐心，看我聽不懂，反而會說得更慢。]]<br>[[現在我不但可以跟老闆聊天，有時候他甚至會多送我一杯紅茶。]]<br>[[原來，學語言最好的老師，就是巷口的早餐店。]]</div>
+<details class="deep"><summary>English translation</summary><p>When I first came to Taiwan, even ordering at the breakfast shop made me nervous. The owner talked fast, I often only understood half, so I had no choice but to point at the menu and say \"this\". Later I discovered that Taiwanese people are actually very patient; when they see I don't understand, they speak even more slowly instead. Now I can not only chat with the owner, sometimes he even gives me an extra black tea. It turns out the best language teacher is the breakfast shop at the end of the alley.</p></details>"""),
+    ("html", "Reading 2: a notice from building management", """<p>Formal notices use bookish words like [[住戶]] (residents), [[請勿]] (please do not) and [[敬請]] (we respectfully ask).</p>
+<div class="gp-pat" style="display:block;font-weight:500;line-height:2.4">[[【公告】各位住戶您好：]]<br>[[本大樓將於本週六上午九點至下午三點停水，]]<br>[[請各位住戶提前儲水，以免造成不便。]]<br>[[另外，垃圾車時間改為晚上八點，請勿將垃圾放在大門口。]]<br>[[敬請配合，謝謝。管理委員會]]</div>
+<details class="deep"><summary>English translation</summary><p>[Notice] Dear residents: This building will have the water shut off this Saturday from 9 a.m. to 3 p.m. Please store water in advance to avoid inconvenience. In addition, the garbage truck time has changed to 8 p.m.; please do not leave garbage at the main entrance. We appreciate your cooperation. — Management Committee</p></details>"""),
+    ("html", "Reading 3: a LINE group message", """<p>Real messages are short, full of particles and missing subjects.</p>
+<div class="gp-pat" style="display:block;font-weight:500;line-height:2.4">[[欸大家，明天的烤肉還是照常喔！]]<br>[[氣象說下午可能會下雨，所以改到我家頂樓，有棚子不怕。]]<br>[[飲料我負責，肉的話阿凱說他朋友家有賣，比較便宜。]]<br>[[五點開始，晚到的人罰唱歌XD]]</div>
+<details class="deep"><summary>English translation</summary><p>Hey everyone, tomorrow's barbecue is still on! The forecast says it might rain in the afternoon, so we're moving to my rooftop. There's a canopy, so no worries. I'll handle drinks; for meat, A-Kai says his friend's family sells it, cheaper. Starts at 5. Latecomers have to sing as punishment lol.</p></details>"""),
+    ("html", "Where to go after B1", """<ul><li><b>Take the TOCFL.</b> Taiwan's official Mandarin test; Level 3 (B1) and Level 4 (B2) are popular goals for scholarships and jobs.</li>
+<li><b>Keep up the Anki decks.</b> The TOCFL Level 3 deck here has about 1,100 words; 20 a day finishes it in two months.</li>
+<li><b>Watch Taiwanese shows and YouTube</b> with Traditional Chinese subtitles. Variety shows are great for slang and particles.</li>
+<li><b>Read forums</b> like Dcard and PTT, where Taiwanese people talk the way they actually talk.</li>
+<li><b>Learn a little Taiwanese Hokkien.</b> Even greetings open doors with older Taiwanese.</li></ul>"""),
+  ],
+  quiz=[
+    Q("\"He didn't get up until 10\" (late):", ["[[他十點才起床。]]", "[[他十點就起床了。]]", "[[他才十點起床了。]]", "[[他十點再起床。]]"], 0, "", "g"),
+    Q("\"He was up by 6\" (early):", ["[[他六點就起床了。]]", "[[他六點才起床了。]]", "[[他就六點起床。]]", "[[他六點又起床。]]"], 0, "", "g"),
+    Q("\"Could you say it again?\"", ["[[可以再說一次嗎？]]", "[[可以又說一次嗎？]]", "[[可以說再一次嗎？]]", "[[可以才說一次嗎？]]"], 0, "再 for future/requests.", "g"),
+    Q("\"He's late again!\" (already happened):", ["[[他又遲到了！]]", "[[他再遲到了！]]", "[[他遲到又了！]]", "[[他才遲到了！]]"], 0, "", "g"),
+    Q("\"I almost missed the last train\":", ["[[我差點錯過末班車。]]", "[[我終於錯過末班車。]]", "[[我只好錯過末班車。]]", "[[我竟然錯過末班車了差點。]]"], 0, "", "g"),
+    Q("You learn your friend is from Tainan. You say:", ["[[原來你是台南人！]]", "[[難怪你是台南人！]]", "[[竟然你台南人！]]", "[[到底你是台南人！]]"], 0, "原來 = so it turns out.", "g"),
+    Q("They eat spicy food easily. \"No wonder!\"", ["[[難怪！]]", "[[原來如此不。]]", "[[差點！]]", "[[只好！]]"], 0, "", "g"),
+    Q("\"Even my grandma can use LINE\":", ["[[連我阿嬤都會用 LINE。]]", "[[我阿嬤連會用 LINE 都。]]", "[[都我阿嬤連會用 LINE。]]", "[[甚至阿嬤會連 LINE。]]"], 0, "", "g"),
+    Q("\"So are you going or not?!\"", ["[[你到底要不要去？]]", "[[你終於要不要去？]]", "[[你差點要不要去？]]", "[[你原來要不要去？]]"], 0, "", "g"),
+    Q("\"Hurry up, or we'll be late\":", ["[[快一點，不然會遲到。]]", "[[快一點，免得會遲到了不。]]", "[[快一點，反而遲到。]]", "[[快一點，原來會遲到。]]"], 0, "", "g"),
+    Q("Reading 1: why did the writer point at the menu at first?", ["They often only understood half of what the owner said", "The menu had pictures", "The owner didn't speak", "They were in a hurry"], 0, "只聽懂一半，只好指著菜單.", "r"),
+    Q("Reading 1: who does the writer call the best language teacher?", ["The breakfast shop down the alley", "A university professor", "LINE stickers", "TV shows"], 0, "", "r"),
+    Q("Reading 2: what happens on Saturday?", ["The water will be shut off from 9 to 3", "The garbage truck comes at 9", "The building will be painted", "There's a residents' meeting"], 0, "停水 = water shut off.", "r"),
+    Q("Reading 3: why is the barbecue moving to the rooftop?", ["It might rain, and the rooftop has a canopy", "The park is closed", "It's cheaper", "A-Kai lives there"], 0, "", "r"),
+  ])

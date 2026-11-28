@@ -23,11 +23,27 @@
   function today() { const k = dayKey(); return (S.days[k] = S.days[k] || { n: {}, r: 0 }); }
 
   /* ---------- decks ---------- */
-  const DECKS = (window.DECKS || []).slice();
-  function customDeck() { return { id: "mine", name: "My cards", sub: "Cards you add yourself", kind: "plain", cards: S.custom }; }
+  const app = document.getElementById("srs");
+  const GROUPS = (app.dataset.group || "").split(",").filter(Boolean);
+  const groupOf = d => d.group || (/^fr/.test(d.id) ? "fr" : "core");
+  const KRANK = { kana: 0, zhuyin: 0, phrase: 1 };
+  const DECKS = (window.DECKS || []).filter(d => !GROUPS.length || GROUPS.includes(groupOf(d)))
+    .map((d, i) => [d, i]).sort((a, b) => GROUPS.length ? (GROUPS.indexOf(groupOf(a[0])) - GROUPS.indexOf(groupOf(b[0]))) || ((KRANK[a[0].kind] ?? 2) - (KRANK[b[0].kind] ?? 2)) || (a[1] - b[1]) : a[1] - b[1]).map(x => x[0]);
+  const MINE = app.dataset.mine || "mine";
+  const GNAME = { ja: "日本語 Japanese", zh: "中文 Chinese", fr: "Français French", core: "Courses" };
+  let tab = (S.settings.tabs || {})[MINE] || "all";
+  function mineCards() { if (MINE === "mine") return S.custom; S.cx = S.cx || {}; return (S.cx[MINE] = S.cx[MINE] || []); }
+  function customDeck() { return { id: MINE, name: MINE === "mine" ? "My cards" : "My language cards", sub: "Cards you add yourself", kind: "plain", cards: mineCards() }; }
   function allDecks() { return [...DECKS, customDeck()]; }
+  function shownDecks() { return tab === "all" ? allDecks() : DECKS.filter(d => groupOf(d) === tab).concat([customDeck()]); }
+  const langOf = d => ({ ja: "ja-JP", zh: "zh-TW" })[d.lang] || d.lang || "fr-FR";
+  function sayIt(text, lang, btn) {
+    if (!text) return;
+    if (!/^fr/.test(lang) && window.Speak) window.Speak(text, lang, { btn });
+    else if (window.FR) window.FR.say(text, btn);
+  }
   const cid = (d, c) => d.id + "::" + c.id;
-  function newPerDay(d) { return S.settings[d.id]?.newPerDay ?? (d.id === "mine" ? 50 : 20); }
+  function newPerDay(d) { return S.settings[d.id]?.newPerDay ?? (d.id === MINE ? 50 : 20); }
 
   function counts(d) {
     const now = Date.now(), end = dayEnd(), t = today();
@@ -90,11 +106,31 @@
       return { front: `<div class="fc-big" lang="fr">${esc(c.v)}</div><div class="fc-tag">${esc(c.tn)} · je, nous, ils</div>`,
         back: `<div class="fc-conj" lang="fr">${rows.map(r => `<div>${esc(r)}</div>`).join("")}</div>${say(rows.join(", "))}`, sayBack: rows.join(", ") };
     }
+    const L = langOf(d), cj = L === "ja-JP" ? ' lang="ja"' : ' lang="zh-TW"';
+    const sb = (t, l = L) => `<button type="button" class="fc-say" data-say="${esc(t)}" data-lang="${l}" aria-label="Hear it"></button>`;
+    const kata = t => t.replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 96));
+    const kun = t => esc(t).replace(/\.(.+)$/, '<i>$1</i>');
+    if (d.kind === "kana") return { front: `<div class="fc-big fc-cjk"${cj}>${esc(c.k)}</div><div class="fc-tag">How do you read it?</div>`,
+      back: `<div class="fc-ans fc-big">${esc(c.r)}</div>${sb(c.k)}`, sayBack: c.k };
+    if (d.kind === "ja") return { front: `<div class="fc-big fc-cjk"${cj}>${esc(c.w)}</div><div class="fc-tag">${c.r ? "Reading and meaning?" : "Meaning?"}</div>`,
+      back: `${c.r ? `<div class="fc-read"${cj}>${esc(c.r)}</div>` : ""}<div class="fc-ans">${esc(c.m)}</div>${sb(c.r || c.w)}`, sayBack: c.r || c.w };
+    if (d.kind === "ja-rev") return { front: `<div class="fc-q">${esc(c.m)}</div><div class="fc-tag">Say it in Japanese</div>`,
+      back: `<div class="fc-big fc-cjk"${cj}>${esc(c.w)}</div>${c.r ? `<div class="fc-read"${cj}>${esc(c.r)}</div>` : ""}${sb(c.r || c.w)}`, sayBack: c.r || c.w };
+    if (d.kind === "kanji") return { front: `<div class="fc-big fc-kanji fc-cjk"${cj}>${esc(c.k)}</div><div class="fc-tag">Meaning, then readings</div>`,
+      back: `<div class="fc-ans">${esc(c.m)}</div><div class="fc-kr"${cj}>${c.on.length ? `<div><b>音</b>${c.on.map(x => esc(kata(x))).join("、")}</div>` : ""}${c.kun.length ? `<div><b>訓</b>${c.kun.map(kun).join("、")}</div>` : ""}</div>
+        ${c.ex.length ? `<ul class="fc-ex">${c.ex.map(([w, r, m]) => `<li><span${cj}>${esc(w)}</span> <span class="fc-exr"${cj}>${esc(r)}</span> <small>${esc(m)}</small>${sb(r)}</li>`).join("")}</ul>` : ""}<div class="fc-tag">${c.s} strokes</div>` };
+    if (d.kind === "zh") return { front: `<div class="fc-big fc-cjk"${cj}>${esc(c.w)}</div><div class="fc-tag">${esc(c.pos || "")}</div>`,
+      back: `<div class="fc-read"><span class="fc-py">${esc(c.p)}</span><span class="fc-zy"${cj}>${esc(c.z)}</span></div><div class="fc-ans">${esc(c.m)}</div>${c.mw ? `<div class="fc-tag"${cj}>量詞 measure word: ${esc(c.mw)}</div>` : ""}${c.alt ? `<div class="fc-tag"${cj}>also ${esc(c.alt)}</div>` : ""}${sb(c.w)}`, sayBack: c.w };
+    if (d.kind === "zh-rev") return { front: `<div class="fc-q">${esc(c.m)}</div><div class="fc-tag">${esc(c.pos || "")} · say it in Chinese</div>`,
+      back: `<div class="fc-big fc-cjk"${cj}>${esc(c.w)}</div><div class="fc-read"><span class="fc-py">${esc(c.p)}</span><span class="fc-zy"${cj}>${esc(c.z)}</span></div>${sb(c.w)}`, sayBack: c.w };
+    if (d.kind === "zhuyin") return { front: `<div class="fc-big fc-cjk"${cj}>${esc(c.z)}</div><div class="fc-tag">What sound does it make?</div>`,
+      back: `<div class="fc-ans fc-big">${esc(c.p)}</div><div class="fc-read"><span${cj}>${esc(c.w)}</span> <span class="fc-py">${esc(c.wp)}</span> · ${esc(c.m)}</div>${sb(c.w)}`, sayBack: c.w };
+    if (d.kind === "phrase") return { front: `<div class="fc-phr fc-cjk"${cj}>${esc(c.s)}</div>${sb(c.s)}<div class="fc-tag">Listen. What does it mean, and when would you say it?</div>`,
+      back: `${c.r && c.r !== c.s ? `<div class="fc-read"${cj}>${esc(c.r)}</div>` : ""}<div class="fc-ans">${esc(c.e)}</div>${c.n ? `<div class="fc-note">${esc(c.n)}</div>` : ""}`, sayFront: c.s };
     return { front: `<div class="fc-q">${fmt(c.f)}</div>`, back: `<div class="fc-ans">${fmt(c.b)}</div>` };
   }
 
   /* ---------- UI ---------- */
-  const app = document.getElementById("srs");
   let view = "decks", deck = null, cur = null, shown = false, undo = null, sessionN = 0;
 
   function streak() {
@@ -105,13 +141,18 @@
   function renderDecks() {
     view = "decks";
     const t = today(), st = streak();
-    const tomorrow = allDecks().reduce((a, d) => a + d.cards.filter(c => { const s = S.cards[cid(d, c)]; return s && s.s === "review" && s.due > dayEnd() && s.due <= dayEnd() + DAY; }).length, 0);
-    const learned = Object.keys(S.cards).length;
+    const gs = [...new Set(DECKS.map(groupOf))];
+    if (tab !== "all" && !gs.includes(tab)) tab = "all";
+    const vis = shownDecks();
+    const tomorrow = vis.reduce((a, d) => a + d.cards.filter(c => { const s = S.cards[cid(d, c)]; return s && s.s === "review" && s.due > dayEnd() && s.due <= dayEnd() + DAY; }).length, 0);
+    const ids = new Set(vis.map(d => d.id));
+    const learned = GROUPS.length ? Object.keys(S.cards).filter(k => ids.has(k.split("::")[0])).length : Object.keys(S.cards).length;
     app.innerHTML = `
+      ${gs.length > 1 ? `<div class="srs-tabs" role="tablist">${["all", ...gs].map(g => `<button type="button" role="tab" class="srs-tab${tab === g ? " on" : ""}" aria-selected="${tab === g}" data-tab="${g}">${g === "all" ? "All decks" : esc(GNAME[g] || g)}</button>`).join("")}</div>` : ""}
       <div class="srs-stats"><div><b>${t.r}</b><span>reviewed today</span></div><div><b>${st}</b><span>day streak</span></div><div><b>${learned}</b><span>cards started</span></div><div><b>${tomorrow}</b><span>due tomorrow</span></div></div>
       <div class="srs-table" role="table">
         <div class="srs-row head" role="row"><span>Deck</span><span class="c-n">New</span><span class="c-l">Learn</span><span class="c-r">Due</span><span></span></div>
-        ${allDecks().map(d => { const c = counts(d); return `<div class="srs-row" role="row">
+        ${vis.map(d => { const c = counts(d); return `<div class="srs-row" role="row">
           <button type="button" class="srs-deck" data-open="${d.id}"><b>${esc(d.name)}</b><span>${esc(d.sub)} · ${d.cards.length} cards</span></button>
           <span class="c-n">${c.nw}</span><span class="c-l">${c.lrn}</span><span class="c-r">${c.rev}</span>
           <button type="button" class="srs-gear" data-set="${d.id}" aria-label="Deck options">⋯</button></div>`; }).join("")}
@@ -145,7 +186,7 @@
       <label class="srs-toggle"><input type="checkbox" data-auto${S.settings.autoAudio ? " checked" : ""}> Auto-play audio</label><span class="fc-counts"><i class="c-n">${c.nw}</i><i class="c-l">${c.lrn}</i><i class="c-r">${c.rev}</i></span></div>`;
     if (!cur) {
       const pending = deck.cards.map(x => S.cards[cid(deck, x)]).filter(s => s && (s.s === "learn" || s.s === "relearn")).sort((a, b) => a.due - b.due)[0];
-      app.innerHTML = head + `<div class="fc-done"><div class="fc-big">Félicitations !</div><p>You've finished this deck for now.${sessionN ? ` ${sessionN} card${sessionN > 1 ? "s" : ""} this session.` : ""}</p>
+      app.innerHTML = head + `<div class="fc-done"><div class="fc-big"${/^ja/.test(langOf(deck)) ? ' lang="ja"' : /^zh/.test(langOf(deck)) ? ' lang="zh-TW"' : ""}>${({ "ja-JP": "お疲れさま！", "zh-TW": "辛苦了！" })[langOf(deck)] || (/^fr/.test(langOf(deck)) && deck.id !== MINE ? "Félicitations !" : "Nice work!")}</div><p>You've finished this deck for now.${sessionN ? ` ${sessionN} card${sessionN > 1 ? "s" : ""} this session.` : ""}</p>
         ${pending ? `<p>Next learning card in about ${human(pending.due - Date.now())}.</p>` : ""}${c.nw === 0 && counts(deck).totalNew > 0 ? `<p>You've hit today's new-card limit (${newPerDay(deck)}). Raise it in the deck options (⋯) if you want more.</p>` : ""}
         <button type="button" class="srs-btn solid" data-act="back">Back to decks</button></div>`;
       return;
@@ -155,7 +196,7 @@
     app.innerHTML = head + `<div class="fc-stage"><div class="fc${reduce() ? " nomo" : ""}"><div class="fc-face fc-front">${isNew ? '<span class="fc-new">new</span>' : ""}${F.front}</div><div class="fc-face fc-back">${F.front}<hr>${F.back}</div></div></div>
       <div class="fc-ctl"><button type="button" class="srs-btn solid fc-show" data-act="show">Show answer <kbd>space</kbd></button></div>
       <div class="fc-help">Keys: <kbd>space</kbd> show / good · <kbd>1</kbd>–<kbd>4</kbd> grade · <kbd>U</kbd> undo${undo ? ' · <button type="button" class="linkbtn" data-act="undo">Undo last</button>' : ""}</div>`;
-    if (F.sayFront && window.FR && S.settings.autoAudio) setTimeout(() => window.FR.say(F.sayFront), 150);
+    if (F.sayFront && S.settings.autoAudio) setTimeout(() => sayIt(F.sayFront, langOf(deck)), 150);
     if (!reduce()) app.querySelector(".fc").animate([{ opacity: 0, transform: "translateY(14px) scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" });
   }
   function show() {
@@ -164,7 +205,7 @@
     const st = S.cards[cid(deck, cur)], now = Date.now();
     const lab = ["Again", "Hard", "Good", "Easy"];
     app.querySelector(".fc-ctl").innerHTML = lab.map((l, i) => `<button type="button" class="srs-grade g${i + 1}" data-g="${i + 1}"><span>${human(preview(st, i + 1).due - now)}</span>${l} <kbd>${i + 1}</kbd></button>`).join("");
-    const F = faces(deck, cur); if (F.sayBack && window.FR && S.settings.autoAudio) setTimeout(() => window.FR.say(F.sayBack), 250);
+    const F = faces(deck, cur); if (F.sayBack && S.settings.autoAudio) setTimeout(() => sayIt(F.sayBack, langOf(deck)), 250);
   }
   function grade(g) {
     if (!shown || !cur) return;
@@ -185,7 +226,8 @@
   app.addEventListener("click", e => {
     const o = e.target.closest("[data-open]"); if (o) { deck = allDecks().find(d => d.id === o.dataset.open); sessionN = 0; undo = null; renderStudy(); window.scrollTo({ top: app.offsetTop - 90, behavior: reduce() ? "auto" : "smooth" }); return; }
     const gr = e.target.closest("[data-g]"); if (gr) { grade(+gr.dataset.g); return; }
-    const sy = e.target.closest("[data-say]"); if (sy) { e.stopPropagation(); window.FR && window.FR.say(sy.dataset.say, sy); return; }
+    const sy = e.target.closest("[data-say]"); if (sy) { e.stopPropagation(); sayIt(sy.dataset.say, sy.dataset.lang || (deck ? langOf(deck) : "fr-FR"), sy); return; }
+    const tb = e.target.closest("[data-tab]"); if (tb) { tab = tb.dataset.tab; S.settings.tabs = { ...(S.settings.tabs || {}), [MINE]: tab }; save(); renderDecks(); return; }
     const s = e.target.closest("[data-set]");
     if (s) {
       const d = allDecks().find(x => x.id === s.dataset.set);
@@ -201,20 +243,20 @@
     if (act === "saveset") { const v = Math.max(0, Math.min(500, +app.querySelector("[data-np]").value || 0)); S.settings[a.dataset.d] = { ...(S.settings[a.dataset.d] || {}), newPerDay: v }; save(); renderDecks(); }
     if (act === "resetdeck") { if (confirmReset(a)) { Object.keys(S.cards).forEach(k => { if (k.startsWith(a.dataset.d + "::")) delete S.cards[k]; }); save(); renderDecks(); } }
     if (act === "add") {
-      panel(`<h3>Add a card <span>to “My cards”</span></h3><label>Front<textarea class="lab-in" data-front rows="2" placeholder="e.g. la bibliothèque"></textarea></label><label>Back<textarea class="lab-in" data-back rows="2" placeholder="e.g. library"></textarea></label>
+      panel(`<h3>Add a card <span>to “${esc(customDeck().name)}”</span></h3><label>Front<textarea class="lab-in" data-front rows="2" placeholder="${MINE === "mine" ? "e.g. la bibliothèque" : "e.g. 好吃 or 美味しい"}"></textarea></label><label>Back<textarea class="lab-in" data-back rows="2" placeholder="e.g. library"></textarea></label>
         <div class="srs-tools"><button type="button" class="srs-btn solid" data-act="savecard">Add card</button><span class="srs-msg"></span></div>
-        ${S.custom.length ? `<details class="srs-mine"><summary>Your cards (${S.custom.length})</summary>${S.custom.map((c, i) => `<div class="srs-mc"><span>${esc(c.f)} → ${esc(c.b)}</span><button type="button" class="linkbtn" data-act="delcard" data-i="${i}">delete</button></div>`).join("")}</details>` : ""}`);
+        ${mineCards().length ? `<details class="srs-mine"><summary>Your cards (${mineCards().length})</summary>${mineCards().map((c, i) => `<div class="srs-mc"><span>${esc(c.f)} → ${esc(c.b)}</span><button type="button" class="linkbtn" data-act="delcard" data-i="${i}">delete</button></div>`).join("")}</details>` : ""}`);
     }
     if (act === "savecard") {
       const f = app.querySelector("[data-front]").value.trim(), b = app.querySelector("[data-back]").value.trim();
       if (!f || !b) { app.querySelector(".srs-msg").textContent = "Fill in both sides."; return; }
-      S.custom.push({ id: "c" + Date.now().toString(36), f, b }); save();
+      mineCards().push({ id: "c" + Date.now().toString(36), f, b }); save();
       app.querySelector("[data-front]").value = ""; app.querySelector("[data-back]").value = "";
-      app.querySelector(".srs-msg").textContent = "Added. " + S.custom.length + " card" + (S.custom.length > 1 ? "s" : "") + " in My cards.";
+      const n = mineCards().length; app.querySelector(".srs-msg").textContent = "Added. " + n + " card" + (n > 1 ? "s" : "") + " in " + customDeck().name + ".";
       app.querySelector("[data-front]").focus();
-      const row = [...app.querySelectorAll("[data-open='mine']")][0]; if (row) row.querySelector("span").textContent = `Cards you add yourself · ${S.custom.length} cards`;
+      const row = app.querySelector(`[data-open="${MINE}"]`); if (row) row.querySelector("span").textContent = `Cards you add yourself · ${n} cards`;
     }
-    if (act === "delcard") { const c = S.custom.splice(+a.dataset.i, 1)[0]; if (c) delete S.cards["mine::" + c.id]; save(); renderDecks(); }
+    if (act === "delcard") { const c = mineCards().splice(+a.dataset.i, 1)[0]; if (c) delete S.cards[MINE + "::" + c.id]; save(); renderDecks(); }
     if (act === "export") {
       const blob = new Blob([JSON.stringify(S)], { type: "application/json" });
       const u = URL.createObjectURL(blob), l = document.createElement("a"); l.href = u; l.download = "margin-flashcards-" + dayKey() + ".json"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000);
@@ -229,7 +271,7 @@
     if (e.target.matches('[data-act="import"]')) {
       const f = e.target.files[0]; if (!f) return;
       f.text().then(t => { const d = JSON.parse(t); if (!d || typeof d.cards !== "object") throw 0; localStorage.setItem(KEY, JSON.stringify(d)); load(); renderDecks(); panel("<p>Progress imported.</p>"); })
-        .catch(() => panel("<p>That file isn't an Margin flashcards export.</p>"));
+        .catch(() => panel("<p>That file isn't a Margin flashcards export.</p>"));
     }
   });
   document.addEventListener("keydown", e => {

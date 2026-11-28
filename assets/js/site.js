@@ -23,11 +23,22 @@
   const courses = window.SITE_COURSES || [];
 
   /* ---------- header with course dropdown ---------- */
+  function navLinks() {
+    const C = body.dataset.course || "", P = location.pathname;
+    const inLang = /\/languages\//.test(P) || ["japanese", "chinese", "french-1"].includes(C);
+    const ankiHere = /\/languages\/anki\.html$/.test(P), langHome = /\/languages\/(index\.html)?$/.test(P);
+    let h = `<a class="navbtn navlink${langHome || (inLang && !ankiHere) ? " on" : ""}" href="${root}languages/index.html">Languages</a>`;
+    if (["japanese", "chinese"].includes(C) || /\/languages\//.test(P)) h += `<a class="navbtn navlink${ankiHere ? " on" : ""}" href="${root}languages/anki.html">Anki</a>`;
+    else if (!C || ["french-1", "ap-physics-1"].includes(C)) h += `<a class="navbtn navlink${/review\.html$/.test(P) ? " on" : ""}" href="${root}review.html">Flashcards</a>`;
+    return h;
+  }
   function buildHeader() {
     const header = document.createElement("header");
     header.className = "topbar";
-    let menu = "";
-    courses.forEach(c => {
+    let menu = "", sec = "";
+    const ordered = [...courses.filter(c => c.section !== "languages"), ...courses.filter(c => c.section === "languages")];
+    ordered.forEach(c => {
+      if ((c.section || "") !== sec) { sec = c.section || ""; if (sec === "languages") menu += `<a class="dd-sec" href="${root}languages/index.html">Languages</a>`; }
       menu += `<div class="course">${c.name}</div>`;
       c.units.forEach(u => {
         const cur = c.id === body.dataset.course && u.id === body.dataset.unit;
@@ -43,7 +54,7 @@
       <div class="in">
         <a class="brand" href="${root}index.html"><span class="planet" aria-hidden="true"><i></i><b></b></span><span class="mark" aria-hidden="true"><img src="${root}assets/img/logo.svg" alt="" width="30" height="30"></span><span class="tt"><span class="u">student@margin</span><span class="d">:</span><span class="p" id="tt-path">~/${termPath()}</span><span class="d">$</span></span><span class="word">Margin</span></a>
         <span class="spacer"></span>
-        ${!body.dataset.course || ["french-1", "ap-physics-1"].includes(body.dataset.course) ? `<a class="navbtn navlink${/review\.html$/.test(location.pathname) ? " on" : ""}" href="${root}review.html">Flashcards</a>` : ""}
+        ${navLinks()}
         <div class="dd">
           <button class="navbtn" aria-expanded="false" aria-haspopup="true">Courses ▾</button>
           <div class="dd-menu" role="menu">${menu}</div>
@@ -404,7 +415,7 @@
   }
 
   function gridHero() {
-    const hero = document.querySelector("body.th-grid:not(.th-exam):not(.th-ce):not(.th-ml) .hero");
+    const hero = document.querySelector("body.th-grid:not(.th-exam):not(.th-ce):not(.th-ml):not(.th-ja):not(.th-zh) .hero");
     if (!hero || hero.querySelector(".grid-art")) return;
     const a = document.createElement("div"); a.className = "grid-art"; a.setAttribute("aria-hidden", "true");
     let gl = ""; for (let i = 0; i <= 12; i++) { gl += `<line class="gl" x1="${i * 25}" y1="0" x2="${i * 25}" y2="240"/>`; if (i <= 9.6) gl += `<line class="gl" x1="0" y1="${i * 25}" x2="300" y2="${i * 25}"/>`; }
