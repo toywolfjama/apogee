@@ -39,12 +39,15 @@
     const a = new Audio(ROOT + "assets/audio/cmn/" + syl + ".mp3"); clip = a;
     a.playbackRate = UI.slow ? .8 : 1;
     const done = () => { if (clip === a) clip = null; a.onended = null; opt.btn && opt.btn.classList.remove("on"); opt.onend && opt.onend(); };
-    a.onended = done; a.onerror = done;
+    let fell = false;
+    const fail = () => { if (fell) return; fell = true; if (clip === a) clip = null; opt.btn && opt.btn.classList.remove("on");
+      if (opt.text) speak(opt.text, "zh-TW", { ...opt, syl: null }); else opt.onend && opt.onend(); };
+    a.onended = done; a.onerror = fail;
     opt.btn && opt.btn.classList.add("on");
-    a.play().catch(done); return true;
+    a.play().catch(fail); return true;
   }
   function speak(text, lang, opt = {}) {
-    if (/^zh/i.test(lang) && hasRec(opt.syl)) return playSyl(opt.syl, opt);
+    if (/^zh/i.test(lang) && hasRec(opt.syl)) return playSyl(opt.syl, { ...opt, text });
     if (!("speechSynthesis" in window) || !text) { opt.onend && opt.onend(); return false; }
     if (!opt.queue) stopAll();
     const u = new SpeechSynthesisUtterance(text); u.lang = lang;
@@ -185,7 +188,7 @@
     if (s && !e.target.closest(".srs-wrap")) { e.preventDefault(); stopConv(); speak(s.dataset.say, s.dataset.lang || LANG, { btn: s, syl: s.dataset.s }); return; }
     const rb = e.target.closest(".zh ruby"); const rt = rb && rb.querySelector("rt[data-py]");
     if (rt && !e.target.closest("button,a,.lb-t")) { const syl = pyNum(rt.dataset.py); stopConv(); rb.classList.add("tap"); setTimeout(() => rb.classList.remove("tap"), 500);
-      if (hasRec(syl)) playSyl(syl); else speak(rb.firstChild.textContent, "zh-TW"); return; }
+      speak(rb.firstChild.textContent, "zh-TW", { syl }); return; }
     const p = e.target.closest(".dl-play"); if (p) { const sc = p.closest(".scene"); playing === sc ? stopConv() : playConv(sc, p); return; }
     const en = e.target.closest(".dl-en"); if (en && body.classList.contains("no-en")) en.classList.toggle("peek");
   });
