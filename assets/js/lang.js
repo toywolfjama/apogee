@@ -30,21 +30,39 @@
     if (/̄/.test(d)) t = 1; else if (/́/.test(d)) t = 2; else if (/̌/.test(d)) t = 3; else if (/̀/.test(d)) t = 4;
     return d.replace(/ü/g, "v").replace(/[̀-ͯ]/g, "").replace(/[^a-z]/g, "") + t;
   }
-  const hasRec = s => !!(s && window.CMN_SYL && window.CMN_SYL.has(s));
+  /* recordings are packed per prefix (assets/audio/cmn/<prefix>.mp3); CMN_PACKS holds syllable:offset:length */
+  const IDX = {};
+  Object.entries(window.CMN_PACKS || {}).forEach(([p, v]) => v.split(",").forEach(e => { const [s, o, n] = e.split(":"); IDX[s] = [p, +o, +n]; }));
+  const hasRec = s => !!(s && IDX[s]);
   window.PY = { num: pyNum, hasRec };
-  let clip = null;
-  function stopAll() { if (clip) { clip.pause(); clip.onended && clip.onended(); clip = null; } "speechSynthesis" in window && speechSynthesis.cancel(); }
+  const packs = {}, urls = {};
+  function sylUrl(syl) {
+    if (urls[syl]) return Promise.resolve(urls[syl]);
+    const [p, o, n] = IDX[syl];
+    packs[p] = packs[p] || fetch(ROOT + "assets/audio/cmn/" + p + ".mp3").then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
+    return packs[p].then(buf => (urls[syl] = URL.createObjectURL(new Blob([buf.slice(o, o + n)], { type: "audio/mpeg" }))));
+  }
+  let clip = null, seq = 0;
+  function stopAll() { seq++; if (clip) { clip.pause(); clip.onended && clip.onended(); clip = null; } "speechSynthesis" in window && speechSynthesis.cancel(); }
   function playSyl(syl, opt = {}) {
-    stopAll();
-    const a = new Audio(ROOT + "assets/audio/cmn/" + syl + ".mp3"); clip = a;
+    stopAll(); const my = seq;
+    opt.btn && opt.btn.classList.add("on");
+    sylUrl(syl).then(u => { if (my === seq) startClip(u, opt); }).catch(() => { if (my === seq) fallback(opt); });
+    return true;
+  }
+  function fallback(opt) { opt.btn && opt.btn.classList.remove("on"); if (opt.text) speak(opt.text, "zh-TW", { ...opt, syl: null }); else opt.onend && opt.onend(); }
+  /* one shared player, unlocked on the first tap so later (async) plays work on iOS too */
+  const player = new Audio(); player.preload = "auto";
+  const unlock = () => { player.src = "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAABAAAAfAAhoaGhoaGhoaGhoaGhoaGhoaGhoaGhoaGrq6urq6urq6urq6urq6urq6urq6urq6urtfX19fX19fX19fX19fX19fX19fX19fX19f/////////////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCcQAAAAAAAAHwaCrhwAAAAAAAAAAAAAAAAAD/8zDEAAAAA0gAAAAATEFNRVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/8zLEQQAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//MwxIMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//MyxL0AAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ=="; player.play().catch(() => {}); document.removeEventListener("pointerdown", unlock, true); };
+  document.addEventListener("pointerdown", unlock, true);
+  function startClip(url, opt) {
+    const a = player; a.pause(); a.src = url; clip = a;
     a.playbackRate = UI.slow ? .8 : 1;
     const done = () => { if (clip === a) clip = null; a.onended = null; opt.btn && opt.btn.classList.remove("on"); opt.onend && opt.onend(); };
     let fell = false;
-    const fail = () => { if (fell) return; fell = true; if (clip === a) clip = null; opt.btn && opt.btn.classList.remove("on");
-      if (opt.text) speak(opt.text, "zh-TW", { ...opt, syl: null }); else opt.onend && opt.onend(); };
+    const fail = () => { if (fell) return; fell = true; if (clip === a) clip = null; fallback(opt); };
     a.onended = done; a.onerror = fail;
-    opt.btn && opt.btn.classList.add("on");
-    a.play().catch(fail); return true;
+    a.play().catch(fail);
   }
   function speak(text, lang, opt = {}) {
     if (/^zh/i.test(lang) && hasRec(opt.syl)) return playSyl(opt.syl, { ...opt, text });
