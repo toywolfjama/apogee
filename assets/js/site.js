@@ -192,6 +192,12 @@
         const r = Object.entries(answered).filter(([i, j]) => ok(i, j)).length;
         box.querySelector(".st").textContent = `${r} correct · ${n} of ${Q.length} answered`;
         box.querySelector(".bar i").style.width = (r / Q.length) * 100 + "%";
+        if (n === Q.length && Q.length && !box._sent) {
+          box._sent = true;
+          const ch = box.closest(".chapter");
+          document.dispatchEvent(new CustomEvent("margin:quiz", { detail: { course: body.dataset.course, unit: body.dataset.unit, quiz: (ch && ch.id) || box.dataset.src, right: r, total: Q.length } }));
+        }
+        if (n === 0) box._sent = false;
       }
       function paint(i, card) {
         const it = Q[i], j = answered[i];
@@ -578,6 +584,10 @@
       (hero.querySelector("p") || hero).after(a);
     }
   } catch (e) {}
+  /* language courses: daily plan, streaks and chapter check-off */
+  if (["japanese", "chinese", "french-1"].includes(body.dataset.course) && !window.LangProg) {
+    ["lang-plan.js", "langprog.js"].forEach(f => { const s = document.createElement("script"); s.src = root + "assets/js/" + f; s.async = false; document.body.appendChild(s); });
+  }
   /* remember recently visited pages for "continue where you left off" on the home page */
   try {
     if (body.dataset.course && /\/courses\//.test(location.pathname)) {

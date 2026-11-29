@@ -47,7 +47,12 @@ python3 lang_data.py     # word and kanji decks (needs the data files listed in 
 python3 fetch_cmn_audio.py  # Mandarin syllable recordings, packed into assets/audio/cmn/ by build_lang.py
 python3 build_lang.py    # unit pages from ja_units/ and zh_units/, the phrase decks, and assets/js/lang-data.js
 python3 gen_lang_hub.py  # languages/index.html
+python3 lang_plan.py     # character trainer data (chars-ja.js, chars-zh.js) and the daily-plan index (lang-plan.js)
 ```
+
+`lang_plan.py` reads makemeahanzi's `dictionary.txt` from `/tmp/langdata/mmah/` for the memory hints.
+
+Daily plan, streaks and saving: `assets/js/langprog.js` keeps the per-language goal, streak and lesson check-offs in localStorage (`margin-lang-progress-v1`), the character trainer (`chars.js`) keeps its own store (`margin-chars-v1`), and the flashcards stay in `apogee-srs-v1`. The backup button on the Languages page downloads all of them in one file.
 
 Python packages: pypinyin, opencc-python-reimplemented, pykakasi, wordfreq. `check_zh.py` and `ruby_pairs.py` list readings for proofreading.
 
@@ -58,6 +63,7 @@ Python packages: pypinyin, opencc-python-reimplemented, pykakasi, wordfreq. `che
 - TOCFL vocabulary: [tocfl](https://github.com/ivankra/tocfl), from the Steering Committee for the Test of Proficiency–Huayu (SC-TOP)
 - Chinese glosses: [CC-CEDICT](https://cc-cedict.org/) (CC BY-SA 4.0)
 - Mandarin syllable recordings (packed in `assets/audio/cmn/`): [audio-cmn](https://github.com/hugolpz/audio-cmn), syllables recorded by Chen Wang (CC BY-SA)
+- Character memory hints and component breakdowns: [makemeahanzi](https://github.com/skishore/makemeahanzi) `dictionary.txt` (LGPL-3.0); Japanese-only kanji forms are matched to their older forms with OpenCC's JPVariants table (Apache 2.0)
 - Word frequency ordering: [wordfreq](https://github.com/rspeer/wordfreq) (Apache 2.0, data CC BY-SA 4.0)
 
 ## Hosting

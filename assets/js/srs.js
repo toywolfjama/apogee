@@ -25,16 +25,17 @@
   /* ---------- decks ---------- */
   const app = document.getElementById("srs");
   const GROUPS = (app.dataset.group || "").split(",").filter(Boolean);
+  const HIDE = (app.dataset.hide || "").split(",").filter(Boolean);       // e.g. "kanji": those live in the character trainer
   const groupOf = d => d.group || (/^fr/.test(d.id) ? "fr" : "core");
   const KRANK = { kana: 0, zhuyin: 0, phrase: 1 };
-  const DECKS = (window.DECKS || []).filter(d => !GROUPS.length || GROUPS.includes(groupOf(d)))
+  const DECKS = (window.DECKS || []).filter(d => (!GROUPS.length || GROUPS.includes(groupOf(d))) && !HIDE.includes(d.kind))
     .map((d, i) => [d, i]).sort((a, b) => GROUPS.length ? (GROUPS.indexOf(groupOf(a[0])) - GROUPS.indexOf(groupOf(b[0]))) || ((KRANK[a[0].kind] ?? 2) - (KRANK[b[0].kind] ?? 2)) || (a[1] - b[1]) : a[1] - b[1]).map(x => x[0]);
   const MINE = app.dataset.mine || "mine";
   const GNAME = { ja: "日本語 Japanese", zh: "中文 Chinese", fr: "Français French", core: "Courses" };
   let tab = (S.settings.tabs || {})[MINE] || "all";
   function mineCards() { if (MINE === "mine") return S.custom; S.cx = S.cx || {}; return (S.cx[MINE] = S.cx[MINE] || []); }
   function customDeck() { return { id: MINE, name: MINE === "mine" ? "My cards" : "My language cards", sub: "Cards you add yourself", kind: "plain", cards: mineCards() }; }
-  function allDecks() { return [...DECKS, customDeck()]; }
+  function allDecks() { return [...DECKS, customDeck(), ...TODAY.map(todayDeck)]; }
   function shownDecks() { return tab === "all" ? allDecks() : DECKS.filter(d => groupOf(d) === tab).concat([customDeck()]); }
   const langOf = d => ({ ja: "ja-JP", zh: "zh-TW" })[d.lang] || d.lang || "fr-FR";
   function sayIt(text, lang, btn, syl) {
@@ -43,9 +44,60 @@
     else if (window.FR) window.FR.say(text, btn);
   }
   const cid = (d, c) => d.id + "::" + c.id;
-  function newPerDay(d) { return S.settings[d.id]?.newPerDay ?? (d.id === MINE ? 50 : 20); }
+  function newPerDay(d) { return d.today ? LP.pace(d.today).words : S.settings[d.id]?.newPerDay ?? (d.id === MINE ? 50 : 20); }
+
+  /* ---------- Today: one queue per language, sized by the daily plan ---------- */
+  // Reviews from every deck of that language, then new cards in course order:
+  // the sound system first (kana / zhuyin), then words from most to least common, with real-life phrases mixed in.
+  const LP = window.LangProg;
+  const TNAME = { ja: "Japanese", zh: "Mandarin", fr: "French" }, TNATIVE = { ja: "日本語", zh: "中文", fr: "Français" };
+  const ORDER = { ja: [["ja-hira", "ja-kata"], ["ja-n5", "ja-n4", "ja-n3"], "ja-phrases", 3], zh: [["zh-zhuyin"], ["zh-l0", "zh-l1", "zh-l2", "zh-l3"], "zh-phrases", 3], fr: [[], ["fr-words"], "fr-verbs", 5] };
+  const TODAY = LP ? ["ja", "zh", "fr"].filter(l => DECKS.some(d => groupOf(d) === l)) : [];
+  const todayDeck = l => ({ id: "today-" + l, today: l, group: l, lang: l, name: "Today · " + TNAME[l], sub: "Reviews from every deck, then today's new cards", kind: "today", cards: [] });
+  const langDecks = l => DECKS.filter(d => groupOf(d) === l);
+  const poolIds = l => [...ORDER[l][0], ...ORDER[l][1], ORDER[l][2]];
+  const R = c => c && c._d ? [c._d, c._c] : [deck, c];                 // the real deck + card behind a Today card
+  const wrap = (d, c) => ({ _d: d, _c: c, id: d.id + ":" + c.id });
+  function todayPool(l) {
+    const [first, main, side, every] = ORDER[l], t = today();
+    const D = id => DECKS.find(d => d.id === id);
+    let count = 0, nextMain = null, nextSide = null, made = 0;
+    for (const id of [...first, ...main]) { const d = D(id); if (!d) continue; made += t.n[id] || 0; for (const c of d.cards) if (!S.cards[cid(d, c)]) { count++; if (!nextMain) nextMain = wrap(d, c); } }
+    const sd = D(side);
+    if (sd) { made += t.n[side] || 0; for (const c of sd.cards) if (!S.cards[cid(sd, c)]) { count++; if (!nextSide) nextSide = wrap(sd, c); } }
+    // every (n+1)th new card of the day is a phrase
+    const next = nextSide && (!nextMain || (made + 1) % (every + 1) === 0) ? nextSide : nextMain || nextSide;
+    return { next, count };
+  }
+  function todayState(d) {
+    const l = d.today, now = Date.now(), end = dayEnd(), t = today();
+    let lrn = 0, rev = 0, firstL = null, firstR = null, soon = null;
+    langDecks(l).forEach(x => x.cards.forEach(c => {
+      const st = S.cards[cid(x, c)]; if (!st) return;
+      if (st.s === "learn" || st.s === "relearn") {
+        if (st.due <= now) { if (!firstL || st.due < firstL[2].due) firstL = [x, c, st]; }
+        else if (st.due <= now + 20 * MIN && (!soon || st.due < soon[2].due)) soon = [x, c, st];
+        if (st.due <= now + 20 * MIN) lrn++;
+      } else if (st.due <= end) { rev++; if (!firstR || st.due < firstR[2].due) firstR = [x, c, st]; }
+    }));
+    const cap = Math.max(100, LP.pace(l).words * 8), done = (LP.rec(l) || {}).r || 0;
+    const revLeft = Math.min(rev, Math.max(0, cap - done));
+    const newToday = poolIds(l).reduce((a, id) => a + (t.n[id] || 0), 0);
+    const pool = todayPool(l), newLeft = Math.min(pool.count, Math.max(0, LP.pace(l).words - newToday));
+    return { lrn, rev: revLeft, revAll: rev, cap, nw: newLeft, next: pool.next, firstL, firstR, soon, totalNew: pool.count };
+  }
+  function todayNext(d) {
+    const T = todayState(d);
+    if (T.firstL) return wrap(T.firstL[0], T.firstL[1]);
+    const mixNew = T.nw > 0 && T.next && (!T.rev || sessionN % 5 === 4);    // a new card every fifth card keeps reviews from feeling like a wall
+    if (mixNew) return T.next;
+    if (T.rev && T.firstR) return wrap(T.firstR[0], T.firstR[1]);
+    if (T.nw > 0 && T.next) return T.next;
+    return T.soon ? wrap(T.soon[0], T.soon[1]) : null;
+  }
 
   function counts(d) {
+    if (d.today) { const T = todayState(d); return { nw: T.nw, lrn: T.lrn, rev: T.rev, totalNew: T.totalNew }; }
     const now = Date.now(), end = dayEnd(), t = today();
     let nw = 0, lrn = 0, rev = 0;
     d.cards.forEach(c => {
@@ -141,7 +193,7 @@
   }
   function renderDecks() {
     view = "decks";
-    const t = today(), st = streak();
+    const t = today(), st = TODAY.includes(tab) ? LP.streak(tab).cur : streak();
     const gs = [...new Set(DECKS.map(groupOf))];
     if (tab !== "all" && !gs.includes(tab)) tab = "all";
     const vis = shownDecks();
@@ -150,7 +202,8 @@
     const learned = GROUPS.length ? Object.keys(S.cards).filter(k => ids.has(k.split("::")[0])).length : Object.keys(S.cards).length;
     app.innerHTML = `
       ${gs.length > 1 ? `<div class="srs-tabs" role="tablist">${["all", ...gs].map(g => `<button type="button" role="tab" class="srs-tab${tab === g ? " on" : ""}" aria-selected="${tab === g}" data-tab="${g}">${g === "all" ? "All decks" : esc(GNAME[g] || g)}</button>`).join("")}</div>` : ""}
-      <div class="srs-stats"><div><b>${t.r}</b><span>reviewed today</span></div><div><b>${st}</b><span>day streak</span></div><div><b>${learned}</b><span>cards started</span></div><div><b>${tomorrow}</b><span>due tomorrow</span></div></div>
+      ${todayHTML()}
+      <div class="srs-stats"><div><b>${t.r}</b><span>reviewed today</span></div><div><b>${st}</b><span>${TODAY.includes(tab) ? `day streak (${TNAME[tab]} goal)` : "day streak"}</span></div><div><b>${learned}</b><span>cards started</span></div><div><b>${tomorrow}</b><span>due tomorrow</span></div></div>
       <div class="srs-table" role="table">
         <div class="srs-row head" role="row"><span>Deck</span><span class="c-n">New</span><span class="c-l">Learn</span><span class="c-r">Due</span><span></span></div>
         ${vis.map(d => { const c = counts(d); return `<div class="srs-row" role="row">
@@ -167,9 +220,16 @@
       <div class="srs-panel" hidden></div>
       <p class="srs-note">Your progress is saved in this browser only. Use <b>Export</b> to back it up or move it to another device, and <b>Import</b> to load it there.</p>`;
   }
+  function todayHTML() {
+    const ls = TODAY.filter(l => tab === "all" || tab === l); if (!ls.length) return "";
+    return `<div class="srs-today">${ls.map(l => { const d = todayDeck(l), T = todayState(d), r = LP.rec(l) || { xp: 0 }, g = LP.goal(l), n = T.rev + T.lrn;
+      return `<button type="button" class="st-card${n + T.nw ? "" : " done"}" data-open="${d.id}"><span class="st-l" lang="${l === "zh" ? "zh-TW" : l}">${TNATIVE[l]}</span><b>Today · ${TNAME[l]}</b>
+        <span class="st-n">${n + T.nw ? `<i class="c-r">${n}</i> due <i class="c-n">${T.nw}</i> new` : "All caught up"}</span><span class="st-x">${LP.ring(r.xp, g, 22)} ${r.xp}/${g} XP</span><span class="st-go">${n + T.nw ? "Start" : "Open"}</span></button>`; }).join("")}</div>`;
+  }
   function panel(html) { const p = app.querySelector(".srs-panel"); p.hidden = false; p.innerHTML = html; p.scrollIntoView({ behavior: reduce() ? "auto" : "smooth", block: "nearest" }); return p; }
 
   function nextCard() {
+    if (deck.today) return todayNext(deck);
     const now = Date.now(), end = dayEnd(), t = today();
     const st = c => S.cards[cid(deck, c)];
     const learning = deck.cards.filter(c => { const s = st(c); return s && (s.s === "learn" || s.s === "relearn") && s.due <= now; }).sort((a, b) => st(a).due - st(b).due);
@@ -186,41 +246,49 @@
     const head = `<div class="fc-top"><button type="button" class="srs-btn" data-act="back">← Decks</button><b>${esc(deck.name)} <span>${esc(deck.sub)}</span></b>
       <label class="srs-toggle"><input type="checkbox" data-auto${S.settings.autoAudio ? " checked" : ""}> Auto-play audio</label><span class="fc-counts"><i class="c-n">${c.nw}</i><i class="c-l">${c.lrn}</i><i class="c-r">${c.rev}</i></span></div>`;
     if (!cur) {
-      const pending = deck.cards.map(x => S.cards[cid(deck, x)]).filter(s => s && (s.s === "learn" || s.s === "relearn")).sort((a, b) => a.due - b.due)[0];
+      const pool = deck.today ? langDecks(deck.today).flatMap(x => x.cards.map(c => S.cards[cid(x, c)])) : deck.cards.map(x => S.cards[cid(deck, x)]);
+      const pending = pool.filter(s => s && (s.s === "learn" || s.s === "relearn")).sort((a, b) => a.due - b.due)[0];
+      const T = deck.today ? todayState(deck) : null;
       app.innerHTML = head + `<div class="fc-done"><div class="fc-big"${/^ja/.test(langOf(deck)) ? ' lang="ja"' : /^zh/.test(langOf(deck)) ? ' lang="zh-TW"' : ""}>${({ "ja-JP": "お疲れさま！", "zh-TW": "辛苦了！" })[langOf(deck)] || (/^fr/.test(langOf(deck)) && deck.id !== MINE ? "Félicitations !" : "Nice work!")}</div><p>You've finished this deck for now.${sessionN ? ` ${sessionN} card${sessionN > 1 ? "s" : ""} this session.` : ""}</p>
-        ${pending ? `<p>Next learning card in about ${human(pending.due - Date.now())}.</p>` : ""}${c.nw === 0 && counts(deck).totalNew > 0 ? `<p>You've hit today's new-card limit (${newPerDay(deck)}). Raise it in the deck options (⋯) if you want more.</p>` : ""}
+        ${pending ? `<p>Next learning card in about ${human(pending.due - Date.now())}.</p>` : ""}${T ? `${T.revAll > T.rev ? `<p>That's today's ${T.cap} reviews. The other ${T.revAll - T.rev} wait until tomorrow, oldest first.</p>` : ""}${T.nw === 0 && T.totalNew > 0 ? `<p>That's all ${newPerDay(deck)} new cards for today on your ${esc(LP.pace(deck.today).name)} plan. You can change the pace on the <a href="${document.body.dataset.root || ""}languages/index.html#today">Languages page</a>.</p>` : ""}`
+          : c.nw === 0 && counts(deck).totalNew > 0 ? `<p>You've hit today's new-card limit (${newPerDay(deck)}). Raise it in the deck options (⋯) if you want more.</p>` : ""}
         <button type="button" class="srs-btn solid" data-act="back">Back to decks</button></div>`;
       return;
     }
-    const F = faces(deck, cur), stt = S.cards[cid(deck, cur)];
+    const [rd, rc] = R(cur), F = faces(rd, rc), stt = S.cards[cid(rd, rc)];
     const isNew = !stt;
-    app.innerHTML = head + `<div class="fc-stage"><div class="fc${reduce() ? " nomo" : ""}"><div class="fc-face fc-front">${isNew ? '<span class="fc-new">new</span>' : ""}${F.front}</div><div class="fc-face fc-back">${F.front}<hr>${F.back}</div></div></div>
+    app.innerHTML = head + `<div class="fc-stage"><div class="fc${reduce() ? " nomo" : ""}"><div class="fc-face fc-front">${isNew ? '<span class="fc-new">new</span>' : ""}${deck.today ? `<span class="fc-from">${esc(rd.name)}</span>` : ""}${F.front}</div><div class="fc-face fc-back">${F.front}<hr>${F.back}</div></div></div>
       <div class="fc-ctl"><button type="button" class="srs-btn solid fc-show" data-act="show">Show answer <kbd>space</kbd></button></div>
       <div class="fc-help">Keys: <kbd>space</kbd> show / good · <kbd>1</kbd>–<kbd>4</kbd> grade · <kbd>U</kbd> undo${undo ? ' · <button type="button" class="linkbtn" data-act="undo">Undo last</button>' : ""}</div>`;
-    if (F.sayFront && S.settings.autoAudio) setTimeout(() => sayIt(F.sayFront, langOf(deck)), 150);
+    if (F.sayFront && S.settings.autoAudio) setTimeout(() => sayIt(F.sayFront, langOf(rd)), 150);
     if (!reduce()) app.querySelector(".fc").animate([{ opacity: 0, transform: "translateY(14px) scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" });
   }
   function show() {
     if (shown || !cur) return; shown = true;
     app.querySelector(".fc").classList.add("flip");
-    const st = S.cards[cid(deck, cur)], now = Date.now();
+    const [rd, rc] = R(cur), st = S.cards[cid(rd, rc)], now = Date.now();
     const lab = ["Again", "Hard", "Good", "Easy"];
     app.querySelector(".fc-ctl").innerHTML = lab.map((l, i) => `<button type="button" class="srs-grade g${i + 1}" data-g="${i + 1}"><span>${human(preview(st, i + 1).due - now)}</span>${l} <kbd>${i + 1}</kbd></button>`).join("");
-    const F = faces(deck, cur); if (F.sayBack && S.settings.autoAudio) setTimeout(() => sayIt(F.sayBack, langOf(deck), null, F.sylBack), 250);
+    const F = faces(rd, rc); if (F.sayBack && S.settings.autoAudio) setTimeout(() => sayIt(F.sayBack, langOf(rd), null, F.sylBack), 250);
   }
   function grade(g) {
     if (!shown || !cur) return;
-    const id = cid(deck, cur), before = S.cards[id], t = today();
-    undo = { id, before: before ? { ...before } : null, wasNew: !before, deckId: deck.id };
+    const [rd, rc] = R(cur), id = cid(rd, rc), before = S.cards[id], t = today();
+    const lg = groupOf(rd), xp = !LP || !TNAME[lg] ? "" : !before ? "word" : before.s === "review" ? "rev" : "";
+    undo = { id, before: before ? { ...before } : null, wasNew: !before, deckId: rd.id, lg, xp };
     S.cards[id] = preview(before, g);
-    if (!before) t.n[deck.id] = (t.n[deck.id] || 0) + 1;
-    t.r++; sessionN++; save(); renderStudy();
+    if (!before) t.n[rd.id] = (t.n[rd.id] || 0) + 1;
+    t.r++; sessionN++; save();
+    if (xp) LP.add(lg, xp);
+    renderStudy();
   }
   function doUndo() {
     if (!undo) return; const t = today();
     if (undo.before) S.cards[undo.id] = undo.before; else delete S.cards[undo.id];
     if (undo.wasNew) t.n[undo.deckId] = Math.max(0, (t.n[undo.deckId] || 1) - 1);
-    t.r = Math.max(0, t.r - 1); sessionN = Math.max(0, sessionN - 1); undo = null; save();
+    t.r = Math.max(0, t.r - 1); sessionN = Math.max(0, sessionN - 1);
+    if (undo.xp) LP.add(undo.lg, undo.xp, -1);
+    undo = null; save();
     renderStudy();
   }
 
@@ -282,4 +350,6 @@
     else if (e.key.toLowerCase() === "u") doUndo();
   });
   renderDecks();
+  { const h = location.hash.slice(1), d = h && allDecks().find(x => x.id === h); if (d) { deck = d; renderStudy(); } }
+  if (LP) LP.on(() => { if (view === "decks") renderDecks(); });
 })();

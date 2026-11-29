@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Language flashcards | Margin</title>
-<meta name="description" content="Anki-style spaced-repetition decks for Japanese (kana, JLPT N5 to N3 words and kanji) and Taiwan Mandarin (zhuyin, TOCFL Novice to Level 3), plus French.">
+<meta name="description" content="Anki-style spaced-repetition decks for Japanese (kana, JLPT N5 to N3 words) and Taiwan Mandarin (zhuyin, TOCFL Novice to Level 3), plus French.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
@@ -15,16 +15,16 @@
 <div class="home-hero srs-hero">
   <span class="kicker">Languages · spaced repetition</span>
   <h1>Language <span>Anki</span></h1>
-  <p>Every word, kanji and phrase from the Japanese and Chinese courses, scheduled like Anki. Twenty new cards a day, and reviews come back right before you'd forget them. Tap the speaker on any card to hear it.</p>
+  <p>Every word and phrase from the Japanese, Mandarin and French courses, scheduled like Anki. Press <b>Today</b> for one mixed session sized to your daily plan, or open any deck on its own. Tap the speaker on any card to hear it.</p>
 </div>
 
 <main class="srs-wrap">
   <div class="anki-guide">
     <div><b>Start with sounds</b>Hiragana and Katakana for Japanese, 注音 Zhuyin for Chinese. A few days each and you can read everything else.<span class="ag-btns"><button type="button" class="srs-btn" data-chart="hira">あ Kana chart</button><button type="button" class="srs-btn" data-chart="zy">ㄅ Zhuyin &amp; tones</button></span></div>
     <div><b>Then the real-life phrases</b>The phrase decks follow the course units, so what you hear in a lesson's conversations shows up here that week.</div>
-    <div><b>Words, most common first</b>JLPT N5→N3 and TOCFL Novice→Level 3, sorted by how often people actually say them.</div>
+    <div><b>Words, most common first</b>JLPT N5→N3 and TOCFL Novice→Level 3, sorted by how often people actually say them. Kanji and hanzi have their own trainer.<span class="ag-btns"><a class="srs-btn" href="characters.html">漢字 Character trainer</a></span></div>
   </div>
-  <div id="srs" data-group="ja,zh,fr" data-mine="mine-lang"></div>
+  <div id="srs" data-group="ja,zh,fr" data-mine="mine-lang" data-hide="kanji"></div>
 </main>
 
 <footer>Margin · Languages · Progress is saved in this browser</footer>
@@ -39,6 +39,8 @@
 <script src="../assets/js/decks-ja-phrases.js"></script>
 <script src="../assets/js/decks-zh.js"></script>
 <script src="../assets/js/decks-zh-phrases.js"></script>
+<script src="../assets/js/lang-plan.js"></script>
+<script src="../assets/js/langprog.js"></script>
 <script src="../assets/js/srs.js"></script>
 </body>
 </html>

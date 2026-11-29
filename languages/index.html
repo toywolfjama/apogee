@@ -16,8 +16,14 @@
   <span class="kicker">Languages</span>
   <h1>Talk like a <span>local</span>.</h1>
   <p>Three languages, taught through the situations you'll actually be in: the convenience store, the train, the night market, a group chat with friends. Every line has audio, and every word goes into your flashcards.</p>
-  <div class="lang-links hub-links"><a class="lang-btn solid" href="anki.html">Open Language Anki</a><a class="lang-btn" href="../courses/japanese/ja-0.html">Start Japanese</a><a class="lang-btn" href="../courses/chinese/zh-0.html">Start Mandarin</a></div>
+  <div class="lang-links hub-links"><a class="lang-btn solid" href="#today">Today's plan</a><a class="lang-btn" href="anki.html">Language Anki</a><a class="lang-btn" href="characters.html">漢字 Characters</a></div>
 </div>
+
+<section class="home-sec td-sec" id="today">
+  <div class="td-head"><h2>Today</h2><p>Each language has a daily goal sized to the pace you pick. Hit it to keep your streak going. Every 7 days in a row earns a shield, and a shield covers a missed day for you.</p></div>
+  <div class="td-grid" id="today-grid"><noscript><p>Turn on JavaScript to see your daily plan.</p></noscript></div>
+  <div class="td-save" id="td-save"></div>
+</section>
 
 <section class="lang-sec hub-sec">
   <div class="portals lang-portals">
@@ -113,13 +119,17 @@
   <h3>Levels</h3>
   <p>Roughly how the units line up with the international CEFR scale and each language's official test.</p>
   <div class="hub-tbl"><table class="vt"><tr><th>CEFR</th><th>Japanese</th><th>Mandarin (Taiwan)</th><th>French</th></tr><tr><td><b>A1</b></td><td>Kana + JLPT N5 (Units 0–5)</td><td>Zhuyin + TOCFL Novice / Level 1 (Units 0–5)</td><td>French Level 1, Units 1–4</td></tr><tr><td><b>A2</b></td><td>JLPT N4 (Units 6–9)</td><td>TOCFL Level 2 (Units 6–9)</td><td>French Level 1, Units 5–8</td></tr><tr><td><b>B1</b></td><td>JLPT N3 (Units 10–13)</td><td>TOCFL Level 3 (Units 10–12)</td><td>College French, Units 1–5</td></tr></table></div>
-  <h3>A simple daily routine</h3>
-  <ol class="hub-plan"><li><b>10 minutes of Anki.</b> Reviews first, then up to 20 new cards.</li><li><b>One scene a day.</b> Play it, shadow it (repeat right after each line), then read it with the English hidden.</li><li><b>One grammar point a day.</b> Say each example out loud, then make one sentence of your own.</li><li><b>Take the unit quiz</b> when you finish a unit, and come back to it a week later.</li></ol>
+  <h3>How a day works</h3>
+  <ol class="hub-plan"><li><b>Flashcards first.</b> Open <i>Today</i> in Language Anki: due reviews, then your new cards for the day in course order (sounds, then real-life phrases mixed in with the most common words).</li><li><b>Characters.</b> A few new kanji or hanzi in sets of four: a short lesson, a quick check, then reviews. Reviews are capped, so a missed day never piles up.</li><li><b>One lesson chapter.</b> Play the scenes, shadow them (repeat right after each line), then press <i>Mark chapter done</i> at the bottom.</li><li><b>The unit quiz</b> when you finish a unit. Passing it with 70% or more counts toward the day.</li></ol>
+  <p class="hub-xp">Points toward the daily goal: new word 2, review 1, new character 3, character review 1, lesson chapter 10, quiz passed 15.</p>
 </section>
 
 <footer>Margin · Languages · Audio uses your device's built-in voices</footer>
 <script src="../assets/js/courses.js"></script>
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/lang-plan.js"></script>
+<script src="../assets/js/langprog.js"></script>
+<script src="../assets/js/lang-hub.js"></script>
 <script>
 (function () {
   const C = window.SITE_COURSES || [], esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
