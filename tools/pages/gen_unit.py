@@ -29,7 +29,7 @@ def topic(tid, title, body, pill=None, sub=None, det=None):
     return f'<section class="topic" id="{tid}">\n  <h2>{p}{title}</h2>\n  {s}\n  {body}\n  {d}\n</section>'
 
 def quiz_section(tid, title, sub, src, tags=None):
-    t = f" data-tags='{json.dumps(tags)}'" if tags else ""
+    t = (" data-tags='" + json.dumps(tags, ensure_ascii=False).replace("'", "&#39;") + "'") if tags else ""
     return f'<section class="topic" id="{tid}">\n  <h2>{title}</h2>\n  <p class="sub">{sub}</p>\n  <div class="quiz" data-src="{src}"{t}></div>\n</section>'
 
 def chapter(cid, title, short, sections, hard=False):

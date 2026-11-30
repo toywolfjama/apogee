@@ -335,7 +335,7 @@
   /* ---------- search ---------- */
   (function search() {
     const q = document.getElementById("homeQ"), res = document.getElementById("homeRes"); if (!q) return;
-    const items = []; C.forEach(c => c.units.forEach(u => { if (u.path && u.ready !== false) items.push({ t: u.name, c: c.name, g: u.group || "", p: u.path, k: (u.name + " " + c.name + " " + (u.group || "")).toLowerCase() }); }));
+    const items = []; C.forEach(c => [...c.units, ...(c.classUnits || []).map(u => ({ ...u, group: "My class" }))].forEach(u => { if (u.path && u.ready !== false) items.push({ t: u.name, c: c.name, g: u.group || "", p: u.path, k: (u.name + " " + c.name + " " + (u.group || "")).toLowerCase() }); }));
     let sel = 0, shown = [];
     const hl = (t, ws) => { let h = esc(t); ws.forEach(w => { if (w.length > 1) h = h.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), "<mark>$1</mark>"); }); return h; };
     function run() {
@@ -405,10 +405,10 @@
     if (S.day != null && S.day < day - 1) S.streak = 0;
     render(done ? S.pick : null);
   })();
-  function units(id, el, term) {
+  function units(id, el, term, list) {
     const c = find(id); if (!c) return;
     const groups = [];
-    c.units.forEach(u => { const g = u.group || "Units"; let G = groups.find(x => x.name === g); if (!G) groups.push(G = { name: g, list: [] }); G.list.push(u); });
+    (list || c.units).forEach(u => { const g = u.group || "Units"; let G = groups.find(x => x.name === g); if (!G) groups.push(G = { name: g, list: [] }); G.list.push(u); });
     document.getElementById(el).innerHTML = groups.map(G => {
       const ready = G.list.filter(u => u.path && u.ready !== false).length;
       const rows = G.list.map(u => {
@@ -419,7 +419,17 @@
       return `<details class="udd"><summary><span class="udd-t">${esc(label)}</span><span class="udd-n">${ready} ready${G.list.length > ready ? " · " + (G.list.length - ready) + " soon" : ""}</span><i class="udd-c" aria-hidden="true"></i></summary><div class="udd-list">${rows}</div></details>`;
     }).join("");
   }
-  units("ap-physics-1", "units-phys", false);
+  (function physUnits() {
+    const MC = window.MarginCourses, c = find("ap-physics-1"), el = document.getElementById("units-phys");
+    if (!MC || !c || !c.classUnits) return units("ap-physics-1", "units-phys", false);
+    const draw = (v, open) => {
+      units("ap-physics-1", "units-phys", false, MC.unitsFor(c, v).map(u => ({ ...u, group: v === "class" ? "My class" : "AP order" })));
+      el.insertAdjacentHTML("afterbegin", `<div class="vtog-row">${MC.vToggle(v)}</div>`);
+      if (open) { const d = el.querySelector("details"); if (d) d.open = true; }
+    };
+    el.addEventListener("click", e => { const b = e.target.closest("[data-vt]"); if (!b) return; e.preventDefault(); MC.setPhysView(b.dataset.vt); draw(b.dataset.vt, true); });
+    draw(MC.physView());
+  })();
   units("ap-csa", "units-cs", true);
   units("french-1", "units-fr", false);
   units("japanese", "units-ja", false);

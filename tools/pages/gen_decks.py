@@ -62,6 +62,19 @@ PHYS = [
  ("Newton's second law for rotation", "α = Στ / I"),
  ("Conditions for static equilibrium", "ΣF = 0 and Στ = 0"),
  ("Rolling without slipping", "v_cm = Rω and a_cm = Rα"),
+ ("Speed in uniform circular motion from the period", "v = 2πr / T"),
+ ("Frequency and period", "f = 1 / T (rpm ÷ 60 = revolutions per second)"),
+ ("Centripetal acceleration", "a_c = v² / r = 4π²r / T², pointing to the center"),
+ ("Direction of the velocity in uniform circular motion", "Tangent to the circle, at 90° to the radius"),
+ ("What happens when the string breaks (or the road turns to ice)?", "The object moves off in a straight line along the tangent (inertia), not outward."),
+ ("Is centripetal force a new kind of force?", "No. It's the net force toward the center, supplied by real forces: tension, friction, gravity, normal force."),
+ ("Is centrifugal force real?", "No. The outward feeling is your inertia; never draw it on a free-body diagram."),
+ ("Car on a flat curve: what points to the center?", "Static friction. Max speed v = √(μₛgr)."),
+ ("Top of a vertical loop (inside) or a ball on a string at the top", "F_n (or T) + mg = mv²/r; minimum speed v = √(gr)"),
+ ("Bottom of a loop, dip or vertical circle", "F_n (or T) − mg = mv²/r: you feel heavier"),
+ ("Top of a hill or Ferris wheel", "mg − F_n = mv²/r: you feel lighter; weightless at v = √(gr)"),
+ ("Rotor ride: what holds you up, and what points to the center?", "Static friction holds you up (fₛ = mg); the wall's normal force points to the center (F_n = mv²/r)."),
+ ("Doubling the speed in a circle changes the needed force by…", "4× (force ∝ v²)"),
 ]
 
 CSA = [

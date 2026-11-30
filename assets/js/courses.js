@@ -10,14 +10,22 @@ window.SITE_COURSES = [
     blurb: "Algebra-based mechanics: motion, forces, energy, momentum, rotation and fluids.",
     units: [
       { id: "workshop", name: "Workshop: 8 hands-on missions", path: "courses/ap-physics-1/workshop.html", ready: true, workshop: 8 },
-      { id: "unit-1", name: "Unit 1: Kinematics", path: "courses/ap-physics-1/unit-1.html", ready: true },
-      { id: "unit-2", name: "Unit 2: Force and Translational Dynamics", path: "courses/ap-physics-1/unit-2.html", ready: true },
-      { id: "unit-3", name: "Unit 3: Work, Energy & Power (+ Momentum)", path: "courses/ap-physics-1/unit-3.html", ready: true },
-      { id: "unit-4", name: "Unit 4: Linear Momentum", path: "courses/ap-physics-1/unit-4.html", ready: true },
+      { id: "unit-1", name: "Unit 1: Kinematics", path: "courses/ap-physics-1/unit-1.html", ready: true, cls: "class-1.html" },
+      { id: "unit-2", name: "Unit 2: Force and Translational Dynamics", path: "courses/ap-physics-1/unit-2.html", ready: true, cls: "class-2.html" },
+      { id: "unit-3", name: "Unit 3: Work, Energy & Power (+ Momentum)", path: "courses/ap-physics-1/unit-3.html", ready: true, cls: "class-3.html" },
+      { id: "unit-4", name: "Unit 4: Linear Momentum", path: "courses/ap-physics-1/unit-4.html", ready: true, cls: "class-4.html" },
       { id: "unit-5", name: "Unit 5: Torque and Rotational Dynamics", path: "courses/ap-physics-1/unit-5.html", ready: true },
       { id: "unit-6", name: "Unit 6: Energy and Momentum of Rotating Systems" },
       { id: "unit-7", name: "Unit 7: Oscillations" },
       { id: "unit-8", name: "Unit 8: Fluids" }
+    ],
+    // the same course in the order of the user's own class ("My class" in the course menu)
+    classUnits: [
+      { id: "class-1", name: "Unit 1: 1-D Kinematics", path: "courses/ap-physics-1/class-1.html", ready: true, ap: "unit-1.html" },
+      { id: "class-2", name: "Unit 2: Newton's Laws", path: "courses/ap-physics-1/class-2.html", ready: true, ap: "unit-2.html" },
+      { id: "class-3", name: "Unit 3: Work, Energy & Power", path: "courses/ap-physics-1/class-3.html", ready: true, ap: "unit-3.html" },
+      { id: "class-4", name: "Unit 4: Momentum & Impulse", path: "courses/ap-physics-1/class-4.html", ready: true, ap: "unit-4.html" },
+      { id: "class-5", name: "Unit 5: Uniform Circular Motion", path: "courses/ap-physics-1/class-5.html", ready: true, ap: "unit-2.html#circular-ch-u2" }
     ]
   },
   {

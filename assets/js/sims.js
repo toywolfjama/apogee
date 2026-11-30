@@ -7,7 +7,7 @@
   const W = 720, H = 270;
   const C = { y: "#FFC857", b: "#7CC4FF", w: "#EEF3FF", m: "#A3B0D0", r: "#FF6B6B", g: "#5BE3A4", o: "#FF9F5A", p: "#C3B5FF",
               line: "rgba(255,255,255,.28)", faint: "rgba(255,255,255,.10)", dark: "#050816" };
-  const G = 10;
+  let G = 10;              // a sim can set its own g ("g": 9.8); the default is 10 m/s²
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- formatting ---------- */
@@ -1227,10 +1227,154 @@
     };
   };
 
+  // why uniform circular motion is accelerated: the velocity keeps turning, and Δv points to the center
+  SIMS.ucmdv = p => {
+    const R = 100, cx = 190, cy = 138, a1 = 0.55, a2 = 1.25;
+    const pos = a => [cx + R * Math.cos(a), cy - R * Math.sin(a)], vel = a => [-Math.sin(a), -Math.cos(a)];
+    return {
+      D: 5, hold: 1.4, marks: [1.6, 3.2, 5],
+      draw(c, t, rev) {
+        c.setLineDash([4, 6]); c.strokeStyle = C.faint; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke(); c.setLineDash([]);
+        c.fillStyle = C.m; c.beginPath(); c.arc(cx, cy, 4, 0, 7); c.fill(); txt(c, "center", cx, cy + 18, { c: C.m, s: 11, a: "center" });
+        const a = a1 + (a2 - a1) * ease(clamp(t / 1.6, 0, 1)), [bx, by] = pos(a);
+        const L = 62, [p1x, p1y] = pos(a1), [v1x, v1y] = vel(a1), [v2x, v2y] = vel(a2);
+        arrow(c, p1x, p1y, p1x + v1x * L, p1y + v1y * L, C.b, "v₁", { w: 2.5 });
+        if (t > 1.6) { const [p2x, p2y] = pos(a2); arrow(c, p2x, p2y, p2x + v2x * L, p2y + v2y * L, C.g, "v₂", { w: 2.5 }); }
+        ball(c, bx, by, 10, C.y);
+        // vector triangle: v₂ − v₁ drawn tail to tail on the right
+        const ox = 470, oy = 175, k = clamp((t - 1.6) / 1.2, 0, 1), k2 = clamp((t - 3.2) / 1.2, 0, 1), S = 96;
+        if (t > 1.6) {
+          arrow(c, ox, oy, ox + v1x * S * k, oy + v1y * S * k, C.b, k > 0.9 ? "v₁" : "", { w: 2.5 });
+          arrow(c, ox, oy, ox + v2x * S * k, oy + v2y * S * k, C.g, k > 0.9 ? "v₂" : "", { w: 2.5 });
+          txt(c, "same speed, different direction", ox + 10, oy + 46, { c: C.m, s: 12 });
+        }
+        if (t > 3.2) {
+          const sx = ox + v1x * S, sy = oy + v1y * S, ex = ox + v2x * S, ey = oy + v2y * S;
+          arrow(c, sx, sy, sx + (ex - sx) * k2, sy + (ey - sy) * k2, C.r, k2 > 0.9 ? "Δv" : "", { w: 3 });
+          const am = (a1 + a2) / 2, [mx, my] = pos(am), [ix, iy] = [(cx - mx) / R, (cy - my) / R];
+          if (k2 > 0.9) arrow(c, mx, my, mx + ix * 44, my + iy * 44, C.r, "a", { w: 2.5, dash: 1 });
+        }
+        panel(c, ["Velocity is tangent to the circle.", ["Δv = v₂ − v₁ points to the center,", t > 4.4], ["so the acceleration does too: a = v²/r", t > 4.4]], 704, 40, true, { a: "right" });
+      }
+    };
+  };
+
+  // forces in uniform circular motion: one scene + its free-body diagram + "sum toward center = mv²/r"
+  // case: table | flat | loopTop | loopBottom | stringTop | stringBottom | hill | dip | rotor | cone | bank | orbit | ferrisTop | ferrisBottom
+  SIMS.ucm = p => {
+    const m = p.m || 1, r = p.r || 1, g = G, cs = p.case || "table", ask = p.ask || [];
+    let v = p.v || 0, th = (p.ang || 0) * D2R;
+    if (cs === "bank" || cs === "cone") { if (!p.v) v = Math.sqrt(g * r * Math.tan(th)); else th = Math.atan(v * v / (g * r)); }
+    const Fc = m * v * v / r, W8 = m * g, F = [];          // forces: [label, size, dirDeg, color]
+    let eqn = "", res = [], note = "", centerDir = 0, bad = false;
+    const top = cs === "loopTop" || cs === "stringTop" || cs === "ferrisTop";
+    if (cs === "table") { F.push(["T", Fc, 0, C.y]); centerDir = 0; eqn = "T = mv²/r"; res = [["T = " + f(Fc) + " N", ask.includes("T")]]; note = "Weight and normal force cancel (they point out of the page in this top view)."; }
+    else if (cs === "flat") { F.push(["Fn", W8, 90, C.b], ["mg", W8, 270, C.w], ["fₛ", Fc, 0, C.g]); centerDir = 0; eqn = "fₛ = mv²/r"; res = [["friction needed = " + f(Fc) + " N", ask.includes("f")]]; if (p.mu) { const vmax = Math.sqrt(p.mu * g * r); res.push(["max speed √(μₛgr) = " + f(vmax, 1) + " m/s", ask.includes("vmax")]); if (v > vmax) { bad = true; note = "Too fast: friction can't supply mv²/r, so the car slides outward along a straight line."; } } note = note || "Static friction points toward the center. Nothing pushes the car outward."; }
+    else if (cs === "orbit") { F.push(["Fg", Fc || W8, 270, C.r]); centerDir = 270; eqn = "Fg = mv²/r"; res = [["Fg = " + f(Fc) + " N", ask.includes("F")]]; note = "Gravity is the only force. The satellite is falling around Earth."; }
+    else if (cs === "rotor") { F.push(["Fn", Fc, 0, C.b], ["fₛ", W8, 90, C.g], ["mg", W8, 270, C.w]); centerDir = 0; eqn = "Fn = mv²/r,  fₛ = mg"; res = [["Fn = " + f(Fc) + " N", ask.includes("N")], ["μₛ needed = mg/Fn = " + f(W8 / Fc, 2), ask.includes("mu")]]; note = "The wall's normal force points to the center; friction holds you up."; }
+    else if (cs === "cone") { const T = W8 / Math.cos(th); F.push(["T", T, 90 + th / D2R, C.y], ["mg", W8, 270, C.w]); centerDir = 180; eqn = "T sinθ = mv²/r,  T cosθ = mg"; res = [["T = " + f(T) + " N", ask.includes("T")], ["v = " + f(v, 2) + " m/s", ask.includes("v")]]; note = "Only the horizontal part of tension points to the center."; }
+    else if (cs === "bank") { const N = W8 / Math.cos(th); F.push(["Fn", N, 90 + th / D2R, C.b], ["mg", W8, 270, C.w]); centerDir = 180; eqn = "Fn sinθ = mv²/r,  Fn cosθ = mg"; res = [["Fn = " + f(N) + " N", ask.includes("N")], ["no-friction speed = " + f(v, 1) + " m/s", ask.includes("v")]]; note = "Tilting the road tips the normal force toward the center."; }
+    else {
+      // vertical circles: the support force S (normal or tension) changes size around the loop
+      const sup = cs.startsWith("string") ? "T" : "Fn";
+      let S;
+      if (top && cs !== "ferrisTop") { S = Fc - W8; centerDir = 270; eqn = sup + " + mg = mv²/r"; if (S < 0) { bad = true; note = "Too slow: gravity alone is more than mv²/r, so it falls off the circle. Minimum speed at the top: √(gr) = " + f(Math.sqrt(g * r), 2) + " m/s."; S = 0; } else { F.push([sup, S, 270, C.b]); note = "At the top, the support force and gravity both point down, toward the center."; } }
+      else if (cs === "ferrisTop" || cs === "hill") { S = W8 - Fc; centerDir = 270; eqn = "mg − Fn = mv²/r"; if (S < 0) { bad = true; S = 0; note = "Too fast: the road can't pull down, so the car leaves the ground. Max speed: √(gr) = " + f(Math.sqrt(g * r), 2) + " m/s."; } else { F.push(["Fn", S, 90, C.b]); note = "Fn is less than mg here, so you feel lighter than normal."; } }
+      else { S = W8 + Fc; centerDir = 90; eqn = sup + " − mg = mv²/r"; F.push([sup, S, 90, C.b]); note = "At the bottom, the support force has to beat gravity and supply mv²/r: you feel heavier."; }
+      F.push(["mg", W8, 270, C.w]);
+      res = [[(sup === "T" ? "T" : "Fn") + " = " + f(S) + " N", ask.includes("N") || ask.includes("T")], ["apparent weight = " + f(S / W8, 2) + " × mg", ask.includes("w")]];
+      if (bad) res = [res[0]];
+    }
+    const big = Math.max(...F.map(q => q[1]), Fc, 1e-9), sc = 60 / big;
+    const SC = { cx: 155, cy: 140 };
+    function scene(c, t) {
+      const k = ease(clamp(t / 2.2, 0, 1));
+      const vert = ["loopTop", "loopBottom", "stringTop", "stringBottom", "ferrisTop", "ferrisBottom"].includes(cs);
+      if (vert) {
+        const R = 88, cx = SC.cx, cy = 136, end = top ? Math.PI / 2 : -Math.PI / 2, a = end - (1 - k) * 2.2;
+        if (cs.startsWith("loop")) { c.strokeStyle = C.m; c.lineWidth = 5; c.beginPath(); c.arc(cx, cy, R + 8, 0, 7); c.stroke(); c.strokeStyle = C.faint; c.lineWidth = 1; c.beginPath(); c.moveTo(cx - 140, cy + R + 14); c.lineTo(cx + 140, cy + R + 14); c.stroke(); }
+        else { c.setLineDash([4, 6]); c.strokeStyle = C.faint; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke(); c.setLineDash([]); }
+        if (cs.startsWith("ferris")) for (let i = 0; i < 8; i++) { const b = i * Math.PI / 4; c.strokeStyle = C.faint; c.lineWidth = 2; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + R * Math.cos(b), cy - R * Math.sin(b)); c.stroke(); }
+        const x = cx + R * Math.cos(a), y = cy - R * Math.sin(a);
+        if (cs.startsWith("string")) { c.strokeStyle = C.w; c.lineWidth = 1.5; c.beginPath(); c.moveTo(cx, cy); c.lineTo(x, y); c.stroke(); }
+        c.fillStyle = C.m; c.beginPath(); c.arc(cx, cy, 4, 0, 7); c.fill();
+        ball(c, x, y, cs.startsWith("loop") ? 11 : 10, bad ? C.r : C.y);
+        arrow(c, x, y, x - Math.sin(a) * 44, y - Math.cos(a) * 44, C.b, "v", { w: 2 });
+        txt(c, top ? "top of the circle" : "bottom of the circle", cx, 262, { c: C.m, s: 12, a: "center" });
+      } else if (cs === "hill" || cs === "dip") {
+        const R = 220, cx = SC.cx, cy = cs === "hill" ? 50 + R : 220 - R, sgn = cs === "hill" ? 1 : -1;
+        c.strokeStyle = C.m; c.lineWidth = 5; c.beginPath(); c.arc(cx, cy, R, cs === "hill" ? -Math.PI * 0.82 : Math.PI * 0.18, cs === "hill" ? -Math.PI * 0.18 : Math.PI * 0.82); c.stroke();
+        const a = (cs === "hill" ? -Math.PI / 2 : Math.PI / 2) + (1 - k) * 0.5 * sgn, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+        c.save(); c.translate(x, y); c.rotate(a + Math.PI / 2 * (cs === "hill" ? 1 : -1)); thing(c, "car", -22, cs === "hill" ? -2 : 2, 44, 26, bad ? C.r : C.y, "", 1); c.restore();
+        c.setLineDash([3, 5]); c.strokeStyle = C.faint; c.beginPath(); c.moveTo(cx, cs === "hill" ? 60 : 200); c.lineTo(cx, cs === "hill" ? 262 : 20); c.stroke(); c.setLineDash([]);
+        txt(c, cs === "hill" ? "center is below the road" : "center is above the road", cx + 8, cs === "hill" ? 250 : 34, { c: C.m, s: 12 });
+      } else if (cs === "rotor") {
+        c.strokeStyle = C.m; c.lineWidth = 4; c.beginPath(); c.ellipse(SC.cx, 46, 110, 20, 0, 0, 7); c.stroke(); c.beginPath(); c.ellipse(SC.cx, 214, 110, 20, 0, 0, Math.PI); c.stroke();
+        c.beginPath(); c.moveTo(SC.cx - 110, 46); c.lineTo(SC.cx - 110, 214); c.moveTo(SC.cx + 110, 46); c.lineTo(SC.cx + 110, 214); c.stroke();
+        c.setLineDash([3, 5]); c.strokeStyle = C.faint; c.beginPath(); c.moveTo(SC.cx, 30); c.lineTo(SC.cx, 250); c.stroke(); c.setLineDash([]);
+        const x = SC.cx - 96; c.fillStyle = C.y; rr(c, x - 9, 112, 18, 62, 8); c.fill(); c.beginPath(); c.arc(x, 100, 11, 0, 7); c.fill();
+        txt(c, "floor drops away", SC.cx, 262, { c: C.m, s: 12, a: "center" });
+      } else if (cs === "cone") {
+        const px = SC.cx, py = 30, Lp = 170, rx = Lp * Math.sin(th), hy = py + Lp * Math.cos(th), ang = t * 2.4;
+        c.strokeStyle = C.faint; c.lineWidth = 2; c.setLineDash([4, 6]); c.beginPath(); c.ellipse(px, hy, rx, rx * 0.25, 0, 0, 7); c.stroke(); c.setLineDash([]);
+        const bx = px + rx * Math.cos(ang), by = hy + rx * 0.25 * Math.sin(ang);
+        c.fillStyle = C.m; c.fillRect(px - 40, py - 6, 80, 6);
+        c.strokeStyle = C.w; c.lineWidth = 1.5; c.beginPath(); c.moveTo(px, py); c.lineTo(bx, by); c.stroke();
+        ball(c, bx, by, 10, C.y);
+        txt(c, "θ = " + f(th / D2R, 1) + "° from vertical", px, 262, { c: C.m, s: 12, a: "center" });
+      } else if (cs === "bank") {
+        const x0 = 40, y0 = 220, w = 250, hy = Math.tan(th) * w;
+        c.fillStyle = "rgba(163,176,208,.25)"; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + w, y0); c.lineTo(x0 + w, y0 - hy); c.closePath(); c.fill();
+        c.strokeStyle = C.m; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + w, y0 - hy); c.stroke();
+        c.save(); c.translate(x0 + w * 0.55, y0 - hy * 0.55); c.rotate(-th); thing(c, "car", -24, 0, 48, 28, C.y, "", -1); c.restore();
+        arrow(c, x0 + w * 0.55, y0 - hy * 0.55 - 40, x0 + w * 0.55 - 70, y0 - hy * 0.55 - 40, C.r, "to center", { w: 2, dash: 1 });
+        txt(c, "car drives into the page", x0 + w / 2, 262, { c: C.m, s: 12, a: "center" });
+      } else {
+        // top views: table, flat curve, orbit
+        const R = 92, cx = SC.cx, cy = 136, ang = t * 1.6, rel = bad && t > 1.8;
+        if (cs === "orbit") { const g2 = c.createRadialGradient(cx - 12, cy - 12, 4, cx, cy, 40); g2.addColorStop(0, "#7CC4FF"); g2.addColorStop(1, "#1C2F66"); c.fillStyle = g2; c.beginPath(); c.arc(cx, cy, 36, 0, 7); c.fill(); }
+        else { c.fillStyle = C.m; c.beginPath(); c.arc(cx, cy, 4, 0, 7); c.fill(); }
+        c.setLineDash([4, 6]); c.strokeStyle = C.faint; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke(); c.setLineDash([]);
+        let x = cx + R * Math.cos(ang), y = cy - R * Math.sin(ang), vx = -Math.sin(ang), vy = -Math.cos(ang);
+        if (rel) { const a0 = 1.8 * 1.6; x = cx + R * Math.cos(a0) - Math.sin(a0) * (t - 1.8) * 110; y = cy - R * Math.sin(a0) - Math.cos(a0) * (t - 1.8) * 110; vx = -Math.sin(a0); vy = -Math.cos(a0); }
+        if (cs === "table" && !rel) { c.strokeStyle = C.w; c.lineWidth = 1.5; c.beginPath(); c.moveTo(cx, cy); c.lineTo(x, y); c.stroke(); }
+        if (cs === "flat") { c.save(); c.translate(x, y); c.rotate(Math.atan2(vy, vx)); c.fillStyle = bad ? C.r : C.y; rr(c, -14, -8, 28, 16, 4); c.fill(); c.restore(); }
+        else if (cs === "orbit") { c.save(); c.translate(x, y); c.rotate(-ang); c.fillStyle = C.y; c.fillRect(-7, -5, 14, 10); c.fillStyle = C.b; c.fillRect(-18, -3, 9, 6); c.fillRect(9, -3, 9, 6); c.restore(); }
+        else ball(c, x, y, 10, C.y);
+        arrow(c, x, y, x + vx * 42, y + vy * 42, C.b, "v", { w: 2 });
+        if (!rel) arrow(c, x, y, x + (cx - x) / R * 36, y + (cy - y) / R * 36, C.r, "", { w: 2, dash: 1 });
+        txt(c, cs === "orbit" ? "Earth's gravity bends the path" : "top view", cx, 262, { c: C.m, s: 12, a: "center" });
+      }
+    }
+    return {
+      D: 3.2, hold: 1.6, marks: [2.2],
+      draw(c, t, rev) {
+        scene(c, t);
+        // free-body diagram
+        const fx = 392, fy = 138, s = ease(clamp((t - 1.4) / 1.2, 0, 1));
+        c.strokeStyle = C.faint; c.lineWidth = 1; c.strokeRect(316, 18, 152, 234);
+        txt(c, "free-body diagram", 392, 36, { c: C.m, s: 12, a: "center" });
+        c.fillStyle = C.y; c.beginPath(); c.arc(fx, fy, 6, 0, 7); c.fill();
+        F.forEach(([l, mag, d, col]) => { const L = Math.max(14, mag * sc) * s; arrow(c, fx, fy, fx + Math.cos(d * D2R) * L, fy - Math.sin(d * D2R) * L, col, s > 0.8 ? l : "", { w: 3 }); });
+        if (s > 0.95 && !bad) txt(c, "center: " + (centerDir === 0 ? "right →" : centerDir === 180 ? "← left" : centerDir === 90 ? "up ↑" : "down ↓"), 392, 240, { c: C.r, s: 12, a: "center", b: 1 });
+        const lines = ["m = " + f(m) + " kg    r = " + f(r) + " m", "v = " + f(v, 2) + " m/s", "ΣF toward center = mv²/r", ["mv²/r = " + f(Fc) + " N", ask.includes("Fc")], ...eqn.split(",  ")].concat(res);
+        lines.forEach((ln, i) => { const [tx, an] = Array.isArray(ln) ? ln : [ln, false]; txt(c, an && !rev ? tx.split("=")[0] + "= ?" : tx, 482, 36 + i * 19, { c: an ? C.y : i === 2 ? C.r : C.w, s: 13.5, b: an ? 1 : 0 }); });
+        if (note) wrapTxt(c, note, 482, 36 + lines.length * 19 + 8, 230, { c: bad ? C.r : C.m, s: 12 });
+      }
+    };
+  };
+  function wrapTxt(c, s, x, y, w, o) {
+    c.font = `500 ${o.s || 12}px "Plus Jakarta Sans", system-ui, sans-serif`;
+    let line = "", yy = y;
+    s.split(" ").forEach(word => { const tst = line ? line + " " + word : word; if (c.measureText(tst).width > w && line) { txt(c, line, x, yy, o); line = word; yy += (o.s || 12) + 5; } else line = tst; });
+    if (line) txt(c, line, x, yy, o);
+  }
+
   function mount(el, params) {
     const p = params || JSON.parse(el.dataset.sim);
     const make = SIMS[p.type];
     if (!make) return null;
+    G = p.g || 10;
     const sim = make(p);
     const SH = sim.h || H;   // an animation type can ask for a taller canvas
     el.classList.add("sim");
@@ -1251,6 +1395,7 @@
       c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
       c.setTransform(st.scale, 0, 0, st.scale, 0, 0);
       const t = Math.min(st.t, sim.D);
+      G = p.g || 10;
       try { sim.draw(c, t, st.rev); } catch (e) { console.error(e); }
       if (!st.dragging) scrub.value = t;
       fill.style.width = (t / sim.D * 100) + "%";

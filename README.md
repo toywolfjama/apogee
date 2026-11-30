@@ -3,6 +3,7 @@
 ## Current content
 
 - AP Physics 1, AP Computer Science A, French, AP Precalculus, SAT and ACT
+- **AP Physics 1, two orders**: the AP-order units (`unit-*.html`) and a "My class" version that follows a class's own units (`class-1.html` to `class-5.html`, g = 9.8 m/s²). A switch in the course menu, on the home page and at the top of each unit flips between them. Class pages are built by `tools/pages/class1.py`–`class5.py`; they reuse chapters from the AP pages (marked "AP version") and add their own sections, quizzes and practice tests
 - **Intro to Computer Engineering** (6 units) — `courses/comp-eng/`
 - **Machine Learning** (6 units) — `courses/ml/`
 - **Workshops**: hands-on missions for every course — `courses/<course>/workshop.html` (built by `tools/pages/ws_*.py`)
@@ -33,7 +34,7 @@ templates/unit-template.html   Starting point for new units
 2. Fill in the chapters, topics, detailed explanations and quiz questions (the template has comments).
 3. Add the course/unit to `assets/js/courses.js` with its `path` and `ready: true`.
 
-Animated examples: add `<div class="sim" data-sim='{"type":"collide",...}'></div>` to a page, or a `"sim"` object to a quiz question. Available types are listed in `assets/js/sims.js`.
+Animated examples: add `<div class="sim" data-sim='{"type":"collide",...}'></div>` to a page, or a `"sim"` object to a quiz question. Available types are listed in `assets/js/sims.js`. Add `"g": 9.8` to a spec to use g = 9.8 m/s² instead of 10.
 
 Practice exams: add `<div class="exam" data-src="ID"></div>` plus a JSON block (format documented at the top of `assets/js/exam.js`).
 

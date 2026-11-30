@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Physics 1 (My class) Unit 1: 1-D Kinematics | Margin</title>
+<meta name="description" content="1-D kinematics for AP Physics 1, in your class's order: equations, motion graphs, free fall with g = 9.8 m/s², unit conversions and labs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../../assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="th-space" data-root="../../" data-course="ap-physics-1" data-unit="class-1">
+
+<div class="hero">
+  <span class="kicker">AP Physics 1 · My class · Unit 1</span>
+  <h1>1-D<br><span class="hl">Kinematics</span></h1>
+  <p>Distance and displacement, speed and velocity, the four kinematics equations, motion graphs, free fall with g = −9.8 m/s², unit conversions, and your labs (Buggy, Reaction Time, Hang Time, Motion Detector) worked out. 21 practice questions and a practice test.</p>
+</div>
+
+<main class="page">
+<div class="chapter" id="overview-c1" data-title="Overview" data-short="Overview">
+<section class="topic" id="core-c1">
+  <h2>Core ideas</h2>
+  
+  <p>Kinematics describes motion in a straight line without asking what causes it: where something is (position), how fast and which way it's going (velocity), and how quickly that velocity changes (acceleration). Every problem in this unit uses the same few ideas: the definitions, the four kinematics equations, and the three motion graphs.</p>
+<div class="big-eq">v = Δx/Δt &nbsp;&nbsp;&nbsp; a = Δv/Δt</div>
+<div class="sim" data-sim='{"type": "motion", "v0": 2, "a": 1.5, "T": 4, "g": 9.8, "reveal": true, "caption": "Position, velocity and acceleration graphs drawn together as the cart moves"}'></div>
+<div class="grid2"><div class="mini"><h4>What's in this unit</h4><p>Distance vs. displacement and speed vs. velocity, the four kinematics equations, x–t, v–t and a–t graphs (slopes and areas), drawing one graph from another, free fall with g = −9.8 m/s², and unit conversions like km/h to m/s.</p></div>
+<div class="mini"><h4>Your labs</h4><p>Buggy Lab, the motion graph scavenger hunt, Reaction Time, Hang Time (Jump Around), and the Motion Detector Lab are all explained in the Labs chapter, with sample data worked out.</p></div></div>
+<div class="box plain"><b class="lbl">g in this unit</b>Your class uses <b>g = 9.8 m/s²</b>, with up as positive, so a falling object has a = −9.8 m/s². Every section written for this page uses 9.8. Chapters marked <b>AP version</b> come from the AP-order pages, which round g to 10 m/s² (the AP exam allows that), so their numbers come out about 2% different. The method is identical.</div>
+  
+</section>
+</div>
+<div class="chapter" id="describing" data-title="Describing Motion" data-short="Describing">
+<p class="ap-from"><span>AP version</span>This chapter comes from <a href="unit-1.html#describing">AP Unit 1</a>, which uses g = 10 m/s².</p>
+<section class="topic" id="scalars">
+  <h2><span class="pill e">UNIT 1.1</span>Scalars, vectors and displacement</h2>
+  <p class="sub">The vocabulary every other topic builds on.</p>
+  
+<p>A <b>scalar</b> has only a size: mass, time, distance, speed. A <b>vector</b> has a size and a direction: displacement, velocity, acceleration, force. In one dimension, direction is just a sign: choose one way as positive, and anything pointing the other way is negative.</p>
+<div class="grid2">
+ <div class="mini"><h4>Distance (scalar)</h4><p>Total path length traveled. Always positive. Walking 3 m east then 3 m west: distance = 6 m.</p></div>
+ <div class="mini"><h4>Displacement Δx (vector)</h4><p>Change in position: Δx = x<sub>final</sub> − x<sub>initial</sub>. Same walk: Δx = 0.</p></div>
+ <div class="mini"><h4>Speed (scalar)</h4><p>Distance ÷ time. How fast, regardless of direction.</p></div>
+ <div class="mini"><h4>Velocity (vector)</h4><p>Displacement ÷ time. How fast <i>and</i> which way. Can be negative.</p></div>
+</div>
+<div class="worked"><div class="q">Worked example: A runner goes 400 m around a track in 80 s and finishes where she started. Find her average speed and average velocity.</div><div class="a">Average speed = distance/time = 400/80 = <b>5 m/s</b>. Average velocity = displacement/time = 0/80 = <b>0 m/s</b>, because she ends where she began.</div></div>
+<div class="box trap"><b class="lbl">Common mistake</b>Treating distance and displacement as the same thing. They're equal only for straight-line motion that never reverses.</div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>Why the sign convention matters</summary><div class="deep-body">
+<h4>Signs carry direction</h4><p>In one dimension, the + or − on a vector is its direction. Once you pick "right is positive," a velocity of −4 m/s means 4 m/s to the left. The sign isn't optional; dropping it is the most common source of wrong answers in kinematics.</p>
+<h4>Position depends on where you put zero</h4><p>Position values change if you move the origin, but displacement doesn't. Starting at x = 2 m and ending at x = 7 m gives Δx = +5 m; with the origin moved, x = 12 m to 17 m, still Δx = +5 m. Physics only cares about changes.</p>
+<h4>Scalars from vectors</h4><p>Speed is the magnitude (absolute value) of velocity at an instant. Average speed, though, is not the magnitude of average velocity: a round trip has nonzero average speed and zero average velocity.</p>
+<h4>On the exam</h4><p>Many conceptual questions are built on this difference: a ball thrown up and caught at the same height has zero displacement, zero average velocity, but nonzero distance and average speed.</p></div></details>
+</section>
+<section class="topic" id="vel-acc">
+  <h2><span class="pill e">UNIT 1.2</span>Velocity and acceleration</h2>
+  <p class="sub">Rates of change, and what their signs tell you.</p>
+  
+<div class="big-eq">v<sub>avg</sub> = Δx/Δt &nbsp;&nbsp;&nbsp;&nbsp; a<sub>avg</sub> = Δv/Δt</div>
+<p><b>Velocity</b> is the rate of change of position. <b>Acceleration</b> is the rate of change of velocity: how many m/s the velocity changes each second, so its units are m/s².</p>
+<h3>Speeding up or slowing down?</h3>
+<p>The sign of acceleration alone doesn't tell you. Compare it with the sign of velocity:</p>
+<div class="tblwrap"><table><tr><th>v</th><th>a</th><th>The object is…</th></tr>
+<tr><td>+</td><td>+</td><td>speeding up (moving right, faster)</td></tr>
+<tr><td>+</td><td>−</td><td>slowing down</td></tr>
+<tr><td>−</td><td>−</td><td>speeding up (moving left, faster)</td></tr>
+<tr><td>−</td><td>+</td><td>slowing down</td></tr></table></div>
+<p><b>Same signs → speeding up. Opposite signs → slowing down.</b></p>
+<div class="sim" data-sim='{"type": "motion", "v0": 8, "a": -4, "T": 3, "obj": "ball", "reveal": true, "caption": "v positive, a negative: slows, stops, then speeds up the other way"}'></div>
+<div class="worked"><div class="q">Worked example: A car's velocity changes from +20 m/s to +5 m/s in 3.0 s. Find its acceleration.</div><div class="a">a = Δv/Δt = (5 − 20)/3.0 = <b>−5.0 m/s²</b>. Velocity is positive and acceleration negative, so the car is slowing down.</div></div>
+<div class="box trap"><b class="lbl">Common mistake</b>"Negative acceleration means slowing down." Not always: a car moving left (negative) with negative acceleration is speeding up.</div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>Average vs. instantaneous, and zero velocity</summary><div class="deep-body">
+<h4>Instantaneous values</h4><p>Average velocity uses a whole time interval. Instantaneous velocity is the velocity at one moment, which is the slope of the position–time graph at that point (the slope of the tangent line). The speedometer in a car shows instantaneous speed.</p>
+<h4>Zero velocity doesn't mean zero acceleration</h4><p>A ball thrown straight up has v = 0 at the top, but its acceleration is still −10 m/s² (gravity never switches off). If acceleration were zero there, the ball would hang in the air forever.</p>
+<h4>Constant velocity means zero acceleration</h4><p>If velocity doesn't change (same speed, same direction), a = 0. A car on cruise control along a straight road has zero acceleration even at 30 m/s.</p>
+<h4>Units</h4><p>a = 3 m/s² means the velocity changes by 3 m/s every second: 0, 3, 6, 9 m/s after 0, 1, 2, 3 s.</p></div></details>
+</section>
+</div>
+<div class="chapter" id="units-ch-c1" data-title="Unit Conversions" data-short="Units">
+<section class="topic" id="units-c1">
+  <h2><span class="pill e">UNIT 1</span>Unit conversions</h2>
+  <p class="sub">km/h to m/s and back.</p>
+  
+<p>Physics answers need SI units: meters, seconds, kilograms. Speeds given in km/h have to become m/s before you use them in an equation.</p>
+<div class="big-eq">km/h ÷ 3.6 = m/s &nbsp;&nbsp;&nbsp; m/s × 3.6 = km/h</div>
+<p>Why 3.6? 1 km/h = 1000 m per 3600 s = 1/3.6 m/s.</p>
+<div class="tblwrap"><table><tr><th>km/h</th><th>m/s</th></tr><tr><td>30</td><td>8.3</td></tr><tr><td>60</td><td>16.7</td></tr><tr><td>80</td><td>22.2</td></tr><tr><td>100</td><td>27.8</td></tr><tr><td>90</td><td>25</td></tr></table></div>
+<div class="worked"><div class="q">Worked example: Convert 60 km/h to m/s, showing the units cancel.</div><div class="a">60 km/h × (1000 m / 1 km) × (1 h / 3600 s) = 60,000/3600 = <b>16.7 m/s</b>.</div></div>
+<h4>Other conversions you'll see</h4>
+<ul><li>cm → m: divide by 100 (150 cm = 1.5 m)</li><li>min → s: multiply by 60 (2.5 min = 150 s)</li><li>mph → m/s: multiply by 0.447 (60 mph ≈ 26.8 m/s)</li></ul>
+<div class="box tip"><b class="lbl">Sanity check</b>m/s numbers are always smaller than the same speed in km/h (about a quarter). If your m/s number got bigger, you multiplied when you should have divided.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="const-accel" data-title="The Four Equations" data-short="Equations">
+<p class="ap-from"><span>AP version</span>This chapter comes from <a href="unit-1.html#const-accel">AP Unit 1</a>, which uses g = 10 m/s².</p>
+<section class="topic" id="four-equations">
+  <h2><span class="pill e">UNIT 1.2</span>The four constant-acceleration equations</h2>
+  <p class="sub">The core toolkit of the unit.</p>
+  
+<p>When acceleration is constant, five quantities describe the motion: <b>v₀</b> (starting velocity), <b>v</b> (final velocity), <b>a</b>, <b>t</b>, and <b>Δx</b>. Each equation leaves one of them out. These are the lines on your class equation sheet:</p>
+<div class="tblwrap"><table><tr><th>Equation (sheet)</th><th>Leaves out</th><th>Use when the problem doesn't mention…</th></tr>
+<tr><td><span class="eq">v = v₀ + at</span></td><td>Δx</td><td>distance</td></tr>
+<tr><td><span class="eq">Δx = ½(v + v₀)t</span></td><td>a</td><td>acceleration</td></tr>
+<tr><td><span class="eq">Δx = v₀t + ½at²</span></td><td>v</td><td>final velocity</td></tr>
+<tr><td><span class="eq">v² = v₀² + 2aΔx</span></td><td>t</td><td>time</td></tr></table></div>
+<h3>The method</h3>
+<ol class="steps"><li>Pick a positive direction.</li><li>List v₀, v, a, t, Δx with signs; mark the unknown and the one you don't care about.</li><li>Use the equation that leaves out the one you don't care about.</li></ol>
+<div class="worked"><div class="q">Worked example: A car starts from rest and accelerates at 3.0 m/s² for 5.0 s. How fast is it going, and how far does it travel?</div><div class="a">v₀ = 0, a = 3, t = 5. Speed: v = v₀ + at = 0 + 3(5) = <b>15 m/s</b>. Distance: Δx = v₀t + ½at² = 0 + ½(3)(25) = <b>37.5 m</b>.</div></div>
+<div class="worked"><div class="q">Worked example: A car moving at 20 m/s brakes at 5.0 m/s². How long and how far does it take to stop?</div><div class="a">Take forward as +: v₀ = 20, v = 0, a = −5. Time: 0 = 20 − 5t → <b>t = 4.0 s</b>. Distance (no time needed): 0 = 20² + 2(−5)Δx → <b>Δx = 40 m</b>.</div></div>
+<div class="sim" data-sim='{"type": "motion", "v0": 0, "a": 3, "T": 5, "ask": ["x"], "reveal": true, "caption": "Starts from rest, a = 3 m/s²"}'></div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>Where the equations come from, and when they fail</summary><div class="deep-body">
+<h4>Derivations</h4><p>Constant acceleration means velocity changes linearly: v = v₀ + at (the definition of a, rearranged). The average velocity is then halfway between v₀ and v, so Δx = ½(v₀ + v)t. Substituting v = v₀ + at gives Δx = v₀t + ½at². Eliminating t between the first two gives v² = v₀² + 2aΔx.</p>
+<h4>Only for constant acceleration</h4><p>If acceleration changes (a car that speeds up then cruises), split the motion into pieces where a is constant and solve each piece separately. The final velocity of one piece is the starting velocity of the next.</p>
+<h4>Two answers from v²</h4><p>v² = v₀² + 2aΔx gives v², and the square root has a ± sign. Physics decides which: a ball thrown up passes the same height going up (+) and coming down (−).</p>
+<h4>Hidden values</h4><p>"Starts from rest" means v₀ = 0. "Comes to a stop" means v = 0. "Dropped" means v₀ = 0 and a = −g (if up is positive). "At the top" of a vertical throw, v = 0.</p></div></details>
+</section>
+<section class="topic" id="free-fall">
+  <h2><span class="pill e">UNIT 1.2</span>Free fall</h2>
+  <p class="sub">Constant acceleration, provided by gravity.</p>
+  
+<p>Near Earth's surface, anything moving only under gravity has a constant acceleration of <b>g ≈ 10 m/s² downward</b>, whether it's moving up, down, or momentarily stopped. Mass doesn't matter (ignoring air resistance).</p>
+<div class="big-eq">a = −g = −10 m/s² &nbsp;&nbsp;(taking up as positive)</div>
+<div class="sim" data-sim='{"type": "projectile", "v0": 20, "ang": 90, "reveal": true, "caption": "Thrown straight up at 20 m/s"}'></div>
+<div class="worked"><div class="q">Worked example: A rock is dropped from a 45 m cliff. How long does it fall, and how fast does it hit?</div><div class="a">Down as +: v₀ = 0, a = 10, Δx = 45. Δx = ½at² → 45 = 5t² → <b>t = 3.0 s</b>. v = at = 10(3) = <b>30 m/s</b>.</div></div>
+<div class="worked"><div class="q">Worked example: A ball is thrown straight up at 20 m/s. Find the time to the top, the maximum height, and the total time until it returns to the launch height.</div><div class="a">Up as +: at the top v = 0. 0 = 20 − 10t → <b>t = 2.0 s</b>. 0 = 20² − 2(10)Δy → <b>Δy = 20 m</b>. Going up and coming down take equal time, so it returns after <b>4.0 s</b>, moving at 20 m/s downward.</div></div>
+<div class="worked"><div class="q">Worked example: A ball is thrown up at 10 m/s from the top of a 15 m cliff. When does it hit the ground below?</div><div class="a">Up as +: Δy = −15 (ends below the start), v₀ = 10, a = −10. −15 = 10t − 5t² → 5t² − 10t − 15 = 0 → t² − 2t − 3 = 0 → (t − 3)(t + 1) = 0 → <b>t = 3.0 s</b> (the negative root is not physical). This is where the quadratic formula on your sheet comes in.</div></div>
+<div class="box trap"><b class="lbl">Common mistake</b>Saying acceleration is zero at the top. Velocity is zero there; acceleration is still −10 m/s².</div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>Symmetry, signs and the quadratic</summary><div class="deep-body">
+<h4>Up-and-down symmetry</h4><p>Without air resistance, the upward trip is a mirror image of the downward trip: same time, and at each height the speed is the same going up and coming down. A ball thrown up at 20 m/s comes back to your hand at 20 m/s.</p>
+<h4>Pick one sign convention for the whole trip</h4><p>With up as positive, a = −10 m/s² the entire time, including on the way down. Don't switch signs halfway; the equations handle the turnaround automatically.</p>
+<h4>When time appears squared</h4><p>Δx = v₀t + ½at² is quadratic in t. Rearrange to ½at² + v₀t − Δx = 0 and use the quadratic formula. One root is usually negative or describes the wrong part of the motion; choose the one that matches the story.</p>
+<h4>Heavier objects don't fall faster</h4><p>Gravity pulls harder on a heavier object, but it also has more inertia, and the two effects cancel exactly. Air resistance is what makes a feather fall slowly; in a vacuum a feather and a hammer land together.</p></div></details>
+</section>
+</div>
+<div class="chapter" id="freefall-ch-c1" data-title="Free Fall (g = 9.8)" data-short="Free fall">
+<section class="topic" id="freefall-c1">
+  <h2><span class="pill e">UNIT 1</span>Free fall, the way your class does it</h2>
+  <p class="sub">a = −9.8 m/s² no matter which way it's thrown.</p>
+  
+<p>Once something is thrown or dropped, gravity is the only force (ignoring air), so its acceleration is always the same: <b>a = g = −9.8 m/s²</b>, with up as positive.</p>
+<ul><li>Thrown <b>up</b>, thrown <b>down</b> or <b>dropped</b>: a = −9.8 m/s² every time.</li>
+<li>At the very top, <b>v = 0</b>, but a is still −9.8 m/s². It never stops accelerating.</li>
+<li>"Dropped" or "from rest" means v₀ = 0.</li>
+<li><b>Solve for time first, then height.</b> Time is the one thing both directions (up/down) share, and once you have it every other equation is easy.</li></ul>
+<div class="sim" data-sim='{"type": "projectile", "v0": 15, "ang": 90, "g": 9.8, "reveal": true, "caption": "Thrown straight up at 15 m/s with g = 9.8 m/s²"}'></div>
+<div class="worked"><div class="q">Worked example: A ball is dropped from a 45 m tall building. How long does it fall, and how fast is it going when it lands?</div><div class="a">Δy = −45 m, v₀ = 0, a = −9.8. Time first: Δy = v₀t + ½at² → −45 = −4.9t² → t = <b>3.03 s</b>. Then v = v₀ + at = −9.8(3.03) = <b>−29.7 m/s</b> (29.7 m/s downward).</div></div>
+<div class="worked"><div class="q">Worked example: A ball is thrown straight up at 15 m/s. How long until it reaches the top, and how high does it go?</div><div class="a">At the top v = 0. Time first: 0 = 15 − 9.8t → t = <b>1.53 s</b>. Height: Δy = v₀t + ½at² = 15(1.53) − 4.9(1.53²) = <b>11.5 m</b>. It takes another 1.53 s to come back down, landing at 15 m/s downward.</div></div>
+<div class="worked"><div class="q">Worked example: A ball is thrown straight down at 5.0 m/s from a 20 m bridge. When does it hit the water?</div><div class="a">Δy = −20, v₀ = −5.0, a = −9.8: −20 = −5t − 4.9t² → 4.9t² + 5t − 20 = 0. The quadratic formula gives t = <b>1.57 s</b> (ignore the negative root). Speed then: v = −5 − 9.8(1.57) = −20.4 m/s.</div></div>
+<div class="worked"><div class="q">Worked example: A ball is thrown up at 20 m/s. Where is it 3.0 s later, and which way is it moving?</div><div class="a">Δy = 20(3) − 4.9(3²) = 60 − 44.1 = <b>15.9 m above the start</b>. v = 20 − 9.8(3) = −9.4 m/s, so it's on the way down.</div></div>
+<div class="box warn"><b class="lbl">Signs</b>Pick up as positive and stick with it. Displacement below the start is negative, downward velocities are negative, and a is −9.8 m/s² the whole time.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="graphs-u1" data-title="Motion Graphs" data-short="Graphs">
+<p class="ap-from"><span>AP version</span>This chapter comes from <a href="unit-1.html#graphs-u1">AP Unit 1</a>, which uses g = 10 m/s².</p>
+<section class="topic" id="motion-graphs">
+  <h2><span class="pill e">UNIT 1.3</span>Motion graphs</h2>
+  <p class="sub">The most-tested skill in Unit 1.</p>
+  
+<div class="tblwrap"><table><tr><th>Graph</th><th>Slope gives</th><th>Area under it gives</th></tr>
+<tr><td>position vs. time</td><td>velocity</td><td>(not used)</td></tr>
+<tr><td>velocity vs. time</td><td>acceleration</td><td>displacement</td></tr>
+<tr><td>acceleration vs. time</td><td>(not used)</td><td>change in velocity</td></tr></table></div>
+<h3>Reading shapes</h3>
+<ul><li><b>Position–time:</b> straight line = constant velocity; curving upward = positive acceleration; curving downward = negative acceleration; flat = at rest.</li>
+<li><b>Velocity–time:</b> flat = constant velocity; straight sloped line = constant acceleration; crossing the axis = turning around.</li>
+<li>Area below the time axis counts as negative displacement.</li></ul>
+<svg viewBox="0 0 440 200" role="img" aria-label="Velocity versus time graph: rises from 0 to 10 m/s over 4 s, then constant to 6 s">
+<g fill="currentColor" font-size="12"><line x1="40" y1="170" x2="420" y2="170" stroke="currentColor" opacity=".5"/><line x1="40" y1="20" x2="40" y2="170" stroke="currentColor" opacity=".5"/>
+<polygon points="40,170 280,50 400,50 400,170" fill="#D9D4CA" opacity=".25"/><polyline points="40,170 280,50 400,50" fill="none" stroke="#D9D4CA" stroke-width="3"/>
+<text x="6" y="54">10</text><text x="276" y="186">4</text><text x="396" y="186">6</text><text x="410" y="166">t (s)</text><text x="4" y="16">v (m/s)</text>
+<text x="160" y="140">20 m</text><text x="330" y="120">20 m</text></g></svg>
+<div class="worked"><div class="q">Worked example: Using the graph above, find the acceleration during the first 4 s and the total displacement.</div><div class="a">Acceleration = slope = (10 − 0)/(4 − 0) = <b>2.5 m/s²</b>. Displacement = area: triangle ½(4)(10) = 20 m plus rectangle (2)(10) = 20 m, total <b>40 m</b>.</div></div>
+<div class="sim" data-sim='{"type": "motion", "v0": -6, "a": 3, "T": 4, "reveal": true, "caption": "Starts moving left, turns around at t = 2 s"}'></div>
+<div class="box trap"><b class="lbl">Common mistake</b>Reading the value of a graph when the question asks for its slope (or the reverse). On a position–time graph, the height is position; velocity is the steepness.</div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>Translating between graphs</summary><div class="deep-body">
+<h4>From x–t to v–t</h4><p>At each time, estimate the slope of the x–t graph and plot it as a v value. A parabola on the x–t graph (constant acceleration) becomes a straight line on the v–t graph. The top of a hill on the x–t graph (where the slope is zero) is where the v–t graph crosses zero.</p>
+<h4>From v–t to a–t</h4><p>Slope of v–t becomes the a value. A straight sloped v–t line gives a flat a–t line; a flat v–t line gives a = 0.</p>
+<h4>Going the other way with areas</h4><p>To get displacement from a v–t graph, add up areas of rectangles and triangles, counting area below the axis as negative. To get distance traveled, count all areas as positive.</p>
+<h4>Checking a sketch</h4><p>Exam questions often ask you to sketch a graph from a description. Check: where the object is at rest (v = 0), where it turns around (v changes sign), and whether it's speeding up or slowing down (compare the signs of v and a).</p>
+<h4>Curved velocity graphs</h4><p>If the v–t graph is curved, acceleration is changing, and the four equations no longer apply. Slopes and areas still work, though.</p></div></details>
+</section>
+</div>
+<div class="chapter" id="match-ch-c1" data-title="Matching Graphs" data-short="Matching">
+<section class="topic" id="match-c1">
+  <h2><span class="pill e">UNIT 1</span>Drawing x–t and a–t graphs from a v–t graph</h2>
+  <p class="sub">Slopes and areas turn one graph into another.</p>
+  
+<p>The three graphs describe the same motion. To go from one to another, use slopes and areas.</p>
+<div class="tblwrap"><table><tr><th>Graph</th><th>Slope means</th><th>Area under it means</th></tr><tr><td>x vs. t</td><td>velocity</td><td>(nothing useful)</td></tr><tr><td>v vs. t</td><td>acceleration</td><td>displacement</td></tr><tr><td>a vs. t</td><td>(nothing useful)</td><td>change in velocity</td></tr></table></div>
+<h4>v–t → x–t</h4>
+<ul><li>v positive: x goes up. v negative: x goes down. v = 0: x is flat.</li><li>v constant: x is a straight line (steeper for bigger v).</li><li>|v| growing: x curves and gets steeper. |v| shrinking: x curves and flattens out.</li><li>The change in x over any stretch equals the area under the v–t graph there.</li></ul>
+<h4>v–t → a–t</h4>
+<ul><li>Each straight piece of the v–t graph becomes a flat line on the a–t graph at the value of its slope.</li><li>Flat v–t pieces become a = 0.</li></ul>
+<div class="kgraphs"><figure><svg viewBox="0 0 300 170" class="kgraph" role="img" aria-label="velocity-time graph"><line x1="40" y1="14" x2="40" y2="142" stroke="rgba(255,255,255,.45)"/><line x1="40" y1="142" x2="288" y2="142" stroke="rgba(255,255,255,.45)"/><line x1="75.4" y1="14" x2="75.4" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="110.9" y1="14" x2="110.9" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="146.3" y1="14" x2="146.3" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="181.7" y1="14" x2="181.7" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="217.1" y1="14" x2="217.1" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="252.6" y1="14" x2="252.6" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="288.0" y1="14" x2="288.0" y2="142" stroke="rgba(255,255,255,.08)"/><path d="M40.0,142.0 L110.9,39.6 L217.1,39.6 L288.0,142.0" fill="none" stroke="#7CC4FF" stroke-width="3" stroke-linejoin="round"/><text x="40.0" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">0</text><text x="75.4" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">1</text><text x="110.9" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">2</text><text x="146.3" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">3</text><text x="181.7" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">4</text><text x="217.1" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">5</text><text x="252.6" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">6</text><text x="288.0" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">7</text><text x="34" y="145.0" font-size="10" fill="#A3B0D0" text-anchor="end">0</text><text x="34" y="17.0" font-size="10" fill="#A3B0D0" text-anchor="end">5</text><text x="44" y="16" font-size="11" fill="#EEF3FF" font-weight="700">v (m/s)</text><text x="288" y="166" font-size="10" fill="#A3B0D0" text-anchor="end">t (s)</text></svg><figcaption>Given: velocity vs. time</figcaption></figure><figure><svg viewBox="0 0 300 170" class="kgraph" role="img" aria-label="position-time graph"><line x1="40" y1="14" x2="40" y2="142" stroke="rgba(255,255,255,.45)"/><line x1="40" y1="142" x2="288" y2="142" stroke="rgba(255,255,255,.45)"/><line x1="75.4" y1="14" x2="75.4" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="110.9" y1="14" x2="110.9" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="146.3" y1="14" x2="146.3" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="181.7" y1="14" x2="181.7" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="217.1" y1="14" x2="217.1" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="252.6" y1="14" x2="252.6" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="288.0" y1="14" x2="288.0" y2="142" stroke="rgba(255,255,255,.08)"/><path d="M40.0,142.0 L43.5,141.9 L47.1,141.7 L50.6,141.4 L54.2,141.0 L57.7,140.4 L61.3,139.7 L64.8,138.9 L68.3,137.9 L71.9,136.8 L75.4,135.6 L79.0,134.3 L82.5,132.8 L86.1,131.2 L89.6,129.5 L93.1,127.6 L96.7,125.6 L100.2,123.5 L103.8,121.3 L107.3,118.9 L110.9,116.4 L114.4,113.8 L117.9,111.3 L121.5,108.7 L125.0,106.2 L128.6,103.6 L132.1,101.0 L135.7,98.5 L139.2,95.9 L142.7,93.4 L146.3,90.8 L149.8,88.2 L153.4,85.7 L156.9,83.1 L160.5,80.6 L164.0,78.0 L167.5,75.4 L171.1,72.9 L174.6,70.3 L178.2,67.8 L181.7,65.2 L185.3,62.6 L188.8,60.1 L192.3,57.5 L195.9,55.0 L199.4,52.4 L203.0,49.8 L206.5,47.3 L210.1,44.7 L213.6,42.2 L217.1,39.6 L220.7,37.1 L224.2,34.7 L227.8,32.5 L231.3,30.4 L234.9,28.4 L238.4,26.5 L241.9,24.8 L245.5,23.2 L249.0,21.7 L252.6,20.4 L256.1,19.2 L259.7,18.1 L263.2,17.1 L266.7,16.3 L270.3,15.6 L273.8,15.0 L277.4,14.6 L280.9,14.3 L284.5,14.1 L288.0,14.0" fill="none" stroke="#FFC857" stroke-width="3" stroke-linejoin="round"/><text x="40.0" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">0</text><text x="75.4" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">1</text><text x="110.9" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">2</text><text x="146.3" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">3</text><text x="181.7" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">4</text><text x="217.1" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">5</text><text x="252.6" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">6</text><text x="288.0" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">7</text><text x="34" y="145.0" font-size="10" fill="#A3B0D0" text-anchor="end">0</text><text x="34" y="17.0" font-size="10" fill="#A3B0D0" text-anchor="end">20</text><text x="44" y="16" font-size="11" fill="#EEF3FF" font-weight="700">x (m)</text><text x="288" y="166" font-size="10" fill="#A3B0D0" text-anchor="end">t (s)</text></svg><figcaption>Position: curves up, straight, then curves over</figcaption></figure><figure><svg viewBox="0 0 300 170" class="kgraph" role="img" aria-label="acceleration-time graph"><line x1="40" y1="14" x2="40" y2="142" stroke="rgba(255,255,255,.45)"/><line x1="40" y1="142" x2="288" y2="142" stroke="rgba(255,255,255,.45)"/><line x1="75.4" y1="14" x2="75.4" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="110.9" y1="14" x2="110.9" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="146.3" y1="14" x2="146.3" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="181.7" y1="14" x2="181.7" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="217.1" y1="14" x2="217.1" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="252.6" y1="14" x2="252.6" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="288.0" y1="14" x2="288.0" y2="142" stroke="rgba(255,255,255,.08)"/><line x1="40" y1="78.0" x2="288" y2="78.0" stroke="rgba(255,255,255,.45)"/><path d="M40.0,35.3 L110.9,35.3 L110.9,78.0 L217.1,78.0 L217.1,120.7 L288.0,120.7" fill="none" stroke="#FF6B6B" stroke-width="3" stroke-linejoin="round"/><text x="40.0" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">0</text><text x="75.4" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">1</text><text x="110.9" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">2</text><text x="146.3" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">3</text><text x="181.7" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">4</text><text x="217.1" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">5</text><text x="252.6" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">6</text><text x="288.0" y="157" font-size="10" fill="#A3B0D0" text-anchor="middle">7</text><text x="34" y="145.0" font-size="10" fill="#A3B0D0" text-anchor="end">-3</text><text x="34" y="81.0" font-size="10" fill="#A3B0D0" text-anchor="end">0</text><text x="34" y="17.0" font-size="10" fill="#A3B0D0" text-anchor="end">3</text><text x="44" y="16" font-size="11" fill="#EEF3FF" font-weight="700">a (m/s²)</text><text x="288" y="166" font-size="10" fill="#A3B0D0" text-anchor="end">t (s)</text></svg><figcaption>Acceleration: the slopes of the v–t graph</figcaption></figure></div>
+<div class="worked"><div class="q">Worked example: For the graphs above, find the acceleration in each part and the total displacement.</div><div class="a">0–2 s: a = (4 − 0)/2 = <b>2 m/s²</b>. 2–5 s: v is constant, a = <b>0</b>. 5–7 s: a = (0 − 4)/2 = <b>−2 m/s²</b>. Displacement = area = ½(2)(4) + 3(4) + ½(2)(4) = 4 + 12 + 4 = <b>20 m</b>.</div></div>
+<div class="box tip"><b class="lbl">Matching tasks</b>A v–t graph below the axis means moving backward (toward negative x), not slowing down. Slowing down means the graph is heading toward the axis, from either side.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="labs-ch-c1" data-title="Labs" data-short="Labs">
+<section class="topic" id="labs-c1">
+  <h2>Your Unit 1 labs, explained</h2>
+  <p class="sub">What each lab measured and how to analyze it.</p>
+  
+<h4>Buggy Lab (constant velocity)</h4>
+<p>A battery buggy moves at constant velocity. You marked its position every second and graphed x vs. t. The graph is a straight line, and its <b>slope is the buggy's speed</b>. The equation of the line, x = vt + x₀, predicts where it will be at any time.</p>
+<div class="tblwrap"><table><tr><th>t (s)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>x (m)</td><td>0</td><td>0.42</td><td>0.85</td><td>1.27</td><td>1.69</td></tr></table></div>
+<div class="worked"><div class="q">Worked example: Two buggies start 3.0 m apart and drive toward each other, one at 0.40 m/s and one at 0.25 m/s. When do they meet?</div><div class="a">Together they close the gap at 0.40 + 0.25 = 0.65 m/s, so t = 3.0/0.65 = <b>4.6 s</b>. (Or set their position equations equal.)</div></div>
+<h4>Motion graph scavenger hunt</h4>
+<p>Each card described a motion in words, as an x–t graph or as a v–t graph, and you matched them. Use the rules in the graph-matching section: on x–t, slope = velocity; on v–t, the height is the velocity and the slope is the acceleration.</p>
+<h4>Reaction Time Lab</h4>
+<p>A partner drops a ruler and you catch it. The ruler falls from rest, so d = ½gt², and your reaction time is t = √(2d/g).</p>
+<div class="worked"><div class="q">Worked example: The ruler falls 18 cm before you catch it. What is your reaction time?</div><div class="a">d = 0.18 m. t = √(2 × 0.18/9.8) = <b>0.19 s</b>.</div></div>
+<h4>Hang Time / Jump Around Lab</h4>
+<p>You timed how long a jumper was in the air. The trip up and the trip down take the same time, so the time to the top is half the hang time. At the top v = 0.</p>
+<div class="worked"><div class="q">Worked example: A jumper's hang time is 0.62 s. How fast did they leave the ground, and how high did they jump?</div><div class="a">Time up = 0.31 s. Takeoff speed v₀ = gt = 9.8(0.31) = <b>3.0 m/s</b>. Height = v₀²/(2g) = 3.04²/19.6 = <b>0.47 m</b>. (Shortcut: h = g·t<sub>hang</sub>²/8.)</div></div>
+<h4>Motion Detector Lab</h4>
+<p>You walked in front of a motion detector to match graphs on the screen.</p>
+<ul><li>x–t going up: walk away. Going down: walk toward it. Flat: stand still.</li><li>Steeper x–t: walk faster. A curve getting steeper: speed up.</li><li>v–t flat above zero: walk away at a steady pace. v–t at zero: stand still.</li></ul>
+<div class="box tip"><b class="lbl">Lab questions on tests</b>They usually ask: what does the slope represent, what are its units, and how would the graph change if the buggy (or walker) went faster or started somewhere else? Faster = steeper; a different start = the line shifts up or down.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="review-ch-c1" data-title="Review" data-short="Review">
+<section class="topic" id="review-c1">
+  <h2>Review sheet</h2>
+  <p class="sub">Everything for the test on one screen.</p>
+  
+<div class="tblwrap"><table><tr><th>Equation</th><th>Missing variable</th></tr>
+<tr><td>v = v₀ + at</td><td>Δx</td></tr><tr><td>Δx = v₀t + ½at²</td><td>v</td></tr><tr><td>v² = v₀² + 2aΔx</td><td>t</td></tr><tr><td>Δx = ½(v₀ + v)t</td><td>a</td></tr></table></div>
+<p>Pick the equation that's missing the variable you don't know and don't need.</p>
+<ul><li><b>Distance</b> is the total path length; <b>displacement</b> is the change in position (with direction).</li>
+<li><b>Speed</b> = distance/time; <b>velocity</b> = displacement/time.</li>
+<li>Free fall: a = −9.8 m/s², v = 0 at the peak, solve for t first.</li>
+<li>x–t slope = v. v–t slope = a. v–t area = Δx.</li>
+<li>km/h ÷ 3.6 = m/s.</li></ul>
+<h4>Common mistakes</h4>
+<ul><li>Using a = 0 at the top of a throw (only v is 0).</li><li>Forgetting the negative sign on g or on a downward displacement.</li><li>Plugging km/h into an equation with m/s².</li><li>Reading a v–t graph as if it were an x–t graph.</li></ul>
+<p>Extra practice from your teacher's list: <a href="https://www.physicsclassroom.com/review-session/1d-kinematics" target="_blank" rel="noopener">The Physics Classroom review session: 1-D kinematics</a>.</p>
+
+  
+</section>
+</div>
+<div class="chapter" id="practice-c1" data-title="Practice Questions" data-short="Practice">
+<section class="topic" id="practice-quiz-c1">
+  <h2>Practice questions</h2>
+  <p class="sub">21 questions on everything in your Unit 1. Click an answer to check it. g = 9.8 m/s².</p>
+  <div class="quiz" data-src="quiz-c1" data-tags='{"d": "Describing motion", "k": "Equations & free fall", "g": "Graphs"}'></div>
+</section>
+</div>
+<div class="chapter" id="exam-ch-c1" data-title="Practice Test" data-short="Practice Test">
+<section class="topic" id="exam-box-c1"><h2>Practice test</h2><p class="sub">12 multiple-choice questions (24 minutes) and 1 free-response question (15 minutes). No feedback until you submit.</p><div class="exam" data-src="exam-c1"></div></section>
+</div>
+</main>
+
+<footer>Margin · AP Physics 1 · My class · g = 9.8 m/s²</footer>
+
+<script type="application/json" id="quiz-c1">
+[
+ {
+  "t": "d",
+  "q": "You walk 4 m east, then 3 m west. What are your distance and displacement?",
+  "o": [
+   "7 m; 1 m east",
+   "1 m; 1 m east",
+   "7 m; 7 m east",
+   "1 m; 7 m east"
+  ],
+  "a": 0,
+  "x": "Distance adds the path: 4 + 3 = 7 m. Displacement is the net change: 4 − 3 = 1 m east."
+ },
+ {
+  "t": "d",
+  "q": "A runner does one full lap of a 400 m track in 80 s. What is the average velocity?",
+  "o": [
+   "5 m/s",
+   "400 m/s",
+   "0 m/s",
+   "80 m/s"
+  ],
+  "a": 2,
+  "x": "She ends where she started, so displacement = 0 and average velocity = 0. (Average speed is 5 m/s.)"
+ },
+ {
+  "t": "d",
+  "q": "What is 30 km/h in m/s?",
+  "o": [
+   "8.3 m/s",
+   "0.5 m/s",
+   "30 m/s",
+   "108 m/s"
+  ],
+  "a": 0,
+  "x": "30 ÷ 3.6 = 8.3 m/s."
+ },
+ {
+  "t": "d",
+  "q": "What is 22.2 m/s in km/h?",
+  "o": [
+   "80 km/h",
+   "22.2 km/h",
+   "222 km/h",
+   "6.2 km/h"
+  ],
+  "a": 0,
+  "x": "22.2 × 3.6 = 80 km/h."
+ },
+ {
+  "t": "k",
+  "q": "A car speeds up from rest to 24 m/s in 6.0 s. What is its acceleration?",
+  "o": [
+   "0.25 m/s²",
+   "18 m/s²",
+   "144 m/s²",
+   "4.0 m/s²"
+  ],
+  "a": 3,
+  "x": "a = Δv/Δt = 24/6.0 = 4.0 m/s².",
+  "sim": {
+   "type": "motion",
+   "v0": 0,
+   "a": 4,
+   "T": 6,
+   "obj": "car",
+   "ask": [
+    "v"
+   ],
+   "g": 9.8
+  }
+ },
+ {
+  "t": "k",
+  "q": "A car starts from rest and accelerates at 3.0 m/s² for 5.0 s. How far does it go?",
+  "o": [
+   "75 m",
+   "7.5 m",
+   "37.5 m",
+   "15 m"
+  ],
+  "a": 2,
+  "x": "Δx = ½at² = ½(3)(25) = 37.5 m.",
+  "sim": {
+   "type": "motion",
+   "v0": 0,
+   "a": 3,
+   "T": 5,
+   "ask": [
+    "x"
+   ],
+   "g": 9.8
+  }
+ },
+ {
+  "t": "k",
+  "q": "A car at 20 m/s brakes at −5.0 m/s². How far does it travel before stopping?",
+  "o": [
+   "20 m",
+   "4 m",
+   "40 m",
+   "100 m"
+  ],
+  "a": 2,
+  "x": "No time given or needed: v² = v₀² + 2aΔx → 0 = 400 − 10Δx → Δx = 40 m."
+ },
+ {
+  "t": "k",
+  "q": "A rock is dropped from a 20 m cliff. How long does it take to land?",
+  "o": [
+   "0.49 s",
+   "4.1 s",
+   "2.0 s",
+   "1.4 s"
+  ],
+  "a": 2,
+  "x": "−20 = −4.9t² → t = √(20/4.9) = 2.0 s."
+ },
+ {
+  "t": "k",
+  "q": "A ball is thrown straight up at 19.6 m/s. How long does it take to reach the top?",
+  "o": [
+   "4.0 s",
+   "1.0 s",
+   "2.0 s",
+   "19.6 s"
+  ],
+  "a": 2,
+  "x": "0 = 19.6 − 9.8t → t = 2.0 s.",
+  "sim": {
+   "type": "projectile",
+   "v0": 19.6,
+   "ang": 90,
+   "g": 9.8
+  }
+ },
+ {
+  "t": "k",
+  "q": "How high does that ball (thrown up at 19.6 m/s) go?",
+  "o": [
+   "19.6 m",
+   "9.8 m",
+   "39.2 m",
+   "4.0 m"
+  ],
+  "a": 0,
+  "x": "v² = v₀² + 2aΔy → 0 = 384 − 19.6Δy → Δy = 19.6 m."
+ },
+ {
+  "t": "k",
+  "q": "At the highest point of a ball thrown straight up, its velocity and acceleration are…",
+  "o": [
+   "v = −9.8 m/s, a = 0",
+   "both at their largest",
+   "v = 0, a = −9.8 m/s²",
+   "v = 0, a = 0"
+  ],
+  "a": 2,
+  "x": "It stops for an instant, but gravity is still pulling, so a is still −9.8 m/s²."
+ },
+ {
+  "t": "k",
+  "q": "One ball is thrown up, another thrown down and a third dropped. Which has the largest acceleration while in the air?",
+  "o": [
+   "They're all the same: −9.8 m/s²",
+   "The dropped one",
+   "The one thrown down",
+   "The one thrown up"
+  ],
+  "a": 0,
+  "x": "In free fall the acceleration is g no matter how it started."
+ },
+ {
+  "t": "g",
+  "q": "An x–t graph is a straight line sloping upward. The object is…",
+  "o": [
+   "at rest",
+   "moving at constant positive velocity",
+   "slowing down",
+   "speeding up"
+  ],
+  "a": 1,
+  "x": "Constant slope = constant velocity."
+ },
+ {
+  "t": "g",
+  "q": "An x–t graph curves upward, getting steeper. The object is…",
+  "o": [
+   "speeding up",
+   "moving at constant velocity",
+   "slowing down",
+   "at rest"
+  ],
+  "a": 0,
+  "x": "The slope (velocity) is increasing."
+ },
+ {
+  "t": "g",
+  "q": "On a v–t graph, the velocity drops from 10 m/s to 2 m/s in 4.0 s. What is the acceleration?",
+  "o": [
+   "−8.0 m/s²",
+   "3.0 m/s²",
+   "2.0 m/s²",
+   "−2.0 m/s²"
+  ],
+  "a": 3,
+  "x": "Slope = (2 − 10)/4 = −2.0 m/s²."
+ },
+ {
+  "t": "g",
+  "q": "A v–t graph is flat at 6 m/s from 0 to 5 s. What is the displacement?",
+  "o": [
+   "1.2 m",
+   "0 m",
+   "6 m",
+   "30 m"
+  ],
+  "a": 3,
+  "x": "Area = 6 × 5 = 30 m."
+ },
+ {
+  "t": "g",
+  "q": "A v–t graph rises in a straight line from 0 to 8 m/s over 4 s. What is the displacement?",
+  "o": [
+   "16 m",
+   "32 m",
+   "2 m",
+   "8 m"
+  ],
+  "a": 0,
+  "x": "Triangle area = ½(4)(8) = 16 m."
+ },
+ {
+  "t": "g",
+  "q": "A v–t graph is a horizontal line at +5 m/s. What does the matching a–t graph look like?",
+  "o": [
+   "A line sloping up",
+   "A line sloping down",
+   "A flat line at 5 m/s²",
+   "A flat line at 0"
+  ],
+  "a": 3,
+  "x": "Constant velocity means zero acceleration."
+ },
+ {
+  "t": "g",
+  "q": "A v–t graph is below the axis and moving toward it. The object is…",
+  "o": [
+   "moving forward and slowing down",
+   "at rest",
+   "moving backward and speeding up",
+   "moving backward and slowing down"
+  ],
+  "a": 3,
+  "x": "Negative v = backward; |v| shrinking = slowing down."
+ },
+ {
+  "t": "k",
+  "q": "In the Reaction Time Lab, the ruler falls 20 cm before it's caught. What is the reaction time?",
+  "o": [
+   "0.04 s",
+   "0.45 s",
+   "0.20 s",
+   "2.0 s"
+  ],
+  "a": 2,
+  "x": "t = √(2d/g) = √(0.40/9.8) = 0.20 s."
+ },
+ {
+  "t": "k",
+  "q": "In the Hang Time Lab, a jumper is in the air for 0.80 s. How high did the jumper rise?",
+  "o": [
+   "0.78 m",
+   "3.1 m",
+   "0.39 m",
+   "1.6 m"
+  ],
+  "a": 0,
+  "x": "Time up = 0.40 s. h = ½gt² = 4.9(0.16) = 0.78 m."
+ }
+]
+</script>
+<script type="application/json" id="exam-c1">
+{
+ "title": "Unit 1 Practice Test: 1-D Kinematics",
+ "mcqMinutes": 24,
+ "frqMinutes": 15,
+ "tags": {
+  "d": "Describing motion",
+  "k": "Equations & free fall",
+  "g": "Graphs"
+ },
+ "mcq": [
+  {
+   "t": "d",
+   "k": "concept",
+   "q": "Which of these is a vector?",
+   "o": [
+    "Distance",
+    "Displacement",
+    "Speed",
+    "Time"
+   ],
+   "a": 1,
+   "x": "Displacement has a direction."
+  },
+  {
+   "t": "d",
+   "k": "calc",
+   "q": "60 km/h is about…",
+   "o": [
+    "216 m/s",
+    "60 m/s",
+    "1.0 m/s",
+    "16.7 m/s"
+   ],
+   "a": 3,
+   "x": "60 ÷ 3.6."
+  },
+  {
+   "t": "k",
+   "k": "calc",
+   "q": "A car at 12 m/s accelerates at 2.0 m/s² for 4.0 s. What is its final speed?",
+   "o": [
+    "20 m/s",
+    "14 m/s",
+    "8 m/s",
+    "24 m/s"
+   ],
+   "a": 0,
+   "x": "v = 12 + 2(4) = 20 m/s."
+  },
+  {
+   "t": "k",
+   "k": "calc",
+   "q": "How far does that car travel during those 4.0 s?",
+   "o": [
+    "80 m",
+    "32 m",
+    "48 m",
+    "64 m"
+   ],
+   "a": 3,
+   "x": "Δx = 12(4) + ½(2)(16) = 48 + 16 = 64 m."
+  },
+  {
+   "t": "k",
+   "k": "calc",
+   "q": "A ball is dropped from rest. How fast is it falling after 2.5 s?",
+   "o": [
+    "9.8 m/s",
+    "12.3 m/s",
+    "24.5 m/s",
+    "30.6 m/s"
+   ],
+   "a": 2,
+   "x": "v = gt = 9.8(2.5) = 24.5 m/s."
+  },
+  {
+   "t": "k",
+   "k": "calc",
+   "q": "A ball is thrown up at 12 m/s. What maximum height does it reach?",
+   "o": [
+    "14.7 m",
+    "1.2 m",
+    "3.7 m",
+    "7.3 m"
+   ],
+   "a": 3,
+   "x": "h = v₀²/(2g) = 144/19.6 = 7.3 m."
+  },
+  {
+   "t": "k",
+   "k": "calc",
+   "q": "A stone dropped into a well hits the water 2.2 s later. How deep is the water surface?",
+   "o": [
+    "23.7 m",
+    "47.4 m",
+    "10.8 m",
+    "21.6 m"
+   ],
+   "a": 0,
+   "x": "d = ½gt² = 4.9(2.2²) = 23.7 m."
+  },
+  {
+   "t": "g",
+   "k": "concept",
+   "q": "An x–t graph is a flat horizontal line. The object is…",
+   "o": [
+    "at rest",
+    "in free fall",
+    "accelerating",
+    "moving at constant speed"
+   ],
+   "a": 0,
+   "x": "Zero slope = zero velocity."
+  },
+  {
+   "t": "g",
+   "k": "concept",
+   "q": "A v–t graph is a flat line at +4 m/s. Which is true?",
+   "o": [
+    "At rest",
+    "Constant acceleration of 4 m/s²",
+    "Constant velocity, zero acceleration",
+    "Slowing down"
+   ],
+   "a": 2,
+   "x": "Height = velocity, slope = acceleration = 0."
+  },
+  {
+   "t": "g",
+   "k": "calc",
+   "q": "A v–t graph rises from 0 to 10 m/s in 5 s, then stays at 10 m/s for 5 s. Total displacement?",
+   "o": [
+    "50 m",
+    "25 m",
+    "100 m",
+    "75 m"
+   ],
+   "a": 3,
+   "x": "Triangle 25 m + rectangle 50 m = 75 m."
+  },
+  {
+   "t": "k",
+   "k": "concept",
+   "q": "A ball thrown straight up comes back down to the height it was thrown from. Its speed then is…",
+   "o": [
+    "equal to its launch speed",
+    "zero",
+    "smaller than its launch speed",
+    "larger than its launch speed"
+   ],
+   "a": 0,
+   "x": "Without air resistance, free fall is symmetric."
+  },
+  {
+   "t": "g",
+   "k": "concept",
+   "q": "A ball's v–t graph crosses from positive to negative. At that instant the ball…",
+   "o": [
+    "turns around",
+    "hits the ground",
+    "is moving fastest",
+    "has zero acceleration"
+   ],
+   "a": 0,
+   "x": "v = 0 at the crossing: it stops for an instant and reverses."
+  }
+ ],
+ "frq": [
+  {
+   "q": "A ball is thrown straight up at 14.7 m/s from the edge of a roof 20.0 m above the ground. It misses the roof on the way down and lands on the ground. Use up as positive and g = 9.8 m/s².",
+   "parts": [
+    {
+     "p": "(a) Calculate the time for the ball to reach its highest point.",
+     "rubric": [
+      [
+       "v = 0 at the top",
+       1
+      ],
+      [
+       "t = 1.5 s",
+       1
+      ]
+     ],
+     "answer": "0 = 14.7 − 9.8t → t = 1.5 s."
+    },
+    {
+     "p": "(b) Calculate the maximum height above the ground.",
+     "rubric": [
+      [
+       "Rise = v₀²/(2g) = 11.0 m",
+       1
+      ],
+      [
+       "20.0 + 11.0 = 31.0 m",
+       1
+      ]
+     ],
+     "answer": "Rise = 14.7²/19.6 = 11.0 m, so 31.0 m above the ground."
+    },
+    {
+     "p": "(c) Calculate the total time in the air.",
+     "rubric": [
+      [
+       "Fall from 31.0 m: t = √(2(31.0)/9.8) = 2.5 s",
+       1
+      ],
+      [
+       "Total ≈ 4.0 s",
+       1
+      ]
+     ],
+     "answer": "Falling 31.0 m from rest takes √(62.0/9.8) = 2.5 s, so the total is 1.5 + 2.5 = 4.0 s."
+    },
+    {
+     "p": "(d) Describe the v–t graph for the whole flight.",
+     "rubric": [
+      [
+       "Straight line with slope −9.8 m/s²",
+       1
+      ],
+      [
+       "Starts at +14.7, crosses 0 at 1.5 s, ends near −24.7 m/s",
+       1
+      ]
+     ],
+     "answer": "A single straight line sloping down at −9.8 m/s², from +14.7 m/s at t = 0 through 0 at 1.5 s to about −24.7 m/s at 4.0 s."
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/sims.js"></script>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/exam.js"></script>
+</body>
+</html>

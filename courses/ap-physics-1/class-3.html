@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Physics 1 (My class) Unit 3: Work, Energy & Power | Margin</title>
+<meta name="description" content="Work, energy and power for AP Physics 1, in your class's order (ebook 7.1–7.7), with g = 9.8 m/s².">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../../assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="th-space" data-root="../../" data-course="ap-physics-1" data-unit="class-3">
+
+<div class="hero">
+  <span class="kicker">AP Physics 1 · My class · Unit 3</span>
+  <h1>Work, Energy<br><span class="hl">&amp; Power</span></h1>
+  <p>Work, kinetic and potential energy (gravity and springs), the work-energy theorem, power, conservation with bar charts, energy dissipation and tracking energy through a roller coaster, plus your labs worked out. 18 practice questions and a practice test.</p>
+</div>
+
+<main class="page">
+<div class="chapter" id="overview-c3" data-title="Overview" data-short="Overview">
+<section class="topic" id="core-c3">
+  <h2>Core ideas</h2>
+  
+  <p>Energy is the bookkeeping version of mechanics. Instead of tracking forces moment by moment, you compare the total energy at two moments: what's there at the start, plus any work done from outside, equals what's there at the end, plus anything lost to friction or bouncing.</p>
+<div class="big-eq">K<sub>1</sub> + U<sub>1</sub> + W<sub>ext</sub> = K<sub>2</sub> + U<sub>2</sub> + ΔE<sub>th</sub></div>
+<div class="sim" data-sim='{"type": "rollercoaster", "pts": [[0, 30], [8, 30, "A"], [40, 6, "B"], [70, 18, "C"], [100, 2, "D"], [112, 2]], "g": 9.8, "reveal": true, "caption": "Energy sloshes between kinetic and potential along a coaster"}'></div>
+<div class="grid2"><div class="mini"><h4>What's in this unit</h4><p>Work, kinetic energy, gravitational and spring (elastic) potential energy, the work-energy theorem, power, conservation of energy with bar charts and "stickman" problems, energy dissipation (friction and bouncing), and tracking energy through a roller coaster. That's ebook chapters 7.1–7.7.</p></div>
+<div class="mini"><h4>Your labs</h4><p>PhET Energy Skate Park, the Energy and Power Lab, and the Energy Dissipation of a Cube &amp; Lacrosse Ball Lab are explained in the Labs chapter.</p></div></div>
+<div class="box plain"><b class="lbl">g in this unit</b>Your class uses <b>g = 9.8 m/s²</b>, with up as positive, so a falling object has a = −9.8 m/s². Every section written for this page uses 9.8. Chapters marked <b>AP version</b> come from the AP-order pages, which round g to 10 m/s² (the AP exam allows that), so their numbers come out about 2% different. The method is identical.</div>
+  
+</section>
+</div>
+<div class="chapter" id="energy-work" data-title="Work &amp; Kinetic Energy" data-short="Work">
+<p class="ap-from"><span>AP version</span>This chapter comes from <a href="unit-3.html#energy-work">AP Unit 3</a>, which uses g = 10 m/s².</p>
+<section class="topic" id="forms">
+  <h2><span class="pill e">ENERGY</span>Forms of energy</h2>
+  <p class="sub">The four you need for AP Physics 1. Unit for all energy: the joule (J).</p>
+  <div class="grid2">
+    <div class="mini"><h4>Kinetic energy (K)</h4><span class="eq">K = ½mv²</span><p>Energy of motion. Speed is <b>squared</b>, so doubling speed means <b>4×</b> the kinetic energy. Never negative.</p></div>
+    <div class="mini"><h4>Gravitational potential energy (U<sub>g</sub>)</h4><span class="eq">ΔU<sub>g</sub> = mgΔy</span><p>Energy stored by height in an object–Earth system. Higher means more. You choose where y = 0; only <i>changes</i> matter.</p></div>
+    <div class="mini"><h4>Spring (elastic) potential energy (U<sub>s</sub>)</h4><span class="eq">U<sub>s</sub> = ½kx²</span><p>Stored in a stretched or compressed spring. <i>k</i> = spring stiffness (N/m), <i>x</i> = distance from relaxed length. Double the stretch, 4× the energy.</p></div>
+    <div class="mini"><h4>Thermal (internal) energy</h4><span class="eq">E<sub>thermal</sub> = F<sub>KF</sub>Δx</span><p>Often called heat. Friction and squishy collisions turn useful energy into thermal energy. It doesn't disappear, but you can't get it back as motion.</p></div>
+  </div>
+  <div class="box trap"><b class="lbl">Trap</b>Potential energy belongs to a <b>system</b> (object + Earth, or object + spring), not to one object alone. If an FRQ asks you to "define the system," include Earth if you want to use U<sub>g</sub>.</div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>Where the energy formulas come from</summary><div class="deep-body">
+<h4>Kinetic energy: why ½mv²?</h4>
+<p>Push a mass m from rest with a constant net force F over a distance d. From kinematics, v² = 2ad, so d = v²/(2a). The work done is W = Fd = (ma)(v²/2a) = ½mv². Kinetic energy is just "the work it took to get this object up to speed," and that's also how much work it can do while it stops.</p>
+<p>The v² is why speed matters so much. A car at 60 mph carries 4× the energy of one at 30 mph, which is why crash damage rises so steeply with speed.</p>
+<h4>Gravitational potential energy: why mgΔy?</h4>
+<p>Lift an object at constant speed through height Δy. You must push up with force mg, so you do work mgΔy. That work isn't lost; it's stored in the object–Earth system and comes back as kinetic energy when the object falls.</p>
+<p>Only <b>changes</b> in U<sub>g</sub> are physical. You can put y = 0 at the floor, the table or the ceiling. The values of U change, but every ΔU and every answer stays the same. Choosing the lowest point in the problem as zero keeps all your U values positive and is usually easiest.</p>
+<p>mgΔy only works near Earth's surface, where g is nearly constant. Far from Earth (satellites, planets) a different formula is used, but that's beyond AP Physics 1.</p>
+<h4>Spring energy: why ½kx²?</h4>
+<p>A spring's force grows with stretch: F = kx. Graph F against x and you get a straight line through the origin. The work to stretch it is the area under that line, a triangle: ½ × base × height = ½(x)(kx) = ½kx². The ½ appears because the force starts at zero and builds up, so on average you only push with half the final force.</p>
+<h4>Thermal energy</h4>
+<p>Thermal energy is the random jiggling of the atoms in an object. When friction acts, organized motion (the whole block moving one way) becomes disorganized motion (atoms vibrating in every direction). The energy still exists, but you can't turn it fully back into motion, so physicists say it was <b>dissipated</b>, not lost.</p>
+</div></details>
+</section>
+<section class="topic" id="systems">
+  <h2><span class="pill e">ENERGY</span>Systems: choosing what's inside</h2>
+  <p class="sub">The AP exam asks you to define a system before almost every energy or momentum argument.</p>
+  <p>A <b>system</b> is whatever objects you decide to analyze together. Everything else is the <b>environment</b>. Forces between objects inside the system are <b>internal</b>; forces from the environment are <b>external</b>.</p>
+  <div class="grid2">
+    <div class="mini"><h4>Closed (isolated) system</h4><p>No external work is done on it, so its total energy stays constant. Energy only changes form inside it.</p></div>
+    <div class="mini"><h4>Open system</h4><p>External forces do work on it, so energy flows in or out. The change in the system's energy equals the work done on it by external forces.</p></div>
+  </div>
+  <div class="big-eq">W = ΔE &nbsp;&nbsp;(work done by outside forces = change in the system's energy)</div>
+  <h3>Which kinds of energy can a system have?</h3>
+  <ul>
+    <li><b>Kinetic energy:</b> any system with moving objects, even a single object.</li>
+    <li><b>Potential energy:</b> only a system containing <b>both</b> interacting objects. U<sub>g</sub> needs the object <i>and</i> Earth in the system; U<sub>s</sub> needs the spring in the system.</li>
+    <li><b>Internal (thermal) energy:</b> any system where friction or deformation happens between objects inside it.</li>
+  </ul>
+  <h3>Kinetic energy depends on the reference frame</h3>
+  <p>Speed is measured relative to something, so K is too. A suitcase on a moving train has kinetic energy relative to the ground but none relative to the train. Within one problem, measure every speed from the same reference frame (almost always the ground).</p>
+  <div class="worked">
+    <div class="q">Worked example: A 2.0 kg book falls 3.0 m. Describe its energy using two different systems.</div>
+    <div class="a"><b>System = book only.</b> Earth is outside, so gravity is an external force doing work W = mgh = (2)(10)(3) = +60 J on the book. The book's energy (all kinetic) increases by 60 J.<br><b>System = book + Earth.</b> Gravity is internal, so no external work is done. The system's U<sub>g</sub> decreases by 60 J and its K increases by 60 J. Total energy is constant.<br>Both give a speed of √(2·10·3) ≈ 7.7 m/s. The two descriptions are equally correct; you just can't mix them.</div>
+  </div>
+  <div class="box trap"><b class="lbl">Common mistake</b>Counting gravity twice: including both "work done by gravity" and "change in U<sub>g</sub>" in the same equation. Gravity appears as one or the other, depending on whether Earth is in your system.</div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>How the AP exam tests systems</summary><div class="deep-body">
+    <h4>What "define the system" means in an answer</h4>
+    <p>Name the objects ("the block–spring–Earth system"), then say whether any external force does work on it. That single sentence tells the grader which equation you're about to write and is often worth a point.</p>
+    <h4>Choosing the most useful system</h4>
+    <p>Choose a system that makes the unknown work disappear. If you don't know the normal force or tension, but it does no work (it's perpendicular to the motion), it doesn't matter whether it's internal or external. If friction acts between two objects you want to track, put both in the system so friction converts kinetic energy into internal energy instead of appearing as unknown external work.</p>
+    <h4>Work done on a system of several objects</h4>
+    <p>For a system of two blocks connected by a string, the tension forces are internal. The string pulls forward on one block and backward on the other, and since both move the same distance, their works cancel. That's why you can often treat connected objects as one system and ignore tension entirely when using energy.</p>
+    <h4>Energy and momentum use the same idea</h4>
+    <p>Momentum works the same way: the change in a system's momentum equals the impulse from external forces. A system can be closed for momentum but open for energy, or the other way around. Example: two carts colliding on a track with friction. During the very short collision, friction's impulse is tiny (momentum is essentially conserved), but over the long slide afterward friction removes a lot of energy.</p>
+    <h4>Typical exam phrasing</h4>
+    <p>"Consider the system consisting of the cart and Earth." "Is the mechanical energy of the system conserved? Justify." A full answer names every external force, states whether each does work, and concludes accordingly.</p>
+</div></details>
+</section>
+<section class="topic" id="work">
+  <h2><span class="pill e">ENERGY</span>Work</h2>
+  <p class="sub">Work is how a force adds or removes energy.</p>
+  <div class="big-eq">W = ΔE = F<sub>∥</sub>Δx</div>
+  <p><b>F<sub>∥</sub></b> is the part of the force parallel to the motion, and <b>Δx</b> is how far the object moves. If the force is at an angle θ to the motion, <span class="eq">F<sub>∥</sub> = F cos θ</span>.</p>
+  <div class="sim" data-sim='{"type": "pull", "F": 50, "ang": 60, "d": 10, "obj": "sled", "reveal": true, "caption": "Only F cos θ does work"}'></div>
+  <p><b>Only the part of the force that points along the motion does work.</b></p>
+  <div class="grid3">
+    <div class="mini"><h4>Positive work</h4><p>Force points <b>with</b> the motion (θ &lt; 90°). Object gains energy.<br><i>Ex: pushing a cart forward.</i></p></div>
+    <div class="mini"><h4>Zero work</h4><p>Force is <b>perpendicular</b> to the motion (θ = 90°), or nothing moves.<br><i>Ex: normal force on a sliding box. Holding a heavy bag still.</i></p></div>
+    <div class="mini"><h4>Negative work</h4><p>Force points <b>against</b> the motion (θ &gt; 90°). Object loses energy.<br><i>Ex: friction, brakes, gravity on a ball going up.</i></p></div>
+  </div>
+  <h3>Work from a graph</h3>
+  <p>On a <b>force vs. position</b> graph, the <b>area</b> under the line is the work. Area below the axis counts as negative.</p>
+  <svg viewBox="0 0 420 180" role="img" aria-label="Force versus position graph: 10 newtons from 0 to 2 meters then dropping to 0 at 4 meters">
+    <line x1="40" y1="150" x2="400" y2="150" stroke="currentColor" opacity=".5"/>
+    <line x1="40" y1="20" x2="40" y2="150" stroke="currentColor" opacity=".5"/>
+    <polygon points="40,150 40,60 160,60 280,150" fill="#3b5bfd" opacity=".22"/>
+    <polyline points="40,60 160,60 280,150" fill="none" stroke="#3b5bfd" stroke-width="3"/>
+    <text x="8" y="64" font-size="13" fill="currentColor">10 N</text>
+    <text x="153" y="170" font-size="13" fill="currentColor">2 m</text>
+    <text x="273" y="170" font-size="13" fill="currentColor">4 m</text>
+    <text x="355" y="170" font-size="13" fill="currentColor">x</text>
+    <text x="60" y="110" font-size="13" fill="currentColor">20 J</text>
+    <text x="180" y="120" font-size="13" fill="currentColor">10 J</text>
+    <text x="300" y="80" font-size="14" font-weight="700" fill="currentColor">Total W = 30 J</text>
+  </svg>
+  <div class="worked">
+    <div class="q">Worked example: A sled is pulled 10 m with a rope force of 50 N at 60° above the horizontal. How much work does the rope do?</div>
+    <div class="a">W = F·d·cos θ = (50)(10)(cos 60°) = (50)(10)(0.5) = <b>250 J</b>. Only the horizontal part of the pull (25 N) does work, because the sled moves horizontally.</div>
+  </div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>Understanding work fully</summary><div class="deep-body">
+<h4>Why only the parallel part counts</h4>
+<p>Break any force into a part along the motion and a part perpendicular to it. The parallel part speeds the object up or slows it down. The perpendicular part only changes direction or presses on something; it can't change speed. Since kinetic energy depends only on speed, only the parallel part transfers energy. That's what F·d·cos θ picks out: F cos θ is the parallel part.</p>
+<table>
+<tr><th>Angle θ</th><th>cos θ</th><th>Work</th><th>Example</th></tr>
+<tr><td>0°</td><td>1</td><td>Fd (max positive)</td><td>Pushing a cart straight ahead</td></tr>
+<tr><td>90°</td><td>0</td><td>0</td><td>Normal force on a level floor</td></tr>
+<tr><td>180°</td><td>−1</td><td>−Fd</td><td>Friction on a sliding box</td></tr>
+</table>
+<h4>"Work on" vs. "work by"</h4>
+<p>Always be clear which object is doing work on which. When you lower a box slowly, gravity does <b>positive</b> work on the box (force down, motion down), and your hands do <b>negative</b> work (force up, motion down). The net work is zero, so the box's speed doesn't change.</p>
+<h4>Holding a heavy bag: why is the work zero?</h4>
+<p>If the bag doesn't move, d = 0, so you do zero work on the bag. Your arms still get tired because your muscle fibers constantly contract and relax internally, burning chemical energy into heat. That's work inside your body, not work on the bag.</p>
+<h4>Work done by gravity doesn't depend on the path</h4>
+<p>Slide a box down a long gentle ramp or a short steep one from the same height: gravity does the same work, mgh, in both cases. On the steep ramp, the parallel part of gravity is bigger but the distance is shorter, and the two effects cancel exactly. Forces like this are called <b>conservative</b>, and they're the ones that get a potential energy. Friction is <b>non-conservative</b>: a longer path means more negative work.</p>
+<h4>Variable forces</h4>
+<p>When the force changes along the way (a spring, or a force graph), F·d doesn't work directly. Instead, the work is the area under the force-vs-position graph. Area above the axis is positive work; area below is negative.</p>
+</div></details>
+</section>
+<section class="topic" id="wet">
+  <h2><span class="pill e">ENERGY</span>The work-energy theorem</h2>
+  <div class="big-eq">W = ΔE &nbsp;&nbsp;→&nbsp;&nbsp; W<sub>net</sub> = ΔK = ½mv'² − ½mv²</div>
+  <p>A prime (′) means "after": v is the speed before, v′ the speed after.</p>
+  <div class="sim" data-sim='{"type": "brake", "v1": 1, "v2": 2, "d1": 20, "reveal": true, "caption": "Double the speed, 4× the stopping distance"}'></div>
+  <p>The <b>net</b> work (all forces added up) equals the change in kinetic energy. Net work positive means it speeds up. Negative means it slows down. Zero means constant speed.</p>
+  <h3>The braking-distance idea (proportional reasoning)</h3>
+  <p>A car braking with the same friction force <i>f</i>: friction does work <span class="eq">−f·d</span>, which must remove all of <span class="eq">½mv²</span>. So <span class="eq">d ∝ v²</span>.</p>
+  <div class="tblwrap"><table>
+    <tr><th>Starting speed</th><th>Kinetic energy</th><th>Stopping distance</th></tr>
+    <tr><td>v</td><td>K</td><td>20 m</td></tr>
+    <tr><td>2v</td><td>4K</td><td>80 m</td></tr>
+    <tr><td>3v</td><td>9K</td><td>180 m</td></tr>
+    <tr><td>½v</td><td>¼K</td><td>5 m</td></tr>
+  </table></div>
+  <div class="box tip"><b class="lbl">Pattern</b>When a quantity depends on v², square the speed factor: ×2 → ×4, ×3 → ×9, ÷2 → ÷4. Ratio questions like this are common on the exam.</div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>Using the work-energy theorem well</summary><div class="deep-body">
+<h4>Where it comes from</h4>
+<p>Newton's second law says F<sub>net</sub> = ma. Multiply both sides by distance d and use v<sub>f</sub>² = v<sub>i</sub>² + 2ad: F<sub>net</sub>·d = m·a·d = ½m(v<sub>f</sub>² − v<sub>i</sub>²). So the work-energy theorem is Newton's second law, rewritten in a form that skips time.</p>
+<h4>"Net work" means every force</h4>
+<p>You can find W<sub>net</sub> two ways. Add up the work of every individual force (W<sub>gravity</sub> + W<sub>friction</sub> + W<sub>applied</sub> + …), or find the net force first and multiply by the displacement. Both give the same answer. A common mistake is to use just one force's work and call it ΔK.</p>
+<h4>Worked example with several forces</h4>
+<p>A 5 kg box starts at rest. You push it 4 m across a floor with 30 N horizontally; friction is 10 N.</p>
+<p>W<sub>push</sub> = (30)(4) = +120 J. W<sub>friction</sub> = (10)(4)(−1) = −40 J. W<sub>gravity</sub> = W<sub>normal</sub> = 0 (both perpendicular). W<sub>net</sub> = 80 J = ½(5)v² → v² = 32 → v ≈ 5.7 m/s.</p>
+<h4>When to reach for it</h4>
+<p>Use the work-energy theorem when a problem gives you <b>distances</b> and asks about <b>speeds</b> (or the reverse) and doesn't mention time. If you'd otherwise need a kinematics equation without t, this is usually the faster route.</p>
+<h4>Proportional reasoning, step by step</h4>
+<p>For the braking car: friction force f is the same at any speed, so −f·d = 0 − ½mv² gives d = mv²/(2f). Everything except v is constant, so d ∝ v². Write the ratio: d<sub>2</sub>/d<sub>1</sub> = (v<sub>2</sub>/v<sub>1</sub>)². This "write the formula, cross out what's constant, compare the ratio" method works for any proportional reasoning question on the exam.</p>
+</div></details>
+</section>
+</div>
+<div class="chapter" id="spring-ch-c3" data-title="Spring Energy" data-short="Springs">
+<section class="topic" id="spring-c3">
+  <h2><span class="pill e">UNIT 3</span>Spring (elastic) potential energy</h2>
+  <p class="sub">U = ½kx².</p>
+  
+<p>A stretched or compressed spring stores energy. The force grows as you stretch it (F = kx), so the energy is the area under the force–stretch graph, a triangle:</p>
+<div class="big-eq">U<sub>s</sub> = ½kx²</div>
+<p>k is the spring constant (N/m): a stiff spring has a big k. x is how far it's stretched or compressed from its natural length, in meters.</p>
+<div class="sim" data-sim='{"type": "hooke", "k": 50, "masses": [0.5, 1, 1.5], "g": 9.8, "reveal": true, "caption": "Hang more mass, the spring stretches more: the slope of F vs. x is k"}'></div>
+<div class="worked"><div class="q">Worked example: A spring with k = 200 N/m is compressed 10 cm. How much energy does it store?</div><div class="a">x = 0.10 m. U<sub>s</sub> = ½(200)(0.10²) = <b>1.0 J</b>.</div></div>
+<div class="worked"><div class="q">Worked example: That spring launches a 0.050 kg ball straight up. How fast does it leave, and how high does it go?</div><div class="a">All the spring energy becomes kinetic: ½(0.050)v² = 1.0 → v = <b>6.3 m/s</b>. Then all of it becomes height: 0.050(9.8)h = 1.0 → h = <b>2.0 m</b>.</div></div>
+<div class="box warn"><b class="lbl">Squared</b>Doubling the compression stores 4 times the energy, not twice. And x is in meters: 10 cm is 0.10 m.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="conservation" data-title="Conservation of Energy" data-short="Conservation">
+<p class="ap-from"><span>AP version</span>This chapter comes from <a href="unit-3.html#conservation">AP Unit 3</a>, which uses g = 10 m/s².</p>
+<section class="topic" id="conserve">
+  <h2><span class="pill e">ENERGY</span>Conservation of energy</h2>
+  <p class="sub">Energy can change forms but is never created or destroyed.</p>
+  <div class="big-eq">E = E' &nbsp;&nbsp;(energy before = energy after)</div>
+  <p>Written out: <span class="eq">K + U<sub>g</sub> + U<sub>s</sub> + W<sub>in</sub> = K' + U<sub>g</sub>' + U<sub>s</sub>' + E<sub>thermal</sub></span>. List every kind of energy the system has before and after, then set the totals equal.</p>
+  <p>Simplest case, no friction and no outside pushes: <span class="eq">K<sub>i</sub> + U<sub>i</sub> = K<sub>f</sub> + U<sub>f</sub></span>. Mechanical energy (K + U) stays constant.</p>
+  <p>With friction: some mechanical energy turns into thermal energy, so K + U goes <b>down</b>. The total energy (including thermal) is still conserved.</p>
+  <h3>Energy bar charts (LOL diagrams)</h3>
+  <p>These appear often on the exam. Draw a bar for each type of energy at the start, a bar for work done by outside forces, then bars at the end. <b>Total before = total after.</b></p>
+  <svg viewBox="0 0 520 190" role="img" aria-label="Energy bar chart: initial gravitational potential energy 4 units becomes final kinetic energy 3 units plus thermal energy 1 unit">
+    <g font-size="13" fill="currentColor">
+      <line x1="20" y1="150" x2="500" y2="150" stroke="currentColor" opacity=".5"/>
+      <text x="40" y="20" font-weight="700">Initial</text>
+      <rect x="40" y="70" width="34" height="80" fill="#e2711d" opacity=".85"/><text x="45" y="170">K</text>
+      <rect x="90" y="70" width="34" height="80" fill="#e2711d" opacity=".25"/>
+      <rect x="90" y="70" width="34" height="80" fill="#3b5bfd" opacity=".85"/><text x="92" y="170">U<tspan font-size="10">g</tspan></text>
+      <text x="200" y="20" font-weight="700">Work in/out</text>
+      <text x="210" y="140">W = 0</text>
+      <text x="340" y="20" font-weight="700">Final</text>
+      <rect x="340" y="90" width="34" height="60" fill="#e2711d" opacity=".85"/><text x="350" y="170">K</text>
+      <text x="395" y="146">0</text><text x="390" y="170">U<tspan font-size="10">g</tspan></text>
+      <rect x="440" y="130" width="34" height="20" fill="#c2372f" opacity=".85"/><text x="440" y="170">E<tspan font-size="10">th</tspan></text>
+    </g>
+  </svg>
+  <div class="sim" data-sim='{"type": "coaster", "h": 20, "reveal": true, "caption": "Ug turns into K on the way down"}'></div>
+  <p style="font-size:14px;color:var(--muted)">Example: a box slides down a ramp with friction from rest. Start: all U<sub>g</sub> (4 blocks, K = 0). End: 3 blocks of K + 1 block of thermal. 4 = 3 + 1. ✔</p>
+  <div class="worked">
+    <div class="q">Worked example: A 50 kg skater starts from rest at the top of a 20 m frictionless hill. How fast is she going at the bottom?</div>
+    <div class="a">U<sub>i</sub> = K<sub>f</sub> → mgh = ½mv² → <b>mass cancels</b> → v = √(2gh) = √(2·10·20) = √400 = <b>20 m/s</b>. Any mass gives the same speed.</div>
+  </div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>Systems, conservative forces and energy accounting</summary><div class="deep-body">
+<h4>Choosing a system changes the bookkeeping, not the answer</h4>
+<p>Take a ball falling from height h. There are two valid ways to describe it:</p>
+<p><b>System = ball only.</b> Earth is outside the system, so gravity is an external force that does work mgh on the ball. There's no potential energy, because the ball alone can't store U<sub>g</sub>. W = ΔK → mgh = ½mv².</p>
+<p><b>System = ball + Earth.</b> Gravity is internal. Nothing external does work, so the total energy stays constant: U<sub>g</sub> becomes K. mgh = ½mv².</p>
+<p>Same result. The mistake is doing <b>both</b>: counting gravity's work and also its potential energy, which double-counts. Pick one approach and stick with it.</p>
+<h4>Open vs. closed systems</h4>
+<p>A system is <b>closed</b> (isolated) if no external forces do work on it. Then its total energy is constant. If something outside pushes or pulls through a distance, energy flows in or out as work, and the system's energy changes by exactly that amount.</p>
+<h4>Conservative vs. non-conservative forces</h4>
+<p>Gravity and springs are <b>conservative</b>: the energy they take away can come back in full, and the work they do depends only on start and end positions. That's what lets us define a potential energy for them.</p>
+<p>Friction, air resistance and the forces in sticky collisions are <b>non-conservative</b>: they convert mechanical energy into thermal energy that doesn't come back as motion. For kinetic friction on a flat surface, the thermal energy produced is ΔE<sub>th</sub> = f<sub>k</sub>·d, where d is the sliding distance.</p>
+<h4>Full example with friction</h4>
+<p>A 2 kg block starts at rest at the top of a ramp 3 m high and reaches the bottom at 6 m/s. How much energy became thermal?</p>
+<p>Initial: U = (2)(10)(3) = 60 J, K = 0. Final: U = 0, K = ½(2)(36) = 36 J. Thermal energy = 60 − 36 = <b>24 J</b>. Energy is fully accounted for; 24 J just ended up as heat in the block and ramp.</p>
+<h4>Reading energy bar charts on the exam</h4>
+<p>Make the bars proportional, mark zero clearly, and include a bar for any work done by external forces. If the system's total changes, an external force must account for it. The exam often asks you to draw bars and then write the matching equation.</p>
+</div></details>
+</section>
+<section class="topic" id="pendulum">
+  <h2><span class="pill e">ENERGY</span>Pendulums &amp; roller coasters</h2>
+  <svg viewBox="0 0 440 210" role="img" aria-label="Pendulum swinging: maximum potential energy at the ends, maximum kinetic energy at the bottom">
+    <g fill="currentColor" font-size="13">
+      <line x1="220" y1="15" x2="220" y2="165" stroke="currentColor" opacity=".25" stroke-dasharray="4 4"/>
+      <line x1="220" y1="15" x2="115" y2="120" stroke="currentColor" opacity=".6"/>
+      <line x1="220" y1="15" x2="325" y2="120" stroke="currentColor" opacity=".6"/>
+      <line x1="220" y1="15" x2="220" y2="165" stroke="currentColor" opacity=".6"/>
+      <circle cx="115" cy="120" r="12" fill="#3b5bfd"/>
+      <circle cx="325" cy="120" r="12" fill="#3b5bfd"/>
+      <circle cx="220" cy="165" r="12" fill="#e2711d"/>
+      <path d="M115 120 Q220 200 325 120" fill="none" stroke="currentColor" opacity=".3"/>
+      <text x="20" y="115">Max U, K = 0</text><text x="20" y="133">(stopped for an instant)</text>
+      <text x="340" y="115">Max U, K = 0</text>
+      <text x="160" y="200">Lowest point: max K, min U</text>
+    </g>
+  </svg>
+  <div class="sim" data-sim='{"type": "pendulum", "h": 0.45, "L": 1.2, "reveal": true, "caption": "Watch the energy bars trade back and forth"}'></div>
+  <ul>
+    <li>At the <b>highest points</b>: it stops for an instant. All energy is U<sub>g</sub>.</li>
+    <li>At the <b>bottom</b>: fastest. All energy is K (if you set U = 0 there).</li>
+    <li>In between: a mix. The total stays the same with no air resistance.</li>
+    <li>Speed at bottom: <span class="eq">v = √(2gh)</span>, where <i>h</i> is how far it dropped vertically (not the string length).</li>
+  </ul>
+  <div class="box trap"><b class="lbl">Trap</b>The tension in the string does <b>zero work</b> because it's always perpendicular to the motion. Only gravity changes the pendulum's speed. Same for the normal force on a roller coaster track.</div>
+  <div class="box tip"><b class="lbl">Roller coasters</b>Without friction, speed at any point depends only on how far <b>below the starting height</b> you are, not the shape of the track. Two paths that drop the same height give the same final speed (though one may take longer).</div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>Pendulums, loops and finding the height</summary><div class="deep-body">
+<h4>Finding h from the swing angle</h4>
+<p>A pendulum of length L pulled back to angle θ from vertical rises above its lowest point by h = L − L cos θ = L(1 − cos θ). The bob is still L from the pivot, but its vertical drop below the pivot is now only L cos θ.</p>
+<p>Example: L = 2.0 m, θ = 60°: h = 2.0(1 − 0.5) = 1.0 m. Speed at the bottom = √(2gh) = √20 ≈ 4.5 m/s.</p>
+<h4>Why tension does no work</h4>
+<p>The bob always moves along a circle, so its velocity is always tangent to the circle. The string always pulls toward the center, perpendicular to that motion. cos 90° = 0, so tension's work is zero at every instant. That's why only gravity matters for the energy, even though tension is a big force.</p>
+<h4>Tension is largest at the bottom</h4>
+<p>At the lowest point the bob is moving fastest along a curve, so it needs the largest net force toward the center (a<sub>c</sub> = v²/L). Tension must hold up the weight <b>and</b> provide that centripetal force: T = mg + mv²/L. This combines Unit 2 circular motion with energy. Find v with energy first, then use it in the force equation.</p>
+<h4>Loop-the-loop</h4>
+<p>For a cart to just make it over the top of a loop of radius r, gravity alone must supply the centripetal force there: mg = mv²/r, so v<sub>top</sub> = √(gr). Then use energy to find the starting height: mgh = mg(2r) + ½m(gr) → h = 2.5r. Start any lower and the cart leaves the track before the top.</p>
+<h4>Why the path shape doesn't matter for speed</h4>
+<p>Without friction, every bump and dip is just converting between U and K. At any point, ½mv² = mg(drop from start). So speed depends only on how far below the start you are. The shape still affects <b>time</b>: a steeper first drop gets you going sooner, so it can arrive first even at the same final speed.</p>
+</div></details>
+</section>
+<section class="topic" id="energy-graphs">
+  <h2><span class="pill e">ENERGY</span>Energy graphs</h2>
+  <p class="sub">Translating between graphs, bar charts and equations is the most heavily weighted skill on the free-response section.</p>
+  <h3>K and U against height or position</h3>
+  <p>For a ball falling freely, U<sub>g</sub> = mgh is a straight line against height, and K = mg(h<sub>0</sub> − h) is a straight line going the other way. Their sum is a flat line: total energy is constant.</p>
+  <h3>K against time is not a straight line</h3>
+  <p>A dropped ball's speed grows steadily with time (v = gt), so K = ½m(gt)² grows with t². Against <b>time</b>, K curves upward like a parabola, even though against <b>height</b> it's a straight line. Always check the horizontal axis.</p>
+  <h3>Reading a potential energy curve</h3>
+  <svg viewBox="0 0 460 220" role="img" aria-label="Potential energy versus position curve with points A to E and a total energy line">
+  <g fill="currentColor" font-size="13">
+    <line x1="40" y1="190" x2="440" y2="190" stroke="currentColor" opacity=".5"/>
+    <line x1="40" y1="20" x2="40" y2="190" stroke="currentColor" opacity=".5"/>
+    <text x="10" y="28">U</text><text x="432" y="208">x</text>
+    <path d="M50 40 C 90 40, 100 160, 140 160 S 200 70, 230 70 S 290 175, 320 175 S 400 50, 430 40" fill="none" stroke="#D9D4CA" stroke-width="3"/>
+    <line x1="40" y1="95" x2="440" y2="95" stroke="#FF5500" stroke-dasharray="6 5" stroke-width="2"/>
+    <text x="400" y="88" fill="#FF5500">E total</text>
+    <circle cx="140" cy="160" r="4"/><text x="134" y="180">A</text>
+    <circle cx="230" cy="70" r="4"/><text x="224" y="60">B</text>
+    <circle cx="320" cy="175" r="4"/><text x="314" y="208">C</text>
+    <circle cx="96" cy="95" r="4"/><text x="80" y="88">D</text>
+    <circle cx="189" cy="115" r="4"/><text x="196" y="132">E</text>
+  </g>
+</svg>
+  <p>The dashed line is the system's total energy E. At any position, the gap between E and the U curve is the kinetic energy: <span class="eq">K = E − U</span>.</p>
+  <ul>
+    <li>The object moves fastest where U is lowest (point C here, then A).</li>
+    <li>It can only be where U ≤ E. Points where U = E (like D) are <b>turning points</b>: K = 0, and the object stops and reverses.</li>
+    <li>Point B is above the E line, so an object starting between D and B can never get past B.</li>
+  </ul>
+  <div class="worked">
+    <div class="q">Worked example: A 0.50 kg mass on a spring (k = 200 N/m) oscillates on a frictionless surface with amplitude 0.10 m. Find its speed when it is 0.06 m from equilibrium.</div>
+    <div class="a">Total energy = U at the turning point = ½(200)(0.10)² = 1.0 J. At x = 0.06 m: U = ½(200)(0.06)² = 0.36 J, so K = 1.0 − 0.36 = 0.64 J. ½(0.50)v² = 0.64 → v² = 2.56 → <b>v = 1.6 m/s</b>.</div>
+  </div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>Getting every energy-graph question right</summary><div class="deep-body">
+    <h4>Step 1: read the axes before anything else</h4>
+    <p>The same motion gives a straight line against position and a curve against time. Most graph-matching mistakes come from assuming the axis is the one you expected.</p>
+    <h4>Step 2: find what stays constant</h4>
+    <p>In a closed system with no friction, total energy is a horizontal line on any energy graph. With friction, the total mechanical energy line slopes down, and the missing amount appears as thermal energy.</p>
+    <h4>Step 3: use K = E − U</h4>
+    <p>On a U(x) graph, kinetic energy is the vertical distance from the curve up to the total-energy line. Where that gap is biggest, the object is fastest. Where it's zero, the object is momentarily at rest.</p>
+    <h4>Step 4: connect to forces (enrichment)</h4>
+    <p>The steeper the U(x) curve, the stronger the force, and the force always pushes toward lower U, like a ball rolling downhill on the graph. At the bottom of a valley in U (like point A or C), the force is zero and the object is in stable equilibrium.</p>
+    <h4>Bar charts and graphs together</h4>
+    <p>A common FRQ part gives you a bar chart at one position and asks for the graph, or the reverse. Translate one position at a time: read U and K at that point, then check that K + U matches the total.</p>
+</div></details>
+</section>
+</div>
+<div class="chapter" id="bars-ch-c3" data-title="Bar Charts & Stickman Problems" data-short="Bar charts">
+<section class="topic" id="bars-c3">
+  <h2><span class="pill e">UNIT 3</span>Energy bar charts and stickman problems</h2>
+  <p class="sub">Same total energy before and after.</p>
+  
+<p>A bar chart (sometimes drawn as an LOL diagram) shows the energy at the start and the end of a process, with the system in the middle. The bars on both sides have to add up to the same total.</p>
+<ol class="steps"><li>Draw the stickman (or object) at the start and at the end, and choose a zero height.</li><li>Bars at the start: K (moving?), U<sub>g</sub> (above zero?), U<sub>s</sub> (spring squished?).</li><li>Work from outside the system (a push or pull) adds energy; friction moves energy into thermal (ΔE<sub>th</sub>).</li><li>Bars at the end, so both sides balance.</li><li>Turn the chart into an equation and solve.</li></ol>
+<div class="worked"><div class="q">Worked example: A 2.0 kg ball is dropped from 5.0 m. Draw the bars and find its speed at the ground.</div><div class="a">Start: U<sub>g</sub> = 2(9.8)(5) = 98 J, K = 0. End: U<sub>g</sub> = 0, so K = 98 J. ½(2)v² = 98 → v = <b>9.9 m/s</b>.</div></div>
+<div class="worked"><div class="q">Worked example: A 60 kg skier starts from rest at the top of a 20 m hill. How fast is she at the bottom with no friction? With 3000 J lost to friction?</div><div class="a">No friction: K = U<sub>g</sub> = 60(9.8)(20) = 11,760 J → v = √(2 × 9.8 × 20) = <b>19.8 m/s</b>. With friction: K = 11,760 − 3000 = 8760 J → v = √(2 × 8760/60) = <b>17.1 m/s</b>.</div></div>
+<div class="box tip"><b class="lbl">Mass often cancels</b>When only gravity and kinetic energy are involved, every term has m in it. ½mv² = mgh → v = √(2gh) for any mass.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="diss-ch-c3" data-title="Energy Dissipation" data-short="Dissipation">
+<section class="topic" id="diss-c3">
+  <h2><span class="pill e">UNIT 3</span>Energy dissipation</h2>
+  <p class="sub">Where the "missing" energy goes.</p>
+  
+<p>Friction, air resistance and bouncing don't destroy energy. They turn mechanical energy (K + U) into <b>thermal energy</b> and sound, which you can't get back as motion. That's "dissipated" energy.</p>
+<div class="big-eq">ΔE<sub>th</sub> = f<sub>k</sub> d</div>
+<h4>Bouncing balls</h4>
+<p>At the top of each bounce the ball is momentarily at rest, so its energy is all U<sub>g</sub> = mgh. The fraction of energy it keeps equals the fraction of height it gets back.</p>
+<div class="sim" data-sim='{"type": "bounce", "m": 0.5, "v": 4, "vf": -3.2, "dt": 0.02, "g": 9.8, "reveal": true, "caption": "A ball comes back slower than it hit: some kinetic energy became heat and sound"}'></div>
+<div class="worked"><div class="q">Worked example: A ball dropped from 1.0 m bounces to 0.65 m. What fraction of its energy was lost? How high is the second bounce?</div><div class="a">It kept 0.65/1.0 = 65%, so <b>35% was lost</b>. If each bounce keeps 65%, the next one reaches 0.65 × 0.65 m = <b>0.42 m</b>.</div></div>
+<h4>The cube and lacrosse ball lab</h4>
+<p>A cube slides down a ramp (friction) and a lacrosse ball bounces (deformation). For each, compare the energy at the start (mgh) with the energy left (½mv² or mgh of the bounce). The difference is the energy dissipated.</p>
+<div class="worked"><div class="q">Worked example: A 0.50 kg cube slides from rest down a 0.80 m ramp that drops 0.40 m and reaches the bottom at 2.2 m/s. How much energy was dissipated, and what was the friction force?</div><div class="a">Start: U<sub>g</sub> = 0.50(9.8)(0.40) = 1.96 J. End: K = ½(0.50)(2.2²) = 1.21 J. Dissipated: <b>0.75 J</b> (about 38%). f = ΔE<sub>th</sub>/d = 0.75/0.80 = <b>0.94 N</b>.</div></div>
+
+  
+</section>
+</div>
+<div class="chapter" id="coasters" data-title="Tracking Energy: Roller Coasters" data-short="Coasters">
+<p class="ap-from"><span>AP version</span>This chapter comes from <a href="unit-3.html#coasters">AP Unit 3</a>, which uses g = 10 m/s².</p>
+<section class="topic" id="coaster-physics">
+  <h2><span class="pill e">ENERGY</span>Roller coaster physics</h2>
+  <p class="sub">Roller coasters combine everything in this unit: energy conservation, friction, power and circular motion.</p>
+  <div class="sim" data-sim='{"type": "rollercoaster", "pts": [[0, 40], [8, 40, "A"], [40, 15, "B"], [70, 25, "C"], [100, 5, "D"], [112, 5]], "reveal": true, "caption": "Watch K and Ug trade back and forth"}'></div>
+  <h3>1. Speed depends only on height</h3>
+  <p>On a frictionless track, the car's speed at any point depends only on how far it is below where it started:</p>
+  <div class="big-eq">½v² = ½v₀² + g(h<sub>start</sub> − h)</div>
+  <p>The shape of the track in between doesn't matter, and neither does the mass. Hills only trade kinetic energy for gravitational potential energy and back again.</p>
+  <h3>2. It can never go higher than it started</h3>
+  <p>A car released from rest can't climb above its starting height, because it would need more energy than it has. If it starts with some speed v₀, it can rise an extra <span class="eq">v₀²/(2g)</span> above its start.</p>
+  <h3>3. Loops</h3>
+  <div class="box plain"><b class="lbl">Which unit?</b>Loop problems combine two units: the speed comes from <b>energy</b> (Unit 3), and the forces at the top or bottom come from <b>circular motion</b> (Unit 2, Topic 2.9). The AP exam can mix them, so it's worth practicing both steps together.</div>
+  <p>At the top of a loop of radius R, the car is upside down and needs a net force toward the center of <span class="eq">mv²/R</span>. Gravity and the track's normal force both point down there:</p>
+  <div class="big-eq">N + mg = mv²/R &nbsp;&nbsp;→&nbsp;&nbsp; minimum speed: v<sub>top</sub> = √(gR)</div>
+  <p>Combining that with energy gives the minimum release height from rest: <span class="eq">h = 2.5R</span>.</p>
+  <div class="sim" data-sim='{"type": "rollercoaster", "pts": [[0, 25], [8, 25, "A"], [40, 0], [55, 0], [80, 0]], "loop": {"at": 3, "R": 10, "l": "T"}, "reveal": true, "caption": "Released from exactly 2.5R: just fast enough at the top"}'></div>
+  <h3>4. Feeling heavy and light</h3>
+  <div class="grid2">
+    <div class="mini"><h4>Bottom of a valley</h4><span class="eq">N = mg + mv²/r</span><p>The seat pushes harder than your weight, so you feel heavier.</p></div>
+    <div class="mini"><h4>Top of a hill</h4><span class="eq">N = mg − mv²/r</span><p>The seat pushes less, so you feel lighter. If v² = gr, N = 0 and you feel weightless ("airtime").</p></div>
+  </div>
+  <h3>5. Friction, brakes and lifts</h3>
+  <p>Friction and brakes transform mechanical energy into thermal energy: <span class="eq">ΔE<sub>th</sub> = (U + K)<sub>start</sub> − (U + K)<sub>end</sub></span>. A chain lift does positive work to raise the car; its power is <span class="eq">P = mgh/t</span> at constant speed.</p>
+  <div class="worked">
+    <div class="q">Worked example: A car starts from rest 30 m high and goes over a hill whose top is 18 m high with a radius of curvature of 24 m. Do the riders feel weightless at the top?</div>
+    <div class="a">Speed at the top: v² = 2g(30 − 18) = 240 m²/s². At the top, N = mg − mv²/r. Here v²/r = 240/24 = 10 m/s² = g, so N = mg − mg = <b>0</b>. Yes: the riders feel weightless for an instant. Any faster and the car would need restraints (or wheels under the track) to keep it from leaving the rails.</div>
+  </div>
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>Why loops are shaped like teardrops, and other coaster details</summary><div class="deep-body">
+    <h4>Why h = 2.5R</h4>
+    <p>At the top of a circular loop, the slowest the car can go is when the track pushes with zero force and gravity alone bends its path: mg = mv²/R, so v² = gR. Energy from release height h to the top (height 2R): gh = g(2R) + ½(gR). Divide by g: h = 2R + 0.5R = 2.5R. Starting exactly at 2R wouldn't work. The car would need zero speed at the top, but it would actually leave the track partway up the loop.</p>
+    <h4>Why real loops aren't circles</h4>
+    <p>For a circular loop with h = 2.5R, the car reaches the bottom with v² = 5gR, and the normal force there is N = mg + m(5gR)/R = 6mg. Riders would feel 6 g's, which is dangerous. Real coasters use a teardrop shape (a clothoid): a tight radius at the top, where the car is slow, and a wide radius at the bottom, where it's fast. That keeps the forces on riders reasonable.</p>
+    <h4>Normal force does no work</h4>
+    <p>The track always pushes perpendicular to the car's motion, so the normal force never changes the car's speed, even though it can be huge. That's why only gravity (and friction) appear in the energy equation, and only heights matter.</p>
+    <h4>Real coasters lose energy</h4>
+    <p>Friction in the wheels and air resistance mean each hill must be a bit lower than the one before. That's why the first hill (after the chain lift) is the tallest, and why a coaster train gradually slows over the ride. The "missing" mechanical energy shows up as thermal energy in the wheels, rails and air.</p>
+    <h4>Using energy and forces together</h4>
+    <p>Most hard coaster problems are two steps: (1) use energy to find the speed at a point, then (2) use Newton's second law in the center-seeking direction to find the normal force. Energy can't give you forces directly, and forces alone can't easily give you speeds along a curved track.</p>
+  </div></details>
+</section>
+<section class="topic" id="coaster-problems">
+  <h2>Roller coaster problems</h2>
+  <p class="sub">15 problems from basic to hard, each with an animated track. Click an answer to check it. Use g = 10 m/s².</p>
+  <div class="quiz" data-src="quiz-coaster"></div>
+</section>
+</div>
+<div class="chapter" id="angles-power" data-title="Angled Forces &amp; Power" data-short="Power">
+<p class="ap-from"><span>AP version</span>This chapter comes from <a href="unit-3.html#angles-power">AP Unit 3</a>, which uses g = 10 m/s².</p>
+<section class="topic" id="angles">
+  <h2><span class="pill e">ENERGY</span>Pulling or pushing at an angle</h2>
+  <p class="sub">Combines force analysis from Unit 2 with work.</p>
+  <p>When a force is at an angle, split it into parts:</p>
+  <ul>
+    <li><b>Horizontal part</b> <span class="eq">F cos θ</span>: this is what does work as the object slides horizontally.</li>
+    <li><b>Vertical part</b> <span class="eq">F sin θ</span>: this changes the <b>normal force</b>, which changes friction.</li>
+  </ul>
+  <div class="sim" data-sim='{"type": "pull", "F": 40, "ang": 30, "m": 10, "reveal": true, "caption": "The rope&#39;s vertical part reduces N"}'></div>
+  <div class="grid2">
+    <div class="mini"><h4>Pulling <b>up</b> at an angle</h4><span class="eq">F<sub>N</sub> = mg − F sin θ</span><p>The rope supports part of the weight. Normal force is <b>less</b> than the weight → less friction.</p></div>
+    <div class="mini"><h4>Pushing <b>down</b> at an angle</h4><span class="eq">F<sub>N</sub> = mg + F sin θ</span><p>The push adds to the downward force. Normal force is <b>more</b> than the weight → more friction.</p></div>
+  </div>
+  <div class="worked">
+    <div class="q">Worked example: A 10 kg box is pulled with 40 N at 30° above horizontal across a floor with μ<sub>k</sub> = 0.2. Find the friction force.</div>
+    <div class="a">N = mg − F sin θ = 100 − 40(0.5) = 80 N. Friction F<sub>KF</sub> = μF<sub>N</sub> = 0.2 × 80 = <b>16 N</b>. (Using N = mg = 100 N would give an incorrect 20 N.)</div>
+  </div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>Angled forces and ramps in detail</summary><div class="deep-body">
+<h4>The full method</h4>
+<ol class="steps">
+<li>Draw a free-body diagram with every force.</li>
+<li>Split angled forces into components along and perpendicular to the motion.</li>
+<li>Use the perpendicular direction (no acceleration there) to find the normal force.</li>
+<li>Find friction: f = μN.</li>
+<li>Find each force's work, using only the parts along the motion.</li>
+</ol>
+<h4>Full example</h4>
+<p>A 10 kg box is pulled 5.0 m across a floor by a 40 N rope at 30° above horizontal. μ<sub>k</sub> = 0.20. The box starts at rest. Find its final speed.</p>
+<p>Vertical: N + 40 sin 30° − 100 = 0 → N = 80 N. Friction = 0.20 × 80 = 16 N.</p>
+<p>W<sub>rope</sub> = 40 cos 30° × 5.0 = 34.6 × 5.0 ≈ 173 J. W<sub>friction</sub> = −16 × 5.0 = −80 J. Net = 93 J = ½(10)v² → v ≈ 4.3 m/s.</p>
+<h4>Is pulling at an angle better than pulling flat?</h4>
+<p>Pulling upward at an angle has a trade-off. You lose some forward force (cos θ &lt; 1), but you reduce the normal force and therefore friction. For a small upward angle, the friction you save can outweigh the forward push you lose. That's why people often pull sleds and wagons with the handle tilted up.</p>
+<h4>Ramps</h4>
+<p>On an incline of angle θ, gravity splits into mg sin θ <b>down the slope</b> and mg cos θ <b>into the slope</b>. With no other perpendicular forces, N = mg cos θ, so friction = μmg cos θ.</p>
+<p>The work done by gravity sliding a distance d down the ramp is (mg sin θ)(d). But d sin θ is just the height dropped, h, so W<sub>gravity</sub> = mgh. That's the path-independence of gravity showing up again.</p>
+<h4>Check your angle</h4>
+<p>On ramps, the angle between the weight and the "into the slope" direction equals the ramp angle. If you mix up sin and cos, check an extreme: at θ = 0 (flat), the down-slope part should be zero, so it must be sin θ.</p>
+</div></details>
+</section>
+<section class="topic" id="power">
+  <h2><span class="pill e">ENERGY</span>Power</h2>
+  <p class="sub">Power is how <i>fast</i> energy is transferred. Unit: watt (W) = J/s.</p>
+  <div class="big-eq">P = ΔE/Δt = W/Δt</div>
+  <p>Not on the sheet but useful at constant speed: <span class="eq">P = F<sub>∥</sub>v</span> (it comes from W/Δt = F<sub>∥</sub>Δx/Δt).</p>
+  <div class="sim" data-sim='{"type": "stairs", "w": 600, "h": 5, "t": 10, "reveal": true}'></div>
+  <p>Two people lift the same box to the same shelf. They do the <b>same work</b>. The one who does it faster uses <b>more power</b>.</p>
+  <div class="worked">
+    <div class="q">Worked example: A 600 N student runs up stairs 5 m tall in 10 s. What's their average power?</div>
+    <div class="a">Work against gravity = mgh = 600 × 5 = 3000 J. P = 3000 J / 10 s = <b>300 W</b>.</div>
+  </div>
+  <div class="box trap"><b class="lbl">Trap</b>Don't mix up <b>W</b> (work, in joules) with <b>W</b> (watts, the unit of power). Read the context.</div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>Power in more depth</summary><div class="deep-body">
+<h4>Where P = Fv comes from</h4>
+<p>Power is work per time: P = W/Δt = (F·d)/Δt. And d/Δt is velocity, so P = F·v (using the part of the force along the velocity). This is especially useful when something moves at constant speed against a resisting force.</p>
+<h4>Constant speed still needs power</h4>
+<p>A car cruising at 25 m/s against 600 N of air drag and rolling friction has zero net force and zero ΔK. But the engine must still push forward with 600 N to balance the drag, delivering P = (600)(25) = 15,000 W = 15 kW. All of that becomes thermal energy in the air and tires.</p>
+<h4>Average vs. instantaneous power</h4>
+<p>P = W/Δt gives the <b>average</b> over the time interval. P = Fv at a particular moment gives the <b>instantaneous</b> power. When a car accelerates with a constant force, its power output rises as its speed rises, since P = Fv.</p>
+<h4>Power when speeding up</h4>
+<p>A 1000 kg car goes from 0 to 20 m/s in 8.0 s on level ground (ignore friction). ΔK = ½(1000)(400) = 200,000 J. Average power = 200,000 / 8.0 = 25,000 W. Doing it in 4 s would take double the power for the same energy.</p>
+<h4>Units</h4>
+<p>1 W = 1 J/s = 1 kg·m²/s³. A kilowatt-hour (kWh, on electricity bills) is energy, not power: 1 kWh = 1000 W × 3600 s = 3.6 million J. Horsepower: 1 hp ≈ 746 W.</p>
+</div></details>
+</section>
+</div>
+<div class="chapter" id="steps-ch-c3" data-title="How to Approach Problems" data-short="Approach">
+<section class="topic" id="steps-c3">
+  <h2>How to approach an energy problem</h2>
+  <p class="sub">The same six steps for every problem.</p>
+  
+<ol class="steps">
+ <li><b>Pick the system</b> (usually the object + Earth, plus the spring if there is one).</li>
+ <li><b>Pick two moments</b>: where you know the most, and where the question is.</li>
+ <li><b>Choose a zero height</b>, usually the lowest point.</li>
+ <li><b>List every energy</b> at each moment: K = ½mv², U<sub>g</sub> = mgh, U<sub>s</sub> = ½kx². Cross out the zeros.</li>
+ <li><b>Add any outside work</b> (a push, a motor) on the start side and any <b>friction loss</b> (f<sub>k</sub>d) on the end side.</li>
+ <li><b>Solve</b>, then check: speeds can't be imaginary, heights can't be higher than energy allows.</li>
+</ol>
+<div class="box tip"><b class="lbl">Energy or kinematics?</b>If the path curves (hills, ramps, pendulums) or a spring is involved, use energy. It doesn't care about the shape of the path, only the heights and speeds at the two moments. If you need time, use kinematics or momentum.</div>
+<h4>Work and the work-energy theorem</h4>
+<div class="big-eq">W = Fd cosθ &nbsp;&nbsp;&nbsp; W<sub>net</sub> = ΔK</div>
+<div class="worked"><div class="q">Worked example: You push a box 4.0 m with 50 N, (a) straight along the floor and (b) at 30° below the horizontal. How much work do you do?</div><div class="a">(a) W = 50(4.0) = <b>200 J</b>. (b) Only the part along the motion counts: W = 50(4.0)cos30° = <b>173 J</b>.</div></div>
+<div class="worked"><div class="q">Worked example: A 1000 kg car going 20 m/s brakes to a stop in 40 m. What is the average braking force?</div><div class="a">W<sub>net</sub> = ΔK: −F(40) = 0 − ½(1000)(20²) = −200,000 J → F = <b>5000 N</b>.</div></div>
+
+  
+</section>
+</div>
+<div class="chapter" id="labs-ch-c3" data-title="Labs" data-short="Labs">
+<section class="topic" id="labs-c3">
+  <h2>Your Unit 3 labs, explained</h2>
+  <p class="sub">What each lab measured and how to analyze it.</p>
+  
+<h4>PhET Energy Skate Park</h4>
+<p>In <a href="https://phet.colorado.edu/en/simulations/energy-skate-park" target="_blank" rel="noopener">Energy Skate Park</a>, turn on the bar graph and pie chart. With friction off, the total stays constant as K and U<sub>g</sub> trade back and forth: the skater is fastest at the lowest point and never rises above the starting height. Turn friction on and a thermal bar grows while the total of K + U shrinks. A heavier skater has more of every kind of energy, but the same speed at each height.</p>
+<h4>Energy and Power Lab</h4>
+<p>You timed yourself running up stairs (or lifting something). Power is how fast you do work:</p>
+<div class="big-eq">P = W/t = mgh/t</div>
+<div class="worked"><div class="q">Worked example: A 60 kg student runs up 3.0 m of stairs in 4.0 s. What power?</div><div class="a">W = mgh = 60(9.8)(3.0) = 1764 J. P = 1764/4.0 = <b>441 W</b>. Walking up slowly does the same work, just with less power.</div></div>
+<div class="worked"><div class="q">Worked example: An elevator motor lifts 500 kg up 20 m in 10 s. What power does it need?</div><div class="a">P = mgh/t = 500(9.8)(20)/10 = <b>9800 W</b> (9.8 kW).</div></div>
+<h4>Tracking Energy worksheet and the roller coaster</h4>
+<p>Pick points along the track. At each one: the higher the point, the more U<sub>g</sub> and the less K. Without friction, K + U<sub>g</sub> is the same everywhere, so the speed only depends on the height. The cart can't reach any point higher than where it started from rest. With friction, each later point has a little less total.</p>
+
+  
+</section>
+</div>
+<div class="chapter" id="review-ch-c3" data-title="Review" data-short="Review">
+<section class="topic" id="review-c3">
+  <h2>Review sheet</h2>
+  <p class="sub">Everything for the test on one screen.</p>
+  
+<div class="tblwrap"><table><tr><th>Quantity</th><th>Equation</th><th>Unit</th></tr>
+<tr><td>Work</td><td>W = Fd cosθ</td><td>J</td></tr><tr><td>Kinetic energy</td><td>K = ½mv²</td><td>J</td></tr><tr><td>Gravitational PE</td><td>U<sub>g</sub> = mgh</td><td>J</td></tr><tr><td>Spring PE</td><td>U<sub>s</sub> = ½kx²</td><td>J</td></tr>
+<tr><td>Work-energy theorem</td><td>W<sub>net</sub> = ΔK</td><td>J</td></tr><tr><td>Power</td><td>P = W/t = ΔE/t</td><td>W</td></tr><tr><td>Conservation</td><td>K₁ + U₁ + W<sub>ext</sub> = K₂ + U₂ + ΔE<sub>th</sub></td><td>J</td></tr></table></div>
+<h4>Common mistakes</h4>
+<ul><li>Forgetting to square v (or x) or to halve.</li><li>Using cm instead of m in ½kx².</li><li>Counting work done by a force perpendicular to the motion (like the normal force on a level floor): it's zero.</li><li>Expecting a ball to bounce back to its full height.</li><li>Thinking the heavier object reaches the bottom of a frictionless slide faster.</li></ul>
+<p>Extra practice from your teacher's list: <a href="https://www.physicsclassroom.com/review-session/work-and-energy" target="_blank" rel="noopener">The Physics Classroom review session: work and energy</a>.</p>
+
+  
+</section>
+</div>
+<div class="chapter" id="practice-c3" data-title="Practice Questions" data-short="Practice">
+<section class="topic" id="practice-quiz-c3">
+  <h2>Practice questions</h2>
+  <p class="sub">18 questions on everything in your Unit 3. Click an answer to check it. g = 9.8 m/s².</p>
+  <div class="quiz" data-src="quiz-c3" data-tags='{"w": "Work & power", "e": "Energy & conservation", "d": "Springs & dissipation"}'></div>
+</section>
+</div>
+<div class="chapter" id="exam-ch-c3" data-title="Practice Test" data-short="Practice Test">
+<section class="topic" id="exam-box-c3"><h2>Practice test</h2><p class="sub">12 multiple-choice questions (24 minutes) and 1 free-response question (15 minutes). No feedback until you submit.</p><div class="exam" data-src="exam-c3"></div></section>
+</div>
+</main>
+
+<footer>Margin · AP Physics 1 · My class · g = 9.8 m/s²</footer>
+
+<script type="application/json" id="quiz-c3">
+[
+ {
+  "t": "w",
+  "q": "You push a box 5.0 m with a 40 N force along the floor. How much work do you do?",
+  "o": [
+   "200 J",
+   "8 J",
+   "45 J",
+   "0.125 J"
+  ],
+  "a": 0,
+  "x": "W = Fd = 40 × 5.0."
+ },
+ {
+  "t": "w",
+  "q": "You carry a box across a level room at constant velocity. How much work does your upward holding force do on the box?",
+  "o": [
+   "mgd",
+   "Zero",
+   "It depends on the speed",
+   "mg"
+  ],
+  "a": 1,
+  "x": "The holding force is up and the motion is sideways: cos90° = 0."
+ },
+ {
+  "t": "e",
+  "q": "What is the kinetic energy of a 2.0 kg ball moving at 3.0 m/s?",
+  "o": [
+   "6.0 J",
+   "3.0 J",
+   "9.0 J",
+   "18 J"
+  ],
+  "a": 2,
+  "x": "½(2)(9) = 9 J."
+ },
+ {
+  "t": "e",
+  "q": "If a car's speed doubles, its kinetic energy…",
+  "o": [
+   "halves",
+   "stays the same",
+   "quadruples",
+   "doubles"
+  ],
+  "a": 2,
+  "x": "K ∝ v²."
+ },
+ {
+  "t": "e",
+  "q": "How much gravitational PE does a 3.0 kg box gain when lifted 2.0 m?",
+  "o": [
+   "6.0 J",
+   "5.0 J",
+   "58.8 J",
+   "29.4 J"
+  ],
+  "a": 2,
+  "x": "mgh = 3(9.8)(2)."
+ },
+ {
+  "t": "d",
+  "q": "A spring with k = 400 N/m is compressed 5.0 cm. How much energy does it store?",
+  "o": [
+   "0.50 J",
+   "1000 J",
+   "10 J",
+   "20 J"
+  ],
+  "a": 0,
+  "x": "½(400)(0.050²) = 0.50 J."
+ },
+ {
+  "t": "e",
+  "q": "A ball is dropped from 5.0 m. How fast is it moving just before it lands?",
+  "o": [
+   "7.0 m/s",
+   "49 m/s",
+   "9.9 m/s",
+   "98 m/s"
+  ],
+  "a": 2,
+  "x": "v = √(2gh) = √98 = 9.9 m/s."
+ },
+ {
+  "t": "e",
+  "q": "A frictionless coaster starts from rest 30 m up. How fast is it going at a point 10 m up?",
+  "o": [
+   "24.2 m/s",
+   "14.0 m/s",
+   "392 m/s",
+   "19.8 m/s"
+  ],
+  "a": 3,
+  "x": "It drops 20 m: v = √(2 × 9.8 × 20) = 19.8 m/s.",
+  "sim": {
+   "type": "rollercoaster",
+   "pts": [
+    [
+     0,
+     30
+    ],
+    [
+     8,
+     30,
+     "A"
+    ],
+    [
+     40,
+     10,
+     "B"
+    ],
+    [
+     52,
+     10
+    ]
+   ],
+   "ask": "B",
+   "g": 9.8
+  }
+ },
+ {
+  "t": "e",
+  "q": "A pendulum is released 0.20 m above its lowest point. How fast is it at the bottom?",
+  "o": [
+   "1.4 m/s",
+   "2.0 m/s",
+   "3.9 m/s",
+   "4.0 m/s"
+  ],
+  "a": 1,
+  "x": "√(2 × 9.8 × 0.20) = √3.92 = 2.0 m/s.",
+  "sim": {
+   "type": "pendulum",
+   "h": 0.2,
+   "L": 1.2,
+   "g": 9.8
+  }
+ },
+ {
+  "t": "w",
+  "q": "50 J of net work is done on a 4.0 kg cart that starts at rest. What is its final speed?",
+  "o": [
+   "12.5 m/s",
+   "3.5 m/s",
+   "5.0 m/s",
+   "25 m/s"
+  ],
+  "a": 2,
+  "x": "W<sub>net<\/sub> = ΔK: 50 = ½(4)v² → v = 5.0 m/s."
+ },
+ {
+  "t": "w",
+  "q": "A motor does 300 J of work in 5.0 s. What is its power?",
+  "o": [
+   "1500 W",
+   "0.017 W",
+   "60 W",
+   "305 W"
+  ],
+  "a": 2,
+  "x": "P = W/t."
+ },
+ {
+  "t": "w",
+  "q": "A 50 kg student climbs 4.0 m of stairs in 5.0 s. What power does she produce?",
+  "o": [
+   "200 W",
+   "40 W",
+   "392 W",
+   "1960 W"
+  ],
+  "a": 2,
+  "x": "mgh/t = 50(9.8)(4)/5 = 392 W."
+ },
+ {
+  "t": "d",
+  "q": "A ball bounces back to 70% of the height it was dropped from. What percent of its energy was dissipated?",
+  "o": [
+   "49%",
+   "70%",
+   "0%",
+   "30%"
+  ],
+  "a": 3,
+  "x": "Energy at the top of a bounce is mgh, so it kept 70% and lost 30%."
+ },
+ {
+  "t": "d",
+  "q": "Where does the \"lost\" energy of a bouncing ball go?",
+  "o": [
+   "Into potential energy",
+   "Thermal energy and sound",
+   "It's destroyed",
+   "Into the ball's mass"
+  ],
+  "a": 1,
+  "x": "Energy is conserved; it becomes internal (thermal) energy and sound."
+ },
+ {
+  "t": "d",
+  "q": "A box slides 3.0 m across a floor against 6.0 N of kinetic friction. How much thermal energy is produced?",
+  "o": [
+   "2 J",
+   "0.5 J",
+   "9 J",
+   "18 J"
+  ],
+  "a": 3,
+  "x": "ΔE<sub>th<\/sub> = f<sub>k<\/sub>d = 6 × 3."
+ },
+ {
+  "t": "d",
+  "q": "A spring storing 2.0 J launches a 0.10 kg ball on a frictionless floor. How fast does the ball go?",
+  "o": [
+   "4.5 m/s",
+   "6.3 m/s",
+   "20 m/s",
+   "40 m/s"
+  ],
+  "a": 1,
+  "x": "½(0.10)v² = 2.0 → v = √40 = 6.3 m/s."
+ },
+ {
+  "t": "e",
+  "q": "A ball is thrown straight up. At the top of its flight, its energy is…",
+  "o": [
+   "all kinetic energy",
+   "all gravitational potential energy (K = 0)",
+   "half kinetic, half potential",
+   "zero"
+  ],
+  "a": 1,
+  "x": "Thrown straight up, it stops at the top, so K = 0."
+ },
+ {
+  "t": "d",
+  "q": "A 60 kg skier starts from rest at the top of a 20 m hill and reaches the bottom at 15 m/s. How much energy went to friction?",
+  "o": [
+   "5010 J",
+   "6750 J",
+   "0",
+   "11,760 J"
+  ],
+  "a": 0,
+  "x": "Start: mgh = 11,760 J. End: ½(60)(225) = 6750 J. Lost: 5010 J."
+ }
+]
+</script>
+<script type="application/json" id="exam-c3">
+{
+ "title": "Unit 3 Practice Test: Work, Energy & Power",
+ "mcqMinutes": 24,
+ "frqMinutes": 15,
+ "tags": {
+  "w": "Work & power",
+  "e": "Energy & conservation",
+  "d": "Springs & dissipation"
+ },
+ "mcq": [
+  {
+   "t": "w",
+   "k": "concept",
+   "q": "Which unit is the same as a joule?",
+   "o": [
+    "kg·m/s",
+    "kg·m/s²",
+    "N/m",
+    "kg·m²/s²"
+   ],
+   "a": 3,
+   "x": "J = N·m = kg·m²/s²."
+  },
+  {
+   "t": "w",
+   "k": "calc",
+   "q": "A 20 N force at 60° to the direction of motion acts over 10 m. Work done?",
+   "o": [
+    "20 J",
+    "200 J",
+    "173 J",
+    "100 J"
+   ],
+   "a": 3,
+   "x": "20(10)cos60° = 100 J."
+  },
+  {
+   "t": "e",
+   "k": "calc",
+   "q": "What is the kinetic energy of a 1500 kg car at 20 m/s?",
+   "o": [
+    "600,000 J",
+    "30,000 J",
+    "300,000 J",
+    "15,000 J"
+   ],
+   "a": 2,
+   "x": "½(1500)(400)."
+  },
+  {
+   "t": "e",
+   "k": "concept",
+   "q": "A car's speed triples. Its kinetic energy is multiplied by…",
+   "o": [
+    "3",
+    "9",
+    "6",
+    "27"
+   ],
+   "a": 1,
+   "x": "3² = 9."
+  },
+  {
+   "t": "e",
+   "k": "calc",
+   "q": "How much work does it take to lift a 2.0 kg book onto a shelf 1.5 m up?",
+   "o": [
+    "3.0 J",
+    "29.4 J",
+    "14.7 J",
+    "19.6 J"
+   ],
+   "a": 1,
+   "x": "mgh = 2(9.8)(1.5)."
+  },
+  {
+   "t": "e",
+   "k": "calc",
+   "q": "A child slides from rest down a frictionless slide 5.0 m tall. Speed at the bottom?",
+   "o": [
+    "5.0 m/s",
+    "7.0 m/s",
+    "49 m/s",
+    "9.9 m/s"
+   ],
+   "a": 3,
+   "x": "√(2gh) = √98."
+  },
+  {
+   "t": "d",
+   "k": "calc",
+   "q": "A spring (k = 800 N/m) compressed 0.10 m launches a 0.50 kg block on a frictionless floor. Block's speed?",
+   "o": [
+    "4.0 m/s",
+    "2.0 m/s",
+    "8.0 m/s",
+    "16 m/s"
+   ],
+   "a": 0,
+   "x": "½kx² = 4.0 J = ½(0.5)v² → v = 4.0 m/s."
+  },
+  {
+   "t": "w",
+   "k": "calc",
+   "q": "A motor lifts 200 kg up 15 m in 20 s. Its power is…",
+   "o": [
+    "735 W",
+    "150 W",
+    "29,400 W",
+    "1470 W"
+   ],
+   "a": 3,
+   "x": "200(9.8)(15)/20 = 1470 W."
+  },
+  {
+   "t": "e",
+   "k": "concept",
+   "q": "A ball rolls without friction down one hill and up the next. It rises to…",
+   "o": [
+    "a lower height",
+    "the height it started from",
+    "it depends on its mass",
+    "a greater height"
+   ],
+   "a": 1,
+   "x": "Mechanical energy is conserved."
+  },
+  {
+   "t": "w",
+   "k": "calc",
+   "q": "A car with 200,000 J of kinetic energy brakes to a stop in 50 m. Average braking force?",
+   "o": [
+    "2000 N",
+    "400 N",
+    "4000 N",
+    "10,000 N"
+   ],
+   "a": 2,
+   "x": "F = ΔK/d = 200,000/50."
+  },
+  {
+   "t": "d",
+   "k": "calc",
+   "q": "A 0.50 kg ball dropped from 2.0 m bounces back to 1.2 m. How much energy was dissipated?",
+   "o": [
+    "0.8 J",
+    "5.9 J",
+    "3.9 J",
+    "9.8 J"
+   ],
+   "a": 2,
+   "x": "mg(2.0 − 1.2) = 0.5(9.8)(0.8) = 3.9 J."
+  },
+  {
+   "t": "w",
+   "k": "concept",
+   "q": "A box slides across a level floor. Which force does no work on it?",
+   "o": [
+    "Kinetic friction",
+    "Air resistance",
+    "The normal force",
+    "A push along the floor"
+   ],
+   "a": 2,
+   "x": "The normal force is perpendicular to the motion."
+  }
+ ],
+ "frq": [
+  {
+   "q": "A 0.20 kg block is pushed against a spring (k = 500 N/m), compressing it 0.10 m on a level, frictionless track. When released, the block leaves the spring and slides up a frictionless ramp.",
+   "parts": [
+    {
+     "p": "(a) Calculate the energy stored in the spring.",
+     "rubric": [
+      [
+       "U<sub>s<\/sub> = ½kx²",
+       1
+      ],
+      [
+       "2.5 J",
+       1
+      ]
+     ],
+     "answer": "½(500)(0.10²) = 2.5 J."
+    },
+    {
+     "p": "(b) Calculate the block's speed when it leaves the spring.",
+     "rubric": [
+      [
+       "½mv² = 2.5 J",
+       1
+      ],
+      [
+       "v = 5.0 m/s",
+       1
+      ]
+     ],
+     "answer": "½(0.20)v² = 2.5 → v = 5.0 m/s."
+    },
+    {
+     "p": "(c) Calculate how high up the ramp the block rises.",
+     "rubric": [
+      [
+       "mgh = 2.5 J",
+       1
+      ],
+      [
+       "h ≈ 1.3 m",
+       1
+      ]
+     ],
+     "answer": "0.20(9.8)h = 2.5 → h = 1.28 m."
+    },
+    {
+     "p": "(d) The ramp is replaced with a rough one, and 0.50 J is dissipated on the way up. How high does the block rise now? Sketch the energy bars.",
+     "rubric": [
+      [
+       "mgh = 2.5 − 0.5 = 2.0 J → h ≈ 1.0 m",
+       1
+      ],
+      [
+       "Bars: U<sub>s<\/sub> 2.5 J at start = U<sub>g<\/sub> 2.0 J + ΔE<sub>th<\/sub> 0.5 J at the top",
+       1
+      ]
+     ],
+     "answer": "0.20(9.8)h = 2.0 → h = 1.02 m. Start: U<sub>s<\/sub> = 2.5 J. Top: U<sub>g<\/sub> = 2.0 J and thermal 0.5 J."
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/json" id="quiz-coaster">
+[
+ {
+  "t": "e",
+  "q": "A roller coaster car starts from rest at point A, 40 m above the ground. Ignoring friction, how fast is it moving at point B, 15 m above the ground?",
+  "o": [
+   "17.3 m/s",
+   "22.4 m/s",
+   "28.3 m/s",
+   "500 m/s"
+  ],
+  "a": 1,
+  "x": "Use the drop from A to B: 25 m. ½v² = g(25) → v = √(2·10·25) = √500 ≈ 22.4 m/s. 28.3 m/s uses the full 40 m height instead of the drop.",
+  "sim": {
+   "type": "rollercoaster",
+   "pts": [
+    [
+     0,
+     40
+    ],
+    [
+     8,
+     40,
+     "A"
+    ],
+    [
+     40,
+     15,
+     "B"
+    ],
+    [
+     70,
+     25,
+     "C"
+    ],
+    [
+     100,
+     5,
+     "D"
+    ],
+    [
+     112,
+     5
+    ]
+   ],
+   "ask": "B"
+  }
+ },
+ {
+  "t": "e",
+  "q": "On the same track, how fast is the car moving at the top of hill C, 25 m above the ground?",
+  "o": [
+   "17.3 m/s",
+   "10 m/s",
+   "22.4 m/s",
+   "300 m/s"
+  ],
+  "a": 0,
+  "x": "Only the starting height and current height matter: drop = 40 − 25 = 15 m. v = √(2·10·15) = √300 ≈ 17.3 m/s. The dip to B in between doesn't change the answer.",
+  "sim": {
+   "type": "rollercoaster",
+   "pts": [
+    [
+     0,
+     40
+    ],
+    [
+     8,
+     40,
+     "A"
+    ],
+    [
+     40,
+     15,
+     "B"
+    ],
+    [
+     70,
+     25,
+     "C"
+    ],
+    [
+     100,
+     5,
+     "D"
+    ],
+    [
+     112,
+     5
+    ]
+   ],
+   "ask": "C"
+  }
+ },
+ {
+  "t": "e",
+  "q": "A car starts from rest at A, 30 m high, on a frictionless track. Hill B ahead is 32 m high. What happens?",
+  "o": [
+   "It just barely reaches the top of B",
+   "It depends on the car's mass",
+   "It stops before the top of B and rolls back",
+   "It goes over B slowly"
+  ],
+  "a": 2,
+  "x": "Starting from rest, the car's total energy equals mg(30 m). Getting to 32 m would need more gravitational energy than it has, so it stops below the top and rolls back. On a frictionless track it can never go higher than where it started at rest.",
+  "sim": {
+   "type": "rollercoaster",
+   "pts": [
+    [
+     0,
+     30
+    ],
+    [
+     8,
+     30,
+     "A"
+    ],
+    [
+     40,
+     6
+    ],
+    [
+     75,
+     32,
+     "B"
+    ],
+    [
+     100,
+     10
+    ],
+    [
+     110,
+     10
+    ]
+   ],
+   "lines": [
+    [
+     "Reaches B? = no, it rolls back",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "t": "e",
+  "q": "A coaster passes point A, 20 m high, at 10 m/s, then climbs toward a 30 m hill. Ignoring friction, what is the highest point it reaches?",
+  "o": [
+   "30 m",
+   "35 m",
+   "20 m",
+   "25 m"
+  ],
+  "a": 3,
+  "x": "Its extra kinetic energy lets it rise above A by h = v²/(2g) = 100/20 = 5 m. Max height = 20 + 5 = 25 m, so it doesn't make it over the 30 m hill.",
+  "sim": {
+   "type": "rollercoaster",
+   "pts": [
+    [
+     0,
+     20,
+     "A"
+    ],
+    [
+     30,
+     3
+    ],
+    [
+     70,
+     30,
+     "B"
+    ],
+    [
+     85,
+     30
+    ]
+   ],
+   "v0": 10,
+   "lines": [
+    [
+     "max height = 25 m",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "t": "e",
+  "q": "A frictionless track has a vertical loop of radius 10 m. Starting from rest, what is the minimum starting height for the car to stay on the track at the top of the loop?",
+  "o": [
+   "20 m",
+   "30 m",
+   "10 m",
+   "25 m"
+  ],
+  "a": 3,
+  "x": "At the top of the loop the car needs v² ≥ gR so gravity can supply the centripetal force. Energy: g·h = g(2R) + ½gR → h = 2.5R = 25 m. 20 m (the loop's height) would leave the car with zero speed at the top, so it would fall off well before that.",
+  "sim": {
+   "type": "rollercoaster",
+   "pts": [
+    [
+     0,
+     25
+    ],
+    [
+     8,
+     25,
+     "A"
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     55,
+     0
+    ],
+    [
+     80,
+     0
+    ]
+   ],
+   "loop": {
+    "at": 3,
+    "R": 10,
+    "l": "T"
+   },
+   "ask": "T",
+   "lines": [
+    [
+     "h min = 2.5R = 25 m",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "t": "e",
+  "q": "A 500 kg car starts from rest 35 m high and goes through a loop of radius 10 m (top of loop 20 m high). What normal force does the track exert on the car at the top of the loop?",
+  "o": [
+   "20,000 N",
+   "10,000 N",
+   "15,000 N",
+   "5,000 N"
+  ],
+  "a": 1,
+  "x": "Speed at top: v² = 2g(35 − 20) = 300. At the top both N and mg point down, toward the center: N + mg = mv²/R → N = (500)(300)/10 − 5000 = 15,000 − 5000 = 10,000 N. 15,000 N forgets that gravity helps.",
+  "sim": {
+   "type": "rollercoaster",
+   "pts": [
+    [
+     0,
+     35
+    ],
+    [
+     8,
+     35,
+     "A"
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     55,
+     0
+    ],
+    [
+     80,
+     0
+    ]
+   ],
+   "loop": {
+    "at": 3,
+    "R": 10,
+    "l": "T"
+   },
+   "ask": "T",
+   "lines": [
+    [
+     "N at top = 10,000 N",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "t": "e",
+  "q": "A 600 kg coaster starts from rest 45 m up and reaches the bottom (B) at 28 m/s. How much energy was transformed into thermal energy by friction?",
+  "o": [
+   "235,200 J",
+   "34,800 J",
+   "270,000 J",
+   "0 J"
+  ],
+  "a": 1,
+  "x": "U at start = mgh = (600)(10)(45) = 270,000 J. K at bottom = ½(600)(28²) = 235,200 J. The difference, 34,800 J, became thermal energy.",
+  "sim": {
+   "type": "rollercoaster",
+   "pts": [
+    [
+     0,
+     45
+    ],
+    [
+     8,
+     45,
+     "A"
+    ],
+    [
+     50,
+     0,
+     "B"
+    ],
+    [
+     68,
+     0
+    ]
+   ],
+   "vAt": [
+    "B",
+    28
+   ],
+   "lines": [
+    [
+     "Eth = 34,800 J",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "t": "e",
+  "q": "At the bottom of a valley with a radius of curvature of 20 m, a coaster moves at 20 m/s. What normal force does the seat exert on a 60 kg rider?",
+  "o": [
+   "1,200 N",
+   "2,400 N",
+   "1,800 N",
+   "600 N"
+  ],
+  "a": 2,
+  "x": "At the bottom the net force points up, toward the center: N − mg = mv²/r → N = 600 + (60)(400)/20 = 600 + 1200 = 1800 N. That's 3 times the rider's weight, which is why you feel pushed into your seat.",
+  "sim": {
+   "type": "rollercoaster",
+   "pts": [
+    [
+     0,
+     30
+    ],
+    [
+     8,
+     30,
+     "A"
+    ],
+    [
+     45,
+     10,
+     "B"
+    ],
+    [
+     80,
+     25
+    ],
+    [
+     95,
+     25
+    ]
+   ],
+   "lines": [
+    "v at B = 20 m/s",
+    [
+     "N = 1,800 N",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "t": "e",
+  "q": "Where on a frictionless roller coaster track is the car moving fastest?",
+  "o": [
+   "At the lowest point on the track",
+   "At the bottom of the first drop, no matter what",
+   "It moves at a constant speed",
+   "At the top of the tallest hill"
+  ],
+  "a": 0,
+  "x": "Speed depends only on how far below the start the car is: ½v² = g(drop). The lowest point has the biggest drop, so the highest speed. On this track the lowest point is D, not the bottom of the first drop.",
+  "sim": {
+   "type": "rollercoaster",
+   "pts": [
+    [
+     0,
+     40
+    ],
+    [
+     8,
+     40,
+     "A"
+    ],
+    [
+     40,
+     15,
+     "B"
+    ],
+    [
+     70,
+     25,
+     "C"
+    ],
+    [
+     100,
+     5,
+     "D"
+    ],
+    [
+     112,
+     5
+    ]
+   ],
+   "lines": [
+    [
+     "fastest at = lowest point (D)",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "t": "e",
+  "q": "Two coaster trains start from rest at the same height on the same frictionless track. Train 2 has twice the mass of train 1. At the bottom of the first drop, train 2 is moving…",
+  "o": [
+   "√2 times as fast",
+   "at the same speed as train 1",
+   "half as fast",
+   "twice as fast"
+  ],
+  "a": 1,
+  "x": "mgh = ½mv² → v = √(2gh). Mass cancels, so both trains have the same speed. Train 2 has twice the kinetic energy and twice the momentum, though.",
+  "sim": {
+   "type": "rollercoaster",
+   "pts": [
+    [
+     0,
+     30
+    ],
+    [
+     8,
+     30,
+     "A"
+    ],
+    [
+     40,
+     0,
+     "B"
+    ],
+    [
+     55,
+     0
+    ]
+   ],
+   "lines": [
+    [
+     "speed difference = none",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "t": "e",
+  "q": "A chain lift pulls an 800 kg coaster car at constant speed up to a peak 50 m high in 25 s. What average power does the lift motor deliver?",
+  "o": [
+   "1,600 W",
+   "32,000 W",
+   "16,000 W",
+   "400,000 W"
+  ],
+  "a": 2,
+  "x": "At constant speed, the work done equals the gain in U_g: mgh = (800)(10)(50) = 400,000 J. P = W/t = 400,000/25 = 16,000 W. 400,000 is the energy in joules, not the power.",
+  "sim": {
+   "type": "rollercoaster",
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     50,
+     "Top"
+    ],
+    [
+     85,
+     5
+    ],
+    [
+     100,
+     5
+    ]
+   ],
+   "lift": "Top",
+   "vl": 2,
+   "lines": [
+    [
+     "P = 16,000 W",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "t": "e",
+  "q": "A 500 kg coaster car moving at 20 m/s on a flat section is stopped by brakes over a distance of 40 m. What is the average braking force?",
+  "o": [
+   "10,000 N",
+   "250 N",
+   "5,000 N",
+   "2,500 N"
+  ],
+  "a": 3,
+  "x": "The brakes must remove all the kinetic energy: F·d = ½mv² → F = ½(500)(400)/40 = 2,500 N. 5,000 N forgets the ½.",
+  "sim": {
+   "type": "rollercoaster",
+   "pts": [
+    [
+     0,
+     0,
+     "A"
+    ],
+    [
+     40,
+     0,
+     "B"
+    ],
+    [
+     48,
+     0
+    ]
+   ],
+   "v0": 20,
+   "vAt": [
+    "B",
+    0
+   ],
+   "title": "Brakes on a flat section",
+   "lines": [
+    [
+     "F = 2,500 N",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "t": "e",
+  "q": "A 400 kg car is released from rest at the minimum height for a 10 m-radius loop (25 m). What normal force does the track exert on the car at the bottom of the loop?",
+  "o": [
+   "4,000 N",
+   "20,000 N",
+   "28,000 N",
+   "24,000 N"
+  ],
+  "a": 3,
+  "x": "Energy: v² at the bottom = 2g(25) = 500 = 5gR. At the bottom the net force points up: N − mg = mv²/R → N = 4,000 + (400)(500)/10 = 4,000 + 20,000 = 24,000 N. That's 6 times the car's weight, which is why real loops aren't perfect circles. 20,000 N forgets gravity.",
+  "sim": {
+   "type": "rollercoaster",
+   "pts": [
+    [
+     0,
+     25
+    ],
+    [
+     8,
+     25,
+     "A"
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     55,
+     0
+    ],
+    [
+     80,
+     0
+    ]
+   ],
+   "loop": {
+    "at": 3,
+    "R": 10,
+    "l": "T"
+   },
+   "lines": [
+    [
+     "N at bottom = 24,000 N",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "t": "e",
+  "q": "A car starts from rest 30 m high and enters a loop of radius 8.0 m (top of the loop is 16 m high). Ignoring friction, how fast is it moving at the top of the loop?",
+  "o": [
+   "24.5 m/s",
+   "280 m/s",
+   "16.7 m/s",
+   "8.9 m/s"
+  ],
+  "a": 2,
+  "x": "Drop from start to the top of the loop = 30 − 16 = 14 m. v² = 2(10)(14) = 280 → v ≈ 16.7 m/s. That's more than the minimum √(gR) = √80 ≈ 8.9 m/s, so the car stays on the track. 24.5 m/s uses the full 30 m drop.",
+  "sim": {
+   "type": "rollercoaster",
+   "pts": [
+    [
+     0,
+     30
+    ],
+    [
+     8,
+     30,
+     "A"
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     55,
+     0
+    ],
+    [
+     80,
+     0
+    ]
+   ],
+   "loop": {
+    "at": 3,
+    "R": 8,
+    "l": "T"
+   },
+   "ask": "T"
+  }
+ },
+ {
+  "t": "e",
+  "q": "A car goes over the top of a loop at exactly the minimum speed needed to stay on the track. At that instant, what provides the centripetal force?",
+  "o": [
+   "Gravity only; the normal force is zero",
+   "Gravity and the normal force together",
+   "No force is needed at the top",
+   "The normal force only"
+  ],
+  "a": 0,
+  "x": "At the minimum speed, v² = gR, so mv²/R = mg. Gravity alone supplies exactly the needed centripetal force, so the track pushes with zero force. Any slower and gravity would pull the car off its circular path, so it would fall.",
+  "sim": {
+   "type": "rollercoaster",
+   "pts": [
+    [
+     0,
+     25
+    ],
+    [
+     8,
+     25,
+     "A"
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     55,
+     0
+    ],
+    [
+     80,
+     0
+    ]
+   ],
+   "loop": {
+    "at": 3,
+    "R": 10,
+    "l": "T"
+   },
+   "lines": [
+    [
+     "N at top = 0",
+     true
+    ]
+   ]
+  }
+ }
+]
+</script>
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/sims.js"></script>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/exam.js"></script>
+</body>
+</html>

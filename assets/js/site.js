@@ -22,6 +22,21 @@
   applySettings();
   const courses = window.SITE_COURSES || [];
 
+  /* AP Physics 1 can be listed in AP order or in the order of "My class" */
+  const VKEY = "margin-phys-view";
+  function physView() {
+    const u = body.dataset.unit || "";
+    if (body.dataset.course === "ap-physics-1") { if (/^class-/.test(u)) return "class"; if (/^unit-/.test(u)) return "ap"; }
+    try { return localStorage.getItem(VKEY) || "ap"; } catch (e) { return "ap"; }
+  }
+  function setPhysView(v) { try { localStorage.setItem(VKEY, v); } catch (e) {} }
+  function unitsFor(c, view) {
+    if (!c.classUnits) return c.units;
+    return (view || physView()) === "class" ? [...c.units.filter(u => u.workshop), ...c.classUnits] : c.units;
+  }
+  const vToggle = (v, cls) => `<span class="vtog${cls ? " " + cls : ""}" role="group" aria-label="Unit order"><button type="button" data-vt="ap" aria-pressed="${v === "ap"}">AP order</button><button type="button" data-vt="class" aria-pressed="${v === "class"}">My class</button></span>`;
+  window.MarginCourses = { unitsFor, physView, setPhysView, vToggle };
+
   /* ---------- header with course dropdown ---------- */
   function navLinks() {
     const C = body.dataset.course || "", P = location.pathname;
@@ -32,6 +47,16 @@
     else if (!C || ["french-1", "ap-physics-1"].includes(C)) h += `<a class="navbtn navlink${/review\.html$/.test(P) ? " on" : ""}" href="${root}review.html">Flashcards</a>`;
     return h;
   }
+  function unitLinks(c, view) {
+    let h = "", grp = "";
+    unitsFor(c, view).forEach(u => {
+      const cur = c.id === body.dataset.course && u.id === body.dataset.unit;
+      if (u.group && u.group !== grp) { h += `<span class="dd-group">${u.group}</span>`; grp = u.group; }
+      if (u.path && u.ready !== false) h += `<a href="${root}${u.path}"${cur ? ' class="current"' : ""}>${u.name}</a>`;
+      else h += `<span class="soon">${u.name}<em>${u.note ? "See Unit 3" : "Soon"}</em></span>`;
+    });
+    return h;
+  }
   function buildHeader() {
     const header = document.createElement("header");
     header.className = "topbar";
@@ -39,16 +64,8 @@
     const ordered = [...courses.filter(c => c.section !== "languages"), ...courses.filter(c => c.section === "languages")];
     ordered.forEach(c => {
       if ((c.section || "") !== sec) { sec = c.section || ""; if (sec === "languages") menu += `<a class="dd-sec" href="${root}languages/index.html">Languages</a>`; }
-      menu += `<div class="course">${c.name}</div>`;
-      c.units.forEach(u => {
-        const cur = c.id === body.dataset.course && u.id === body.dataset.unit;
-        if (u.group && u.group !== c.__g) { menu += `<span class="dd-group">${u.group}</span>`; c.__g = u.group; }
-        if (u.path && u.ready !== false) {
-          menu += `<a href="${root}${u.path}"${cur ? ' class="current"' : ""}>${u.name}</a>`;
-        } else {
-          menu += `<span class="soon">${u.name}<em>${u.note ? "See Unit 3" : "Soon"}</em></span>`;
-        }
-      });
+      menu += `<div class="course">${c.name}${c.classUnits ? vToggle(physView(), "dd-vt") : ""}</div>`;
+      menu += c.classUnits ? `<div class="dd-u" data-c="${c.id}">${unitLinks(c, physView())}</div>` : unitLinks(c);
     });
     header.innerHTML = `
       <div class="in">
@@ -70,6 +87,13 @@
       m.btn.setAttribute("aria-expanded", open);
     }));
     document.addEventListener("click", e => { if (!e.target.closest(".dd")) closeAll(); });
+    header.addEventListener("click", e => {
+      const b = e.target.closest(".dd-vt [data-vt]"); if (!b) return;
+      e.stopPropagation(); setPhysView(b.dataset.vt);
+      const box = b.closest(".dd-menu").querySelector(".dd-u"), c = courses.find(x => x.id === box.dataset.c);
+      box.innerHTML = unitLinks(c, b.dataset.vt);
+      b.parentNode.querySelectorAll("[data-vt]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    });
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
     header.querySelectorAll("[data-set]").forEach(cb => {
       cb.checked = !!settings[cb.dataset.set];
@@ -582,6 +606,21 @@
       const a = document.createElement("a"); a.className = "ws-chip"; a.href = root + w.path;
       a.innerHTML = `<span aria-hidden="true">★</span> Practice it in the workshop <small>${w.workshop} hands-on missions</small> →`;
       (hero.querySelector("p") || hero).after(a);
+    }
+  } catch (e) {}
+  /* AP Physics 1 unit pages: switch between the AP-order version and the "My class" version */
+  try {
+    const c = courses.find(x => x.id === body.dataset.course), hero = document.querySelector(".hero"), u = body.dataset.unit || "";
+    if (c && c.classUnits && hero && /^(unit|class)-/.test(u)) {
+      const isClass = /^class-/.test(u), me = (isClass ? c.classUnits : c.units).find(x => x.id === u);
+      const other = me && (isClass ? me.ap : me.cls);
+      if (other) {
+        const href = root + "courses/ap-physics-1/" + other, sw = document.createElement("div");
+        sw.className = "vswitch"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Unit order");
+        sw.innerHTML = isClass ? `<a href="${href}" data-vt="ap">AP version</a><span aria-current="page">My class</span>` : `<span aria-current="page">AP version</span><a href="${href}" data-vt="class">My class</a>`;
+        sw.addEventListener("click", e => { const a = e.target.closest("a[data-vt]"); if (a) setPhysView(a.dataset.vt); });
+        const k = hero.querySelector(".kicker"); k ? k.after(sw) : hero.prepend(sw);
+      }
     }
   } catch (e) {}
   /* language courses: daily plan, streaks and chapter check-off */
