@@ -75,6 +75,11 @@ PHYS = [
  ("Top of a hill or Ferris wheel", "mg − F_n = mv²/r: you feel lighter; weightless at v = √(gr)"),
  ("Rotor ride: what holds you up, and what points to the center?", "Static friction holds you up (fₛ = mg); the wall's normal force points to the center (F_n = mv²/r)."),
  ("Doubling the speed in a circle changes the needed force by…", "4× (force ∝ v²)"),
+ ("Gravitational field strength at distance r from a planet's center", "g = GM / r² (r measured from the center)"),
+ ("Double the distance between two masses: the gravitational force becomes…", "¼ as large (inverse-square law)"),
+ ("Speed of a satellite in a circular orbit", "v = √(GM / r): doesn't depend on the satellite's mass"),
+ ("Higher orbit: faster or slower? Longer or shorter period?", "Slower speed, longer period"),
+ ("Why do astronauts on the ISS feel weightless?", "They and the station are in free fall together; gravity there is still about 89% of surface g."),
 ]
 
 CSA = [

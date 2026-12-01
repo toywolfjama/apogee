@@ -1227,6 +1227,49 @@
     };
   };
 
+  // Newton's law of gravitation: pull the two masses apart to r, 2r, 3r and watch the force drop to 1/4 and 1/9
+  SIMS.gravlaw = p => {
+    const steps = [1, 2, 3], base = 200, y = 130, cx = 300, r0 = 70;
+    return {
+      D: 6, hold: 1.5, marks: [2, 4, 6],
+      draw(c, t, rev) {
+        const k = Math.min(2, Math.floor(t / 2)), f = ease(clamp((t - k * 2) / 1, 0, 1));
+        const prev = k === 0 ? 1 : steps[k - 1], n = k === 0 ? 1 : prev + (steps[k] - prev) * f;
+        const d = r0 * n, x1 = cx - d, x2 = cx + d, F = 1 / (n * n), L = Math.max(6, 120 * F);
+        c.setLineDash([3, 5]); c.strokeStyle = C.faint; c.lineWidth = 1; c.beginPath(); c.moveTo(x1, y + 44); c.lineTo(x2, y + 44); c.stroke(); c.setLineDash([]);
+        txt(c, "distance = " + (Math.abs(n - Math.round(n)) < 0.02 ? (Math.round(n) === 1 ? "" : Math.round(n)) + "r" : n.toFixed(1) + "r"), cx, y + 62, { c: C.m, s: 13, a: "center" });
+        const ga = c.createRadialGradient(x1 - 8, y - 8, 3, x1, y, 28); ga.addColorStop(0, "#7CC4FF"); ga.addColorStop(1, "#1C2F66");
+        c.fillStyle = ga; c.beginPath(); c.arc(x1, y, 26, 0, 7); c.fill(); txt(c, "m₁", x1, y + 5, { c: "#fff", s: 14, a: "center", b: 1 });
+        const gb = c.createRadialGradient(x2 - 6, y - 6, 2, x2, y, 20); gb.addColorStop(0, "#FFE3A1"); gb.addColorStop(1, "#A8650C");
+        c.fillStyle = gb; c.beginPath(); c.arc(x2, y, 18, 0, 7); c.fill(); txt(c, "m₂", x2, y + 5, { c: "#1A1203", s: 12, a: "center", b: 1 });
+        arrow(c, x1 + 28, y, x1 + 28 + L, y, C.r, "F", { w: 3 }); arrow(c, x2 - 20, y, x2 - 20 - L, y, C.r, "F", { w: 3 });
+        const lab = n < 1.05 ? "F" : Math.abs(n - 2) < 0.05 ? "F/4" : Math.abs(n - 3) < 0.05 ? "F/9" : "F/" + (n * n).toFixed(1);
+        panel(c, ["F = Gm₁m₂/r²", "force now: " + lab, ["double r → ¼ the force", t > 3], ["triple r → 1/9 the force", t > 5]], 704, 30, true, { a: "right" });
+        txt(c, "equal and opposite: each mass pulls the other just as hard", cx, 250, { c: C.m, s: 12, a: "center" });
+      }
+    };
+  };
+
+  // two satellites, one twice as far out: the outer one is slower and takes 2.8 times as long to go around
+  SIMS.orbits = p => {
+    const cx = 220, cy = 140, R1 = 58, R2 = 116, w1 = 1.6, w2 = w1 / Math.pow(2, 1.5);
+    return {
+      D: 8, hold: 0.5, marks: [],
+      draw(c, t) {
+        const g2 = c.createRadialGradient(cx - 10, cy - 10, 4, cx, cy, 30); g2.addColorStop(0, "#7CC4FF"); g2.addColorStop(1, "#1C2F66");
+        c.fillStyle = g2; c.beginPath(); c.arc(cx, cy, 26, 0, 7); c.fill();
+        [[R1, w1, C.y, "r"], [R2, w2, C.b, "2r"]].forEach(([R, w, col, lb]) => {
+          c.setLineDash([4, 6]); c.strokeStyle = C.faint; c.lineWidth = 1.5; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke(); c.setLineDash([]);
+          const a = w * t, x = cx + R * Math.cos(a), y = cy - R * Math.sin(a), v = R * w * 0.38;
+          arrow(c, x, y, x - Math.sin(a) * v, y - Math.cos(a) * v, col, "", { w: 2.5 });
+          c.fillStyle = col; c.fillRect(x - 6, y - 4, 12, 8);
+          txt(c, lb, cx + R * 0.72, cy + R * 0.72 + 4, { c: col, s: 12, b: 1 });
+        });
+        panel(c, ["Gravity is the centripetal force:", "GMm/r² = mv²/r → v = √(GM/r)", "inner orbit (r): faster, shorter period", "outer orbit (2r): v is 1/√2 as fast,", "period is 2.8× as long", "satellite mass doesn't matter"], 704, 30, true, { a: "right" });
+      }
+    };
+  };
+
   // why uniform circular motion is accelerated: the velocity keeps turning, and Δv points to the center
   SIMS.ucmdv = p => {
     const R = 100, cx = 190, cy = 138, a1 = 0.55, a2 = 1.25;

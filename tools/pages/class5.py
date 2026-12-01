@@ -1,4 +1,4 @@
-"""My class, Unit 5: Uniform Circular Motion (g = 9.8 m/s², matching the class)."""
+"""My class, Unit 5: Circular Motion & Gravitation (g = 9.8 m/s², matching the class)."""
 import math
 from gen_unit import *
 from class_common import S, class_page, ext_link, CLASS_G_NOTE
@@ -20,7 +20,7 @@ close(0.015 * (2 * pi * 0.5 / 0.55) ** 2 / 0.5, 0.979, 0.01); close(0.1 * g, 0.9
 CORE = f'''<p>When something moves in a circle at a <b>constant speed</b>, it is still <b>accelerating</b>, because the direction of its velocity keeps changing. That acceleration points to the <b>center</b> of the circle, so it's called <b>centripetal</b> ("center-seeking") acceleration. By Newton's second law, something has to pull or push the object toward the center: the <b>net force points to the center</b> too.</p>
 {eq("a<sub>c</sub> = v²/r &nbsp;&nbsp;&nbsp; ΣF = ma<sub>c</sub> = mv²/r")}
 {sim(S({"type": "ucmdv"}), "The velocity turns, so Δv (and the acceleration) points to the center")}
-<div class="grid2"><div class="mini"><h4>What's on this unit</h4><p>Vocabulary and main concepts, centripetal acceleration, centripetal (net) force, and free-body diagrams: which real forces point to the center, and in which direction. That matches the Circular Motion Packet (pp. 2–9) and the FBD in Uniform Circular Motion worksheet.</p></div>
+<div class="grid2"><div class="mini"><h4>What's on this unit</h4><p>Vocabulary and main concepts, centripetal acceleration, centripetal (net) force, and free-body diagrams: which real forces point to the center, and in which direction. Then out into space: Newton's law of universal gravitation (F = Gm₁m₂/r²), how g depends on distance, and satellites in orbit.</p></div>
 <div class="mini"><h4>The one rule</h4><p>"Centripetal force" is not a new force. It's the job that real forces (tension, friction, gravity, the normal force) do. On a free-body diagram you only draw the real forces; their sum toward the center equals mv²/r.</p></div></div>
 {box("plain", "g in this unit", CLASS_G_NOTE)}'''
 
@@ -137,6 +137,57 @@ VERT = topic("vertical-c5", "Vertical circles: loops, hills, buckets and Ferris 
 {worked("A 60 kg rider on a Ferris wheel of radius 10 m moves at 3.0 m/s. Find the seat's force at the top and at the bottom.", "mv²/r = 60(9)/10 = 54 N. Top: F<sub>n</sub> = 588 − 54 = <b>534 N</b>. Bottom: F<sub>n</sub> = 588 + 54 = <b>642 N</b>.")}
 ''', pill=("e", "UNIT 5.3"), sub="Where you feel heavy, where you feel light, and the slowest you can go over the top.")
 
+
+G_ = 6.67e-11; ME = 5.97e24; RE = 6.37e6
+close(G_ * 70 * 70, 3.27e-7, 1e-9); close(G_ * ME * 70 / RE ** 2, 687); close(G_ * ME * 7.35e22 / 3.84e8 ** 2, 1.98e20, 1e18)
+close(G_ * ME / RE ** 2, 9.81); close(G_ * ME / (RE + 4e5) ** 2, 8.69); close(math.sqrt(G_ * ME / 6.77e6), 7669, 5)
+close(2 * pi * 6.77e6 / math.sqrt(G_ * ME / 6.77e6) / 60, 92.4); close(math.sqrt(G_ * ME / 3.84e8), 1018); close(2 * pi * 3.84e8 / 1018 / 86400, 27.4)
+
+LAW = topic("law-c5", "Newton's law of universal gravitation", f"""
+<p>Every object with mass pulls on every other object with mass. Newton figured out that the same force that makes an apple fall also holds the Moon in its orbit:</p>
+{eq("F<sub>g</sub> = Gm₁m₂/r² &nbsp;&nbsp;&nbsp; G = 6.67 × 10⁻¹¹ N·m²/kg²")}
+<ul><li><b>r</b> is the distance between the <b>centers</b> of the two objects, not the gap between their surfaces. For something on or above Earth, r = Earth's radius + the height.</li>
+<li>The two forces are a <b>third-law pair</b>: Earth pulls the Moon exactly as hard as the Moon pulls Earth.</li>
+<li>G is tiny, so gravity is only noticeable when at least one object is enormous, like a planet.</li></ul>
+{sim({"type": "gravlaw"}, "Double the distance and the force drops to a quarter; triple it and it drops to a ninth")}
+{worked("Two 70 kg students sit 1.0 m apart. How hard do they pull on each other?", "F = (6.67 × 10⁻¹¹)(70)(70)/1.0² = <b>3.3 × 10⁻⁷ N</b>, far too small to notice.")}
+{worked("How hard does Earth (5.97 × 10²⁴ kg, radius 6.37 × 10⁶ m) pull on a 70 kg person at its surface?", "F = (6.67 × 10⁻¹¹)(5.97 × 10²⁴)(70)/(6.37 × 10⁶)² = <b>687 N</b>. That's just mg = 70 × 9.8: your weight <i>is</i> this force.")}
+{worked("Find the force between Earth and the Moon (7.35 × 10²² kg, 3.84 × 10⁸ m away).", "F = (6.67 × 10⁻¹¹)(5.97 × 10²⁴)(7.35 × 10²²)/(3.84 × 10⁸)² = <b>2.0 × 10²⁰ N</b>, the same on each of them.")}
+""", pill=("e", "UNIT 5.4"), sub="Every mass pulls on every other mass.")
+
+INV = topic("inverse-c5", "The inverse-square law (ratio problems)", f"""
+<p>Most test questions don't make you plug in G. They ask what happens to the force when something changes. Multiply the changes together:</p>
+<table class="tbl"><tr><th>Change</th><th>New force</th></tr>
+<tr><td>Double one mass</td><td>2F</td></tr><tr><td>Double both masses</td><td>4F</td></tr>
+<tr><td>Double the distance</td><td>F/4</td></tr><tr><td>Triple the distance</td><td>F/9</td></tr><tr><td>Halve the distance</td><td>4F</td></tr>
+<tr><td>Double both masses and double the distance</td><td>4F/4 = F</td></tr></table>
+{worked("A satellite weighs 800 N on the launch pad. What is the gravitational force on it in orbit one Earth radius above the surface?", "One Earth radius <i>above the surface</i> means r = 2R from the center, twice as far. F = 800/2² = <b>200 N</b>. (A classic trap: the height above the surface isn't r.)")}
+{box("warn", "Distance from the center", "If a question says “at a height equal to Earth's radius,” r doubles. If it says “at 3 Earth radii from the center,” r triples. Read carefully.")}
+""", pill=("e", "UNIT 5.4"), sub="Double the distance, a quarter of the force.")
+
+GFIELD = topic("gfield-c5", "Where g = 9.8 m/s² comes from", f"""
+<p>Set your weight equal to the gravitational force and the mass m cancels:</p>
+{eq("mg = GMm/r² &nbsp;→&nbsp; g = GM/r²")}
+<p>So g isn't a universal constant. It depends on the planet's mass M and how far you are from its center. At Earth's surface: g = (6.67 × 10⁻¹¹)(5.97 × 10²⁴)/(6.37 × 10⁶)² = 9.8 m/s². On the Moon it's 1.6 m/s², on Mars 3.7 m/s².</p>
+{worked("What is g at the height of the International Space Station, 400 km up?", "r = 6.37 × 10⁶ + 0.40 × 10⁶ = 6.77 × 10⁶ m. g = GM/r² = <b>8.7 m/s²</b>, still about 89% of the surface value. Astronauts float because they're falling, not because gravity is gone.")}
+{worked("A planet has twice Earth's mass and twice its radius. What is g on its surface?", "g ∝ M/r²: 2/2² = ½. g = <b>4.9 m/s²</b>.")}
+{box("tip", "Deep inside", "Going down into Earth, g gets smaller too, because less of the planet is below you. At the very center it's zero (Unit 2 covered this).")}
+""", pill=("e", "UNIT 5.4"), sub="g depends on the planet and the distance.")
+
+ORBIT = topic("orbit-c5", "Satellites and orbits", f"""
+<p>An orbiting satellite is in uniform circular motion, and gravity is the only force on it, so gravity <i>is</i> the centripetal force:</p>
+{eq("GMm/r² = mv²/r &nbsp;→&nbsp; v = √(GM/r) &nbsp;&nbsp;&nbsp; T = 2πr/v")}
+{sim({"type": "orbits"}, "A satellite twice as far out moves slower and takes 2.8 times as long per orbit")}
+<ul><li>The satellite's mass m cancels: a tiny probe and the huge ISS at the same height move at the same speed.</li>
+<li>Higher orbit → <b>slower</b> speed and <b>longer</b> period.</li>
+<li>A satellite is always falling toward Earth; it's just moving sideways so fast that the ground curves away beneath it.</li>
+<li>In a circular orbit, gravity is perpendicular to the velocity, so it does <b>no work</b> and the speed stays constant.</li></ul>
+{worked("How fast does the ISS (r = 6.77 × 10⁶ m) orbit, and how long does one orbit take?", "v = √(GM/r) = √((6.67 × 10⁻¹¹)(5.97 × 10²⁴)/(6.77 × 10⁶)) = <b>7.7 km/s</b> (about 27,600 km/h). T = 2πr/v = 2π(6.77 × 10⁶)/7670 = 5550 s ≈ <b>92 minutes</b>.")}
+{worked("Check it with the Moon (r = 3.84 × 10⁸ m).", "v = √(GM/r) = 1020 m/s. T = 2π(3.84 × 10⁸)/1020 = 2.37 × 10⁶ s = <b>27.4 days</b>, which is the Moon's real orbit.")}
+{sim(S({"type": "ucm", "case": "orbit", "m": 420000, "v": 7670, "r": 6.77e6}), "The ISS's free-body diagram: only gravity, pointing to Earth's center")}
+""", pill=("e", "UNIT 5.4"), sub="Gravity is the centripetal force.",
+ det=("Why astronauts feel weightless", "<p>You feel your weight through the floor pushing up on you (the normal force). In orbit, you and the station fall together with the same acceleration, so the floor never pushes on you: apparent weight = 0. It's the same feeling as the instant an elevator's cable snaps, or the top of a drop ride. Gravity on an ISS astronaut is still about 89% of what it is on the ground.</p>"))
+
 SOLVE = topic("solve-c5", "Solving problems, step by step", f'''
 <ol class="steps">
  <li>Write down what you know. Convert: km/h ÷ 3.6 = m/s, rpm ÷ 60 = rev/s, diameter ÷ 2 = radius.</li>
@@ -166,6 +217,8 @@ MISTAKES = topic("mistakes-c5", "Common mistakes", '''<ul class="checks">
 <li><b>Sign errors at the top of a loop.</b> Both the normal force (or tension) and gravity point down, toward the center: F<sub>n</sub> + mg = mv²/r.</li>
 <li><b>Thinking the net force is zero at the top of a loop.</b> The net force is mv²/r toward the center everywhere on the circle.</li>
 <li><b>Thinking a heavier cart needs more speed at the top.</b> v<sub>min</sub> = √(gr): mass cancels.</li>
+<li><b>Using the height above the surface as r in Gm₁m₂/r².</b> r is measured from the planet's center.</li>
+<li><b>Saying there's no gravity in orbit.</b> At the ISS, g is still 8.7 m/s²; astronauts float because they're falling.</li>
 <li><b>Thinking gravity does work on an orbiting satellite.</b> In a circular orbit, gravity is perpendicular to the velocity, so it does no work and the speed stays constant.</li>
 </ul>''')
 
@@ -189,9 +242,12 @@ REVIEW = topic("review-c5", "Review sheet", f'''
 <tr><td>a<sub>c</sub> = v²/r = 4π²r/T²</td><td>Centripetal acceleration (toward the center)</td></tr>
 <tr><td>ΣF<sub>toward center</sub> = mv²/r</td><td>Every force problem</td></tr>
 <tr><td>v<sub>min</sub> = √(gr)</td><td>Slowest speed at the top of a vertical circle</td></tr>
-<tr><td>v<sub>max</sub> = √(μ<sub>s</sub>gr)</td><td>Fastest speed on a flat curve</td></tr></table>
+<tr><td>v<sub>max</sub> = √(μ<sub>s</sub>gr)</td><td>Fastest speed on a flat curve</td></tr>
+<tr><td>F<sub>g</sub> = Gm₁m₂/r²</td><td>Gravity between any two masses (r center to center)</td></tr>
+<tr><td>g = GM/r²</td><td>Gravitational field (g) at distance r from a planet's center</td></tr>
+<tr><td>v = √(GM/r), T = 2πr/v</td><td>Circular orbit speed and period</td></tr></table>
 <h4>Know without thinking</h4>
-<ul><li>Velocity: tangent. Acceleration and net force: toward the center. They're perpendicular.</li><li>Released: straight line along the tangent.</li><li>Top of a hill or Ferris wheel: feel lighter. Bottom of a dip or loop: feel heavier.</li><li>Tension in a vertical circle is greatest at the bottom.</li></ul>
+<ul><li>Velocity: tangent. Acceleration and net force: toward the center. They're perpendicular.</li><li>Released: straight line along the tangent.</li><li>Top of a hill or Ferris wheel: feel lighter. Bottom of a dip or loop: feel heavier.</li><li>Tension in a vertical circle is greatest at the bottom.</li><li>Gravity: double r → ¼ the force. Higher orbit → slower and longer period. Satellite mass cancels.</li></ul>
 <p>Extra practice: {ext_link("https://www.physicsclassroom.com/review-session/circular-and-satellite-motion", "The Physics Classroom review session: circular and satellite motion")}.</p>
 ''', sub="Everything on one screen.")
 
@@ -224,6 +280,20 @@ PQ = [
  {"t": "v", "q": "A bucket of water is swung in a vertical circle at exactly the minimum speed at the top. At that moment, the force on the water from the bucket is…", "o": ["zero: gravity alone supplies mv²/r", "equal to mg, upward", "equal to mg, downward", "larger than mg"], "a": 0, "x": "At v = √(gr), mg = mv²/r, so the bucket doesn't need to push on the water."},
  {"t": "f", "q": "Astronauts in a space station orbiting Earth feel weightless because…", "o": ["they and the station fall toward Earth together", "there's no gravity in orbit", "they are too far from Earth for gravity to matter", "centrifugal force cancels gravity"], "a": 0, "x": "Gravity is still about 90% as strong there. Everything is in free fall around Earth, so nothing presses on anything.", "sim": S({"type": "ucm", "case": "orbit", "m": 500, "v": 7700, "r": 6.7e6})},
 ]
+PQ += [
+ {"t": "g", "q": "The distance between two objects doubles. The gravitational force between them becomes…", "o": ["¼ as large", "½ as large", "2 times as large", "4 times as large"], "a": 0, "x": "F ∝ 1/r²: 1/2² = ¼.", "sim": {"type": "gravlaw"}},
+ {"t": "g", "q": "The distance between two objects triples. The force becomes…", "o": ["1/9 as large", "1/3 as large", "1/6 as large", "9 times as large"], "a": 0, "x": "1/3² = 1/9."},
+ {"t": "g", "q": "One object's mass doubles and the distance stays the same. The gravitational force…", "o": ["doubles", "quadruples", "halves", "stays the same"], "a": 0, "x": "F ∝ m₁m₂."},
+ {"t": "g", "q": "Both masses double and the distance between them doubles. The force…", "o": ["stays the same", "doubles", "quadruples", "drops to ¼"], "a": 0, "x": "(2 × 2)/2² = 1."},
+ {"t": "g", "q": "Compare Earth's pull on the Moon with the Moon's pull on Earth.", "o": ["They are equal", "Earth's pull is 81 times larger", "The Moon's pull is larger", "The Moon doesn't pull on Earth"], "a": 0, "x": "A third-law pair: equal and opposite. (Earth accelerates much less because it's more massive.)"},
+ {"t": "g", "q": "An astronaut weighs 800 N on Earth's surface. What is the gravitational force on her at a height of one Earth radius above the surface?", "o": ["200 N", "400 N", "800 N", "0 N"], "a": 0, "x": "One radius above the surface is 2R from the center: 800/2² = 200 N."},
+ {"t": "g", "q": "A planet has the same radius as Earth but 3 times its mass. What is g at its surface?", "o": ["29.4 m/s²", "3.3 m/s²", "9.8 m/s²", "88 m/s²"], "a": 0, "x": "g = GM/r² ∝ M: 3 × 9.8."},
+ {"t": "g", "q": "A planet has Earth's mass but twice its radius. What is g at its surface?", "o": ["2.45 m/s²", "4.9 m/s²", "19.6 m/s²", "39.2 m/s²"], "a": 0, "x": "g ∝ 1/r²: 9.8/4."},
+ {"t": "g", "q": "What is the gravitational force between two 1000 kg cars whose centers are 2.0 m apart? (G = 6.67 × 10⁻¹¹ N·m²/kg²)", "o": ["1.7 × 10⁻⁵ N", "3.3 × 10⁻⁵ N", "6.7 × 10⁻⁸ N", "9800 N"], "a": 0, "x": "F = (6.67 × 10⁻¹¹)(1000)(1000)/2.0² = 1.7 × 10⁻⁵ N."},
+ {"t": "g", "q": "The speed of a satellite in a circular orbit depends on…", "o": ["the planet's mass and the orbit's radius only", "the satellite's mass", "the satellite's mass and the orbit's radius", "nothing: all satellites move at 7.7 km/s"], "a": 0, "x": "v = √(GM/r): the satellite's mass cancels."},
+ {"t": "g", "q": "Satellite B orbits farther from Earth than satellite A. Compared with A, B has…", "o": ["a lower speed and a longer period", "a higher speed and a longer period", "a lower speed and a shorter period", "the same speed and period"], "a": 0, "x": "v = √(GM/r) shrinks with r, and it has farther to go.", "sim": {"type": "orbits"}},
+ {"t": "g", "q": "The ISS orbits at r = 6.77 × 10⁶ m from Earth's center (M = 5.97 × 10²⁴ kg). What is its orbital speed?", "o": ["7.7 km/s", "0.77 km/s", "77 km/s", "11 km/s"], "a": 0, "x": "v = √(GM/r) = √((6.67 × 10⁻¹¹)(5.97 × 10²⁴)/(6.77 × 10⁶)) = 7670 m/s."},
+]
 close(0.4 * 9 / 0.6, 6); close(2 * pi * 2 / 4, 3.14); close((2 * pi * 2 / 4) ** 2 / 2, 4.93)
 close(1000 * (g - 144 / 40), 6200); close(math.sqrt(g * 40), 19.8); close(math.sqrt(g * 12), 10.84)
 close(60 * (g + 324 / 15), 1884); close(math.sqrt(0.5 * g * 30), 12.12); close(1500 * 400 / 60, 10000); close(400 / 80, 5)
@@ -238,11 +308,16 @@ CHAL = [
  {"t": "v", "q": "A Ferris wheel of radius 20 m turns so riders feel weightless at the top. What is its period?", "o": ["9.0 s", "14 s", "4.5 s", "63 s"], "a": 0, "x": "Weightless: v = √(gr) = √196 = 14 m/s. T = 2πr/v = 2π(20)/14 = 9.0 s."},
  {"t": "c", "q": "Two identical coins sit on a turntable, one at r and one at 2r. As the turntable slowly speeds up, which slides first, and why?", "o": ["The outer coin: at the same period it needs twice the friction", "The inner coin: it has less speed", "Both at the same time: they have the same mass", "Neither ever slides"], "a": 0, "x": "Same period: a = 4π²r/T², so the outer coin needs twice the centripetal acceleration (twice the friction) and hits the friction limit first."},
 ]
-close(0.2 * g / math.cos(math.radians(30)), 2.263); close(math.sqrt(100 * g * math.tan(math.radians(15))), 16.2)
+CHAL += [
+ {"t": "g", "q": "A geostationary satellite orbits once every 24 hours (8.64 × 10⁴ s). Roughly how far from Earth's center is it? (GM for Earth = 3.98 × 10¹⁴ m³/s²)", "o": ["4.2 × 10⁷ m", "6.4 × 10⁶ m", "3.8 × 10⁸ m", "1.2 × 10⁷ m"], "a": 0, "x": "GM/r² = 4π²r/T² → r³ = GMT²/(4π²) = 7.5 × 10²² m³ → r = 4.2 × 10⁷ m (about 36,000 km above the surface)."},
+ {"t": "g", "q": "Earth is 81 times as massive as the Moon. Between them, where do their pulls on a spacecraft cancel?", "o": ["90% of the way from Earth to the Moon", "Halfway", "81% of the way", "99% of the way"], "a": 0, "x": "GM<sub>E</sub>/x² = GM<sub>m</sub>/(d − x)² → x/(d − x) = √81 = 9 → x = 0.9d."},
+ {"t": "g", "q": "A satellite in a low orbit just above a planet's surface moves at speed v. How fast would it move in a circular orbit at a height of one planet radius above the surface?", "o": ["v/√2", "v/2", "v/4", "v√2"], "a": 0, "x": "v = √(GM/r) and r doubles, so v drops by a factor of √2."},
+]
+close(0.2 * g / math.cos(math.radians(30)), 2.263); close((3.98e14 * 86400 ** 2 / (4 * pi ** 2)) ** (1 / 3), 4.22e7, 1e6); close(math.sqrt(100 * g * math.tan(math.radians(15))), 16.2)
 close(0.5 * g + 0.5 * 25 / 0.8, 20.5); close(math.sqrt(g * 3 / 0.4), 8.57); close(math.sqrt((30 - 4.9) / 0.5), 7.09)
 close(2 * pi * 20 / 14, 8.98); close(math.sqrt(g * 20), 14)
 
-EX = {"title": "Unit 5 Practice Test: Uniform Circular Motion", "mcqMinutes": 30, "frqMinutes": 25, "tags": {"c": "Circular motion", "f": "Forces & FBDs", "v": "Vertical circles"},
+EX = {"title": "Unit 5 Practice Test: Circular Motion & Gravitation", "mcqMinutes": 36, "frqMinutes": 25, "tags": {"c": "Circular motion", "f": "Forces & FBDs", "v": "Vertical circles", "g": "Gravitation"},
  "mcq": [
   {"t": "f", "k": "concept", "q": "A car rounds a curve at constant speed. The net force on it points…", "o": ["toward the center of the curve", "forward", "away from the center", "nowhere: it's zero"], "a": 0, "x": "Changing direction needs a net force toward the center."},
   {"t": "c", "k": "calc", "q": "An object goes around a circle of radius 0.40 m once every 0.25 s. What is its speed?", "o": ["10 m/s", "1.6 m/s", "5.0 m/s", "0.10 m/s"], "a": 0, "x": "v = 2π(0.40)/0.25 = 10.05 m/s."},
@@ -258,6 +333,9 @@ EX = {"title": "Unit 5 Practice Test: Uniform Circular Motion", "mcqMinutes": 30
   {"t": "v", "k": "concept", "q": "A ball on a string moves in a vertical circle. Where is the tension greatest?", "o": ["At the bottom", "At the top", "Halfway up on either side", "It's the same everywhere"], "a": 0, "x": "At the bottom T = mg + mv²/r, and the ball is also moving fastest there."},
   {"t": "c", "k": "calc", "q": "What's the top speed for a 1200 kg car on a flat curve of radius 45 m with μ<sub>s</sub> = 0.80?", "o": ["18.8 m/s", "21.0 m/s", "6.0 m/s", "352.8 m/s"], "a": 0, "x": "v = √(μ<sub>s</sub>gr) = √(0.80 × 9.8 × 45) = 18.8 m/s. The mass doesn't matter."},
   {"t": "c", "k": "calc", "q": "A wheel turns at 120 rpm. What is its period?", "o": ["0.50 s", "2.0 s", "120 s", "0.0083 s"], "a": 0, "x": "120 rpm = 2 rev/s, so T = 1/2 = 0.50 s."},
+  {"t": "g", "k": "concept", "q": "The distance between two asteroids is cut in half. The gravitational force between them becomes…", "o": ["4 times as large", "2 times as large", "½ as large", "¼ as large"], "a": 0, "x": "F ∝ 1/r²: 1/(½)² = 4."},
+  {"t": "g", "k": "calc", "q": "What is g at a distance of 2 Earth radii from Earth's center?", "o": ["2.45 m/s²", "4.9 m/s²", "9.8 m/s²", "19.6 m/s²"], "a": 0, "x": "Twice as far: 9.8/2² = 2.45 m/s²."},
+  {"t": "g", "k": "concept", "q": "A 500 kg satellite and a 2000 kg satellite orbit Earth at the same radius. Compared with the light one, the heavy one moves…", "o": ["at the same speed", "twice as fast", "half as fast", "4 times as fast"], "a": 0, "x": "v = √(GM/r) doesn't depend on the satellite's mass."},
   {"t": "f", "k": "concept", "q": "A satellite moves in a circular orbit at constant speed. How much work does gravity do on it during one orbit?", "o": ["Zero", "mgh", "mv²", "It depends on the satellite's mass"], "a": 0, "x": "Gravity points to the center, at 90° to the velocity, so it does no work and the speed doesn't change."},
  ],
  "frq": [
@@ -280,25 +358,27 @@ close(2 * pi * 0.4 / 0.25, 10.05); close((2 * pi * 0.4 / 0.25) ** 2 / 0.4, 252.7
 close(math.sqrt(g * 25), 15.65); close(70 * g + 70 * 5, 1036); close(50 * 16 - 50 * g, 310); close(math.sqrt(0.8 * g * 45), 18.78)
 close(0.2 * 18 - 0.2 * g, 1.64); close(math.sqrt(g * 0.5), 2.21); close(0.2 * g + 0.2 * 50, 11.96); close(math.sqrt(0.7 * g * 60), 20.29)
 
-TAGS = {"c": "Describing circles", "f": "Forces & FBDs", "v": "Vertical circles"}
+TAGS = {"c": "Describing circles", "f": "Forces & FBDs", "v": "Vertical circles", "g": "Gravitation & orbits"}
 CH = [
  chapter("overview-c5", "Overview", "Overview", [topic("core-c5", "Core ideas", CORE)]),
  chapter("vocab-ch-c5", "Vocabulary & Main Ideas", "Vocabulary", [VOCAB, INERTIA]),
  chapter("accel-ch-c5", "Centripetal Acceleration & Force", "a and F", [ACCEL, FORCE]),
  chapter("fbd-ch-c5", "Free-Body Diagrams", "FBDs", [FBD]),
  chapter("vertical-ch-c5", "Vertical Circles", "Vertical", [VERT]),
+ chapter("gravity-ch-c5", "Universal Gravitation", "Gravitation", [LAW, INV, GFIELD]),
+ chapter("orbit-ch-c5", "Satellites & Orbits", "Orbits", [ORBIT]),
  chapter("solve-ch-c5", "Solving Problems", "Solving", [SOLVE, MISTAKES]),
  chapter("lab-ch-c5", "Lab", "Lab", [LAB]),
  chapter("review-ch-c5", "Review", "Review", [REVIEW]),
  chapter("practice-c5", "Practice Questions", "Practice", [quiz_section("practice-quiz-c5", "Practice questions", f"{len(PQ)} questions, many with animated free-body diagrams. Click an answer to check it. g = 9.8 m/s².", "quiz-c5", TAGS)]),
- chapter("challenge-c5", "Challenge Questions", "Challenge", [quiz_section("challenge-quiz-c5", "Challenge questions", "Cones, banked curves, strings that break, and a loop that mixes energy with circular motion.", "quiz-challenge-c5", TAGS)], hard=True),
- chapter("exam-ch-c5", "Practice Test", "Practice Test", ['<section class="topic" id="exam-box-c5"><h2>Practice test</h2><p class="sub">15 multiple-choice questions (30 minutes) and 2 free-response questions (25 minutes). No feedback until you submit.</p><div class="exam" data-src="exam-c5"></div></section>']),
+ chapter("challenge-c5", "Challenge Questions", "Challenge", [quiz_section("challenge-quiz-c5", "Challenge questions", "Cones, banked curves, strings that break, a loop that mixes energy with circular motion, and orbits.", "quiz-challenge-c5", TAGS)], hard=True),
+ chapter("exam-ch-c5", "Practice Test", "Practice Test", [f'<section class="topic" id="exam-box-c5"><h2>Practice test</h2><p class="sub">{len(EX["mcq"])} multiple-choice questions (36 minutes) and 2 free-response questions (25 minutes). No feedback until you submit.</p><div class="exam" data-src="exam-c5"></div></section>']),
 ]
 shuffle(PQ, 501); shuffle(CHAL, 502); shuffle(EX["mcq"], 503)
 DATA = {"quiz-c5": PQ, "quiz-challenge-c5": CHAL, "exam-c5": EX}
-HTML = class_page(5, "Uniform Circular Motion", 'Uniform<br><span class="hl">Circular Motion</span>',
-  f"Vocabulary, centripetal acceleration, centripetal (net) force and free-body diagrams for every situation in the packet: strings, curves, orbits, rotor rides, loops, hills and Ferris wheels. Animated free-body diagrams, worked examples with g = 9.8 m/s², {len(PQ) + len(CHAL)} practice questions and a timed practice test.",
-  "Uniform circular motion for AP Physics 1: centripetal acceleration, centripetal force and free-body diagrams, with animations, practice questions and a practice test.", CH, DATA)
+HTML = class_page(5, "Circular Motion & Gravitation", 'Circular Motion<br><span class="hl">&amp; Gravitation</span>',
+  f"Vocabulary, centripetal acceleration, centripetal (net) force and free-body diagrams for every situation in the packet (strings, curves, rotor rides, loops, hills and Ferris wheels), then Newton's law of universal gravitation, g = GM/r² and satellites in orbit. Animated diagrams, worked examples with g = 9.8 m/s², {len(PQ) + len(CHAL)} practice questions and a timed practice test.",
+  "Uniform circular motion and universal gravitation for AP Physics 1: centripetal force, free-body diagrams, F = Gm₁m₂/r², g and orbits, with animations and practice.", CH, DATA)
 if __name__ == "__main__":
     open("/home/claude/ap-physics-study/courses/ap-physics-1/class-5.html", "w").write(HTML)
     print("class 5 written:", len(PQ), len(CHAL), len(EX["mcq"]))

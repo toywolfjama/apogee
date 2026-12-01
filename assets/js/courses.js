@@ -25,7 +25,7 @@ window.SITE_COURSES = [
       { id: "class-2", name: "Unit 2: Newton's Laws", path: "courses/ap-physics-1/class-2.html", ready: true, ap: "unit-2.html" },
       { id: "class-3", name: "Unit 3: Work, Energy & Power", path: "courses/ap-physics-1/class-3.html", ready: true, ap: "unit-3.html" },
       { id: "class-4", name: "Unit 4: Momentum & Impulse", path: "courses/ap-physics-1/class-4.html", ready: true, ap: "unit-4.html" },
-      { id: "class-5", name: "Unit 5: Uniform Circular Motion", path: "courses/ap-physics-1/class-5.html", ready: true, ap: "unit-2.html#circular-ch-u2" }
+      { id: "class-5", name: "Unit 5: Circular Motion & Gravitation", path: "courses/ap-physics-1/class-5.html", ready: true, ap: "unit-2.html#circular-ch-u2" }
     ]
   },
   {
