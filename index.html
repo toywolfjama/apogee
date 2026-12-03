@@ -419,22 +419,24 @@
       return `<details class="udd"><summary><span class="udd-t">${esc(label)}</span><span class="udd-n">${ready} ready${G.list.length > ready ? " · " + (G.list.length - ready) + " soon" : ""}</span><i class="udd-c" aria-hidden="true"></i></summary><div class="udd-list">${rows}</div></details>`;
     }).join("");
   }
-  (function physUnits() {
-    const MC = window.MarginCourses, c = find("ap-physics-1"), el = document.getElementById("units-phys");
-    if (!MC || !c || !c.classUnits) return units("ap-physics-1", "units-phys", false);
+  function viewUnits(id, elId) {
+    const MC = window.MarginCourses, c = find(id), el = document.getElementById(elId);
+    if (!MC || !c || !c.classUnits) return units(id, elId, false);
+    const names = c.viewNames || ["AP order", "My class"];
     const draw = (v, open) => {
-      units("ap-physics-1", "units-phys", false, MC.unitsFor(c, v).map(u => ({ ...u, group: v === "class" ? "My class" : "AP order" })));
-      el.insertAdjacentHTML("afterbegin", `<div class="vtog-row">${MC.vToggle(v)}</div>`);
+      units(id, elId, false, MC.unitsFor(c, v).map(u => ({ ...u, group: v === "class" ? names[1] : (u.group && id !== "ap-physics-1" ? u.group : names[0]) })));
+      el.insertAdjacentHTML("afterbegin", `<div class="vtog-row">${MC.vToggle(v, "", c)}</div>`);
       if (open) { const d = el.querySelector("details"); if (d) d.open = true; }
     };
-    el.addEventListener("click", e => { const b = e.target.closest("[data-vt]"); if (!b) return; e.preventDefault(); MC.setPhysView(b.dataset.vt); draw(b.dataset.vt, true); });
-    draw(MC.physView());
-  })();
+    el.addEventListener("click", e => { const b = e.target.closest("[data-vt]"); if (!b) return; e.preventDefault(); MC.setCourseView(c, b.dataset.vt); draw(b.dataset.vt, true); });
+    draw(MC.courseView(c));
+  }
+  viewUnits("ap-physics-1", "units-phys");
   units("ap-csa", "units-cs", true);
   units("french-1", "units-fr", false);
   units("japanese", "units-ja", false);
   units("chinese", "units-zh", false);
-  units("math", "units-math", false);
+  viewUnits("math", "units-math");
   units("comp-eng", "units-ce", false);
   units("ml", "units-ml", false);
   units("sat", "units-sat", false);

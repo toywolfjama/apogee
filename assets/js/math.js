@@ -320,10 +320,189 @@
     function stop() { if (auto) { clearInterval(auto); auto = null; } const b = el.querySelector('[data-a="play"]'); if (b) b.textContent = "Play"; }
   }
 
+  /* ---------------- triangle labs (Law of Sines / Cosines, area, ambiguous case) ---------------- */
+  const D2R = Math.PI / 180, R2D = 180 / Math.PI;
+  const dist = (P, Q) => Math.hypot(P[0] - Q[0], P[1] - Q[1]);
+  const angAt = (V, P, Q) => { const a = Math.atan2(P[1] - V[1], P[0] - V[0]), b = Math.atan2(Q[1] - V[1], Q[0] - V[0]); let d = Math.abs(a - b); if (d > Math.PI) d = 2 * Math.PI - d; return d; };
+  function arcAt(c, V, P, Q, r, col) {
+    const a = Math.atan2(P[1] - V[1], P[0] - V[0]), b = Math.atan2(Q[1] - V[1], Q[0] - V[0]);
+    let s = a, e = b, d = e - s; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    c.strokeStyle = col; c.lineWidth = 2.5; c.beginPath(); c.arc(V[0], V[1], r, s, s + d, d < 0); c.stroke();
+    return s + d / 2;
+  }
+  function label(c, t, x, y, col, size = 15, al = "center") { c.font = `700 ${size}px 'Plus Jakarta Sans', sans-serif`; c.textAlign = al; c.textBaseline = "middle"; c.lineWidth = 4; c.strokeStyle = "#fff"; c.strokeText(t, x, y); c.fillStyle = col; c.fillText(t, x, y); c.textBaseline = "alphabetic"; }
+  function labTri(el, p) {
+    const W = 720, H = 360, U = p.unit || 30;
+    const presets = { acute: [[150, 300], [560, 300], [380, 70]], right: [[150, 300], [550, 300], [150, 90]], obtuse: [[120, 300], [420, 300], [600, 160]] };
+    let V = (p.pts || presets.acute).map(q => q.slice()), drag = -1;
+    const show = p.show || "all";
+    el.innerHTML = `<div class="lab-h">${esc(p.title || "Triangle lab")} <span>${esc(p.sub || "Drag any corner. Every number updates.")}</span></div>
+      <div class="mg-stage"><canvas width="${W}" height="${H}" role="img" aria-label="A triangle you can reshape by dragging its corners"></canvas></div>
+      <div class="mg-ctl">${Object.keys(presets).map(k => `<button type="button" class="mg-b sm" data-pre="${k}">${k}</button>`).join("")}</div>
+      <div class="mg-read tri-read"></div>`;
+    const cv = el.querySelector("canvas"), rd = el.querySelector(".tri-read");
+    const toCanvas = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+    function draw() {
+      const c = setup(cv, W, H); c.clearRect(0, 0, W, H);
+      c.strokeStyle = GRID; c.lineWidth = 1; for (let x = 0; x < W; x += U) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); } for (let y = 0; y < H; y += U) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+      const [A, B, C] = V, a = dist(B, C) / U, b = dist(A, C) / U, cc = dist(A, B) / U;
+      const Aa = angAt(A, B, C), Ba = angAt(B, A, C), Ca = angAt(C, A, B);
+      c.fillStyle = "rgba(37,99,235,.08)"; c.beginPath(); c.moveTo(...A); c.lineTo(...B); c.lineTo(...C); c.closePath(); c.fill();
+      if (show === "area" || show === "all") {
+        // height from C to line AB
+        const dx = B[0] - A[0], dy = B[1] - A[1], t = ((C[0] - A[0]) * dx + (C[1] - A[1]) * dy) / (dx * dx + dy * dy), F = [A[0] + t * dx, A[1] + t * dy];
+        c.setLineDash([6, 6]); c.strokeStyle = GREEN; c.lineWidth = 2;
+        if (t < 0 || t > 1) { c.beginPath(); c.moveTo(...(t < 0 ? A : B)); c.lineTo(...F); c.stroke(); }
+        c.beginPath(); c.moveTo(...C); c.lineTo(...F); c.stroke(); c.setLineDash([]);
+        label(c, "h", (C[0] + F[0]) / 2 + 12, (C[1] + F[1]) / 2, GREEN, 15, "left");
+      }
+      [[B, C, "a", BLUE, A], [A, C, "b", ORANGE, B], [A, B, "c", PURPLE, C]].forEach(([P, Q, n, col, opp]) => {
+        c.strokeStyle = col; c.lineWidth = 4; c.beginPath(); c.moveTo(...P); c.lineTo(...Q); c.stroke();
+        const mx = (P[0] + Q[0]) / 2, my = (P[1] + Q[1]) / 2, ox = mx - opp[0], oy = my - opp[1], L = Math.hypot(ox, oy) || 1;
+        label(c, `${n} = ${fm(dist(P, Q) / U, 2)}`, mx + ox / L * 22, my + oy / L * 22, col, 14);
+      });
+      [[A, B, C, "A", Aa], [B, A, C, "B", Ba], [C, A, B, "C", Ca]].forEach(([P, Q1, Q2, n, ang]) => {
+        const mid = arcAt(c, P, Q1, Q2, 26, INK);
+        label(c, `${n} ${fm(ang * R2D, 1)}°`, P[0] + Math.cos(mid) * 48, P[1] + Math.sin(mid) * 48, INK, 13);
+        c.beginPath(); c.arc(P[0], P[1], 8, 0, 7); c.fillStyle = drag >= 0 && V[drag] === P ? ORANGE : INK; c.fill(); c.strokeStyle = "#fff"; c.lineWidth = 2; c.stroke();
+        const ox = P[0] - (Q1[0] + Q2[0]) / 2, oy = P[1] - (Q1[1] + Q2[1]) / 2, L = Math.hypot(ox, oy) || 1;
+        label(c, n, P[0] + ox / L * 20, P[1] + oy / L * 20, INK, 16);
+      });
+      const area = 0.5 * a * b * Math.sin(Ca), rows = [];
+      if (show === "sines" || show === "all") rows.push(`<span><b>a/sin A = ${fm(a / Math.sin(Aa), 3)}</b></span><span><b>b/sin B = ${fm(b / Math.sin(Ba), 3)}</b></span><span><b>c/sin C = ${fm(cc / Math.sin(Ca), 3)}</b></span><span class="tri-note">all three ratios are equal: that's the Law of Sines</span>`);
+      if (show === "cosines" || show === "all") rows.push(`<span>c² = <b>${fm(cc * cc, 2)}</b></span><span>a² + b² − 2ab·cos C = <b>${fm(a * a + b * b - 2 * a * b * Math.cos(Ca), 2)}</b></span><span class="tri-note">${Math.abs(Ca * R2D - 90) < 0.6 ? "C ≈ 90°: cos C = 0 and it's just the Pythagorean theorem" : "the same number: that's the Law of Cosines"}</span>`);
+      if (show === "area" || show === "all") rows.push(`<span>Area = ½·a·b·sin C = <b>${fm(area, 2)}</b></span><span>½·c·h = <b>${fm(0.5 * cc * (b * Math.sin(Aa)), 2)}</b></span><span class="tri-note">h = b·sin A</span>`);
+      rows.push(`<span>A + B + C = <b>${fm((Aa + Ba + Ca) * R2D, 1)}°</b></span>`);
+      rd.innerHTML = rows.map(r => `<div>${r}</div>`).join("");
+    }
+    cv.addEventListener("pointerdown", e => { const P = toCanvas(e); let best = -1, bd = 30; V.forEach((v, i) => { const d = dist(v, P); if (d < bd) { bd = d; best = i; } }); if (best >= 0) { drag = best; cv.setPointerCapture(e.pointerId); e.preventDefault(); draw(); } });
+    cv.addEventListener("pointermove", e => {
+      if (drag < 0) return; const P = toCanvas(e); P[0] = Math.max(14, Math.min(W - 14, P[0])); P[1] = Math.max(14, Math.min(H - 14, P[1]));
+      const T = V.map((v, i) => i === drag ? P : v), [A, B, C] = T, ar = Math.abs((B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1])) / 2;
+      if (ar > 900 && Math.min(dist(A, B), dist(B, C), dist(A, C)) > 40) { V = T; draw(); }
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(ev => cv.addEventListener(ev, () => { if (drag >= 0) { drag = -1; draw(); } }));
+    el.addEventListener("click", e => { const b = e.target.closest("[data-pre]"); if (!b) return; const to = presets[b.dataset.pre], from = V.map(v => v.slice());
+      tween(0, 1, 500, k => { V = from.map((v, i) => [v[0] + (to[i][0] - v[0]) * k, v[1] + (to[i][1] - v[1]) * k]); draw(); }); });
+    new ResizeObserver(draw).observe(cv); draw();
+  }
+  function labSSA(el, p) {
+    const W = 720, H = 340, U = p.unit || 30, O = [70, 300];
+    const P = { A: p.A || 35, b: p.b || 8, a: p.a || 6 };
+    const sl = [["A", 10, 150, 1, "angle A (°)"], ["b", 3, 10, 0.1, "side b"], ["a", 1, 12, 0.1, "side a"]];
+    el.innerHTML = `<div class="lab-h">${esc(p.title || "The ambiguous case (SSA)")} <span>${esc(p.sub || "Swing side a from C. Where it reaches the base, you get a triangle.")}</span></div>
+      <div class="mg-sl">${sl.map(([k, lo, hi, st, nm]) => `<label><span class="mg-k">${k}</span><input type="range" min="${lo}" max="${hi}" step="${st}" value="${P[k]}" data-k="${k}"><b data-v="${k}">${P[k]}</b></label>`).join("")}</div>
+      <div class="mg-stage"><canvas width="${W}" height="${H}" role="img" aria-label="Angle A, side b and a swinging side a showing zero, one or two triangles"></canvas></div>
+      <div class="mg-read tri-read"></div>`;
+    const cv = el.querySelector("canvas"), rd = el.querySelector(".tri-read");
+    function draw() {
+      const c = setup(cv, W, H); c.clearRect(0, 0, W, H);
+      const A = P.A * D2R, Cx = P.b * Math.cos(A), Cy = P.b * Math.sin(A), h = Cy, toPx = (x, y) => [O[0] + x * U, O[1] - y * U];
+      c.strokeStyle = GRID; c.lineWidth = 1; for (let x = O[0]; x < W; x += U) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+      c.strokeStyle = AXIS; c.lineWidth = 2; c.beginPath(); c.moveTo(O[0] - 40, O[1]); c.lineTo(W - 10, O[1]); c.stroke();
+      const C = toPx(Cx, Cy);
+      c.strokeStyle = ORANGE; c.lineWidth = 4; c.beginPath(); c.moveTo(...O); c.lineTo(...C); c.stroke();
+      label(c, `b = ${fm(P.b, 1)}`, (O[0] + C[0]) / 2 - 26, (O[1] + C[1]) / 2 - 8, ORANGE, 14);
+      // height
+      c.setLineDash([5, 6]); c.strokeStyle = GREEN; c.lineWidth = 2; c.beginPath(); c.moveTo(...C); c.lineTo(C[0], O[1]); c.stroke(); c.setLineDash([]);
+      label(c, `h = b·sin A = ${fm(h, 2)}`, C[0] + 8, (C[1] + O[1]) / 2, GREEN, 13, "left");
+      // swing circle of radius a
+      c.setLineDash([3, 6]); c.strokeStyle = "rgba(37,99,235,.55)"; c.lineWidth = 2; c.beginPath(); c.arc(C[0], C[1], P.a * U, 0, 7); c.stroke(); c.setLineDash([]);
+      const disc = P.a * P.a - h * h, sols = [];
+      if (disc >= -1e-9) { const r = Math.sqrt(Math.max(0, disc)); [Cx - r, Cx + r].forEach(x => { if (x > 1e-6 && !sols.some(s => Math.abs(s - x) < 1e-6)) sols.push(x); }); }
+      sols.sort((u, v) => v - u);
+      sols.forEach((x, i) => {
+        const B = toPx(x, 0), col = i ? RED : BLUE;
+        if (i) c.setLineDash([8, 6]);
+        c.strokeStyle = col; c.lineWidth = 4; c.beginPath(); c.moveTo(...C); c.lineTo(...B); c.stroke(); c.setLineDash([]);
+        c.beginPath(); c.arc(B[0], B[1], 7, 0, 7); c.fillStyle = col; c.fill();
+        label(c, i ? "B′" : "B", B[0], B[1] + 20, col, 15);
+      });
+      c.beginPath(); c.arc(...O, 7, 0, 7); c.fillStyle = INK; c.fill(); label(c, "A", O[0] - 16, O[1] + 16, INK, 16);
+      c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.arc(O[0], O[1], 34, -A, 0); c.stroke(); label(c, `${P.A}°`, O[0] + 52, O[1] - 14, INK, 13);
+      c.beginPath(); c.arc(...C, 7, 0, 7); c.fillStyle = INK; c.fill(); label(c, "C", C[0] - 4, C[1] - 18, INK, 16);
+      label(c, `a = ${fm(P.a, 1)}`, C[0] + P.a * U * 0.5 + 6, C[1] - 12, BLUE, 14, "left");
+      let msg;
+      if (P.A >= 90) msg = P.a > P.b ? "A is obtuse and a > b: one triangle." : "A is obtuse and a ≤ b: no triangle (side a can't reach).";
+      else if (P.a < h - 0.02) msg = "a < h: no triangle. Side a is too short to reach the base.";
+      else if (Math.abs(P.a - h) <= 0.02) msg = "a = h: exactly one triangle, and it's a right triangle.";
+      else if (P.a < P.b) msg = "h < a < b: two triangles. That's the ambiguous case.";
+      else msg = "a ≥ b: one triangle (the second point lands behind A).";
+      const sinB = P.b * Math.sin(A) / P.a, rows = [`<div><span class="tri-note"><b>${msg}</b></span></div>`];
+      if (sols.length) {
+        const B1 = Math.asin(Math.min(1, sinB)) * R2D;
+        rows.push(`<div><span>sin B = b·sin A / a = <b>${fm(sinB, 3)}</b></span><span style="color:${BLUE}">B = <b>${fm(sols.length === 2 ? B1 : (P.A >= 90 || P.a >= P.b ? B1 : B1), 1)}°</b></span>${sols.length === 2 ? `<span style="color:${RED}">B′ = 180° − B = <b>${fm(180 - B1, 1)}°</b></span>` : ""}</div>`);
+      } else rows.push(`<div><span>sin B = b·sin A / a = <b>${fm(sinB, 3)}</b></span><span class="tri-note">${sinB > 1 ? "more than 1, which is impossible: no triangle" : "no valid angle B"}</span></div>`);
+      rd.innerHTML = rows.join("");
+    }
+    el.querySelectorAll("input[type=range]").forEach(inp => inp.addEventListener("input", () => { P[inp.dataset.k] = +inp.value; el.querySelector(`[data-v="${inp.dataset.k}"]`).textContent = inp.value; draw(); }));
+    new ResizeObserver(draw).observe(cv); draw();
+  }
+  /* inscribed vs central angle */
+  function labArc(el, p) {
+    const W = 720, H = 340, cx = 250, cy = 170, R = 135;
+    const P = { arc: p.arc || 100, r: p.r || 240 };
+    el.innerHTML = `<div class="lab-h">${esc(p.title || "Central and inscribed angles")} <span>${esc(p.sub || "Change the arc, then slide point R around the circle.")}</span></div>
+      <div class="mg-sl"><label><span class="mg-k">arc</span><input type="range" min="20" max="320" step="1" value="${P.arc}" data-k="arc"><b data-v="arc">${P.arc}°</b></label><label><span class="mg-k">R</span><input type="range" min="0" max="359" step="1" value="${P.r}" data-k="r"><b data-v="r">${P.r}°</b></label></div>
+      <div class="mg-stage"><canvas width="${W}" height="${H}" role="img" aria-label="A circle with a central angle and an inscribed angle on the same arc"></canvas></div>
+      <div class="mg-read tri-read"></div>`;
+    const cv = el.querySelector("canvas"), rd = el.querySelector(".tri-read");
+    const pt = deg => [cx + R * Math.cos(deg * D2R), cy - R * Math.sin(deg * D2R)];
+    function draw() {
+      const c = setup(cv, W, H); c.clearRect(0, 0, W, H);
+      const s = 90 - P.arc / 2, e = 90 + P.arc / 2, Pp = pt(s), Q = pt(e), Rp = pt(P.r), O = [cx, cy];
+      c.strokeStyle = "rgba(15,42,95,.35)"; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke();
+      c.strokeStyle = ORANGE; c.lineWidth = 6; c.beginPath(); c.arc(cx, cy, R, -e * D2R, -s * D2R); c.stroke();
+      c.strokeStyle = BLUE; c.lineWidth = 3; c.beginPath(); c.moveTo(...Pp); c.lineTo(...O); c.lineTo(...Q); c.stroke();
+      const onArc = ((P.r - s + 360) % 360) < P.arc;
+      c.strokeStyle = onArc ? "rgba(220,38,38,.5)" : PURPLE; c.lineWidth = 3; c.beginPath(); c.moveTo(...Pp); c.lineTo(...Rp); c.lineTo(...Q); c.stroke();
+      const cen = angAt(O, Pp, Q) * R2D, ins = angAt(Rp, Pp, Q) * R2D, cenArc = P.arc <= 180 ? cen : 360 - cen;
+      arcAt(c, O, Pp, Q, 24, BLUE); arcAt(c, Rp, Pp, Q, 24, PURPLE);
+      [[O, "O", INK], [Pp, "P", INK], [Q, "Q", INK], [Rp, "R", PURPLE]].forEach(([v, n, col]) => { c.beginPath(); c.arc(v[0], v[1], 6, 0, 7); c.fillStyle = col; c.fill(); const ox = v[0] - cx, oy = v[1] - cy, L = Math.hypot(ox, oy) || 1; label(c, n, v[0] + (n === "O" ? 0 : ox / L * 18), v[1] + (n === "O" ? 18 : oy / L * 18), col, 15); });
+      c.font = "600 14px 'Plus Jakarta Sans', sans-serif"; c.textAlign = "left";
+      const lines = [[`arc PQ = ${P.arc}°`, ORANGE], [`central ∠POQ = ${fm(cenArc, 1)}°`, BLUE], [onArc ? `R is on arc PQ: ∠PRQ = ${fm(ins, 1)}°` : `inscribed ∠PRQ = ${fm(ins, 1)}°`, PURPLE], [onArc ? "(it intercepts the other arc, 360° − " + P.arc + "°)" : `= half of ${P.arc}° = ${fm(P.arc / 2, 1)}°`, INK]];
+      lines.forEach(([t, col], i) => { c.fillStyle = col; c.fillText(t, 440, 90 + i * 30); });
+      rd.innerHTML = `<div><span class="tri-note">An inscribed angle is half the arc it intercepts. The central angle equals its arc.${P.arc === 180 ? " Here the arc is a semicircle, so the inscribed angle is 90°." : ""}</span></div>`;
+    }
+    el.querySelectorAll("input[type=range]").forEach(inp => inp.addEventListener("input", () => { P[inp.dataset.k] = +inp.value; el.querySelector(`[data-v="${inp.dataset.k}"]`).textContent = inp.value + "°"; draw(); }));
+    new ResizeObserver(draw).observe(cv); draw();
+  }
+  /* regular polygon: apothem, perimeter, area */
+  function labPoly(el, p) {
+    const W = 720, H = 320, cx = 190, cy = 160;
+    const P = { n: p.n || 6, s: p.s || 8 };
+    el.innerHTML = `<div class="lab-h">${esc(p.title || "Regular polygon")} <span>${esc(p.sub || "Area = ½ × apothem × perimeter.")}</span></div>
+      <div class="mg-sl"><label><span class="mg-k">n</span><input type="range" min="3" max="12" step="1" value="${P.n}" data-k="n"><b data-v="n">${P.n}</b></label><label><span class="mg-k">s</span><input type="range" min="2" max="12" step="0.5" value="${P.s}" data-k="s"><b data-v="s">${P.s}</b></label></div>
+      <div class="mg-stage"><canvas width="${W}" height="${H}" role="img" aria-label="A regular polygon with its apothem and one central triangle"></canvas></div>`;
+    const cv = el.querySelector("canvas");
+    function draw() {
+      const c = setup(cv, W, H); c.clearRect(0, 0, W, H);
+      const n = P.n, s = P.s, rr = s / (2 * Math.sin(Math.PI / n)), ap = s / (2 * Math.tan(Math.PI / n)), sc = 130 / rr, Per = n * s, Area = 0.5 * ap * Per;
+      const v = k => { const t = -Math.PI / 2 - Math.PI / n + 2 * Math.PI * k / n; return [cx + rr * sc * Math.cos(t), cy + rr * sc * Math.sin(t) + 0]; };
+      // shift so a side is at the bottom
+      c.fillStyle = "rgba(37,99,235,.07)"; c.strokeStyle = BLUE; c.lineWidth = 3; c.beginPath();
+      for (let k = 0; k <= n; k++) { const [x, y] = v(k); k ? c.lineTo(x, y) : c.moveTo(x, y); } c.fill(); c.stroke();
+      // one central triangle: vertices v(n-1)...? pick the bottom side
+      let bi = 0, by = -1; for (let k = 0; k < n; k++) { const m = (v(k)[1] + v(k + 1)[1]) / 2; if (m > by) { by = m; bi = k; } }
+      const V1 = v(bi), V2 = v(bi + 1), M = [(V1[0] + V2[0]) / 2, (V1[1] + V2[1]) / 2];
+      c.fillStyle = "rgba(234,88,12,.15)"; c.beginPath(); c.moveTo(cx, cy); c.lineTo(...V1); c.lineTo(...V2); c.closePath(); c.fill();
+      c.strokeStyle = ORANGE; c.lineWidth = 2; c.beginPath(); c.moveTo(cx, cy); c.lineTo(...V1); c.moveTo(cx, cy); c.lineTo(...V2); c.stroke();
+      c.setLineDash([6, 5]); c.strokeStyle = GREEN; c.lineWidth = 2.5; c.beginPath(); c.moveTo(cx, cy); c.lineTo(...M); c.stroke(); c.setLineDash([]);
+      label(c, "a", (cx + M[0]) / 2 + 10, (cy + M[1]) / 2, GREEN, 15, "left");
+      label(c, `s = ${fm(s, 1)}`, M[0], M[1] + 18, BLUE, 14);
+      c.beginPath(); c.arc(cx, cy, 5, 0, 7); c.fillStyle = INK; c.fill();
+      const lines = [[`${n} sides of length ${fm(s, 1)}`, INK], [`central angle = 360°/${n} = ${fm(360 / n, 1)}°`, ORANGE], [`apothem a = (s/2) / tan(${fm(180 / n, 1)}°) = ${fm(ap, 2)}`, GREEN], [`perimeter P = ${n} × ${fm(s, 1)} = ${fm(Per, 1)}`, BLUE], [`area = ½ · a · P = ${fm(Area, 2)}`, INK]];
+      c.font = "600 14px 'Plus Jakarta Sans', sans-serif"; c.textAlign = "left";
+      lines.forEach(([t, col], i) => { c.fillStyle = col; c.fillText(t, 370, 80 + i * 32); });
+    }
+    el.querySelectorAll("input[type=range]").forEach(inp => inp.addEventListener("input", () => { P[inp.dataset.k] = +inp.value; el.querySelector(`[data-v="${inp.dataset.k}"]`).textContent = inp.value; draw(); }));
+    new ResizeObserver(draw).observe(cv); draw();
+  }
+
   function mount(root) {
     (root || document).querySelectorAll(".mlab[data-lab]").forEach(el => {
       if (el.dataset.mounted) return; el.dataset.mounted = 1;
-      try { const p = JSON.parse(el.dataset.lab); ({ graph: labGraph, circle: labCircle, polar: labPolar })[p.type](el, p); } catch (e) { console.error(e); }
+      try { const p = JSON.parse(el.dataset.lab); ({ graph: labGraph, circle: labCircle, polar: labPolar, tri: labTri, ssa: labSSA, arc: labArc, poly: labPoly })[p.type](el, p); } catch (e) { console.error(e); }
     });
     (root || document).querySelectorAll(".msteps[data-w]").forEach(el => {
       if (el.dataset.mounted) return; el.dataset.mounted = 1;

@@ -65,8 +65,17 @@ window.SITE_COURSES = [
   },
   {
     id: "math",
-    name: "Math: AP Precalculus",
-    blurb: "The algebra you need first, then AP Precalculus: polynomials, exponentials and logs, trig and polar.",
+    name: "Math",
+    blurb: "The algebra you need first, then AP Precalculus: polynomials, exponentials and logs, trig and polar. Plus Math 3C in your class's order.",
+    viewNames: ["AP Precalc", "My class"],
+    // Math 3C, in the order of the user's class ("My class" in the course menu)
+    classUnits: [
+      { id: "m3c-1", name: "Math 3C Unit 1: Quadratics", path: "courses/math/m3c-1.html", ready: false },
+      { id: "m3c-2", name: "Math 3C Unit 2: Circles", path: "courses/math/m3c-2.html", ready: false },
+      { id: "m3c-3a", name: "Math 3C Unit 3A: Polygons & Area", path: "courses/math/m3c-3a.html", ready: false },
+      { id: "m3c-3b", name: "Math 3C Unit 3B: 3D Figures", path: "courses/math/m3c-3b.html", ready: false },
+      { id: "m3c-4", name: "Math 3C Unit 4: Solving Triangles", path: "courses/math/m3c-4.html", ready: true }
+    ],
     units: [
       { id: "workshop", group: "Workshop", name: "Workshop: 8 hands-on missions", path: "courses/math/workshop.html", ready: true, workshop: 8 },
       { id: "pre-1", group: "Before Precalc · What to know first", name: "Unit 1: Algebra toolkit", path: "courses/math/pre-1.html", ready: true },

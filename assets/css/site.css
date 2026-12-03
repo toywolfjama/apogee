@@ -2610,7 +2610,7 @@ a.srs-btn{text-decoration:none}
 .vtog button[aria-pressed="true"]{background:var(--yellow,#FFC857);color:#14110A;opacity:1}
 .dd-menu .dd-vt{display:flex;width:max-content;margin:6px 0 4px;color:var(--ink,#EEF3FF);text-transform:none;letter-spacing:0}
 .vtog-row{margin:0}
-.vtog-row .vtog{color:#EEF3FF;border-color:rgba(255,255,255,.3)}
+.vtog-row .vtog{color:inherit;border-color:rgba(127,140,170,.45)}
 .vswitch{display:flex;width:max-content;gap:2px;padding:3px;margin:12px 0 0;border-radius:999px;border:1px solid var(--line-2,rgba(255,255,255,.22));background:rgba(5,8,22,.35);vertical-align:middle}
 .vswitch a,.vswitch span{font:700 13px var(--font,"Plus Jakarta Sans",sans-serif);padding:5px 13px;border-radius:999px;text-decoration:none;color:var(--muted,#A3B0D0)}
 .vswitch a:hover{color:var(--ink,#EEF3FF);background:rgba(255,255,255,.06)}
@@ -2623,3 +2623,7 @@ svg.kgraph{width:100%;max-width:320px;height:auto;display:block}
 @media(max-width:760px){.kgraphs{grid-template-columns:1fr}}
 .kgraphs figure{margin:0;padding:8px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:10px;background:rgba(5,8,22,.35)}
 .kgraphs figcaption{font-size:13px;color:var(--muted,#A3B0D0);margin-top:4px}
+/* triangle labs */
+.tri-read{display:flex;flex-direction:column;gap:4px;margin:10px 0 0}
+.tri-read div{display:flex;flex-wrap:wrap;gap:4px 18px}
+.tri-note{color:#0F2A5F}
