@@ -1,6 +1,7 @@
 """My class, Unit 2: Newton's Laws (g = 9.8 m/s²)."""
 import math
 from gen_unit import *
+from class_extra import extras, U2
 from class_common import S, class_page, ext_link, CLASS_G_NOTE, APChapters
 g = 9.8
 sin, cos, rad = math.sin, math.cos, math.radians
@@ -166,14 +167,18 @@ CH = [
  chapter("elev-ch-c2", "Elevators", "Elevators", [ELEV]),
  AP.take("unit-2", "friction-ch-u2", "Friction & Inclines", "Friction"),
  AP.take("unit-2", "connected-ch-u2", "Multi-Object Systems", "Systems"),
- chapter("rank-ch-c2", "Ranking Tasks", "Ranking", [RANK]),
  chapter("labs-ch-c2", "Labs", "Labs", [LABS]),
  chapter("review-ch-c2", "Review", "Review", [REVIEW]),
  chapter("practice-c2", "Practice Questions", "Practice", [quiz_section("practice-quiz-c2", "Practice questions", f"{len(PQ)} questions on everything in your Unit 2. Click an answer to check it. g = 9.8 m/s².", "quiz-c2", TAGS)]),
  chapter("exam-ch-c2", "Practice Test", "Practice Test", ['<section class="topic" id="exam-box-c2"><h2>Practice test</h2><p class="sub">12 multiple-choice questions (24 minutes) and 1 free-response question (15 minutes). No feedback until you submit.</p><div class="exam" data-src="exam-c2"></div></section>']),
 ]
+_B, _P, _R, _C, _XD = extras(2, "c2", U2, TAGS, rank_pre=[RANK])
+CH.insert(1, _B)
+_i = next(i for i, c in enumerate(CH) if 'id="practice-c2"' in c)
+CH[_i:_i] = [_P, _R, _C]
 shuffle(PQ, 201); shuffle(EX["mcq"], 203)
 DATA = {"quiz-c2": PQ, "exam-c2": EX, **AP.data}
+DATA.update(_XD)
 HTML = class_page(2, "Newton's Laws", "Newton's<br><span class=\"hl\">Laws</span>",
   f"Components and trig, Newton's three laws, mass vs. weight, free-body diagrams, equilibrium, elevators, friction, inclines, multi-object systems, third-law pairs in space, gravity at Earth's center and ranking tasks, plus your labs worked out. {len(PQ)} practice questions and a practice test.",
   "Newton's laws for AP Physics 1, in your class's order, with g = 9.8 m/s²: FBDs, friction, inclines, elevators, equilibrium and labs.", CH, DATA, sources=AP.sources)

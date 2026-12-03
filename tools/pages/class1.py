@@ -1,6 +1,7 @@
 """My class, Unit 1: 1-D Kinematics (g = 9.8 m/s²)."""
 import math
 from gen_unit import *
+from class_extra import extras, U1
 from class_common import S, class_page, ext_link, CLASS_G_NOTE, APChapters, svg_graph
 g = 9.8
 close(30 / 3.6, 8.33); close(60 / 3.6, 16.67); close(80 / 3.6, 22.22); close(100 / 3.6, 27.78); close(25 * 3.6, 90); close(60 * 0.447, 26.8)
@@ -160,8 +161,13 @@ CH = [
  chapter("practice-c1", "Practice Questions", "Practice", [quiz_section("practice-quiz-c1", "Practice questions", f"{len(PQ)} questions on everything in your Unit 1. Click an answer to check it. g = 9.8 m/s².", "quiz-c1", TAGS)]),
  chapter("exam-ch-c1", "Practice Test", "Practice Test", ['<section class="topic" id="exam-box-c1"><h2>Practice test</h2><p class="sub">12 multiple-choice questions (24 minutes) and 1 free-response question (15 minutes). No feedback until you submit.</p><div class="exam" data-src="exam-c1"></div></section>']),
 ]
+_B, _P, _R, _C, _XD = extras(1, "c1", U1, TAGS)
+CH.insert(1, _B)
+_i = next(i for i, c in enumerate(CH) if 'id="practice-c1"' in c)
+CH[_i:_i] = [_P, _R, _C]
 shuffle(PQ, 101); shuffle(EX["mcq"], 103)
 DATA = {"quiz-c1": PQ, "exam-c1": EX, **AP.data}
+DATA.update(_XD)
 HTML = class_page(1, "1-D Kinematics", '1-D<br><span class="hl">Kinematics</span>',
   f"Distance and displacement, speed and velocity, the four kinematics equations, motion graphs, free fall with g = −9.8 m/s², unit conversions, and your labs (Buggy, Reaction Time, Hang Time, Motion Detector) worked out. {len(PQ)} practice questions and a practice test.",
   "1-D kinematics for AP Physics 1, in your class's order: equations, motion graphs, free fall with g = 9.8 m/s², unit conversions and labs.", CH, DATA, sources=AP.sources)

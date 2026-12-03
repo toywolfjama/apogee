@@ -3,7 +3,7 @@
 ## Current content
 
 - AP Physics 1, AP Computer Science A, French, AP Precalculus, SAT and ACT
-- **AP Physics 1, two orders**: the AP-order units (`unit-*.html`) and a "My class" version that follows a class's own units (`class-1.html` to `class-5.html`, g = 9.8 m/s²). A switch in the course menu, on the home page and at the top of each unit flips between them. Class pages are built by `tools/pages/class1.py`–`class5.py`; they reuse chapters from the AP pages (marked "AP version") and add their own sections, quizzes and practice tests
+- **AP Physics 1, two orders**: the AP-order units (`unit-*.html`) and a "My class" version that follows a class's own units (`class-1.html` to `class-4.html` plus `class-review.html`, g = 9.8 m/s²; `class-5.html` redirects to Unit 4). A switch in the course menu, on the home page and at the top of each unit flips between them. Class pages are built by `tools/pages/class1.py`–`class5.py`; they reuse chapters from the AP pages (marked "AP version") and add their own sections, quizzes and practice tests
 - **Intro to Computer Engineering** (6 units) — `courses/comp-eng/`
 - **Machine Learning** (6 units) — `courses/ml/`
 - **Workshops**: hands-on missions for every course — `courses/<course>/workshop.html` (built by `tools/pages/ws_*.py`)

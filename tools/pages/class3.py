@@ -1,6 +1,9 @@
-"""My class, Unit 3: Work, Energy & Power (ebook ch. 7.1–7.7, g = 9.8 m/s²)."""
+"""My class, Unit 3: Energy & Momentum (work, energy, power, momentum and impulse; g = 9.8 m/s²)."""
 import math
 from gen_unit import *
+from class_extra import extras, U3
+from class4 import CORE as MCORE, CARTS, ANCHOR
+from class_common import _data_block
 from class_common import S, class_page, ext_link, CLASS_G_NOTE, APChapters
 g = 9.8
 close(0.5 * 200 * 0.1 ** 2, 1.0); close(math.sqrt(2 * 1 / 0.05), 6.32); close(1 / (0.05 * g), 2.04)
@@ -105,7 +108,7 @@ PQ = [
 ]
 close(0.5 * 400 * 0.05 ** 2, 0.5); close(math.sqrt(2 * g * 20), 19.8); close(math.sqrt(2 * g * 0.2), 1.98); close(50 * g * 4 / 5, 392); close(math.sqrt(40), 6.32); close(11760 - 6750, 5010)
 
-EX = {"title": "Unit 3 Practice Test: Work, Energy & Power", "mcqMinutes": 24, "frqMinutes": 15, "tags": {"w": "Work & power", "e": "Energy & conservation", "d": "Springs & dissipation"},
+EX = {"title": "Unit 3 Practice Test: Energy & Momentum", "mcqMinutes": 36, "frqMinutes": 25, "tags": {"w": "Work & power", "e": "Energy & conservation", "d": "Springs & dissipation", "m": "Momentum"},
  "mcq": [
   {"t": "w", "k": "concept", "q": "Which unit is the same as a joule?", "o": ["kg·m²/s²", "kg·m/s", "kg·m/s²", "N/m"], "a": 0, "x": "J = N·m = kg·m²/s²."},
   {"t": "w", "k": "calc", "q": "A 20 N force at 60° to the direction of motion acts over 10 m. Work done?", "o": ["100 J", "200 J", "173 J", "20 J"], "a": 0, "x": "20(10)cos60° = 100 J."},
@@ -132,7 +135,7 @@ EX = {"title": "Unit 3 Practice Test: Work, Energy & Power", "mcqMinutes": 24, "
 close(20 * 10 * 0.5, 100); close(0.5 * 1500 * 400, 300000); close(2 * g * 1.5, 29.4); close(0.5 * 800 * 0.01, 4); close(math.sqrt(2 * 4 / 0.5), 4)
 close(200 * g * 15 / 20, 1470); close(0.5 * g * 0.8, 3.92); close(2.5 / (0.2 * g), 1.276); close(2 / (0.2 * g), 1.02)
 
-TAGS = {"w": "Work & power", "e": "Energy & conservation", "d": "Springs & dissipation"}
+TAGS = {"w": "Work & power", "e": "Energy & conservation", "d": "Springs & dissipation", "m": "Momentum & impulse"}
 CH = [
  chapter("overview-c3", "Overview", "Overview", [topic("core-c3", "Core ideas", CORE)]),
  AP.take("unit-3", "energy-work", "Work & Kinetic Energy", "Work"),
@@ -143,16 +146,34 @@ CH = [
  AP.take("unit-3", "coasters", "Tracking Energy: Roller Coasters", "Coasters"),
  AP.take("unit-3", "angles-power", "Angled Forces & Power", "Power"),
  chapter("steps-ch-c3", "How to Approach Problems", "Approach", [STEPS]),
+ chapter("mom-intro-c3", "Momentum: Start Here", "Momentum", [topic("mcore-c3", "Momentum and impulse: core ideas", MCORE)]),
+ AP.take("unit-4", "momentum-ch-u4", "Momentum", "p = mv"),
+ AP.take("unit-4", "impulse-ch-u4", "Impulse", "Impulse"),
+ AP.take("unit-4", "conservation-ch-u4", "Conservation of Momentum", "p conserved"),
+ AP.take("unit-4", "collisions-ch-u4", "Collisions & Explosions", "Collisions"),
+ chapter("carts-ch-c4", "Collision Carts", "Carts sim", [CARTS]),
+ AP.take("unit-4", "multistep-ch-u4", "Momentum + Energy", "Mom + energy"),
+ chapter("anchor-ch-c4", "Energy & Momentum Anchor Chart", "Anchor chart", [ANCHOR]),
  chapter("labs-ch-c3", "Labs", "Labs", [LABS]),
  chapter("review-ch-c3", "Review", "Review", [REVIEW]),
- chapter("practice-c3", "Practice Questions", "Practice", [quiz_section("practice-quiz-c3", "Practice questions", f"{len(PQ)} questions on everything in your Unit 3. Click an answer to check it. g = 9.8 m/s².", "quiz-c3", TAGS)]),
- chapter("exam-ch-c3", "Practice Test", "Practice Test", ['<section class="topic" id="exam-box-c3"><h2>Practice test</h2><p class="sub">12 multiple-choice questions (24 minutes) and 1 free-response question (15 minutes). No feedback until you submit.</p><div class="exam" data-src="exam-c3"></div></section>']),
+ chapter("practice-c3", "Energy Practice", "Energy practice", [quiz_section("practice-quiz-c3", "Energy practice questions", f"{len(PQ)} questions on everything in your Unit 3. Click an answer to check it. g = 9.8 m/s².", "quiz-c3", TAGS)]),
+ AP.take("unit-4", "practice-u4", "Momentum Practice", "Momentum practice", note=False),
+ AP.take("unit-4", "challenge-u4", "Momentum Challenge", "Challenge", note=False),
+ chapter("exam-ch-c3", "Practice Test", "Practice Test", [f'<section class="topic" id="exam-box-c3"><h2>Practice test: Energy &amp; Momentum</h2><p class="sub">{len(EX["mcq"])} multiple-choice questions (36 minutes) and {len(EX["frq"])} free-response questions (25 minutes), like your 11/17 test. No feedback until you submit. Grade the free response with the rubric.</p><div class="exam" data-src="exam-c3"></div></section>']),
 ]
+_E4 = _data_block("unit-4", "exam-u4")
+EX["mcq"] += _E4["mcq"][:8]
+EX["frq"] += _E4["frq"][:1]
+_B, _P, _R, _C, _XD = extras(3, "c3", U3, TAGS)
+CH.insert(1, _B)
+_i = next(i for i, c in enumerate(CH) if 'id="practice-c3"' in c)
+CH[_i:_i] = [_P, _R, _C]
 shuffle(PQ, 301); shuffle(EX["mcq"], 303)
 DATA = {"quiz-c3": PQ, "exam-c3": EX, **AP.data}
-HTML = class_page(3, "Work, Energy & Power", 'Work, Energy<br><span class="hl">&amp; Power</span>',
-  f"Work, kinetic and potential energy (gravity and springs), the work-energy theorem, power, conservation with bar charts, energy dissipation and tracking energy through a roller coaster, plus your labs worked out. {len(PQ)} practice questions and a practice test.",
-  "Work, energy and power for AP Physics 1, in your class's order (ebook 7.1–7.7), with g = 9.8 m/s².", CH, DATA, sources=AP.sources)
+DATA.update(_XD)
+HTML = class_page(3, "Energy & Momentum", 'Energy<br><span class="hl">&amp; Momentum</span>',
+  f"Work, kinetic and potential energy, the work-energy theorem, power, conservation of energy with bar charts and dissipation, then momentum, impulse, collisions and explosions, matching your class's Energy & Momentum unit. Plain-language big ideas, packet problems solved step by step, ranking tasks, concept checks, practice and a timed test.",
+  "Energy and momentum for AP Physics 1, in your class's order: work, energy, power, momentum, impulse and collisions, with g = 9.8 m/s².", CH, DATA, extra_js=("cs-sims.js",), sources=AP.sources)
 if __name__ == "__main__":
     open("/home/claude/ap-physics-study/courses/ap-physics-1/class-3.html", "w").write(HTML)
     print("class 3 written:", len(PQ), len(EX["mcq"]))

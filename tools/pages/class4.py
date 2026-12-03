@@ -1,4 +1,4 @@
-"""My class, Unit 4: Momentum & Impulse. The AP Unit 4 page already matches this unit, so most chapters come from it."""
+"""Momentum pieces used by class3.py (Unit 3: Energy & Momentum). The AP Unit 4 page already matches this unit, so most chapters come from it."""
 from gen_unit import *
 from class_common import S, class_page, ext_link, APChapters
 close(2 * 3 / (2 + 1), 2); close(0.5 * 2 * 9 - 0.5 * 3 * 4, 3); close(2 * 1 - 1 * 2, 0)
@@ -55,6 +55,4 @@ CH = [
 HTML = class_page(4, "Momentum & Impulse", 'Momentum<br><span class="hl">&amp; Impulse</span>',
   "Momentum, impulse, conservation of momentum, elastic and inelastic collisions, explosions and momentum + energy problems, plus the Collision Carts simulation explained, practice questions and a timed practice test.",
   "Momentum and impulse for AP Physics 1, in your class's order: collisions, explosions, impulse and practice.", CH, AP.data, extra_js=("cs-sims.js",), sources=AP.sources)
-if __name__ == "__main__":
-    open("/home/claude/ap-physics-study/courses/ap-physics-1/class-4.html", "w").write(HTML)
-    print("class 4 written")
+# Momentum now lives on the Unit 3 page (class3.py imports CORE, CARTS and ANCHOR from here).

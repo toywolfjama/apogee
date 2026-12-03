@@ -1,6 +1,7 @@
-"""My class, Unit 5: Circular Motion & Gravitation (g = 9.8 m/s², matching the class)."""
+"""My class, Unit 4: Circular Motion & Gravitation (g = 9.8 m/s², matching the class)."""
 import math
 from gen_unit import *
+from class_extra import extras, U4
 from class_common import S, class_page, ext_link, CLASS_G_NOTE
 g = 9.8
 pi = math.pi
@@ -317,7 +318,7 @@ close(0.2 * g / math.cos(math.radians(30)), 2.263); close((3.98e14 * 86400 ** 2 
 close(0.5 * g + 0.5 * 25 / 0.8, 20.5); close(math.sqrt(g * 3 / 0.4), 8.57); close(math.sqrt((30 - 4.9) / 0.5), 7.09)
 close(2 * pi * 20 / 14, 8.98); close(math.sqrt(g * 20), 14)
 
-EX = {"title": "Unit 5 Practice Test: Circular Motion & Gravitation", "mcqMinutes": 36, "frqMinutes": 25, "tags": {"c": "Circular motion", "f": "Forces & FBDs", "v": "Vertical circles", "g": "Gravitation"},
+EX = {"title": "Unit 4 Practice Test: Circular Motion & Gravitation", "mcqMinutes": 36, "frqMinutes": 25, "tags": {"c": "Circular motion", "f": "Forces & FBDs", "v": "Vertical circles", "g": "Gravitation"},
  "mcq": [
   {"t": "f", "k": "concept", "q": "A car rounds a curve at constant speed. The net force on it points…", "o": ["toward the center of the curve", "forward", "away from the center", "nowhere: it's zero"], "a": 0, "x": "Changing direction needs a net force toward the center."},
   {"t": "c", "k": "calc", "q": "An object goes around a circle of radius 0.40 m once every 0.25 s. What is its speed?", "o": ["10 m/s", "1.6 m/s", "5.0 m/s", "0.10 m/s"], "a": 0, "x": "v = 2π(0.40)/0.25 = 10.05 m/s."},
@@ -374,11 +375,16 @@ CH = [
  chapter("challenge-c5", "Challenge Questions", "Challenge", [quiz_section("challenge-quiz-c5", "Challenge questions", "Cones, banked curves, strings that break, a loop that mixes energy with circular motion, and orbits.", "quiz-challenge-c5", TAGS)], hard=True),
  chapter("exam-ch-c5", "Practice Test", "Practice Test", [f'<section class="topic" id="exam-box-c5"><h2>Practice test</h2><p class="sub">{len(EX["mcq"])} multiple-choice questions (36 minutes) and 2 free-response questions (25 minutes). No feedback until you submit.</p><div class="exam" data-src="exam-c5"></div></section>']),
 ]
+_B, _P, _R, _C, _XD = extras(4, "c5", U4, TAGS)
+CH.insert(1, _B)
+_i = next(i for i, c in enumerate(CH) if 'id="practice-c5"' in c)
+CH[_i:_i] = [_P, _R, _C]
 shuffle(PQ, 501); shuffle(CHAL, 502); shuffle(EX["mcq"], 503)
 DATA = {"quiz-c5": PQ, "quiz-challenge-c5": CHAL, "exam-c5": EX}
-HTML = class_page(5, "Circular Motion & Gravitation", 'Circular Motion<br><span class="hl">&amp; Gravitation</span>',
+DATA.update(_XD)
+HTML = class_page(4, "Circular Motion & Gravity", 'Circular Motion<br><span class="hl">&amp; Gravitation</span>',
   f"Vocabulary, centripetal acceleration, centripetal (net) force and free-body diagrams for every situation in the packet (strings, curves, rotor rides, loops, hills and Ferris wheels), then Newton's law of universal gravitation, g = GM/r² and satellites in orbit. Animated diagrams, worked examples with g = 9.8 m/s², {len(PQ) + len(CHAL)} practice questions and a timed practice test.",
   "Uniform circular motion and universal gravitation for AP Physics 1: centripetal force, free-body diagrams, F = Gm₁m₂/r², g and orbits, with animations and practice.", CH, DATA)
 if __name__ == "__main__":
-    open("/home/claude/ap-physics-study/courses/ap-physics-1/class-5.html", "w").write(HTML)
-    print("class 5 written:", len(PQ), len(CHAL), len(EX["mcq"]))
+    open("/home/claude/ap-physics-study/courses/ap-physics-1/class-4.html", "w").write(HTML)
+    print("class 4 (circular) written:", len(PQ), len(CHAL), len(EX["mcq"]))

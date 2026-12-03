@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AP Physics 1 (My class) Unit 3: Work, Energy & Power | Margin</title>
-<meta name="description" content="Work, energy and power for AP Physics 1, in your class's order (ebook 7.1–7.7), with g = 9.8 m/s².">
+<title>AP Physics 1 (My class) Unit 3: Energy & Momentum | Margin</title>
+<meta name="description" content="Energy and momentum for AP Physics 1, in your class's order: work, energy, power, momentum, impulse and collisions, with g = 9.8 m/s².">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="../../assets/img/logo.svg" type="image/svg+xml">
@@ -14,8 +14,8 @@
 
 <div class="hero">
   <span class="kicker">AP Physics 1 · My class · Unit 3</span>
-  <h1>Work, Energy<br><span class="hl">&amp; Power</span></h1>
-  <p>Work, kinetic and potential energy (gravity and springs), the work-energy theorem, power, conservation with bar charts, energy dissipation and tracking energy through a roller coaster, plus your labs worked out. 18 practice questions and a practice test.</p>
+  <h1>Energy<br><span class="hl">&amp; Momentum</span></h1>
+  <p>Work, kinetic and potential energy, the work-energy theorem, power, conservation of energy with bar charts and dissipation, then momentum, impulse, collisions and explosions, matching your class's Energy & Momentum unit. Plain-language big ideas, packet problems solved step by step, ranking tasks, concept checks, practice and a timed test.</p>
 </div>
 
 <main class="page">
@@ -29,6 +29,22 @@
 <div class="grid2"><div class="mini"><h4>What's in this unit</h4><p>Work, kinetic energy, gravitational and spring (elastic) potential energy, the work-energy theorem, power, conservation of energy with bar charts and "stickman" problems, energy dissipation (friction and bouncing), and tracking energy through a roller coaster. That's ebook chapters 7.1–7.7.</p></div>
 <div class="mini"><h4>Your labs</h4><p>PhET Energy Skate Park, the Energy and Power Lab, and the Energy Dissipation of a Cube &amp; Lacrosse Ball Lab are explained in the Labs chapter.</p></div></div>
 <div class="box plain"><b class="lbl">g in this unit</b>Your class uses <b>g = 9.8 m/s²</b>, with up as positive, so a falling object has a = −9.8 m/s². Every section written for this page uses 9.8. Chapters marked <b>AP version</b> come from the AP-order pages, which round g to 10 m/s² (the AP exam allows that), so their numbers come out about 2% different. The method is identical.</div>
+  
+</section>
+</div>
+<div class="chapter" id="big-ch-c3" data-title="Big Ideas, Simply" data-short="Big ideas">
+<section class="topic" id="big-c3">
+  <h2>The big ideas, in plain words</h2>
+  <p class="sub">Read this first. Everything else in the unit builds on these.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>Think of energy as money. It can move between accounts (kinetic, gravitational potential, spring, thermal) but the total never changes unless something outside adds or takes some (work). Every energy problem is: <b>total at the start = total at the end</b>.</div>
+<div class="box plain"><b class="lbl">Work</b><b>Work</b> is energy transferred by a force <i>along the motion</i>: W = Fd cos θ. Push on a wall that doesn't move: tired arms, zero work. Carry a box across a room at a steady height: your upward force is sideways to the motion, so zero work. A centripetal force is always sideways to the motion, so it never does work.</div>
+<div class="box plain"><b class="lbl">Kinetic and potential energy</b>K = ½mv². Speed is squared, so double the speed means <b>4 times</b> the kinetic energy (and 4 times the stopping distance). U = mgh depends only on height, not on the path you took to get there.</div>
+<div class="box plain"><b class="lbl">Where 'lost' energy goes</b>Friction doesn't destroy energy. It turns mechanical energy into thermal energy (heat). That's why brakes get hot, and why a ball never bounces higher than where you dropped it.</div>
+<div class="box plain"><b class="lbl">Power</b>Power is how <i>fast</i> you do work: P = W/t. Two students climb the same stairs: same work, but the one who runs uses more power.</div>
+<div class="box plain"><b class="lbl">Momentum and impulse</b>Momentum p = mv is 'how hard it is to stop something'. A slow truck and a fast baseball can both be hard to stop. Impulse J = FΔt = Δp: the same change in momentum can come from a big force for a short time or a small force for a long time. Airbags and padding work by making Δt longer, so F gets smaller.</div>
+<div class="box plain"><b class="lbl">Conservation of momentum</b>When objects only push on each other (collisions, explosions), total momentum before = total momentum after, always. Kinetic energy is only kept in <b>elastic</b> (perfectly bouncy) collisions. In sticky collisions some turns into heat and sound.</div>
+<div class="box plain"><b class="lbl">Energy or momentum?</b>Energy is a number (no direction). Momentum is a vector (direction matters, so use + and −). Use momentum for the instant of a collision, and energy for the motion before or after it.</div>
   
 </section>
 </div>
@@ -505,6 +521,184 @@
   
 </section>
 </div>
+<div class="chapter" id="mom-intro-c3" data-title="Momentum: Start Here" data-short="Momentum">
+<section class="topic" id="mcore-c3">
+  <h2>Momentum and impulse: core ideas</h2>
+  
+  <p>Momentum is "mass in motion": p = mv, a vector that points the way the object moves. Forces change momentum, and the change depends on both the force and how long it acts (impulse). When objects only push on each other, the total momentum of the group never changes. That one rule handles every collision and explosion.</p>
+<div class="big-eq">p = mv &nbsp;&nbsp;&nbsp; J = FΔt = Δp &nbsp;&nbsp;&nbsp; Σp<sub>before</sub> = Σp<sub>after</sub></div>
+<div class="sim" data-sim='{"type": "collide", "m1": 2, "v1": 3, "m2": 1, "v2": 0, "mode": "stick", "reveal": true, "caption": "A 2 kg cart at 3 m/s sticks to a 1 kg cart: total momentum stays 6 kg·m/s"}'></div>
+<div class="grid2"><div class="mini"><h4>What's in this unit</h4><p>Momentum, impulse (J = FΔt = Δp), conservation of momentum, elastic vs. inelastic collisions, explosions, and problems that use momentum and energy together.</p></div>
+<div class="mini"><h4>Where it came from</h4><p>The AP Unit 4 page covers exactly this unit, so most chapters here come from it. Momentum problems rarely use g, so the AP numbers match your class's. The Collision Carts chapter and the anchor chart are new.</p></div></div>
+  
+</section>
+</div>
+<div class="chapter" id="momentum-ch-u4" data-title="Momentum" data-short="p = mv">
+<p class="ap-from"><span>AP version</span>This chapter comes from <a href="unit-4.html#momentum-ch-u4">AP Unit 4</a>, which uses g = 10 m/s².</p>
+<section class="topic" id="momentum-u4">
+  <h2><span class="pill m">UNIT 4.1</span>Linear momentum</h2>
+  <p class="sub">Mass in motion, with a direction.</p>
+  
+<div class="big-eq">p = mv</div>
+<p><b>Momentum</b> (p) is mass times velocity. Units: kg·m/s. It's a <b>vector</b>: it points the same way as the velocity, so in one dimension its sign gives its direction.</p>
+<div class="worked"><div class="q">Worked example: A 1500 kg car moves at 20 m/s east. A 0.15 kg baseball moves at 40 m/s west. Find each momentum.</div><div class="a">Car: p = 1500 × 20 = <b>30,000 kg·m/s east</b>. Ball: p = 0.15 × (−40) = <b>−6 kg·m/s</b> (6 kg·m/s west).</div></div>
+<h3>Momentum of a system</h3>
+<p>The momentum of a system is the <b>vector sum</b> of the momenta of its parts. Opposite directions partly cancel.</p>
+<div class="worked"><div class="q">Worked example: A 2 kg cart moves right at 5 m/s and a 3 kg cart moves left at 2 m/s. Find the total momentum.</div><div class="a">Right as +: (2)(5) + (3)(−2) = 10 − 6 = <b>+4 kg·m/s</b> (to the right).</div></div>
+<h3>Velocity of the center of mass</h3>
+<div class="big-eq">v<sub>cm</sub> = Σp / Σm = (m₁v₁ + m₂v₂)/(m₁ + m₂)</div>
+<p>For the two carts above, v<sub>cm</sub> = 4/5 = 0.8 m/s. If no net external force acts on the system, v<sub>cm</sub> never changes, no matter how the carts collide.</p>
+<div class="box trap"><b class="lbl">Common mistake</b>Adding momentum sizes without signs. Two equal carts moving toward each other at the same speed have a total momentum of zero.</div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>Momentum vs. kinetic energy</summary><div class="deep-body"><h4>Two ways to describe motion</h4><p>Momentum p = mv is a vector; kinetic energy K = ½mv² is a scalar. Two carts moving toward each other can have zero total momentum but plenty of kinetic energy.</p>
+<h4>Connecting them</h4><p>K = p²/(2m). For the same momentum, a lighter object has more kinetic energy. That's why a light bullet and a heavy rifle get equal and opposite momentum when fired, but the bullet gets almost all the energy.</p>
+<h4>Doubling</h4><p>Doubling speed doubles momentum but quadruples kinetic energy. Doubling mass doubles both.</p>
+<h4>Center of mass</h4><p>v<sub>cm</sub> is the velocity of the system's average position. Internal forces (collisions, explosions) move mass around inside the system but can't change v<sub>cm</sub>; only a net external force can.</p></div></details>
+</section>
+</div>
+<div class="chapter" id="impulse-ch-u4" data-title="Impulse" data-short="Impulse">
+<p class="ap-from"><span>AP version</span>This chapter comes from <a href="unit-4.html#impulse-ch-u4">AP Unit 4</a>, which uses g = 10 m/s².</p>
+<section class="topic" id="impulse-u4">
+  <h2><span class="pill m">UNIT 4.2</span>Impulse and change in momentum</h2>
+  <p class="sub">A force over time changes momentum.</p>
+  
+<div class="big-eq">J = FΔt = Δp = mΔv</div>
+<p><b>Impulse</b> (J) is a force times the time it acts. It equals the change in momentum it causes. Units: N·s, the same as kg·m/s. On your sheet: <span class="eq">FΔt = mΔv</span> and <span class="eq">Δp = mΔv</span>.</p>
+<div class="cslab" data-lab='{"type": "impulse", "m": 2, "v0": 0, "F": 8, "dt": 2}'></div>
+<h3>Force–time graphs</h3>
+<p>When the force changes, the impulse is the <b>area under the force–time graph</b>.</p>
+<div class="sim" data-sim='{"type": "graph", "kind": "t", "pts": [[0, 0], [0.1, 4], [0.2, 0]], "m": 0.5, "reveal": true, "caption": "Area of the triangle = impulse = change in momentum"}'></div>
+<div class="worked"><div class="q">Worked example: A 0.5 kg ball at rest is hit by a force that rises to 4 N and back to 0 over 0.2 s (a triangle). Find its final speed.</div><div class="a">Impulse = area = ½(0.2)(4) = 0.4 N·s. Δv = J/m = 0.4/0.5 = <b>0.8 m/s</b>.</div></div>
+<h3>Bouncing vs. stopping</h3>
+<div class="sim" data-sim='{"type": "bounce", "m": 0.06, "v": 25, "vf": -25, "reveal": true, "caption": "A bounce reverses the velocity, so Δp is twice as big as stopping"}'></div>
+<div class="worked"><div class="q">Worked example: A 0.06 kg tennis ball hits a wall at 25 m/s and bounces straight back at 25 m/s. Find the impulse from the wall.</div><div class="a">Toward the wall as +: Δp = m(v′ − v) = 0.06(−25 − 25) = <b>−3 kg·m/s</b>, i.e. 3 N·s away from the wall. If it had stopped dead, Δp would be only 1.5 kg·m/s.</div></div>
+<h3>Stretching the stopping time</h3>
+<div class="sim" data-sim='{"type": "egg", "reveal": true, "caption": "Same Δp: a longer stopping time means a smaller force"}'></div>
+<div class="cslab" data-lab='{"type": "stopping", "m": 70, "v": 15, "dt": 0.05}'></div>
+<div class="worked"><div class="q">Worked example: The same 0.06 kg ball at 25 m/s is caught and stopped in 0.005 s. What is the average force?</div><div class="a">F = Δp/Δt = (0.06 × 25)/0.005 = <b>300 N</b>.</div></div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>Where impulse comes from, and graph reading</summary><div class="deep-body"><h4>From Newton's second law</h4><p>ΣF = ma = m(Δv/Δt), so ΣF·Δt = mΔv. Impulse is just Newton's second law multiplied by time. The F in FΔt is the <b>net</b> force (or the average net force if it varies).</p>
+<h4>Areas under graphs</h4><p>Rectangle: FΔt. Triangle: ½ × base × height. Trapezoid: average of the two heights × base. Area below the time axis is negative impulse.</p>
+<h4>Average force</h4><p>For a force that varies, the average force is the impulse divided by the time: F<sub>avg</sub> = J/Δt. It's the height of a rectangle with the same area.</p>
+<h4>Why bouncing hurts more</h4><p>To reverse direction, the object first has to be stopped (Δp = mv) and then sent back (another mv), so Δp = 2mv. A rubber bullet that bounces off transfers more momentum to the target than a clay one that sticks.</p>
+<h4>Safety design</h4><p>Airbags, helmets, crumple zones and bending your knees on landing don't change Δp. They increase Δt, which reduces the force.</p></div></details>
+</section>
+</div>
+<div class="chapter" id="conservation-ch-u4" data-title="Conservation of Momentum" data-short="p conserved">
+<p class="ap-from"><span>AP version</span>This chapter comes from <a href="unit-4.html#conservation-ch-u4">AP Unit 4</a>, which uses g = 10 m/s².</p>
+<section class="topic" id="conservation-u4">
+  <h2><span class="pill m">UNIT 4.3</span>Conservation of linear momentum</h2>
+  <p class="sub">Momentum before = momentum after.</p>
+  
+<div class="big-eq">p = p′ &nbsp;&nbsp;&nbsp; (m₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′)</div>
+<p>If the net <b>external</b> force on a system is zero (or tiny during a brief collision), the system's total momentum doesn't change. Prime (′) means "after".</p>
+<h3>Why it works</h3>
+<p>When two objects collide, object 1 pushes object 2 and object 2 pushes object 1 back with an equal and opposite force (Newton's third law), for the same amount of time. So their impulses are equal and opposite: whatever momentum one gains, the other loses.</p>
+<h3>Choosing the system</h3>
+<p>Include every object that pushes on another in the interaction. If you include only one cart, the other cart's push is an external force and momentum isn't conserved for that "system".</p>
+<h3>Explosions and recoil</h3>
+<div class="sim" data-sim='{"type": "explode", "m1": 4, "m2": 0.01, "v0": 0, "v2f": 400, "o1": "rifle", "o2": "bullet", "reveal": true, "caption": "Starting at rest, total momentum is 0 before and after"}'></div>
+<div class="worked"><div class="q">Worked example: A 4 kg rifle fires a 0.01 kg bullet at 400 m/s. Find the rifle's recoil velocity.</div><div class="a">Total p before = 0. After: 4v + 0.01(400) = 0 → v = −4/4 = <b>−1 m/s</b> (1 m/s backward).</div></div>
+<div class="worked"><div class="q">Worked example: A 70 kg astronaut at rest throws a 2 kg wrench at 7 m/s. How fast does she move?</div><div class="a">0 = 2(7) + 70v → v = −14/70 = <b>−0.2 m/s</b>, opposite the wrench.</div></div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>When is momentum conserved?</summary><div class="deep-body"><h4>External vs. internal</h4><p>Forces between objects inside the system come in third-law pairs and cancel in the total. Only external forces (from outside the system) change total momentum.</p>
+<h4>Brief collisions</h4><p>Even with friction or gravity acting, a collision lasts so short a time that their impulse is tiny compared with the huge collision forces. So momentum is conserved "just before" to "just after" the collision. Afterward, friction can slow things down.</p>
+<h4>Vertical direction</h4><p>For carts on a track, gravity and the normal force are external, but they cancel. Only horizontal momentum matters.</p>
+<h4>Component by component</h4><p>Momentum is a vector, so in two dimensions it's conserved separately in x and in y.</p></div></details>
+</section>
+</div>
+<div class="chapter" id="collisions-ch-u4" data-title="Collisions &amp; Explosions" data-short="Collisions">
+<p class="ap-from"><span>AP version</span>This chapter comes from <a href="unit-4.html#collisions-ch-u4">AP Unit 4</a>, which uses g = 10 m/s².</p>
+<section class="topic" id="collisions-u4">
+  <h2><span class="pill m">UNIT 4.4</span>Elastic and inelastic collisions</h2>
+  <p class="sub">Momentum always; kinetic energy only sometimes.</p>
+  
+<p>Momentum is conserved in <b>every</b> collision (with no external force). Kinetic energy is a different story:</p>
+<div class="tblwrap"><table><tr><th>Type</th><th>Momentum</th><th>Kinetic energy</th><th>What you see</th></tr>
+<tr><td><b>Elastic</b></td><td>conserved</td><td>conserved</td><td>bounce apart, no deformation (ideal)</td></tr>
+<tr><td><b>Inelastic</b></td><td>conserved</td><td>some lost</td><td>bounce apart, some energy goes to heat, sound, deformation</td></tr>
+<tr><td><b>Perfectly inelastic</b></td><td>conserved</td><td>most possible lost</td><td>stick together, same final velocity</td></tr></table></div>
+<div class="cslab" data-lab='{"type": "collision", "m1": 2, "v1": 5, "m2": 3, "v2": -2}'></div>
+<div class="worked"><div class="q">Worked example: A 2 kg cart at 5 m/s hits a 3 kg cart moving at −2 m/s, and they stick. Find the final velocity and the kinetic energy lost.</div><div class="a">p = p′: (2)(5) + (3)(−2) = 5v′ → v′ = 4/5 = <b>0.8 m/s</b>. K before = ½(2)(25) + ½(3)(4) = 31 J. K after = ½(5)(0.64) = 1.6 J. Lost: <b>29.4 J</b>.</div></div>
+<div class="sim" data-sim='{"type": "collide", "m1": 1, "v1": 3, "m2": 1, "v2": 0, "mode": "elastic", "o1": "ball", "o2": "ball", "reveal": true, "caption": "Elastic, equal masses: the moving ball stops and the other takes its velocity"}'></div>
+<h3>Checking an elastic collision</h3><p>For a collision to be elastic, K before must equal K after. If a problem gives final velocities, compute both kinetic energies to classify it.</p>
+<div class="box trap"><b class="lbl">Common mistake</b>Thinking kinetic energy is conserved because momentum is. Kinetic energy is conserved only in elastic collisions. Momentum is conserved in all of them.</div>
+
+  <details class="deep"><summary><span class="tag">Detailed explanation</span>Elastic collision patterns</summary><div class="deep-body"><h4>Equal masses, one at rest</h4><p>In an elastic head-on collision, they swap velocities: the moving one stops and the other leaves with its speed (Newton's cradle).</p>
+<h4>Heavy hits light</h4><p>A heavy object hitting a light one at rest barely slows down, and the light one shoots off at almost twice the heavy one's speed.</p>
+<h4>Light hits heavy</h4><p>A light object bouncing off a heavy one at rest comes back with nearly the same speed; the heavy one barely moves.</p>
+<h4>Relative speed</h4><p>In an elastic head-on collision, the speed at which the objects separate equals the speed at which they approached: v₂′ − v₁′ = v₁ − v₂. This gives a second equation alongside p = p′.</p>
+<h4>Where the lost energy goes</h4><p>In inelastic collisions, the "lost" kinetic energy becomes internal energy (temperature), sound and permanent deformation. Total energy is still conserved.</p></div></details>
+</section>
+<section class="topic" id="collision-2d-u4">
+  <h2><span class="pill m">UNIT 4.4</span>Collisions in two dimensions</h2>
+  <p class="sub">Conserve each component separately.</p>
+  
+<p>Momentum is a vector, so conserve it separately in each direction:</p>
+<div class="big-eq">Σp<sub>x</sub> = Σp<sub>x</sub>′ &nbsp;&nbsp;&nbsp;&nbsp; Σp<sub>y</sub> = Σp<sub>y</sub>′</div>
+<div class="worked"><div class="q">Worked example: A 1000 kg car going east at 20 m/s collides with a 1500 kg car going north at 10 m/s. They stick. Find their velocity after.</div><div class="a">x: 1000(20) = 2500v<sub>x</sub> → v<sub>x</sub> = 8 m/s. y: 1500(10) = 2500v<sub>y</sub> → v<sub>y</sub> = 6 m/s. Speed = √(8² + 6²) = <b>10 m/s</b> at tan⁻¹(6/8) ≈ <b>37° north of east</b>.</div></div>
+
+  
+</section>
+</div>
+<div class="chapter" id="carts-ch-c4" data-title="Collision Carts" data-short="Carts sim">
+<section class="topic" id="carts-c4">
+  <h2>The Collision Carts simulation, explained</h2>
+  <p class="sub">What the simulation shows and the answers to its conceptual questions.</p>
+  
+<p>In <a href="https://www.physicsclassroom.com/interactive/momentum-collisions-and-explosions/collision-carts" target="_blank" rel="noopener">The Physics Classroom's Collision Carts Interactive</a> you set the masses and starting velocities of two carts and choose elastic, inelastic or explosion. Things to notice, and the answers to the usual conceptual questions:</p>
+<ul>
+<li><b>Total momentum never changes</b>, in every mode. Add m₁v₁ + m₂v₂ before and after: same number.</li>
+<li><b>Elastic</b> (bouncy): total kinetic energy is the same before and after. Equal-mass carts swap velocities.</li>
+<li><b>Inelastic</b> (sticky): the carts leave together. Momentum is conserved, but kinetic energy drops; the missing energy became heat, sound and deformation.</li>
+<li><b>Explosion</b>: the carts start together at rest (total p = 0) and push apart. They leave with equal and opposite momenta, so the lighter cart goes faster.</li>
+<li><b>Each cart's</b> momentum changes, by equal and opposite amounts. The forces on the two carts are equal and opposite (third law) and act for the same time, so their impulses are equal and opposite.</li>
+</ul>
+<div class="worked"><div class="q">Worked example: A 2.0 kg cart at 3.0 m/s hits a 1.0 kg cart at rest and they stick. Find the final velocity and the kinetic energy lost.</div><div class="a">p: 2(3) = 3v → v = <b>2.0 m/s</b>. K before = ½(2)(9) = 9 J; after = ½(3)(4) = 6 J. Lost: <b>3 J</b>.</div></div>
+<div class="sim" data-sim='{"type": "explode", "m1": 2, "m2": 1, "v0": 0, "v1f": -1, "reveal": true, "caption": "Explosion from rest: equal and opposite momenta"}'></div>
+<div class="worked"><div class="q">Worked example: Two carts, 2.0 kg and 1.0 kg, push apart from rest. The 2.0 kg cart moves left at 1.0 m/s. What does the 1.0 kg cart do?</div><div class="a">0 = 2(−1) + 1v → v = <b>+2.0 m/s</b> (right). Half the mass, twice the speed.</div></div>
+
+  
+</section>
+</div>
+<div class="chapter" id="multistep-ch-u4" data-title="Momentum + Energy" data-short="Mom + energy">
+<p class="ap-from"><span>AP version</span>This chapter comes from <a href="unit-4.html#multistep-ch-u4">AP Unit 4</a>, which uses g = 10 m/s².</p>
+<section class="topic" id="multistep-u4">
+  <h2>Multi-step problems: momentum + energy</h2>
+  <p class="sub">Using the right law in each stage.</p>
+  
+<p>Many free-response questions chain two stages. The key is knowing which law applies to which stage:</p>
+<div class="grid2"><div class="mini"><h4>During the collision</h4><p>Brief, big internal forces: use <b>p = p′</b>. Don't use energy conservation here unless it's elastic.</p></div>
+<div class="mini"><h4>Before or after the collision</h4><p>Motion with gravity, springs or friction: use <b>E = E′</b> or work–energy, or kinematics.</p></div></div>
+<h3>Ballistic pendulum</h3>
+<div class="sim" data-sim='{"type": "collide", "m1": 0.01, "v1": 400, "m2": 2, "v2": 0, "mode": "stick", "o1": "bullet", "o2": "box", "reveal": true, "caption": "Stage 1: the bullet sticks in the block (momentum)"}'></div>
+<div class="worked"><div class="q">Worked example: A 0.01 kg bullet at 400 m/s embeds in a 2 kg hanging block. How high does the block swing?</div><div class="a">Stage 1 (collision, p = p′): 0.01(400) = 2.01v → v ≈ 1.99 m/s. Stage 2 (swing, E = E′): ½v² = gh → h = v²/(2g) = 1.99²/20 ≈ <b>0.20 m</b>. Using energy conservation for the collision would be wrong: most of the bullet's kinetic energy becomes heat.</div></div>
+<h3>Crash, then slide</h3>
+<div class="worked"><div class="q">Worked example: A 2000 kg truck at 15 m/s hits a 1000 kg car at rest, and they lock together and skid with μ = 0.5. How far do they skid?</div><div class="a">Collision: 2000(15) = 3000v → v = 10 m/s. Skid: friction does the work: μmgd = ½mv² → d = v²/(2μg) = 100/10 = <b>10 m</b>.</div></div>
+<div class="box tip"><b class="lbl">Order of attack</b>Split the story into stages at each collision. List what's conserved in each stage. The output of one stage (a speed) is the input to the next.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="anchor-ch-c4" data-title="Energy & Momentum Anchor Chart" data-short="Anchor chart">
+<section class="topic" id="anchor-c4">
+  <h2>Momentum and energy review topics</h2>
+  <p class="sub">The anchor chart, in one table.</p>
+  
+<div class="tblwrap"><table><tr><th>Question</th><th>Tool</th></tr>
+<tr><td>Force, time and change in speed</td><td>Impulse: FΔt = mΔv</td></tr>
+<tr><td>Force–time graph</td><td>Area = impulse = Δp</td></tr>
+<tr><td>Two objects collide or push apart</td><td>Momentum: Σp before = Σp after</td></tr>
+<tr><td>Is it elastic?</td><td>Check whether total K is the same before and after</td></tr>
+<tr><td>Heights, springs, speeds along a path</td><td>Energy</td></tr>
+<tr><td>Collision, then swing up or slide</td><td>Momentum for the collision, then energy for the rest</td></tr></table></div>
+<h4>Know without thinking</h4>
+<ul><li>Momentum is conserved in every collision and explosion with no outside force; kinetic energy only in elastic ones.</li><li>Sticking together = perfectly inelastic = the most kinetic energy lost.</li><li>Bouncing gives a bigger Δp (and impulse) than stopping.</li><li>Longer contact time (airbags, padding, bending your knees) means a smaller force for the same Δp.</li></ul>
+<p>Extra practice from your teacher's list: <a href="https://www.physicsclassroom.com/review-session/momentum-collisions-and-explosions" target="_blank" rel="noopener">The Physics Classroom review session: momentum, collisions and explosions</a>.</p>
+
+  
+</section>
+</div>
 <div class="chapter" id="labs-ch-c3" data-title="Labs" data-short="Labs">
 <section class="topic" id="labs-c3">
   <h2>Your Unit 3 labs, explained</h2>
@@ -538,15 +732,69 @@
   
 </section>
 </div>
-<div class="chapter" id="practice-c3" data-title="Practice Questions" data-short="Practice">
+<div class="chapter" id="pk-ch-c3" data-title="Packet Problems, Step by Step" data-short="Packet">
+<section class="topic" id="pk-c3">
+  <h2>Problems like your packet, solved</h2>
+  <p class="sub">The problem types from your class packets, with a recipe and a full worked example for each. g = 9.8 m/s².</p>
+  
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To solve a conservation of energy problem:</div><ol class="steps"><li>Pick a start point and an end point.</li><li>List the energy at each: K = ½mv², U = mgh (pick h = 0 at the lowest point), spring ½kx².</li><li>K₁ + U₁ = K₂ + U₂ (+ energy lost to friction, if any).</li><li>Mass cancels if every term has m. Solve.</li></ol></div>
+<div class="worked"><div class="q">Worked example: A 4.0 kg sphere is dropped from a 60 m building. Find U at the top, K at the bottom and its speed at the bottom.</div><div class="a">U = mgh = 4.0(9.8)(60) = <b>2352 J</b>. At the bottom all of it is kinetic: K = <b>2352 J</b>. ½(4.0)v² = 2352 → v = <b>34.3 m/s</b>. (Check: v = √(2gh).)</div></div>
+<div class="worked"><div class="q">Worked example: A coaster goes over a 32 m hill at 10 m/s. How fast is it at the top of the next hill, 18 m high? (No friction.)</div><div class="a">½v₁² + gh₁ = ½v₂² + gh₂ → v₂² = 100 + 2(9.8)(14) = 374.4 → <b>v₂ = 19.4 m/s</b>. Mass cancels.</div></div>
+<div class="worked"><div class="q">Worked example: A rope pulls a box 12 m with 500 N at 40° above horizontal. How much work does the rope do?</div><div class="a">W = Fd cos θ = 500(12) cos 40° = <b>4596 J</b>. Only the horizontal part of the pull does work.</div></div>
+<div class="worked"><div class="q">Worked example: A 6.0 kg block slides from 3.0 m/s to 1.0 m/s in 0.80 m. Find the energy lost, the friction force and μ<sub>k</sub>.</div><div class="a">ΔK = ½(6)(1² − 3²) = <b>−24 J</b>. Work by friction = −24 J = −f(0.80) → f = <b>30 N</b>. μ<sub>k</sub> = 30/(6.0 × 9.8) = <b>0.51</b>.</div></div>
+<div class="worked"><div class="q">Worked example: A weightlifter raises a 100 kg barbell 2.0 m in 0.80 s. Find the average power.</div><div class="a">W = mgh = 100(9.8)(2.0) = 1960 J. P = 1960/0.80 = <b>2450 W</b>.</div></div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To solve a collision problem:</div><ol class="steps"><li>Pick a positive direction. Velocities the other way are negative.</li><li>Total momentum before: m₁v₁ + m₂v₂.</li><li>Total after: separate velocities, or (m₁ + m₂)v if they stick.</li><li>Set them equal and solve. If asked about energy, compare ½mv² before and after.</li></ol></div>
+<div class="worked"><div class="q">Worked example: A 3.0 kg cart at 4.0 m/s hits a 1.0 kg cart at rest and they stick. Find the final speed and the kinetic energy lost.</div><div class="a">3(4) = 4v → <b>v = 3.0 m/s</b>. K before ½(3)(16) = 24 J; after ½(4)(9) = 18 J. Lost: <b>6 J</b> (to heat and sound).</div></div>
+<div class="worked"><div class="q">Worked example: A 0.15 kg ball comes in at 30 m/s and leaves the bat at 20 m/s the other way. The contact lasts 0.0050 s. Find the impulse and average force.</div><div class="a">Δp = 0.15(−20 − 30) = −7.5 kg·m/s, so <b>J = 7.5 N·s</b>. F = J/Δt = <b>1500 N</b>. Bouncing back gives a bigger Δp than just stopping.</div></div>
+<div class="worked"><div class="q">Worked example: Two skaters, 60 kg and 40 kg, push off each other from rest. The 40 kg skater moves at 3.0 m/s. What about the 60 kg skater?</div><div class="a">0 = 40(3.0) + 60v → <b>v = −2.0 m/s</b>: 2.0 m/s the other way.</div></div>
+  
+</section>
+</div>
+<div class="chapter" id="rank-q-c3" data-title="Ranking Tasks" data-short="Ranking">
+<section class="topic" id="rankhow-c3">
+  <h2>How to do ranking tasks</h2>
+  
+  <p>Ranking tasks and "greater / less / same" comparisons are on your tests because they check whether you understand the idea, not just the formula. Most of them can be done with no calculator.</p>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To do a ranking task:</div><ol class="steps"><li>Find the equation that connects the thing being ranked to what changes between the cases (for example N = mg + F<sub>down</sub>, or F<sub>c</sub> = mv²/r).</li><li>Work out each case, either as a quick number or as 'bigger/smaller than the reference'.</li><li>Ties are allowed. Write them with =.</li><li>"All the same" is a real answer and shows up a lot. Don't force a ranking that isn't there.</li><li>Explain your reasoning in one sentence that names the equation or the law.</li></ol></div>
+<div class="box trap"><b class="lbl">Common mistake</b>Ranking by what looks bigger in the picture (a bigger box, a longer arrow) instead of by what the equation says.</div>
+  
+</section>
+<section class="topic" id="rank-quiz-c3">
+  <h2>Ranking and comparison tasks</h2>
+  <p class="sub">8 ranking and 'greater, less or the same' questions like the ones in your packets. Reason it out, then check.</p>
+  <div class="quiz" data-src="quiz-rank-c3" data-tags='{"w": "Work & power", "e": "Energy & conservation", "d": "Springs & dissipation", "m": "Momentum & impulse"}'></div>
+</section>
+</div>
+<div class="chapter" id="concept-c3" data-title="Concept Check" data-short="Concepts">
+<section class="topic" id="concept-quiz-c3">
+  <h2>Concept check</h2>
+  <p class="sub">8 quick 'do you get why?' questions. If you can explain these, you understand the unit.</p>
+  <div class="quiz" data-src="quiz-concept-c3" data-tags='{"w": "Work & power", "e": "Energy & conservation", "d": "Springs & dissipation", "m": "Momentum & impulse"}'></div>
+</section>
+</div>
+<div class="chapter" id="practice-c3" data-title="Energy Practice" data-short="Energy practice">
 <section class="topic" id="practice-quiz-c3">
-  <h2>Practice questions</h2>
+  <h2>Energy practice questions</h2>
   <p class="sub">18 questions on everything in your Unit 3. Click an answer to check it. g = 9.8 m/s².</p>
-  <div class="quiz" data-src="quiz-c3" data-tags='{"w": "Work & power", "e": "Energy & conservation", "d": "Springs & dissipation"}'></div>
+  <div class="quiz" data-src="quiz-c3" data-tags='{"w": "Work & power", "e": "Energy & conservation", "d": "Springs & dissipation", "m": "Momentum & impulse"}'></div>
+</section>
+</div>
+<div class="chapter" id="practice-u4" data-title="Momentum Practice" data-short="Momentum practice">
+<section class="topic" id="practice-quiz-u4">
+  <h2>Practice questions</h2>
+  <p class="sub">30 questions with animated models. Click an answer to check it. Use g = 10 m/s².</p>
+  <div class="quiz" data-src="quiz-u4" data-tags='{"m": "Momentum"}'></div>
+</section>
+</div>
+<div class="chapter" id="challenge-u4" data-title="Momentum Challenge" data-short="Challenge" data-hard="1">
+<section class="topic" id="challenge-quiz-u4">
+  <h2>Challenge questions</h2>
+  <p class="sub">Multi-step momentum and energy problems at the hardest level of the exam. Turn off animated models in ⚙ Settings for a real exam feel.</p>
+  <div class="quiz" data-src="quiz-challenge-u4" data-tags='{"m": "Momentum"}'></div>
 </section>
 </div>
 <div class="chapter" id="exam-ch-c3" data-title="Practice Test" data-short="Practice Test">
-<section class="topic" id="exam-box-c3"><h2>Practice test</h2><p class="sub">12 multiple-choice questions (24 minutes) and 1 free-response question (15 minutes). No feedback until you submit.</p><div class="exam" data-src="exam-c3"></div></section>
+<section class="topic" id="exam-box-c3"><h2>Practice test: Energy &amp; Momentum</h2><p class="sub">12 multiple-choice questions (36 minutes) and 1 free-response questions (25 minutes), like your 11/17 test. No feedback until you submit. Grade the free response with the rubric.</p><div class="exam" data-src="exam-c3"></div></section>
 </div>
 </main>
 
@@ -805,13 +1053,14 @@
 </script>
 <script type="application/json" id="exam-c3">
 {
- "title": "Unit 3 Practice Test: Work, Energy & Power",
- "mcqMinutes": 24,
- "frqMinutes": 15,
+ "title": "Unit 3 Practice Test: Energy & Momentum",
+ "mcqMinutes": 36,
+ "frqMinutes": 25,
  "tags": {
   "w": "Work & power",
   "e": "Energy & conservation",
-  "d": "Springs & dissipation"
+  "d": "Springs & dissipation",
+  "m": "Momentum"
  },
  "mcq": [
   {
@@ -969,6 +1218,110 @@
    ],
    "a": 2,
    "x": "The normal force is perpendicular to the motion."
+  },
+  {
+   "t": "m",
+   "k": "calc",
+   "q": "A 0.5 kg ball moves at 8 m/s. What is its momentum?",
+   "o": [
+    "32 kg·m/s",
+    "4 kg·m/s",
+    "16 kg·m/s",
+    "8.5 kg·m/s"
+   ],
+   "a": 1,
+   "x": "0.5 × 8 = 4."
+  },
+  {
+   "t": "m",
+   "k": "concept",
+   "q": "In an inelastic collision between two carts on a frictionless track…",
+   "o": [
+    "momentum is conserved, kinetic energy is not",
+    "neither is conserved",
+    "kinetic energy is conserved, momentum is not",
+    "both are conserved"
+   ],
+   "a": 0,
+   "x": "Momentum is conserved in all collisions without external force."
+  },
+  {
+   "t": "m",
+   "k": "calc",
+   "q": "A 3 kg cart at 4 m/s hits a 1 kg cart at rest and they stick. Final velocity?",
+   "o": [
+    "1 m/s",
+    "12 m/s",
+    "3 m/s",
+    "4 m/s"
+   ],
+   "a": 2,
+   "x": "12 = 4v′ → 3 m/s."
+  },
+  {
+   "t": "m",
+   "k": "calc",
+   "q": "A 20 N force acts for 0.5 s on a 4 kg cart moving at 1 m/s in the same direction. Final speed?",
+   "o": [
+    "10 m/s",
+    "3.5 m/s",
+    "2.5 m/s",
+    "11 m/s"
+   ],
+   "a": 1,
+   "x": "Δv = 10/4 = 2.5; v′ = 3.5 m/s."
+  },
+  {
+   "t": "m",
+   "k": "concept",
+   "q": "A falling egg lands on a pillow instead of concrete and doesn't break. Compared with concrete, the pillow…",
+   "o": [
+    "reduces the impulse",
+    "increases the force",
+    "increases the stopping time, reducing the force",
+    "reduces the egg's change in momentum"
+   ],
+   "a": 2,
+   "x": "Same Δp, longer Δt, smaller F."
+  },
+  {
+   "t": "m",
+   "k": "calc",
+   "q": "A force–time graph is a rectangle of height 12 N from 0 to 0.25 s. What impulse does it give?",
+   "o": [
+    "12 N·s",
+    "48 N·s",
+    "3 N·s",
+    "0.25 N·s"
+   ],
+   "a": 2,
+   "x": "12 × 0.25 = 3 N·s."
+  },
+  {
+   "t": "m",
+   "k": "calc",
+   "q": "A 0.1 kg ball hits a wall at 20 m/s and rebounds at 15 m/s. Size of its change in momentum?",
+   "o": [
+    "2 kg·m/s",
+    "3.5 kg·m/s",
+    "0.5 kg·m/s",
+    "35 kg·m/s"
+   ],
+   "a": 1,
+   "x": "0.1(−15 − 20) = −3.5."
+  },
+  {
+   "t": "m",
+   "k": "calc",
+   "q": "A 50 kg student at rest on ice throws a 2 kg ball at 5 m/s. Student's speed?",
+   "o": [
+    "2.5 m/s",
+    "0.2 m/s",
+    "0.1 m/s",
+    "5 m/s"
+   ],
+   "a": 1,
+   "x": "50v = 10 → 0.2 m/s."
   }
  ],
  "frq": [
@@ -1030,6 +1383,53 @@
       ]
      ],
      "answer": "0.20(9.8)h = 2.0 → h = 1.02 m. Start: U<sub>s<\/sub> = 2.5 J. Top: U<sub>g<\/sub> = 2.0 J and thermal 0.5 J."
+    }
+   ]
+  },
+  {
+   "q": "Cart A (2.0 kg) moves right at 3.0 m/s toward cart B (1.0 kg) at rest on a level, frictionless track. They collide and stick together.",
+   "parts": [
+    {
+     "p": "(a) Calculate the velocity of the carts after the collision.",
+     "rubric": [
+      [
+       "Uses p = p′ with the combined mass",
+       1
+      ],
+      [
+       "v′ = 2.0 m/s to the right",
+       1
+      ]
+     ],
+     "answer": "2.0(3.0) = 3.0v′ → v′ = 2.0 m/s right."
+    },
+    {
+     "p": "(b) Calculate the kinetic energy lost and describe where it went.",
+     "rubric": [
+      [
+       "K before 9.0 J, after 6.0 J, lost 3.0 J",
+       1
+      ],
+      [
+       "Lost energy becomes internal energy, sound or deformation",
+       1
+      ]
+     ],
+     "answer": "K before = ½(2)(9) = 9.0 J; after = ½(3)(4) = 6.0 J; 3.0 J lost to thermal energy, sound and deformation of the coupling."
+    },
+    {
+     "p": "(c) The experiment is repeated with a spring bumper so the carts bounce apart elastically. Is cart B's final speed greater than, less than or equal to its speed in (a)? Justify.",
+     "rubric": [
+      [
+       "Greater",
+       1
+      ],
+      [
+       "Justification: in a bounce, A pushes B for longer / A slows below B; with no energy loss B leaves faster (4 m/s)",
+       1
+      ]
+     ],
+     "answer": "Greater. In the elastic case no kinetic energy is lost, and A keeps pushing B until they separate, so B leaves at v₂′ = 2m₁v₁/(m₁ + m₂) = 4.0 m/s, faster than 2.0 m/s."
     }
    ]
   }
@@ -1733,8 +2133,800 @@
  }
 ]
 </script>
+<script type="application/json" id="quiz-u4">
+[
+ {
+  "t": "m",
+  "q": "What is the momentum of a 3 kg ball moving at 4 m/s?",
+  "o": [
+   "24 kg·m/s",
+   "7 kg·m/s",
+   "12 kg·m/s",
+   "0.75 kg·m/s"
+  ],
+  "a": 2,
+  "x": "p = mv = 3 × 4 = 12 kg·m/s."
+ },
+ {
+  "t": "m",
+  "q": "Two identical carts move toward each other at the same speed. The total momentum of the two-cart system is…",
+  "o": [
+   "zero",
+   "twice one cart's momentum",
+   "impossible to tell",
+   "equal to one cart's momentum"
+  ],
+  "a": 0,
+  "x": "Equal sizes, opposite directions: they cancel."
+ },
+ {
+  "t": "m",
+  "q": "If an object's speed doubles, its momentum…",
+  "o": [
+   "stays the same",
+   "doubles",
+   "quadruples",
+   "halves"
+  ],
+  "a": 1,
+  "x": "p = mv is proportional to v. (Kinetic energy would quadruple.)"
+ },
+ {
+  "t": "m",
+  "q": "A 4 kg cart at 6 m/s hits a 2 kg cart at rest, and they stick. What is their velocity after?",
+  "o": [
+   "4 m/s",
+   "6 m/s",
+   "2 m/s",
+   "3 m/s"
+  ],
+  "a": 0,
+  "x": "4(6) = 6v′ → v′ = 4 m/s.",
+  "sim": {
+   "type": "collide",
+   "m1": 4,
+   "v1": 6,
+   "m2": 2,
+   "v2": 0,
+   "mode": "stick"
+  }
+ },
+ {
+  "t": "m",
+  "q": "A 6 kg cart moving at 3 m/s collides head-on with a 2 kg cart moving at 3 m/s the other way. They stick. What is their velocity?",
+  "o": [
+   "2.25 m/s",
+   "0",
+   "1.5 m/s in the 6 kg cart's direction",
+   "3 m/s"
+  ],
+  "a": 2,
+  "x": "6(3) + 2(−3) = 12 = 8v′ → v′ = 1.5 m/s.",
+  "sim": {
+   "type": "collide",
+   "m1": 6,
+   "v1": 3,
+   "m2": 2,
+   "v2": -3,
+   "mode": "stick"
+  }
+ },
+ {
+  "t": "m",
+  "q": "A constant 50 N force acts on a 2 kg object for 0.2 s. What is the change in its velocity?",
+  "o": [
+   "10 m/s",
+   "5 m/s",
+   "0.2 m/s",
+   "25 m/s"
+  ],
+  "a": 1,
+  "x": "J = FΔt = 50 × 0.2 = 10 N·s. Δv = J/m = 10/2 = 5 m/s."
+ },
+ {
+  "t": "m",
+  "q": "What does the area under a force–time graph represent?",
+  "o": [
+   "Acceleration",
+   "Work",
+   "Power",
+   "Impulse (change in momentum)"
+  ],
+  "a": 3,
+  "x": "Area = force × time = impulse.",
+  "sim": {
+   "type": "graph",
+   "kind": "t",
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "m": 3
+  }
+ },
+ {
+  "t": "m",
+  "q": "A force rises from 0 to 30 N and back to 0 in a triangle lasting 0.4 s, acting on a 0.2 kg puck at rest. What is the puck's final speed?",
+  "o": [
+   "6 m/s",
+   "12 m/s",
+   "60 m/s",
+   "30 m/s"
+  ],
+  "a": 3,
+  "x": "Area = ½(0.4)(30) = 6 N·s. v = 6/0.2 = 30 m/s.",
+  "sim": {
+   "type": "graph",
+   "kind": "t",
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     0.2,
+     30
+    ],
+    [
+     0.4,
+     0
+    ]
+   ],
+   "m": 0.2
+  }
+ },
+ {
+  "t": "m",
+  "q": "A 0.2 kg ball hits a wall at 10 m/s and bounces back at 10 m/s. What is the size of its change in momentum?",
+  "o": [
+   "0",
+   "2 kg·m/s",
+   "20 kg·m/s",
+   "4 kg·m/s"
+  ],
+  "a": 3,
+  "x": "Δp = 0.2(−10 − 10) = −4 kg·m/s; size 4.",
+  "sim": {
+   "type": "bounce",
+   "m": 0.2,
+   "v": 10,
+   "vf": -10
+  }
+ },
+ {
+  "t": "m",
+  "q": "Ball A and ball B have the same mass and speed. A sticks to a wall; B bounces straight back at the same speed. Which receives the larger impulse from the wall?",
+  "o": [
+   "B, twice as large",
+   "B, four times as large",
+   "They're equal",
+   "A"
+  ],
+  "a": 0,
+  "x": "Stopping: mv. Reversing: 2mv."
+ },
+ {
+  "t": "m",
+  "q": "Why does an airbag reduce injuries?",
+  "o": [
+   "It increases the stopping time, so the force is smaller for the same change in momentum",
+   "It reduces the passenger's mass",
+   "It increases the passenger's momentum",
+   "It reduces the change in momentum"
+  ],
+  "a": 0,
+  "x": "Δp is fixed by the speed change; F = Δp/Δt drops when Δt grows.",
+  "sim": {
+   "type": "egg"
+  }
+ },
+ {
+  "t": "m",
+  "q": "A 1200 kg car at 25 m/s is stopped in 0.5 s in a crash. What is the average force on it?",
+  "o": [
+   "60,000 N",
+   "15,000 N",
+   "30,000 N",
+   "600 N"
+  ],
+  "a": 0,
+  "x": "F = mΔv/Δt = 1200 × 25 / 0.5 = 60,000 N."
+ },
+ {
+  "t": "m",
+  "q": "A 60 kg skater at rest throws a 0.5 kg ball forward at 10 m/s. What is the skater's velocity afterward?",
+  "o": [
+   "10 m/s backward",
+   "0",
+   "0.083 m/s forward",
+   "0.083 m/s backward"
+  ],
+  "a": 3,
+  "x": "0 = 0.5(10) + 60v → v = −0.083 m/s.",
+  "sim": {
+   "type": "explode",
+   "m1": 60,
+   "m2": 0.5,
+   "v0": 0,
+   "v2f": 10,
+   "o1": "person",
+   "o2": "ball"
+  }
+ },
+ {
+  "t": "m",
+  "q": "A cannon fires a shell. Compared with the shell, the cannon's recoil has…",
+  "o": [
+   "more momentum",
+   "no momentum",
+   "the same size momentum but much smaller speed",
+   "the same speed"
+  ],
+  "a": 2,
+  "x": "Total momentum stays 0, so the momenta are equal and opposite; the heavy cannon moves slowly."
+ },
+ {
+  "t": "m",
+  "q": "For which system is momentum conserved when a ball falls toward Earth?",
+  "o": [
+   "Neither",
+   "The ball alone",
+   "The ball and Earth together",
+   "Only when the ball stops"
+  ],
+  "a": 2,
+  "x": "For the ball alone, gravity is an external force. Including Earth makes it internal."
+ },
+ {
+  "t": "m",
+  "q": "In which kind of collision is kinetic energy conserved?",
+  "o": [
+   "Elastic only",
+   "Perfectly inelastic only",
+   "Inelastic only",
+   "All collisions"
+  ],
+  "a": 0,
+  "x": "Momentum is conserved in all; kinetic energy only in elastic."
+ },
+ {
+  "t": "m",
+  "q": "Two carts collide and stick together. Which statement is true?",
+  "o": [
+   "Momentum is conserved and kinetic energy decreases",
+   "Kinetic energy is conserved but momentum isn't",
+   "Both momentum and kinetic energy are conserved",
+   "Neither is conserved"
+  ],
+  "a": 0,
+  "x": "Sticking means perfectly inelastic."
+ },
+ {
+  "t": "m",
+  "q": "A 2 kg cart at 4 m/s hits a 1 kg cart at rest and they stick. How much kinetic energy is lost?",
+  "o": [
+   "10.67 J",
+   "16 J",
+   "0",
+   "5.33 J"
+  ],
+  "a": 3,
+  "x": "v′ = 8/3 ≈ 2.67 m/s. K before 16 J, after ½(3)(2.67²) ≈ 10.67 J. Lost ≈ 5.33 J.",
+  "sim": {
+   "type": "collide",
+   "m1": 2,
+   "v1": 4,
+   "m2": 1,
+   "v2": 0,
+   "mode": "stick"
+  }
+ },
+ {
+  "t": "m",
+  "q": "A 1 kg ball at 3 m/s hits an identical ball at rest in an elastic head-on collision. What happens?",
+  "o": [
+   "The first bounces back at 3 m/s",
+   "Both move at 1.5 m/s",
+   "Both stop",
+   "The first ball stops and the second moves at 3 m/s"
+  ],
+  "a": 3,
+  "x": "Equal masses in an elastic collision swap velocities.",
+  "sim": {
+   "type": "collide",
+   "m1": 1,
+   "v1": 3,
+   "m2": 1,
+   "v2": 0,
+   "mode": "elastic",
+   "o1": "ball",
+   "o2": "ball"
+  }
+ },
+ {
+  "t": "m",
+  "q": "A 2 kg cart at 6 m/s hits a 3 kg cart moving at −2 m/s. After, the 3 kg cart moves at +3 m/s. What is the 2 kg cart's velocity after?",
+  "o": [
+   "−1.5 m/s",
+   "0",
+   "3 m/s",
+   "1.5 m/s"
+  ],
+  "a": 0,
+  "x": "Total p = 12 − 6 = 6. 2v + 3(3) = 6 → v = −1.5 m/s (it bounces back).",
+  "sim": {
+   "type": "collide",
+   "m1": 2,
+   "v1": 6,
+   "m2": 3,
+   "v2": -2,
+   "mode": "given",
+   "v2f": 3,
+   "known": [
+    "v2f"
+   ]
+  }
+ },
+ {
+  "t": "m",
+  "q": "Two carts start at rest with a compressed spring between them. When released, the 3 kg cart moves left at 2 m/s. The other cart has mass 1 kg. What is its velocity?",
+  "o": [
+   "2 m/s right",
+   "0.67 m/s right",
+   "6 m/s left",
+   "6 m/s right"
+  ],
+  "a": 3,
+  "x": "0 = 3(−2) + 1v → v = +6 m/s.",
+  "sim": {
+   "type": "explode",
+   "m1": 3,
+   "m2": 1,
+   "v0": 0,
+   "v1f": -2
+  }
+ },
+ {
+  "t": "m",
+  "q": "A system has no net external force. Its center of mass…",
+  "o": [
+   "moves toward the heavier object",
+   "moves at constant velocity",
+   "must be at rest",
+   "accelerates"
+  ],
+  "a": 1,
+  "x": "v<sub>cm<\/sub> = Σp/Σm and Σp is constant."
+ },
+ {
+  "t": "m",
+  "q": "A 3 kg cart at 6 m/s and a 2 kg cart at rest. What is the velocity of their center of mass?",
+  "o": [
+   "3 m/s",
+   "3.6 m/s",
+   "0",
+   "6 m/s"
+  ],
+  "a": 1,
+  "x": "v<sub>cm<\/sub> = (3·6 + 2·0)/5 = 3.6 m/s, and it stays that way through any collision between them."
+ },
+ {
+  "t": "m",
+  "q": "Which unit is equivalent to N·s?",
+  "o": [
+   "J",
+   "kg·m/s²",
+   "W",
+   "kg·m/s"
+  ],
+  "a": 3,
+  "x": "N = kg·m/s², so N·s = kg·m/s."
+ },
+ {
+  "t": "m",
+  "q": "A truck and a small car collide head-on. During the collision, which experiences the larger change in momentum?",
+  "o": [
+   "Neither: the changes are equal in size",
+   "The truck",
+   "The car",
+   "It depends on their speeds"
+  ],
+  "a": 0,
+  "x": "Equal and opposite forces for the same time give equal and opposite impulses. The car has the larger change in <i>velocity<\/i>."
+ },
+ {
+  "t": "m",
+  "q": "A 1000 kg car going east at 20 m/s collides with a 1500 kg car going north at 10 m/s. They stick. What is their speed after?",
+  "o": [
+   "10 m/s",
+   "14 m/s",
+   "12 m/s",
+   "8 m/s"
+  ],
+  "a": 0,
+  "x": "v<sub>x<\/sub> = 20000/2500 = 8, v<sub>y<\/sub> = 15000/2500 = 6, speed = 10 m/s."
+ },
+ {
+  "t": "m",
+  "q": "A bullet embeds in a block that then slides on a rough floor. Which law applies to the instant of impact?",
+  "o": [
+   "Conservation of kinetic energy",
+   "Newton's first law only",
+   "Conservation of mechanical energy",
+   "Conservation of momentum"
+  ],
+  "a": 3,
+  "x": "During the brief collision, momentum is conserved; kinetic energy is not (it's inelastic)."
+ },
+ {
+  "t": "m",
+  "q": "A 5 kg cart has a net force of 3 N for 2.5 s, starting at rest. What is its final speed?",
+  "o": [
+   "7.5 m/s",
+   "3 m/s",
+   "0.6 m/s",
+   "1.5 m/s"
+  ],
+  "a": 3,
+  "x": "J = 3 × 2.5 = 7.5 N·s. v = 7.5/5 = 1.5 m/s."
+ },
+ {
+  "t": "m",
+  "q": "Which change makes a collision force smaller while keeping the same change in momentum?",
+  "o": [
+   "Making it last shorter",
+   "Making the collision last longer",
+   "Increasing the object's speed",
+   "Making the object bounce instead of stop"
+  ],
+  "a": 1,
+  "x": "F = Δp/Δt."
+ },
+ {
+  "t": "m",
+  "q": "A 2 kg cart at +6 m/s collides with a 3 kg cart at −2 m/s. Afterward the 2 kg cart moves at +1.5 m/s. Is this possible?",
+  "o": [
+   "Yes, it's perfectly inelastic",
+   "No: the 2 kg cart would have to pass through the 3 kg cart",
+   "Yes, it's elastic",
+   "No: momentum isn't conserved in collisions"
+  ],
+  "a": 1,
+  "x": "Total p = 6, so the 3 kg cart's velocity after would be (6 − 3)/3 = 1 m/s, slower than the 2 kg cart behind it at 1.5 m/s. The rear cart can't still be moving faster after the collision."
+ }
+]
+</script>
+<script type="application/json" id="quiz-challenge-u4">
+[
+ {
+  "t": "m",
+  "q": "A 0.01 kg bullet at 300 m/s passes through a 1 kg block at rest and exits at 100 m/s. What is the block's speed?",
+  "o": [
+   "1 m/s",
+   "3 m/s",
+   "2 m/s",
+   "4 m/s"
+  ],
+  "a": 2,
+  "x": "0.01(300) = 0.01(100) + 1v → v = 2 m/s."
+ },
+ {
+  "t": "m",
+  "q": "A 0.02 kg bullet embeds in a 2 kg pendulum bob, which rises 0.2 m. What was the bullet's speed?",
+  "o": [
+   "202 m/s",
+   "100 m/s",
+   "2 m/s",
+   "20 m/s"
+  ],
+  "a": 0,
+  "x": "After: v = √(2gh) = 2 m/s. Before: 0.02v<sub>b<\/sub> = 2.02(2) → v<sub>b<\/sub> = 202 m/s.",
+  "sim": {
+   "type": "collide",
+   "m1": 0.02,
+   "v1": 202,
+   "m2": 2,
+   "v2": 0,
+   "mode": "stick",
+   "o1": "bullet",
+   "o2": "box"
+  }
+ },
+ {
+  "t": "m",
+  "q": "A 2 kg cart at 3 m/s collides elastically with a 1 kg cart at rest. What is the 1 kg cart's velocity after?",
+  "o": [
+   "4 m/s",
+   "3 m/s",
+   "6 m/s",
+   "2 m/s"
+  ],
+  "a": 0,
+  "x": "v₂′ = 2m₁v₁/(m₁ + m₂) = 12/3 = 4 m/s (and v₁′ = 1 m/s; check: 2·3 = 2·1 + 1·4 ✓, K: 9 = 1 + 8 ✓).",
+  "sim": {
+   "type": "collide",
+   "m1": 2,
+   "v1": 3,
+   "m2": 1,
+   "v2": 0,
+   "mode": "elastic"
+  }
+ },
+ {
+  "t": "m",
+  "q": "A 70 kg person jumps from a boat at 3 m/s; the 140 kg boat starts at rest. Then the person lands on a dock and stops in 0.3 s. What are the boat's speed and the average force on the person while stopping?",
+  "o": [
+   "1.5 m/s; 210 N",
+   "0.67 m/s; 63 N",
+   "1.5 m/s; 700 N",
+   "3 m/s; 700 N"
+  ],
+  "a": 2,
+  "x": "Boat: 0 = 70(3) + 140v → |v| = 1.5 m/s. Stopping: F = 70(3)/0.3 = 700 N."
+ },
+ {
+  "t": "m",
+  "q": "A ball of mass m moving at v hits a wall and bounces back at v/2. The collision lasts Δt. What is the average force on the ball?",
+  "o": [
+   "mv/(2Δt)",
+   "mv/Δt",
+   "3mv/(2Δt)",
+   "2mv/Δt"
+  ],
+  "a": 2,
+  "x": "Δp = m(−v/2 − v) = −3mv/2. F = Δp/Δt."
+ },
+ {
+  "t": "m",
+  "q": "Two pucks of equal mass collide. Before: A moves at 4 m/s east, B at rest. After: A moves at 2 m/s north. What is B's velocity after?",
+  "o": [
+   "2.8 m/s east",
+   "4.5 m/s, about 27° south of east",
+   "2 m/s east",
+   "6 m/s east"
+  ],
+  "a": 1,
+  "x": "x: 4 = 0 + v<sub>Bx<\/sub> → 4. y: 0 = 2 + v<sub>By<\/sub> → −2. Speed √20 ≈ 4.5 m/s at tan⁻¹(2/4) ≈ 27° south of east."
+ },
+ {
+  "t": "m",
+  "q": "Cart A (1 kg) moves at 4 m/s toward cart B (3 kg) at rest. A spring bumper between them compresses. At the moment of maximum compression, what is their common speed, and how much energy is stored in the spring?",
+  "o": [
+   "1 m/s; 6 J",
+   "1.33 m/s; 5.3 J",
+   "4 m/s; 0 J",
+   "1 m/s; 8 J"
+  ],
+  "a": 0,
+  "x": "At max compression they move together: 4 = 4v → 1 m/s. K before 8 J, K then ½(4)(1) = 2 J; the spring stores 6 J."
+ },
+ {
+  "t": "m",
+  "q": "An object's momentum–time graph is a straight line rising from 2 to 8 kg·m/s over 3 s. What is the net force on it?",
+  "o": [
+   "8 N",
+   "6 N",
+   "18 N",
+   "2 N"
+  ],
+  "a": 3,
+  "x": "ΣF = Δp/Δt = slope = 6/3 = 2 N."
+ }
+]
+</script>
+<script type="application/json" id="quiz-rank-c3">
+[
+ {
+  "t": "e",
+  "q": "Four frictionless slides all start at the same height and end at the ground: A straight and steep, B straight and shallow, C curved, D a loop-the-loop. A rider starts each from rest. Rank the speeds at the bottom.",
+  "o": [
+   "D > A > C > B",
+   "B > C > A > D",
+   "A > C > B > D",
+   "All the same"
+  ],
+  "a": 3,
+  "x": "mgh = ½mv². Only the height drop matters, not the shape."
+ },
+ {
+  "t": "e",
+  "q": "Rank the kinetic energy: A 2 kg at 4 m/s; B 4 kg at 2 m/s; C 1 kg at 6 m/s; D 8 kg at 1 m/s.",
+  "o": [
+   "A = B = D > C",
+   "C > A > B > D",
+   "D > B > A > C",
+   "All the same"
+  ],
+  "a": 1,
+  "x": "K = ½mv²: A 16 J, B 8 J, C 18 J, D 4 J."
+ },
+ {
+  "t": "m",
+  "q": "Same four objects. Rank their momentum.",
+  "o": [
+   "D > B > A > C",
+   "C > A > B > D",
+   "A = B = D > C",
+   "All the same"
+  ],
+  "a": 2,
+  "x": "p = mv: A 8, B 8, C 6, D 8 kg·m/s. Notice momentum and energy rank differently."
+ },
+ {
+  "t": "w",
+  "q": "A 100 N force moves a box 5 m. Rank the work done if the force is at A 0°, B 60°, C 90°, D 180° to the motion.",
+  "o": [
+   "A = D > B > C",
+   "D > C > B > A",
+   "All the same",
+   "A > B > C > D"
+  ],
+  "a": 3,
+  "x": "W = Fd cos θ: 500, 250, 0, −500 J."
+ },
+ {
+  "t": "w",
+  "q": "Four students lift identical boxes onto the same shelf in A 2 s, B 4 s, C 1 s, D 8 s. Rank the power.",
+  "o": [
+   "C > A > B > D",
+   "A = B > C = D",
+   "All the same",
+   "D > B > A > C"
+  ],
+  "a": 0,
+  "x": "Same work, P = W/t: less time, more power."
+ },
+ {
+  "t": "m",
+  "q": "Rank the impulse: A 100 N for 0.2 s; B 50 N for 0.5 s; C 200 N for 0.1 s; D 400 N for 0.05 s.",
+  "o": [
+   "All the same",
+   "D > C > A > B",
+   "B > A = C = D",
+   "A = B > C > D"
+  ],
+  "a": 2,
+  "x": "J = FΔt: 20, 25, 20, 20 N·s."
+ },
+ {
+  "t": "e",
+  "q": "An elephant, an ant and a professor jump off the same table. Ignoring air, compare their speeds just before landing.",
+  "o": [
+   "Depends on their energy",
+   "Elephant is fastest",
+   "All the same",
+   "Ant is fastest"
+  ],
+  "a": 2,
+  "x": "v = √(2gh) has no mass in it."
+ },
+ {
+  "t": "m",
+  "q": "Two identical balls hit a wall at the same speed. A sticks to the wall; B bounces straight back at the same speed. Compare the impulse from the wall.",
+  "o": [
+   "B's is zero",
+   "A's is bigger",
+   "B's is twice A's",
+   "Same"
+  ],
+  "a": 2,
+  "x": "A: Δp = mv. B: Δp = 2mv. Bouncing needs a bigger impulse."
+ }
+]
+</script>
+<script type="application/json" id="quiz-concept-c3">
+[
+ {
+  "t": "w",
+  "q": "Can a normal force ever do work?",
+  "o": [
+   "Only on ramps",
+   "Never",
+   "Only if friction is present",
+   "Yes, if the object moves along the direction of the normal force (like in an elevator)"
+  ],
+  "a": 3,
+  "x": "Work needs a force component along the motion."
+ },
+ {
+  "t": "w",
+  "q": "Why doesn't a centripetal force do work?",
+  "o": [
+   "It's too small",
+   "Because speed is constant only by accident",
+   "It's always perpendicular to the motion",
+   "It does work"
+  ],
+  "a": 2,
+  "x": "cos 90° = 0."
+ },
+ {
+  "t": "e",
+  "q": "Ignoring air, what happens to the mechanical energy of a falling ball?",
+  "o": [
+   "It becomes zero",
+   "It decreases",
+   "It stays the same; U turns into K",
+   "It increases"
+  ],
+  "a": 2,
+  "x": "Only gravity does work, so K + U is constant."
+ },
+ {
+  "t": "e",
+  "q": "Why is the first hill of a roller coaster the tallest?",
+  "o": [
+   "So later hills can be taller",
+   "It has to give the coaster enough energy for the whole ride, and some is lost to friction",
+   "Because the motor is there",
+   "To make it scary"
+  ],
+  "a": 1,
+  "x": "No later hill can be higher than the energy allows."
+ },
+ {
+  "t": "d",
+  "q": "When you brake a car, the kinetic energy turns mostly into…",
+  "o": [
+   "gravitational energy",
+   "momentum",
+   "nothing; it's destroyed",
+   "thermal energy in the brakes"
+  ],
+  "a": 3,
+  "x": "Energy changes form."
+ },
+ {
+  "t": "m",
+  "q": "Why do airbags reduce injuries?",
+  "o": [
+   "They reduce your momentum change",
+   "They make you stop faster",
+   "They make the stopping time longer, so the force is smaller for the same Δp",
+   "They absorb your mass"
+  ],
+  "a": 2,
+  "x": "FΔt = Δp."
+ },
+ {
+  "t": "m",
+  "q": "In which collisions is momentum conserved?",
+  "o": [
+   "Only elastic ones",
+   "All of them (with no outside force)",
+   "Only sticky ones",
+   "None"
+  ],
+  "a": 1,
+  "x": "Kinetic energy is the one that's only kept in elastic collisions."
+ },
+ {
+  "t": "m",
+  "q": "A small cart and a big cart push apart from rest. Which has more momentum afterward?",
+  "o": [
+   "Equal sizes, opposite directions",
+   "The small cart",
+   "The big cart",
+   "Neither has any"
+  ],
+  "a": 0,
+  "x": "Total stays 0."
+ }
+]
+</script>
 <script src="../../assets/js/courses.js"></script>
 <script src="../../assets/js/sims.js"></script>
+<script src="../../assets/js/cs-sims.js"></script>
 <script src="../../assets/js/site.js"></script>
 <script src="../../assets/js/exam.js"></script>
 </body>
