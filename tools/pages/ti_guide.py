@@ -9,6 +9,7 @@ import m3c
 from gen_unit import topic, chapter, box
 
 DL = "../../downloads/"
+RAW = "https://github.com/toywolfjama/apogee/raw/main/downloads/"   # .8xp files download from GitHub so the links work everywhere
 PROGS = {"M3CTRIG": m3c.TRIG, "M3CFINAL": m3c.FINAL}
 _loaded = {}
 
@@ -82,7 +83,7 @@ def walk(name, title, problem, path, ins, typed, notes, why=""):
     return out + "</div>"
 
 def install(names):
-    btns = "".join(f'<a class="navbtn solid" href="{DL}{n}.8xp" download>Download {n}.8xp</a> ' for n in names)
+    btns = "".join(f'<a class="navbtn solid" href="{RAW}{n}.8xp" download>Download {n}.8xp</a> ' for n in names)
     src = " · ".join(f'<a href="{DL}{n}.txt">{n} code</a>' for n in names)
     return f'''<p>{btns}</p><p class="sub">Want to read the program itself? {src} (every line, as you'd see it in the program editor).</p>
 <ol class="steps"><li>Install <b>TI Connect CE</b> (free from Texas Instruments) on a computer.</li>
