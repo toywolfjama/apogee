@@ -10,7 +10,13 @@ from gen_unit import topic, chapter, box
 
 DL = "../../downloads/"
 RAW = "https://github.com/toywolfjama/apogee/raw/main/downloads/"   # .8xp files download from GitHub so the links work everywhere
-PROGS = {"M3CTRIG": m3c.TRIG, "M3CFINAL": m3c.FINAL}
+class _Progs(dict):
+    """program lines by name (physics builders are imported only when needed)"""
+    def __missing__(self, k):
+        import importlib
+        mod = importlib.import_module({"P1MOTION": "p1", "P2FORCE": "p2", "P3ENERGY": "p3", "P4CIRCLE": "p4"}[k])
+        self[k] = mod.L; return mod.L
+PROGS = _Progs(M3CTRIG=m3c.TRIG, M3CFINAL=m3c.FINAL)
 _loaded = {}
 
 def prog(name):
@@ -82,7 +88,7 @@ def walk(name, title, problem, path, ins, typed, notes, why=""):
     if notes: out += '<ul class="ti-notes">' + "".join(f"<li>{n}</li>" for n in notes) + "</ul>"
     return out + "</div>"
 
-def install(names):
+def install(names, physics=False):
     btns = "".join(f'<a class="navbtn solid" href="{RAW}{n}.8xp" download>Download {n}.8xp</a> ' for n in names)
     src = " · ".join(f'<a href="{DL}{n}.txt">{n} code</a>' for n in names)
     return f'''<p>{btns}</p><p class="sub">Want to read the program itself? {src} (every line, as you'd see it in the program editor).</p>
@@ -90,6 +96,7 @@ def install(names):
 <li>Plug in the calculator with its USB cable and turn it on.</li>
 <li>Drag the .8xp file onto the calculator in TI Connect CE. If it asks where to send it, pick <b>RAM</b>.</li>
 <li>On the calculator press {k('prgm')}, pick the program and press {k('enter')} twice. It switches to degree mode for you.</li></ol>
+{box("tip", "g = 9.8 and scientific notation", f"The physics programs use g = 9.8 m/s² like your class (MORE → SET G switches to 10). Type numbers like 6.67×10⁻¹¹ as 6.67 {k('2nd')} {k(',')} {k('(-)')} 11. The {k('2nd')} {k(',')} key makes the E. Tiny and huge answers show the same way, like 3.27ᴇ⁻7, instead of rounding to 0.") if physics else ""}
 {box("plain", "If something goes wrong", f"<b>ERR:ARCHIVED</b>: press {k('2nd')} {k('+')} (MEM), choose Mem Management, then Prgm, pick the program and press enter to unarchive it. <b>ERR:SYNTAX</b> on a line with toString: update the calculator to OS 5.2 or newer with TI Connect CE. To stop a program while it's running, press {k('on')}.")}
 {box("tip", "No computer?", "A friend with the program can send it to you calculator-to-calculator with the link cable: on both, press 2nd X,θ,T,n (LINK). On theirs pick SEND, Prgm, the program; on yours pick RECEIVE. Typing it in by hand is possible but long, so the cable is the easy way.")}
 {box("trap", "Check with your teacher first", "Some teachers allow programs on tests and some don't. Even if yours doesn't, the program is great for checking homework: do the problem by hand, then compare with the work screen step by step.")}'''
@@ -224,4 +231,162 @@ def final_chapter():
         topic("calc-mr", "M3CFINAL: the whole semester in one program", INTRO + install(["M3CFINAL"]), sub="TI-84 Plus CE program for the cumulative."),
         topic("calc-map-mr", "The menus", MAPS + NOTES, sub="Main menu, one menu per unit, and the triangle menu."),
         topic("calc-walk-mr", "Walkthroughs: the Review #2 problem types", "".join(W), sub="Real screens from the program, with the exact keys to press."),
+    ])
+
+# ======================================================================= Physics (My class units)
+def coaster_walk():
+    """the multi-point coaster: one growing work screen, real output"""
+    sc = [("menu", "ENERGY+COASTERS"), ("menu", "COASTER POINTS"), ("in", 500), ("in", 30), ("in", 0),
+          ("in", 10), ("menu", "FLAT/JUST SPEED"), ("key", 45), ("menu", "CONTINUE"), ("menu", "NEXT POINT"),
+          ("in", 20), ("menu", "TOP OF A HILL"), ("in", 8), ("key", 45), ("menu", "CONTINUE"), ("menu", "NEXT POINT"),
+          ("in", 5), ("menu", "TOP OF A LOOP"), ("in", 6), ("key", 45), ("menu", "CONTINUE"), ("menu", "NEXT POINT"),
+          ("in", 0), ("menu", "BOTTOM OF LOOP"), ("in", 6), ("key", 45), ("menu", "CONTINUE"), ("menu", "DONE")]
+    c = Calc(prog("P3ENERGY"), sc); c.run()
+    work = wrap(["WORK AND ANSWER"] + c.works[-1].split("!"))
+    M = menus("P3ENERGY")
+    steps = [f"Press {k('prgm')}, choose <b>P3ENERGY</b>, press {k('enter')} {k('enter')}, then pick <b>ENERGY+COASTERS</b> → <b>COASTER POINTS</b>.",
+             f"Type the mass ({k('500')}), the starting height ({k('30')}) and starting speed ({k('0')}). Type 0 for the mass if the problem doesn't give one.",
+             f"<b>POINT B</b>: type its height ({k('10')}), then pick what the track does there. Flat means you only want the speed.",
+             "Read the work, press <b>clear</b>, pick <b>CONTINUE</b>, then <b>NEXT POINT</b>.",
+             f"<b>POINT C</b>: height {k('20')}, pick <b>TOP OF A HILL</b>, type the curve radius ({k('8')}). It adds the speed and the track force.",
+             f"Keep going: point D at {k('5')} m is the <b>TOP OF A LOOP</b> (radius 6), point E at {k('0')} m is the <b>BOTTOM OF LOOP</b>.",
+             "Every point is added to the <b>same work screen</b>, so at the end you can scroll through all of them. Pick <b>DONE</b> when you're finished, or <b>START OVER</b> for a new coaster."]
+    out = '<div class="ti-walk"><h4>Roller coaster with several points (the one that didn\'t work before)</h4>'
+    out += "<p>A 500 kg coaster starts from rest at 30 m. Find its speed at B (10 m), at C (top of a 20 m hill, radius 8 m), at D (top of a loop 5 m up, radius 6 m) and at E (bottom of the loop), plus the track force at each curve.</p>"
+    out += '<ol class="steps ti-steps">' + "".join(f"<li>{x}</li>" for x in steps) + "</ol>"
+    out += f'<div class="ti-row"><figure>{menu_scr("THE TRACK HERE", M["THE TRACK HERE"], "TOP OF A HILL")}<figcaption>Pick the track shape at each point</figcaption></figure>'
+    out += f'<figure>{scr(work, "Coaster work screen with every point", "tall")}<figcaption>One work screen for the whole ride</figcaption></figure></div>'
+    out += '<ul class="ti-notes"><li>At C the track force comes out negative, which means the coaster is going too fast to stay on that hill (it would leave the track). The program says so.</li><li>At the loop it also shows the minimum speed √(gR) and how many g\'s the riders feel.</li><li>If a point is higher than the energy allows, it tells you the coaster can\'t reach it.</li></ul></div>'
+    return out
+
+def phys_install_intro(name, what, table_rows):
+    rows = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in table_rows)
+    return f'''<p><b>{name}</b> is a TI-84 Plus CE program for this unit. {what} Every solver ends on a <b>work and answer</b> screen: the givens, the equation, your numbers plugged in, each step and the answer with units, the way your teacher wants it on paper.</p>
+<div class="tblwrap"><table><tr><th>If the problem says…</th><th>Menu path</th></tr>{rows}</table></div>'''
+
+def unit3_calc_chapter():
+    intro = phys_install_intro("P3ENERGY", "It replaces the old PHYSNOTE program. It has a rebuilt multi-point roller coaster tool and many more momentum situations.", [
+        ("speed after a drop, hill or slide", "ENERGY+COASTERS → DROP/HILL SPEED"),
+        ("a roller coaster with points A, B, C…", "ENERGY+COASTERS → COASTER POINTS"),
+        ("something drops into a moving cart (it slows down)", "MOMENTUM → DROP INTO CART"),
+        ("two things crash and stick", "MOMENTUM → STICK TOGETHER"),
+        ("they bounce, and you know one final speed", "MOMENTUM → BOUNCE (1 KNOWN)"),
+        ("skaters push apart, a gun recoils, something explodes", "MOMENTUM → PUSH APART"),
+        ("a person jumps off a moving cart", "MOMENTUM → MORE → JUMP OFF A CART"),
+        ("bullet into a hanging block (ballistic pendulum)", "MOMENTUM → BULLET+BLOCK, or MORE → HEIGHT TO BULLET"),
+        ("average force from a change in speed (bat, wall, airbag)", "MOMENTUM → IMPULSE → FORCE FROM DV"),
+        ("impulse from an F–t graph", "MOMENTUM → IMPULSE → F-T GRAPH"),
+        ("heat or friction force from energy lost", "ENERGY+COASTERS → HEAT/FRICTION"),
+        ("springs (launch, squish, drop onto)", "ENERGY+COASTERS → SPRINGS"),
+        ("work at an angle, power, F–d graph", "WORK+POWER"),
+        ("crash then slide, slide then crash, spring then crash, bounce", "MULTI-STEP")])
+    W = [coaster_walk(),
+     walk("P3ENERGY", "Something drops into a moving cart", "Indiana Jones (80 kg) drops straight down into a 200 kg mine cart rolling at 6 m/s. How fast does the cart go now? How much kinetic energy is lost?",
+          ["MOMENTUM", "DROP INTO CART"], [200, 6, 80], ["200", "6", "80"],
+          ["He falls straight down, so he brings <b>no sideways momentum</b>. The same momentum is now shared by more mass, so the cart slows down.",
+           "Kinetic energy isn't kept: it turns into heat and sound when he lands.",
+           "Something thrown in sideways? Use STICK TOGETHER instead. Sand leaking out the bottom? The speed doesn't change."]),
+     walk("P3ENERGY", "Bullet into a hanging block (ballistic pendulum)", "A 0.05 kg bullet at 400 m/s hits and sticks in a 2 kg block hanging on a 6 m string. How high does it swing and at what angle?",
+          ["MOMENTUM", "BULLET+BLOCK"], [0.05, 400, 2, 6], [".05", "400", "2", "6"],
+          ["Two steps: momentum for the crash, then energy for the swing. Energy is <b>not</b> kept in the crash, so you can't do it in one step."]),
+     walk("P3ENERGY", "Push apart (skaters, recoil, explosions)", "A 60 kg and a 40 kg skater push off each other from rest. The 60 kg skater moves left at 2 m/s. Find the other skater's velocity.",
+          ["MOMENTUM", "PUSH APART"], [60, 40, 0, -2], ["60", "40", "0", "⁻2"],
+          [f"Left is negative: type it with {k('(-)')}.", "Kinetic energy goes <b>up</b> here. It comes from the push (or the spring, or the explosion)."]),
+     walk("P3ENERGY", "Jumping off a moving cart", "A 40 kg kid rides an 80 kg cart at 3 m/s and jumps off backward at 3 m/s (relative to the ground). How fast is the cart going now?",
+          ["MOMENTUM", "MORE", "JUMP OFF A CART"], [80, 40, 3, -3], ["80", "40", "3", "⁻3"],
+          ["Jumping backward pushes the cart forward, so it speeds up to 6 m/s."]),
+     walk("P3ENERGY", "Average force from a bat", "A 0.15 kg ball comes in at 30 m/s and leaves the bat at 20 m/s the other way. Contact lasts 0.005 s. Find the impulse and the average force.",
+          ["MOMENTUM", "IMPULSE", "FORCE FROM DV"], [0.15, 30, -20, 0.005], [".15", "30", "⁻20", ".005"],
+          ["Bouncing back makes a bigger change in velocity (50 m/s, not 30), so a bigger force."]),
+     walk("P3ENERGY", "Heat and friction from energy", "A 60 kg sledder starts from rest 20 m up and reaches the bottom at 15 m/s after sliding 40 m. How much energy became heat, and what was the friction force?",
+          ["ENERGY+COASTERS", "HEAT/FRICTION"], [60, 20, 0, 0, 15, 40], ["60", "20", "0", "0", "15", "40"],
+          ["Heat = energy at the start − energy at the end. Then heat = friction × distance."]),
+     walk("P3ENERGY", "Crash, then slide to a stop", "A 1500 kg car at 20 m/s rear-ends a 1000 kg car at rest. They lock together and skid with μ = 0.6. How far do they slide?",
+          ["MULTI-STEP", "CRASH THEN SLIDE"], [1500, 20, 1000, 0, 0.6], ["1500", "20", "1000", "0", ".6"],
+          ["Step 1 (momentum) gives the speed right after the crash. Step 2 (friction) uses that speed."]),
+    ]
+    return chapter("calc-ch-c3", "Calculator Program", "TI-84 program", [
+        topic("calc-c3", "P3ENERGY: energy and momentum, with the work shown", intro + install(["P3ENERGY"], True), sub="TI-84 Plus CE program for Unit 3."),
+        topic("calc-map-c3", "The menus", map_html("P3ENERGY", ["P3ENERGY UNIT 3", "ENERGY+COASTERS", "MOMENTUM", "MOMENTUM MORE", "IMPULSE", "MULTI-STEP", "WORK+POWER"]),
+              sub="Every main menu. FIND WHAT? on the main menu asks what you're solving for and sends you to the right one."),
+        topic("calc-walk-c3", "Walkthroughs", "".join(W), sub="Real screens from the program, with the exact keys to press."),
+    ])
+
+def unit4_phys_calc_chapter():
+    intro = phys_install_intro("P4CIRCLE", "It covers circular motion and gravity in lots of detail: periods and rpm, curves, strings, vertical circles, roller coaster loops, hills and dips, Ferris wheels, water buckets, universal gravitation, g on planets, orbits and ratio questions.", [
+        ("speed from the period or rpm", "CIRCLE BASICS → SPEED FROM T / RPM/FREQUENCY"),
+        ("car on a flat curve, max speed, μ needed", "CURVES+STRINGS → FLAT CURVE / MAX SPEED CURVE"),
+        ("banked curve, conical pendulum, rotor ride", "CURVES+STRINGS"),
+        ("ball on a string in a vertical circle (top and bottom tension)", "LOOPS+COASTERS → STRING TOP/BOTTM"),
+        ("roller coaster loop starting from a height", "LOOPS+COASTERS → FROM A HEIGHT"),
+        ("minimum speed at the top, minimum starting height", "LOOPS+COASTERS → MIN TOP SPEED / MIN START HEIGHT"),
+        ("over a hill or through a dip (feel lighter/heavier)", "LOOPS+COASTERS → HILLS AND DIPS"),
+        ("water bucket, Ferris wheel, pendulum, coaster point", "LOOPS+COASTERS → MORE"),
+        ("gravity force between two masses", "GRAVITY+ORBITS → FORCE GMM/R²"),
+        ("g on a planet or at a height", "GRAVITY+ORBITS → G ON A PLANET / G AT A HEIGHT"),
+        ("satellite speed and period, orbit radius from a period", "GRAVITY+ORBITS → ORBIT SPEED+T / R FROM PERIOD"),
+        ("\"what happens if the radius doubles?\"", "MORE → RATIO QUESTIONS")])
+    W = [
+     walk("P4CIRCLE", "Roller coaster loop from a height", "A 500 kg coaster starts from rest 30 m above the bottom of a loop with radius 10 m. Find the speed and track force at the bottom, side and top. Does it make it?",
+          ["LOOPS+COASTERS", "FROM A HEIGHT"], [30, 0, 10, 500], ["30", "0", "10", "500"],
+          ["Energy gives the speed at each point (bottom, halfway, top). Then F = mv²/r gives the track force.",
+           "At the bottom the track pushes up and has to beat gravity too: FN = mg + mv²/r (7 g's here!).",
+           "At the top gravity helps: FN = mv²/r − mg. If that's negative, the coaster falls off. The last line is the lowest start height that works (2.5r)."]),
+     walk("P4CIRCLE", "Ball on a string in a vertical circle", "A 0.4 kg ball on a 0.9 m string goes 4 m/s at the top. Find the tension at the top, side and bottom.",
+          ["LOOPS+COASTERS", "STRING TOP/BOTTM"], [0.4, 0.9, "THE TOP", 4], [".4", ".9", "4"],
+          ["It asks where the speed is given (top, bottom or constant speed), then uses energy to get the other one.",
+           "Tension is biggest at the bottom and smallest at the top. The difference is always 6mg when only gravity changes the speed."]),
+     walk("P4CIRCLE", "Over a hill", "An 800 kg car goes 15 m/s over the top of a hill with radius 30 m. Find the normal force. How fast before it leaves the road?",
+          ["LOOPS+COASTERS", "HILLS AND DIPS"], [800, 15, 30, "TOP OF A HILL"], ["800", "15", "30"],
+          ["Over a hill you feel lighter: FN = mg − mv²/r. Above √(gr) the normal force would be negative, so the car goes airborne."]),
+     walk("P4CIRCLE", "Car on a flat curve", "An 1800 kg car takes a 40 m radius flat curve at 14 m/s. What friction force is needed, and what's the smallest μ?",
+          ["CURVES+STRINGS", "FLAT CURVE"], [1800, 14, 40], ["1800", "14", "40"],
+          ["Friction is the force that turns the car. If μ is smaller than this, the car skids outward (really: it keeps going straight)."]),
+     walk("P4CIRCLE", "Conical pendulum", "A 0.4 kg ball on a 1.5 m string swings in a horizontal circle with the string 30° from vertical. Find the tension, speed and period.",
+          ["CURVES+STRINGS", "CONICAL PEND"], [1.5, 30, 0.4], ["1.5", "30", ".4"],
+          ["The vertical part of the tension holds up the weight, and the sideways part is the center force."]),
+     walk("P4CIRCLE", "Gravity between two people (scientific notation)", "Find the gravitational force between two 70 kg people 1 m apart.",
+          ["GRAVITY+ORBITS", "FORCE GMM/R²"], [70, 70, 1], ["70", "70", "1"],
+          ["The answer is about 3.27 × 10⁻⁷ N. The program shows it in scientific notation instead of rounding it to 0."]),
+     walk("P4CIRCLE", "Satellite orbit (type 0 for Earth)", "A satellite orbits 400 km above Earth. Find its speed and period.",
+          ["GRAVITY+ORBITS", "ORBIT SPEED+T"], [0, 0, 400000], ["0", "0", "400000"],
+          [f"Type {k('0')} for the planet's mass and radius and it uses Earth's (5.97ᴇ24 kg, 6.37ᴇ6 m). For other planets, type the mass like 6.42 {k('2nd')} {k(',')} 23.",
+           "The orbit radius is from Earth's <b>center</b>, so it adds Earth's radius to the height for you."]),
+     walk("P4CIRCLE", "Ratio question", "A car goes around a curve. If its speed doubles and the radius is cut in half, what happens to the center force?",
+          ["MORE", "RATIO QUESTIONS", "CENTER FORCE"], [1, 2, 0.5], ["1", "2", ".5"],
+          ["Type how many times each thing changes (1 = the same). F = mv²/r, so the force goes up 2² ÷ ½ = 8 times."]),
+    ]
+    return chapter("calc-ch-c5", "Calculator Program", "TI-84 program", [
+        topic("calc-c5", "P4CIRCLE: circular motion and gravity, with the work shown", intro + install(["P4CIRCLE"], True), sub="TI-84 Plus CE program for Unit 4."),
+        topic("calc-map-c5", "The menus", map_html("P4CIRCLE", ["P4CIRCLE UNIT 4", "CIRCLE BASICS", "CURVES+STRINGS", "LOOPS+COASTERS", "LOOPS MORE", "GRAVITY+ORBITS", "GRAVITY MORE"]),
+              sub="Every main menu. FIND WHAT? on the main menu sends you to the right solver by what you're solving for."),
+        topic("calc-walk-c5", "Walkthroughs", "".join(W), sub="Real screens from the program, with the exact keys to press."),
+    ])
+
+def unit12_calc_chapter(n):
+    if n == 1:
+        name, sfx = "P1MOTION", "c1"
+        intro = phys_install_intro(name, "It solves kinematics: any three of v₀, v, a, t and Δx, free fall, projectiles, vectors and graphs.", [
+            ("find a speed, distance, acceleration or time", "FIND WHAT?"), ("dropped or thrown straight up", "FIND WHAT? → (what you want) → DROPPED/THROWN UP"),
+            ("projectiles", "PROJECTILES"), ("slope or area of a graph", "GRAPHS")])
+        W = [walk(name, "Dropped from a height", "A rock is dropped from 45 m. How long does it fall and how fast does it hit?",
+                  ["FIND WHAT?", "FINAL SPEED V", "DROPPED FROM H"], [45], ["45"], ["It uses g = 9.8 like your class."]),
+             walk(name, "Any three of v₀, v, a, t, Δx", "A car speeds up from 10 m/s with a = 2 m/s² for 5 s. How far does it go?",
+                  ["FIND WHAT?", "DISTANCE DX", "V0, A, T"], [10, 2, 5], ["10", "2", "5"], ["Pick what you want, then which three you know."])]
+        maps = ["P1MOTION UNIT 1", "FIND WHAT?"]
+    else:
+        name, sfx = "P2FORCE", "c2"
+        intro = phys_install_intro(name, "It solves Newton's laws: boxes pushed or pulled at angles with friction, ramps, elevators and scales, pulleys and connected blocks.", [
+            ("box pushed or pulled, maybe at an angle", "BOXES+FRICTION → PUSH/PULL A BOX"), ("elevator or scale reading", "BOXES+FRICTION → ELEVATOR/SCALE"),
+            ("ramps", "RAMPS"), ("pulleys, Atwood machines, blocks pushed together", "PULLEYS+ROPES")])
+        W = [walk(name, "Pulling a box at an angle", "A 50 kg box is pulled with 200 N at 37° above horizontal. μs = 0.5 and μk = 0.2. Does it move, and what's its acceleration?",
+                  ["BOXES+FRICTION", "PUSH/PULL A BOX"], [50, 200, 37, 1, 0.5, 0.2], ["50", "200", "37", "1", ".5", ".2"],
+                  ["For an angle it asks pull up (1) or push down (2).", "Pulling up at an angle lifts some weight off the floor, so the normal force (and friction) gets smaller."]),
+             walk(name, "Elevator scale", "A 60 kg person stands on a scale in an elevator accelerating upward at 2 m/s². What does the scale read?",
+                  ["BOXES+FRICTION", "ELEVATOR/SCALE"], [60, 2], ["60", "2"], [f"Accelerating down? Type the acceleration negative with {k('(-)')}."])]
+        maps = ["P2FORCE UNIT 2", "BOXES+FRICTION"]
+    return chapter(f"calc-ch-{sfx}", "Calculator Program", "TI-84 program", [
+        topic(f"calc-{sfx}", f"{name}: the unit's solver program", intro + install([name], True), sub="TI-84 Plus CE program for this unit."),
+        topic(f"calc-map-{sfx}", "The menus", map_html(name, maps)),
+        topic(f"calc-walk-{sfx}", "Walkthroughs", "".join(W), sub="Real screens from the program."),
     ])

@@ -83,11 +83,12 @@ def page(unit_id, title_tag, kicker, h1, intro, desc, chapters, data_blocks, cou
 '''
 
 def calc_section(prog, unit_label, sections_list):
+    prog = {"PHYSNOTE": "P3ENERGY"}.get(prog, prog)   # PHYSNOTE was replaced by P3ENERGY
     items = "".join(f"<li>{x}</li>" for x in sections_list)
     return f'''<section class="topic" id="calculator">
   <h2>TI-84 calculator program</h2>
   <p class="sub">A notes and solver program for the TI-84 Plus CE covering {unit_label}.</p>
-  <p><a class="navbtn solid" href="../../downloads/{prog}.8xp" download>Download {prog}.8xp</a> &nbsp; <a class="navbtn" href="../../calculator.html">Install steps and all programs</a></p>
+  <p><a class="navbtn solid" href="https://github.com/toywolfjama/apogee/raw/main/downloads/{prog}.8xp" download>Download {prog}.8xp</a> &nbsp; <a class="navbtn" href="../../calculator.html">Install steps and all programs</a></p>
   <ul>{items}</ul>
   <p>Pick <b>FIND WHAT?</b>, choose what the question asks for, choose the situation, then type the numbers it asks for. After each answer it shows the full work and answer, which you can scroll with the arrow keys.</p>
   {box("plain", "Check first", "Ask your teacher before using calculator programs on a test.")}

@@ -163,7 +163,7 @@ add = L.extend
 add(["ClrHome", 'Disp "LOADING..."'])
 code, ranges = slides(NOTES)
 add(code)
-add(["10→G", "Degree",
+add(["9.8→G", "Degree"] + FMT + [
      # entry point when started from the Units 1-3 launcher
      "If Z<77100 or Z>77199", "Goto M", "Z-77100→E", "0→Z"])
 ENTRY = {1: "FW", 2: "PJ", 3: "VC", 4: "GR", 5: "NM", 6: "K1", 7: "K2", 8: "K4", 9: "K5", 10: "K9", 11: "KE", 12: "KF", 13: "P1", 14: "P2", 15: "P3", 16: "V4", 17: "F1", 18: "F2", 19: "F3", 20: "F4", 21: "F5"}
@@ -375,7 +375,7 @@ S += custom([
   ("V=DX/T", "V-D/T", "VDT", ["V=VELOCITY (M/S)", "D=DX (M)", "T=TIME (S)"]),
 ], "MO", "C")
 
-S += ["Lbl ZZ", "ClrHome", 'Disp "TYPE 10 OR 9.8"', 'Input "G=",G', "If G≤0", "10→G", "Goto M",
+S += ["Lbl ZZ", "ClrHome", 'Disp "TYPE 9.8 OR 10"', 'Input "G=",G', "If G≤0", "9.8→G", "Goto M",
       "Lbl Q", "ClrHome", 'Disp "GOOD LUCK"']
 add(S)
 rets = [l[1:l.index('"', 1)] for l in L if l.endswith('→Str7') and l.startswith('"')]

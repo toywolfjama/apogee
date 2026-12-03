@@ -772,6 +772,264 @@
   <div class="quiz" data-src="quiz-concept-c3" data-tags='{"w": "Work & power", "e": "Energy & conservation", "d": "Springs & dissipation", "m": "Momentum & impulse"}'></div>
 </section>
 </div>
+<div class="chapter" id="calc-ch-c3" data-title="Calculator Program" data-short="TI-84 program">
+<section class="topic" id="calc-c3">
+  <h2>P3ENERGY: energy and momentum, with the work shown</h2>
+  <p class="sub">TI-84 Plus CE program for Unit 3.</p>
+  <p><b>P3ENERGY</b> is a TI-84 Plus CE program for this unit. It replaces the old PHYSNOTE program. It has a rebuilt multi-point roller coaster tool and many more momentum situations. Every solver ends on a <b>work and answer</b> screen: the givens, the equation, your numbers plugged in, each step and the answer with units, the way your teacher wants it on paper.</p>
+<div class="tblwrap"><table><tr><th>If the problem says…</th><th>Menu path</th></tr><tr><td>speed after a drop, hill or slide</td><td>ENERGY+COASTERS → DROP/HILL SPEED</td></tr><tr><td>a roller coaster with points A, B, C…</td><td>ENERGY+COASTERS → COASTER POINTS</td></tr><tr><td>something drops into a moving cart (it slows down)</td><td>MOMENTUM → DROP INTO CART</td></tr><tr><td>two things crash and stick</td><td>MOMENTUM → STICK TOGETHER</td></tr><tr><td>they bounce, and you know one final speed</td><td>MOMENTUM → BOUNCE (1 KNOWN)</td></tr><tr><td>skaters push apart, a gun recoils, something explodes</td><td>MOMENTUM → PUSH APART</td></tr><tr><td>a person jumps off a moving cart</td><td>MOMENTUM → MORE → JUMP OFF A CART</td></tr><tr><td>bullet into a hanging block (ballistic pendulum)</td><td>MOMENTUM → BULLET+BLOCK, or MORE → HEIGHT TO BULLET</td></tr><tr><td>average force from a change in speed (bat, wall, airbag)</td><td>MOMENTUM → IMPULSE → FORCE FROM DV</td></tr><tr><td>impulse from an F–t graph</td><td>MOMENTUM → IMPULSE → F-T GRAPH</td></tr><tr><td>heat or friction force from energy lost</td><td>ENERGY+COASTERS → HEAT/FRICTION</td></tr><tr><td>springs (launch, squish, drop onto)</td><td>ENERGY+COASTERS → SPRINGS</td></tr><tr><td>work at an angle, power, F–d graph</td><td>WORK+POWER</td></tr><tr><td>crash then slide, slide then crash, spring then crash, bounce</td><td>MULTI-STEP</td></tr></table></div><p><a class="navbtn solid" href="https://github.com/toywolfjama/apogee/raw/main/downloads/P3ENERGY.8xp" download>Download P3ENERGY.8xp</a> </p><p class="sub">Want to read the program itself? <a href="../../downloads/P3ENERGY.txt">P3ENERGY code</a> (every line, as you'd see it in the program editor).</p>
+<ol class="steps"><li>Install <b>TI Connect CE</b> (free from Texas Instruments) on a computer.</li>
+<li>Plug in the calculator with its USB cable and turn it on.</li>
+<li>Drag the .8xp file onto the calculator in TI Connect CE. If it asks where to send it, pick <b>RAM</b>.</li>
+<li>On the calculator press <span class="tikey">prgm</span>, pick the program and press <span class="tikey">enter</span> twice. It switches to degree mode for you.</li></ol>
+<div class="box tip"><b class="lbl">g = 9.8 and scientific notation</b>The physics programs use g = 9.8 m/s² like your class (MORE → SET G switches to 10). Type numbers like 6.67×10⁻¹¹ as 6.67 <span class="tikey">2nd</span> <span class="tikey">,</span> <span class="tikey">(-)</span> 11. The <span class="tikey">2nd</span> <span class="tikey">,</span> key makes the E. Tiny and huge answers show the same way, like 3.27ᴇ⁻7, instead of rounding to 0.</div>
+<div class="box plain"><b class="lbl">If something goes wrong</b><b>ERR:ARCHIVED</b>: press <span class="tikey">2nd</span> <span class="tikey">+</span> (MEM), choose Mem Management, then Prgm, pick the program and press enter to unarchive it. <b>ERR:SYNTAX</b> on a line with toString: update the calculator to OS 5.2 or newer with TI Connect CE. To stop a program while it's running, press <span class="tikey">on</span>.</div>
+<div class="box tip"><b class="lbl">No computer?</b>A friend with the program can send it to you calculator-to-calculator with the link cable: on both, press 2nd X,θ,T,n (LINK). On theirs pick SEND, Prgm, the program; on yours pick RECEIVE. Typing it in by hand is possible but long, so the cable is the easy way.</div>
+<div class="box trap"><b class="lbl">Check with your teacher first</b>Some teachers allow programs on tests and some don't. Even if yours doesn't, the program is great for checking homework: do the problem by hand, then compare with the work screen step by step.</div>
+  
+</section>
+<section class="topic" id="calc-map-c3">
+  <h2>The menus</h2>
+  <p class="sub">Every main menu. FIND WHAT? on the main menu asks what you're solving for and sends you to the right one.</p>
+  <div class="ti-row"><figure><pre class="ti-scr" role="img" aria-label="Calculator menu P3ENERGY UNIT 3"><span class="ti-hd">P3ENERGY UNIT 3</span>
+1:FIND WHAT?
+2:ENERGY+COASTERS
+3:WORK+POWER
+4:MOMENTUM
+5:MULTI-STEP
+6:NOTES
+7:MORE</pre></figure><figure><pre class="ti-scr" role="img" aria-label="Calculator menu ENERGY+COASTERS"><span class="ti-hd">ENERGY+COASTERS</span>
+1:DROP/HILL SPEED
+2:HOW HIGH IT GOES
+3:COASTER POINTS
+4:HEAT/FRICTION
+5:SPRINGS
+6:MORE
+7:BACK</pre></figure><figure><pre class="ti-scr" role="img" aria-label="Calculator menu MOMENTUM"><span class="ti-hd">MOMENTUM</span>
+1:STICK TOGETHER
+2:BOUNCE (1 KNOWN)
+3:DROP INTO CART
+4:PUSH APART
+5:BULLET+BLOCK
+6:IMPULSE
+7:MORE</pre></figure><figure><pre class="ti-scr" role="img" aria-label="Calculator menu MOMENTUM MORE"><span class="ti-hd">MOMENTUM MORE</span>
+1:ELASTIC (2 UNKN)
+2:JUMP OFF A CART
+3:3 OBJECTS STICK
+4:BULLET THROUGH
+5:HEIGHT TO BULLET
+6:BACK</pre></figure><figure><pre class="ti-scr" role="img" aria-label="Calculator menu IMPULSE"><span class="ti-hd">IMPULSE</span>
+1:MOMENTUM P=MV
+2:SPEED AFTER F*T
+3:FORCE FROM DV
+4:F-T GRAPH
+5:BOUNCE VS STOP
+6:BACK</pre></figure><figure><pre class="ti-scr" role="img" aria-label="Calculator menu MULTI-STEP"><span class="ti-hd">MULTI-STEP</span>
+1:SLIDE THEN CRASH
+2:CRASH THEN SLIDE
+3:CRASH THEN SWING
+4:SPRING THEN HIT
+5:DROP AND BOUNCE
+6:CRASH THEN HILL
+7:BACK</pre></figure><figure><pre class="ti-scr" role="img" aria-label="Calculator menu WORK+POWER"><span class="ti-hd">WORK+POWER</span>
+1:WORK F*D*COS
+2:WORK=CHANGE KE
+3:POWER=W/T
+4:LIFTING POWER
+5:POWER=F*V
+6:F-D GRAPH
+7:BACK</pre></figure></div>
+  
+</section>
+<section class="topic" id="calc-walk-c3">
+  <h2>Walkthroughs</h2>
+  <p class="sub">Real screens from the program, with the exact keys to press.</p>
+  <div class="ti-walk"><h4>Roller coaster with several points (the one that didn't work before)</h4><p>A 500 kg coaster starts from rest at 30 m. Find its speed at B (10 m), at C (top of a 20 m hill, radius 8 m), at D (top of a loop 5 m up, radius 6 m) and at E (bottom of the loop), plus the track force at each curve.</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P3ENERGY</b>, press <span class="tikey">enter</span> <span class="tikey">enter</span>, then pick <b>ENERGY+COASTERS</b> → <b>COASTER POINTS</b>.</li><li>Type the mass (<span class="tikey">500</span>), the starting height (<span class="tikey">30</span>) and starting speed (<span class="tikey">0</span>). Type 0 for the mass if the problem doesn't give one.</li><li><b>POINT B</b>: type its height (<span class="tikey">10</span>), then pick what the track does there. Flat means you only want the speed.</li><li>Read the work, press <b>clear</b>, pick <b>CONTINUE</b>, then <b>NEXT POINT</b>.</li><li><b>POINT C</b>: height <span class="tikey">20</span>, pick <b>TOP OF A HILL</b>, type the curve radius (<span class="tikey">8</span>). It adds the speed and the track force.</li><li>Keep going: point D at <span class="tikey">5</span> m is the <b>TOP OF A LOOP</b> (radius 6), point E at <span class="tikey">0</span> m is the <b>BOTTOM OF LOOP</b>.</li><li>Every point is added to the <b>same work screen</b>, so at the end you can scroll through all of them. Pick <b>DONE</b> when you're finished, or <b>START OVER</b> for a new coaster.</li></ol><div class="ti-row"><figure><pre class="ti-scr" role="img" aria-label="Calculator menu THE TRACK HERE"><span class="ti-hd">THE TRACK HERE</span>
+1:FLAT/JUST SPEED
+<span class="ti-sel">2:TOP OF A HILL</span>
+3:BOTTOM OF A DIP
+4:TOP OF A LOOP
+5:BOTTOM OF LOOP</pre><figcaption>Pick the track shape at each point</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Coaster work screen with every point">WORK AND ANSWER
+GIVEN
+POINT A H=30 M V=0 M/S
+EVERY POINT E=E&#x27;
+V²=VA²+2G(HA-H)
+TOTAL E=MGH+1/2MV²
+=147000+0=147000 J
+POINT B H=10 M
+V²=0²+2*9.8*(30-10)
+V²=392
+V=19.799 M/S
+KE=98000 J PE=49000 J
+POINT C H=20 M
+V²=0²+2*9.8*(30-20)
+V²=196
+V=14 M/S
+HILL TOP MG-N=MV²/R
+N=4900-500*14²/8
+N=⁻7350 N
+N&lt;0 SO IT LEAVES THE TRACK
+POINT D H=5 M
+V²=0²+2*9.8*(30-5)
+V²=490
+V=22.136 M/S
+LOOP TOP N+MG=MV²/R
+N=500*22.136²/6-4900
+N=35933.333 N
+MIN SPEED HERE=√(GR)
+=7.668 M/S
+FEELS LIKE 7.333 G&#x27;S
+POINT E H=0 M
+V²=0²+2*9.8*(30-0)
+V²=588
+V=24.249 M/S
+LOOP BOTTOM N-MG=MV²/R
+N=4900+500*24.249²/6
+N=53900 N
+FEELS LIKE 11 G&#x27;S</pre><figcaption>One work screen for the whole ride</figcaption></figure></div><ul class="ti-notes"><li>At C the track force comes out negative, which means the coaster is going too fast to stay on that hill (it would leave the track). The program says so.</li><li>At the loop it also shows the minimum speed √(gR) and how many g's the riders feel.</li><li>If a point is higher than the energy allows, it tells you the coaster can't reach it.</li></ul></div><div class="ti-walk"><h4>Something drops into a moving cart</h4><p>Indiana Jones (80 kg) drops straight down into a 200 kg mine cart rolling at 6 m/s. How fast does the cart go now? How much kinetic energy is lost?</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P3ENERGY</b>, then press <span class="tikey">enter</span> <span class="tikey">enter</span>.</li><li>On <b>P3ENERGY UNIT 3</b> pick <b>MOMENTUM</b> (press <span class="tikey">4</span>).</li><li>On <b>MOMENTUM</b> pick <b>DROP INTO CART</b> (press <span class="tikey">3</span>).</li><li><b>CART MASS (KG)?</b> type <span class="tikey">200</span> then <span class="tikey">enter</span>.</li><li><b>CART V (M/S)?</b> type <span class="tikey">6</span> then <span class="tikey">enter</span>.</li><li><b>DROPPED (KG)?</b> type <span class="tikey">80</span> then <span class="tikey">enter</span>.</li><li>Read the work. <span class="tikey">▼</span> scrolls, <span class="tikey">clear</span> when you're done, then pick <b>CONTINUE</b> to solve another.</li></ol><div class="ti-row"><figure><pre class="ti-scr " role="img" aria-label="Calculator input screen for Something drops into a moving cart">DROP INTO A MOVING CART
+SOMETHING FALLS STRAIGHT
+DOWN INTO THE CART
+CART MASS (KG) 200
+CART V (M/S) 6
+DROPPED (KG) 80</pre><figcaption>What you type</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Calculator work and answer screen for Something drops into a moving cart">WORK AND ANSWER
+GIVEN
+CART MASS=200 KG
+CART V=6 M/S
+DROPPED=80 KG
+IT FALLS STRAIGHT DOWN, SO
+IT BRINGS NO SIDEWAYS P
+P BEFORE=M CART*V=1200
+P AFTER=(M CART+M DROP)V&#x27;
+V&#x27;=1200/280
+V&#x27;=4.286 M/S (SLOWER)
+KE BEFORE=3600 J
+KE AFTER=2571.429 J
+KE LOST=1028.571 J
+THROWN IN SIDEWAYS? USE
+STICK TOGETHER
+SAND LEAKING OUT? THE
+SPEED STAYS THE SAME</pre><figcaption>The work screen (scroll it on the calculator)</figcaption></figure></div><ul class="ti-notes"><li>He falls straight down, so he brings <b>no sideways momentum</b>. The same momentum is now shared by more mass, so the cart slows down.</li><li>Kinetic energy isn't kept: it turns into heat and sound when he lands.</li><li>Something thrown in sideways? Use STICK TOGETHER instead. Sand leaking out the bottom? The speed doesn't change.</li></ul></div><div class="ti-walk"><h4>Bullet into a hanging block (ballistic pendulum)</h4><p>A 0.05 kg bullet at 400 m/s hits and sticks in a 2 kg block hanging on a 6 m string. How high does it swing and at what angle?</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P3ENERGY</b>, then press <span class="tikey">enter</span> <span class="tikey">enter</span>.</li><li>On <b>P3ENERGY UNIT 3</b> pick <b>MOMENTUM</b> (press <span class="tikey">4</span>).</li><li>On <b>MOMENTUM</b> pick <b>BULLET+BLOCK</b> (press <span class="tikey">5</span>).</li><li><b>BULLET (KG)?</b> type <span class="tikey">.05</span> then <span class="tikey">enter</span>.</li><li><b>BULLET V (M/S)?</b> type <span class="tikey">400</span> then <span class="tikey">enter</span>.</li><li><b>BLOCK (KG)?</b> type <span class="tikey">2</span> then <span class="tikey">enter</span>.</li><li><b>STRING L (M)?</b> type <span class="tikey">6</span> then <span class="tikey">enter</span>.</li><li>Read the work. <span class="tikey">▼</span> scrolls, <span class="tikey">clear</span> when you're done, then pick <b>CONTINUE</b> to solve another.</li></ol><div class="ti-row"><figure><pre class="ti-scr " role="img" aria-label="Calculator input screen for Bullet into a hanging block (ballistic pendulum)">BULLET+BLOCK (BALLISTIC)
+STRING L 0 IF NONE
+BULLET (KG) .05
+BULLET V (M/S) 400
+BLOCK (KG) 2
+STRING L (M) 6</pre><figcaption>What you type</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Calculator work and answer screen for Bullet into a hanging block (ballistic pendulum)">WORK AND ANSWER
+GIVEN
+BULLET=.05 KG
+BULLET V=400 M/S
+BLOCK=2 KG
+STRING L=6 M
+STEP 1 CRASH P=P&#x27;
+M1V=(M1+M2)V&#x27;
+V&#x27;=20/2.05
+V&#x27;=9.756 M/S
+STEP 2 SWING E=E&#x27;
+1/2V&#x27;²=GH
+H=V&#x27;²/(2G)=9.756²/(2*9.8)
+H=4.856 M
+KE LOST IN THE CRASH
+=4000-97.561=3902.439 J
+SWING ANGLE=COS⁻¹(1-H/L)
+=79.01°</pre><figcaption>The work screen (scroll it on the calculator)</figcaption></figure></div><ul class="ti-notes"><li>Two steps: momentum for the crash, then energy for the swing. Energy is <b>not</b> kept in the crash, so you can't do it in one step.</li></ul></div><div class="ti-walk"><h4>Push apart (skaters, recoil, explosions)</h4><p>A 60 kg and a 40 kg skater push off each other from rest. The 60 kg skater moves left at 2 m/s. Find the other skater's velocity.</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P3ENERGY</b>, then press <span class="tikey">enter</span> <span class="tikey">enter</span>.</li><li>On <b>P3ENERGY UNIT 3</b> pick <b>MOMENTUM</b> (press <span class="tikey">4</span>).</li><li>On <b>MOMENTUM</b> pick <b>PUSH APART</b> (press <span class="tikey">4</span>).</li><li><b>MASS 1 (KG)?</b> type <span class="tikey">60</span> then <span class="tikey">enter</span>.</li><li><b>MASS 2 (KG)?</b> type <span class="tikey">40</span> then <span class="tikey">enter</span>.</li><li><b>V BEFORE (M/S)?</b> type <span class="tikey">0</span> then <span class="tikey">enter</span>.</li><li><b>V1 AFTER (M/S)?</b> type <span class="tikey">⁻2</span> then <span class="tikey">enter</span>.</li><li>Read the work. <span class="tikey">▼</span> scrolls, <span class="tikey">clear</span> when you're done, then pick <b>CONTINUE</b> to solve another.</li></ol><div class="ti-row"><figure><pre class="ti-scr " role="img" aria-label="Calculator input screen for Push apart (skaters, recoil, explosions)">PUSH APART/RECOIL/BLAST
+V BEFORE=0 IF AT REST
+LEFT/DOWN: USE (-) KEY
+MASS 1 (KG) 60
+MASS 2 (KG) 40
+V BEFORE (M/S) 0
+V1 AFTER (M/S) ⁻2</pre><figcaption>What you type</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Calculator work and answer screen for Push apart (skaters, recoil, explosions)">WORK AND ANSWER
+GIVEN
+MASS 1=60 KG
+MASS 2=40 KG
+V BEFORE=0 M/S
+V1 AFTER=⁻2 M/S
+P BEFORE=(M1+M2)V
+=100*0=0
+P AFTER=M1V1&#x27;+M2V2&#x27;
+V2&#x27;=(0-60*⁻2)/40
+V2&#x27;=3 M/S
+KE BEFORE=0 J
+KE AFTER=300 J
+KE MADE=300 J (FROM THE
+SPRING, PUSH OR BLAST)</pre><figcaption>The work screen (scroll it on the calculator)</figcaption></figure></div><ul class="ti-notes"><li>Left is negative: type it with <span class="tikey">(-)</span>.</li><li>Kinetic energy goes <b>up</b> here. It comes from the push (or the spring, or the explosion).</li></ul></div><div class="ti-walk"><h4>Jumping off a moving cart</h4><p>A 40 kg kid rides an 80 kg cart at 3 m/s and jumps off backward at 3 m/s (relative to the ground). How fast is the cart going now?</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P3ENERGY</b>, then press <span class="tikey">enter</span> <span class="tikey">enter</span>.</li><li>On <b>P3ENERGY UNIT 3</b> pick <b>MOMENTUM</b> (press <span class="tikey">4</span>).</li><li>On <b>MOMENTUM</b> pick <b>MORE</b> (press <span class="tikey">7</span>).</li><li>On <b>MOMENTUM MORE</b> pick <b>JUMP OFF A CART</b> (press <span class="tikey">2</span>).</li><li><b>CART (KG)?</b> type <span class="tikey">80</span> then <span class="tikey">enter</span>.</li><li><b>PERSON (KG)?</b> type <span class="tikey">40</span> then <span class="tikey">enter</span>.</li><li><b>V BEFORE (M/S)?</b> type <span class="tikey">3</span> then <span class="tikey">enter</span>.</li><li><b>JUMP V (M/S)?</b> type <span class="tikey">⁻3</span> then <span class="tikey">enter</span>.</li><li>Read the work. <span class="tikey">▼</span> scrolls, <span class="tikey">clear</span> when you're done, then pick <b>CONTINUE</b> to solve another.</li></ol><div class="ti-row"><figure><pre class="ti-scr " role="img" aria-label="Calculator input screen for Jumping off a moving cart">JUMP OFF A MOVING CART
+JUMP V IS FROM THE GROUND
+LEFT/DOWN: USE (-) KEY
+CART (KG) 80
+PERSON (KG) 40
+V BEFORE (M/S) 3
+JUMP V (M/S) ⁻3</pre><figcaption>What you type</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Calculator work and answer screen for Jumping off a moving cart">WORK AND ANSWER
+GIVEN
+CART=80 KG
+PERSON=40 KG
+V BEFORE=3 M/S
+JUMP V=⁻3 M/S
+P BEFORE=(M CART+M)V
+=120*3=360
+P AFTER=M CART*V&#x27;+M*V JUMP
+V&#x27;=(360-40*⁻3)/80
+V&#x27;=6 M/S
+JUST STEPS OFF (JUMP V=V)?
+THEN THE CART KEEPS V</pre><figcaption>The work screen (scroll it on the calculator)</figcaption></figure></div><ul class="ti-notes"><li>Jumping backward pushes the cart forward, so it speeds up to 6 m/s.</li></ul></div><div class="ti-walk"><h4>Average force from a bat</h4><p>A 0.15 kg ball comes in at 30 m/s and leaves the bat at 20 m/s the other way. Contact lasts 0.005 s. Find the impulse and the average force.</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P3ENERGY</b>, then press <span class="tikey">enter</span> <span class="tikey">enter</span>.</li><li>On <b>P3ENERGY UNIT 3</b> pick <b>MOMENTUM</b> (press <span class="tikey">4</span>).</li><li>On <b>MOMENTUM</b> pick <b>IMPULSE</b> (press <span class="tikey">6</span>).</li><li>On <b>IMPULSE</b> pick <b>FORCE FROM DV</b> (press <span class="tikey">3</span>).</li><li><b>MASS (KG)?</b> type <span class="tikey">.15</span> then <span class="tikey">enter</span>.</li><li><b>V BEFORE (M/S)?</b> type <span class="tikey">30</span> then <span class="tikey">enter</span>.</li><li><b>V AFTER (M/S)?</b> type <span class="tikey">⁻20</span> then <span class="tikey">enter</span>.</li><li><b>TIME (S)?</b> type <span class="tikey">.005</span> then <span class="tikey">enter</span>.</li><li>Read the work. <span class="tikey">▼</span> scrolls, <span class="tikey">clear</span> when you're done, then pick <b>CONTINUE</b> to solve another.</li></ol><div class="ti-row"><figure><pre class="ti-scr " role="img" aria-label="Calculator input screen for Average force from a bat">FORCE FROM CHANGE IN V
+BOUNCES BACK? V AFTER (-)
+MASS (KG) .15
+V BEFORE (M/S) 30
+V AFTER (M/S) ⁻20
+TIME (S) .005</pre><figcaption>What you type</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Calculator work and answer screen for Average force from a bat">WORK AND ANSWER
+GIVEN
+MASS=.15 KG
+V BEFORE=30 M/S
+V AFTER=⁻20 M/S
+TIME=.005 S
+IMPULSE=CHANGE IN P
+J=M(V-V0)=.15*(⁻20-30)
+J=⁻7.5 N*S
+F=J/T=⁻7.5/.005
+F=⁻1500 N
+NEGATIVE THE FORCE POINTS
+BACKWARD (LEFT)</pre><figcaption>The work screen (scroll it on the calculator)</figcaption></figure></div><ul class="ti-notes"><li>Bouncing back makes a bigger change in velocity (50 m/s, not 30), so a bigger force.</li></ul></div><div class="ti-walk"><h4>Heat and friction from energy</h4><p>A 60 kg sledder starts from rest 20 m up and reaches the bottom at 15 m/s after sliding 40 m. How much energy became heat, and what was the friction force?</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P3ENERGY</b>, then press <span class="tikey">enter</span> <span class="tikey">enter</span>.</li><li>On <b>P3ENERGY UNIT 3</b> pick <b>ENERGY+COASTERS</b> (press <span class="tikey">2</span>).</li><li>On <b>ENERGY+COASTERS</b> pick <b>HEAT/FRICTION</b> (press <span class="tikey">4</span>).</li><li><b>MASS (KG)?</b> type <span class="tikey">60</span> then <span class="tikey">enter</span>.</li><li><b>START H (M)?</b> type <span class="tikey">20</span> then <span class="tikey">enter</span>.</li><li><b>START V (M/S)?</b> type <span class="tikey">0</span> then <span class="tikey">enter</span>.</li><li><b>END H (M)?</b> type <span class="tikey">0</span> then <span class="tikey">enter</span>.</li><li><b>END V (M/S)?</b> type <span class="tikey">15</span> then <span class="tikey">enter</span>.</li><li><b>DISTANCE (M)?</b> type <span class="tikey">40</span> then <span class="tikey">enter</span>.</li><li>Read the work. <span class="tikey">▼</span> scrolls, <span class="tikey">clear</span> when you're done, then pick <b>CONTINUE</b> to solve another.</li></ol><div class="ti-row"><figure><pre class="ti-scr " role="img" aria-label="Calculator input screen for Heat and friction from energy">HEAT LOST TO FRICTION
+DISTANCE 0 IF NOT GIVEN
+MASS (KG) 60
+START H (M) 20
+START V (M/S) 0
+END H (M) 0
+END V (M/S) 15
+DISTANCE (M) 40</pre><figcaption>What you type</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Calculator work and answer screen for Heat and friction from energy">WORK AND ANSWER
+GIVEN
+MASS=60 KG
+START H=20 M
+START V=0 M/S
+END H=0 M
+END V=15 M/S
+DISTANCE=40 M
+E START=MGH+1/2MV²
+=11760+0=11760 J
+E END=0+6750=6750 J
+HEAT=E START-E END
+HEAT=5010 J
+HEAT=F*D SO F=HEAT/D
+F=5010/40=125.25 N</pre><figcaption>The work screen (scroll it on the calculator)</figcaption></figure></div><ul class="ti-notes"><li>Heat = energy at the start − energy at the end. Then heat = friction × distance.</li></ul></div><div class="ti-walk"><h4>Crash, then slide to a stop</h4><p>A 1500 kg car at 20 m/s rear-ends a 1000 kg car at rest. They lock together and skid with μ = 0.6. How far do they slide?</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P3ENERGY</b>, then press <span class="tikey">enter</span> <span class="tikey">enter</span>.</li><li>On <b>P3ENERGY UNIT 3</b> pick <b>MULTI-STEP</b> (press <span class="tikey">5</span>).</li><li>On <b>MULTI-STEP</b> pick <b>CRASH THEN SLIDE</b> (press <span class="tikey">2</span>).</li><li><b>MASS 1 (KG)?</b> type <span class="tikey">1500</span> then <span class="tikey">enter</span>.</li><li><b>V1 (M/S)?</b> type <span class="tikey">20</span> then <span class="tikey">enter</span>.</li><li><b>MASS 2 (KG)?</b> type <span class="tikey">1000</span> then <span class="tikey">enter</span>.</li><li><b>V2 (M/S)?</b> type <span class="tikey">0</span> then <span class="tikey">enter</span>.</li><li><b>MU?</b> type <span class="tikey">.6</span> then <span class="tikey">enter</span>.</li><li>Read the work. <span class="tikey">▼</span> scrolls, <span class="tikey">clear</span> when you're done, then pick <b>CONTINUE</b> to solve another.</li></ol><div class="ti-row"><figure><pre class="ti-scr " role="img" aria-label="Calculator input screen for Crash, then slide to a stop">CRASH, THEN SLIDE TO STOP
+THEY STICK, THEN SLIDE
+ON A ROUGH FLOOR
+MASS 1 (KG) 1500
+V1 (M/S) 20
+MASS 2 (KG) 1000
+V2 (M/S) 0
+MU .6</pre><figcaption>What you type</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Calculator work and answer screen for Crash, then slide to a stop">WORK AND ANSWER
+GIVEN
+MASS 1=1500 KG
+V1=20 M/S
+MASS 2=1000 KG
+V2=0 M/S
+MU=.6
+STEP 1 CRASH P=P&#x27;
+V&#x27;=(1500*20+1000*0)/2500
+V&#x27;=12 M/S
+STEP 2 SLIDE FRICTION
+D=V&#x27;²/(2*MU*G)
+D=12²/(2*.6*9.8)
+D=12.245 M</pre><figcaption>The work screen (scroll it on the calculator)</figcaption></figure></div><ul class="ti-notes"><li>Step 1 (momentum) gives the speed right after the crash. Step 2 (friction) uses that speed.</li></ul></div>
+  
+</section>
+</div>
 <div class="chapter" id="practice-c3" data-title="Energy Practice" data-short="Energy practice">
 <section class="topic" id="practice-quiz-c3">
   <h2>Energy practice questions</h2>

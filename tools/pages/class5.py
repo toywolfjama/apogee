@@ -382,6 +382,9 @@ CH[_i:_i] = [_P, _R, _C]
 shuffle(PQ, 501); shuffle(CHAL, 502); shuffle(EX["mcq"], 503)
 DATA = {"quiz-c5": PQ, "quiz-challenge-c5": CHAL, "exam-c5": EX}
 DATA.update(_XD)
+from ti_guide import unit4_phys_calc_chapter
+_j = next(i for i, c in enumerate(CH) if 'id="practice-c5"' in c)
+CH.insert(_j, unit4_phys_calc_chapter())
 HTML = class_page(4, "Circular Motion & Gravity", 'Circular Motion<br><span class="hl">&amp; Gravitation</span>',
   f"Vocabulary, centripetal acceleration, centripetal (net) force and free-body diagrams for every situation in the packet (strings, curves, rotor rides, loops, hills and Ferris wheels), then Newton's law of universal gravitation, g = GM/r² and satellites in orbit. Animated diagrams, worked examples with g = 9.8 m/s², {len(PQ) + len(CHAL)} practice questions and a timed practice test.",
   "Uniform circular motion and universal gravitation for AP Physics 1: centripetal force, free-body diagrams, F = Gm₁m₂/r², g and orbits, with animations and practice.", CH, DATA)

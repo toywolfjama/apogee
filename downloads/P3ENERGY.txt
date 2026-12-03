@@ -1,0 +1,1091 @@
+P3ENERGY (TI-84 Plus CE) - TI-BASIC source
+Every line below is one program line. → is the STO> key.
+
+:ClrHome
+:Disp "LOADING..."
+:"E=E'            START ENERGY =  END ENERGY      KE=1/2MV²       PE=MGH          SPRING=1/2KX²                   "→Str9
+:Str9+"NO MATH?        SAME DROP=       SAME SPEED     (ANY PATH, ANY   MASS)          2X SPEED=        4X KE          "→Str9
+:Str9+"FRICTION        HEAT=E START      -E END        HEAT=F*D        SLIDE TO STOP   D=V²/(2*MU*G)                   "→Str9
+:Str9+"COASTER STEPS   1 POINT A=START 2 E=E' TO EACH   POINT          V²=VA²+          2G(HA-H)       3 CURVES FORCE  "→Str9
+:Str9+"TRACK FORCE     HILL TOP         N=MG-MV²/R     DIP BOTTOM       N=MG+MV²/R     LOOP TOP         N=MV²/R-MG     "→Str9
+:Str9+"LOOPS           MIN V AT TOP     =SQRT(G*R)     MIN START H      =2.5R          N<0 MEANS IT    LEAVES TRACK    "→Str9
+:Str9+"WORK            W=F*D*COS θ     90 DEG=NO WORK  NET WORK=        CHANGE IN KE   AREA UNDER F-D                  "→Str9
+:Str9+"POWER           P=W/T           P=F*V           1 HP=746 W      LIFT P=MGH/T                                    "→Str9
+:Str9+"MOMENTUM        P=MV            RIGHT +, LEFT - P BEFORE=        P AFTER        ALWAYS KEPT IN  CRASHES         "→Str9
+:Str9+"CRASH TYPES     STICK=KE LOST   BOUNCE=SOME      KE LOST        ELASTIC=KE KEPT EXPLODE=KE       GAINED         "→Str9
+:Str9+"DROP INTO CART  FALLS STRAIGHT  DOWN=NO SIDE P  V'=MV/(M+M2)    CART SLOWS DOWN SAND LEAKS OUT=  SAME SPEED     "→Str9
+:Str9+"JUMP OFF        P BEFORE=        (M+M2)V        P AFTER=         MV'+M2*VJUMP   STEP OFF=        CART SAME V    "→Str9
+:Str9+"IMPULSE         J=F*T=M*DV      AREA UNDER F-T  BOUNCE BACK=     BIGGER DV      LONGER TIME=     SMALLER FORCE  "→Str9
+:Str9+"MULTI STEP      SPLIT AT 'THEN' SLIDE  E=E'     CRASH  P=P'     SWING  E=E'     FLOOR FRICTION   D=V²/(2MU*G)   "→Str9
+:Str9+"BALLISTIC       1 CRASH P=P'     V'=MV/(M+M2)   2 SWING E=E'     H=V'²/(2G)     KE IS LOST IN   THE CRASH       "→Str9
+:Str9+"SCI NOTATION    TYPE 6.67E-11                   6.67 2ND ,      (-) 11          2ND , GIVES E                   "→Str9
+:Str9+"NEGATIVES       USE THE (-) KEY NOT THE MINUS   LEFT OR DOWN    IS NEGATIVE                                     "→Str9
+:9.8→G
+:Degree
+:Func
+:"(abs(X)≥.1 and abs(X)<1ᴇ6)round(X,3)+not(abs(X)≥.1 and abs(X)<1ᴇ6)round(X10^(3-int(log(abs(X)+(X=0)))),0)10^(int(log(abs(X)+(X=0)))-3)"→Y₀
+:FnOff 0
+:Lbl M
+:Menu("P3ENERGY UNIT 3","FIND WHAT?",FW,"ENERGY+COASTERS",E0,"WORK+POWER",W0,"MOMENTUM",P0,"MULTI-STEP",X0,"NOTES",NM,"MORE",MO
+:Lbl MO
+:Menu("MORE","HIDDEN VALUES",H0,"SET G (9.8/10)",ZZ,"QUIT",Q,"BACK",M
+:Lbl FW
+:Menu("FIND WHAT?","SPEED",F1,"HEIGHT/DISTANCE",F2,"FORCE",F3,"ENERGY/WORK/HEAT",F4,"POWER",W0,"MOMENTUM/IMPULSE",P0,"BACK",M
+:Lbl F1
+:Menu("SPEED AFTER...","A DROP OR HILL",E1,"COASTER POINTS",EC,"A SPRING",S1,"A CRASH",P0,"A PUSH (F*T)",I2,"WORK DONE",W2,"MORE",F5
+:Lbl F5
+:Menu("SPEED MORE","PENDULUM",E5,"RAMP W FRICTION",E6,"DROP INTO CART",P3,"JUMP OFF A CART",P7,"BACK",F1
+:Lbl F2
+:Menu("HEIGHT/DISTANCE","HOW HIGH IT GOES",E2,"SLIDE TO A STOP",EB,"SPRING SQUISH",S3,"PENDULUM",E5,"SWING AFTER HIT",P5,"HEIGHT AT SPEED",E8,"BACK",FW
+:Lbl F3
+:Menu("FORCE","FRICTION/HEAT",EA,"AVERAGE FORCE",I3,"TRACK FORCE",EC,"SPRING F=KX",S4,"FORCE FROM WORK",W2,"BACK",FW
+:Lbl F4
+:Menu("ENERGY/WORK/HEAT","KE AND PE",E7,"WORK F*D*COS",W1,"HEAT LOST",EA,"SPRING ENERGY",S2,"KE LOST IN CRASH",P1,"WORK FROM GRAPH",W6,"BACK",FW
+:Lbl E0
+:Menu("ENERGY+COASTERS","DROP/HILL SPEED",E1,"HOW HIGH IT GOES",E2,"COASTER POINTS",EC,"HEAT/FRICTION",EA,"SPRINGS",S0,"MORE",E9,"BACK",M
+:Lbl E9
+:Menu("ENERGY MORE","SLIDE TO A STOP",EB,"PENDULUM",E5,"RAMP W FRICTION",E6,"KE AND PE",E7,"HEIGHT AT SPEED",E8,"BACK",E0
+:Lbl S0
+:Menu("SPRINGS","LAUNCH SPEED",S1,"SPRING ENERGY",S2,"SQUISH TO STOP",S3,"FIND K",S4,"SPRING TO HEIGHT",S5,"DROP ON SPRING",S6,"BACK",E0
+:Lbl P0
+:Menu("MOMENTUM","STICK TOGETHER",P1,"BOUNCE (1 KNOWN)",P2,"DROP INTO CART",P3,"PUSH APART",P4,"BULLET+BLOCK",P5,"IMPULSE",I0,"MORE",P9
+:Lbl P9
+:Menu("MOMENTUM MORE","ELASTIC (2 UNKN)",P6,"JUMP OFF A CART",P7,"3 OBJECTS STICK",PA,"BULLET THROUGH",PB,"HEIGHT TO BULLET",PC,"BACK",P0
+:Lbl I0
+:Menu("IMPULSE","MOMENTUM P=MV",I1,"SPEED AFTER F*T",I2,"FORCE FROM DV",I3,"F-T GRAPH",I4,"BOUNCE VS STOP",I5,"BACK",P0
+:Lbl W0
+:Menu("WORK+POWER","WORK F*D*COS",W1,"WORK=CHANGE KE",W2,"POWER=W/T",W3,"LIFTING POWER",W4,"POWER=F*V",W5,"F-D GRAPH",W6,"BACK",M
+:Lbl X0
+:Menu("MULTI-STEP","SLIDE THEN CRASH",X1,"CRASH THEN SLIDE",X2,"CRASH THEN SWING",P5,"SPRING THEN HIT",X3,"DROP AND BOUNCE",X4,"CRASH THEN HILL",X5,"BACK",M
+:Lbl H0
+:Menu("HIDDEN VALUES","WEIGHT TO MASS",H1,"KM/H TO M/S",H2,"SPEED FROM KE",H3,"SPEED FROM P",H4,"RAMP HEIGHT",H5,"GRAMS TO KG",H6,"BACK",MO
+:Lbl E1
+:ClrHome
+:Disp "SPEED AFTER A DROP/HILL","DROP=START H - END H","START V=0 IF AT REST"
+:Input "DROP (M) ",H
+:Input "START V (M/S) ",U
+:U²+2GH→R
+:0→E
+:If R<0
+:1→E
+:If E=0
+:√(R)→V
+:"GIVEN"+"!"+"DROP="+toString(Y₀(H))+" M"+"!"+"START V="+toString(Y₀(U))+" M/S"+"!"+"E=E' (MASS CANCELS)"+"!"+"1/2V²=1/2V0²+GH"+"!"+"V²=V0²+2GH"→Str0
+:Str0+"!"+"V²="+toString(Y₀(U))+"²+2*"+toString(Y₀(G))+"*"+toString(Y₀(H))+"!"+"V²="+toString(Y₀(R))→Str0
+:If E=1
+:Then
+:Str0+"!"+"NEGATIVE IT CAN'T CLIMB"+"!"+"THAT HIGH"→Str0
+:Else
+:Str0+"!"+"V=√("+toString(Y₀(R))+")"+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:End
+:"E0"→Str7
+:Goto WK
+:Lbl E2
+:ClrHome
+:Disp "HOW HIGH IT GOES","START H=0 IF AT THE","GROUND"
+:Input "SPEED (M/S) ",V
+:Input "START H (M) ",H
+:V²/(2G)→D
+:H+D→J
+:"GIVEN"+"!"+"SPEED="+toString(Y₀(V))+" M/S"+"!"+"START H="+toString(Y₀(H))+" M"+"!"+"1/2MV²=MGH (MASS CANCELS)"+"!"+"RISE=V²/(2G)"+"!"+"="+toString(Y₀(V))+"²/(2*"+toString(Y₀(G))+")="+toString(Y₀(D))+" M"→Str0
+:Str0+"!"+"TOP HEIGHT="+toString(Y₀(H))+"+"+toString(Y₀(D))+"!"+"="+toString(Y₀(J))+" M"→Str0
+:"E0"→Str7
+:Goto WK
+:Lbl E8
+:ClrHome
+:Disp "HEIGHT AT A SPEED","NO FRICTION"
+:Input "START H (M) ",H
+:Input "START V (M/S) ",U
+:Input "V THERE (M/S) ",V
+:H+(U²-V²)/(2G)→J
+:"GIVEN"+"!"+"START H="+toString(Y₀(H))+" M"+"!"+"START V="+toString(Y₀(U))+" M/S"+"!"+"V THERE="+toString(Y₀(V))+" M/S"+"!"+"E=E'"+"!"+"GH+1/2V0²=GJ+1/2V²"→Str0
+:Str0+"!"+"J=H+(V0²-V²)/(2G)"+"!"+"J="+toString(Y₀(H))+"+("+toString(Y₀(U))+"²-"+toString(Y₀(V))+"²)/(2*"+toString(Y₀(G))+")"+"!"+"J="+toString(Y₀(J))+" M"→Str0
+:If J<0
+:Then
+:Str0+"!"+"NEGATIVE IT NEVER GOES"+"!"+"THAT FAST"→Str0
+:End
+:"E9"→Str7
+:Goto WK
+:Lbl EA
+:ClrHome
+:Disp "HEAT LOST TO FRICTION","DISTANCE 0 IF NOT GIVEN"
+:Input "MASS (KG) ",M
+:Input "START H (M) ",H
+:Input "START V (M/S) ",U
+:Input "END H (M) ",J
+:Input "END V (M/S) ",V
+:Input "DISTANCE (M) ",D
+:MGH+.5MU²→A
+:MGJ+.5MV²→B
+:A-B→W
+:If D>0
+:W/D→F
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"START H="+toString(Y₀(H))+" M"+"!"+"START V="+toString(Y₀(U))+" M/S"+"!"+"END H="+toString(Y₀(J))+" M"+"!"+"END V="+toString(Y₀(V))+" M/S"→Str0
+:Str0+"!"+"DISTANCE="+toString(Y₀(D))+" M"+"!"+"E START=MGH+1/2MV²"+"!"+"="+toString(Y₀(MGH))+"+"+toString(Y₀(.5MU²))+"="+toString(Y₀(A))+" J"+"!"+"E END="+toString(Y₀(MGJ))+"+"+toString(Y₀(.5MV²))+"="+toString(Y₀(B))+" J"+"!"+"HEAT=E START-E END"+"!"+"HEAT="+toString(Y₀(W))+" J"→Str0
+:If D>0
+:Then
+:Str0+"!"+"HEAT=F*D SO F=HEAT/D"+"!"+"F="+toString(Y₀(W))+"/"+toString(Y₀(D))+"="+toString(Y₀(F))+" N"→Str0
+:End
+:If W<0
+:Then
+:Str0+"!"+"NEGATIVE ENERGY WAS ADDED"+"!"+"(A PUSH OR MOTOR)"→Str0
+:End
+:"E0"→Str7
+:Goto WK
+:Lbl EB
+:ClrHome
+:Disp "SLIDE TO A STOP","FLAT FLOOR WITH FRICTION"
+:Input "START V (M/S) ",V
+:Input "MU ",K
+:"E9"→Str7
+:If K≤0
+:Goto ER
+:KG→A
+:V²/(2A)→D
+:V/A→T
+:"GIVEN"+"!"+"START V="+toString(Y₀(V))+" M/S"+"!"+"MU="+toString(Y₀(K))+"!"+"FRICTION WORK=KE"+"!"+"MU*M*G*D=1/2MV²"+"!"+"D=V²/(2*MU*G)"→Str0
+:Str0+"!"+"D="+toString(Y₀(V))+"²/(2*"+toString(Y₀(K))+"*"+toString(Y₀(G))+")"+"!"+"D="+toString(Y₀(D))+" M"+"!"+"A=MU*G="+toString(Y₀(A))+" M/S²"+"!"+"TIME=V/A="+toString(Y₀(T))+" S"→Str0
+:"E9"→Str7
+:Goto WK
+:Lbl E5
+:ClrHome
+:Disp "PENDULUM","ANGLE FROM STRAIGHT DOWN","MASS 0 TO SKIP TENSION"
+:Input "LENGTH (M) ",L
+:Input "ANGLE (DEG) ",θ
+:Input "MASS (KG) ",M
+:"E9"→Str7
+:If L≤0
+:Goto ER
+:L(1-cos(θ))→H
+:√(2GH)→V
+:MG+MV²/L→T
+:"GIVEN"+"!"+"LENGTH="+toString(Y₀(L))+" M"+"!"+"ANGLE="+toString(Y₀(θ))+" DEG"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"HEIGHT DROP H=L(1-COS θ)"+"!"+"H="+toString(Y₀(L))+"*(1-COS "+toString(Y₀(θ))+")="+toString(Y₀(H))+" M"→Str0
+:Str0+"!"+"E=E' AT THE BOTTOM"+"!"+"V=√(2GH)=√(2*"+toString(Y₀(G))+"*"+toString(Y₀(H))+")"+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:If M>0
+:Then
+:Str0+"!"+"TENSION AT BOTTOM"+"!"+"T=MG+MV²/L"+"!"+"T="+toString(Y₀(MG))+"+"+toString(Y₀(MV²/L))+"!"+"T="+toString(Y₀(T))+" N"→Str0
+:End
+:"E9"→Str7
+:Goto WK
+:Lbl E6
+:ClrHome
+:Disp "RAMP WITH FRICTION","SLIDING DOWN THE RAMP"
+:Input "ANGLE (DEG) ",θ
+:Input "RAMP LENGTH (M) ",D
+:Input "MU ",K
+:Input "START V (M/S) ",U
+:"E9"→Str7
+:If θ≤0 or θ≥90
+:Goto ER
+:Dsin(θ)→H
+:U²+2GD(sin(θ)-Kcos(θ))→R
+:0→E
+:If R<0
+:1→E
+:If E=0
+:√(R)→V
+:"GIVEN"+"!"+"ANGLE="+toString(Y₀(θ))+" DEG"+"!"+"RAMP LENGTH="+toString(Y₀(D))+" M"+"!"+"MU="+toString(Y₀(K))+"!"+"START V="+toString(Y₀(U))+" M/S"+"!"+"HEIGHT=D SIN θ="+toString(Y₀(H))+" M"→Str0
+:Str0+"!"+"FRICTION=MU*MG COS θ"+"!"+"E=E'+HEAT (MASS CANCELS)"+"!"+"V²=V0²+2GD(SIN θ-MU COS θ)"+"!"+"V²="+toString(Y₀(U))+"²+2*"+toString(Y₀(G))+"*"+toString(Y₀(D))+"*("+toString(Y₀(sin(θ)))+"-"+toString(Y₀(K))+"*"+toString(Y₀(cos(θ)))+")"+"!"+"V²="+toString(Y₀(R))→Str0
+:If E=1
+:Then
+:Str0+"!"+"NEGATIVE IT STOPS BEFORE"+"!"+"THE BOTTOM"→Str0
+:Else
+:Str0+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:End
+:"E9"→Str7
+:Goto WK
+:Lbl E7
+:ClrHome
+:Disp "KE AND PE"
+:Input "MASS (KG) ",M
+:Input "SPEED (M/S) ",V
+:Input "HEIGHT (M) ",H
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"SPEED="+toString(Y₀(V))+" M/S"+"!"+"HEIGHT="+toString(Y₀(H))+" M"+"!"+"KE=1/2MV²=1/2*"+toString(Y₀(M))+"*"+toString(Y₀(V))+"²"+"!"+"KE="+toString(Y₀(.5MV²))+" J"→Str0
+:Str0+"!"+"PE=MGH="+toString(Y₀(M))+"*"+toString(Y₀(G))+"*"+toString(Y₀(H))+"!"+"PE="+toString(Y₀(MGH))+" J"+"!"+"TOTAL="+toString(Y₀(.5MV²+MGH))+" J"→Str0
+:"E9"→Str7
+:Goto WK
+:Lbl S1
+:ClrHome
+:Disp "SPRING LAUNCH SPEED","NO FRICTION"
+:Input "SPRING K (N/M) ",K
+:Input "SQUISH (M) ",X
+:Input "MASS (KG) ",M
+:"S0"→Str7
+:If M≤0 or K≤0
+:Goto ER
+:X√(K/M)→V
+:"GIVEN"+"!"+"SPRING K="+toString(Y₀(K))+" N/M"+"!"+"SQUISH="+toString(Y₀(X))+" M"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"1/2KX²=1/2MV²"+"!"+"V=X√(K/M)"→Str0
+:Str0+"!"+"V="+toString(Y₀(X))+"*√("+toString(Y₀(K))+"/"+toString(Y₀(M))+")"+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"SPRING ENERGY="+toString(Y₀(.5KX²))+" J"→Str0
+:"S0"→Str7
+:Goto WK
+:Lbl S2
+:ClrHome
+:Disp "SPRING ENERGY"
+:Input "SPRING K (N/M) ",K
+:Input "STRETCH (M) ",X
+:"GIVEN"+"!"+"SPRING K="+toString(Y₀(K))+" N/M"+"!"+"STRETCH="+toString(Y₀(X))+" M"+"!"+"US=1/2KX²=1/2*"+toString(Y₀(K))+"*"+toString(Y₀(X))+"²"+"!"+"US="+toString(Y₀(.5KX²))+" J"+"!"+"FORCE AT X=KX="+toString(Y₀(KX))+" N"→Str0
+:"S0"→Str7
+:Goto WK
+:Lbl S3
+:ClrHome
+:Disp "SQUISH TO STOP IT"
+:Input "MASS (KG) ",M
+:Input "SPEED (M/S) ",V
+:Input "SPRING K (N/M) ",K
+:"S0"→Str7
+:If K≤0
+:Goto ER
+:V√(M/K)→X
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"SPEED="+toString(Y₀(V))+" M/S"+"!"+"SPRING K="+toString(Y₀(K))+" N/M"+"!"+"1/2MV²=1/2KX²"+"!"+"X=V√(M/K)"→Str0
+:Str0+"!"+"X="+toString(Y₀(V))+"*√("+toString(Y₀(M))+"/"+toString(Y₀(K))+")"+"!"+"X="+toString(Y₀(X))+" M"+"!"+"MAX FORCE=KX="+toString(Y₀(KX))+" N"→Str0
+:"S0"→Str7
+:Goto WK
+:Lbl S4
+:ClrHome
+:Disp "FIND SPRING K","HANGING MASS? F=MG"
+:Input "FORCE (N) ",F
+:Input "STRETCH (M) ",X
+:"S0"→Str7
+:If X=0
+:Goto ER
+:F/X→K
+:"GIVEN"+"!"+"FORCE="+toString(Y₀(F))+" N"+"!"+"STRETCH="+toString(Y₀(X))+" M"+"!"+"F=KX SO K=F/X"+"!"+"K="+toString(Y₀(F))+"/"+toString(Y₀(X))+"!"+"K="+toString(Y₀(K))+" N/M"→Str0
+:"S0"→Str7
+:Goto WK
+:Lbl S5
+:ClrHome
+:Disp "SPRING SHOOTS IT UP","HEIGHT ABOVE THE START"
+:Input "SPRING K (N/M) ",K
+:Input "SQUISH (M) ",X
+:Input "MASS (KG) ",M
+:"S0"→Str7
+:If M≤0
+:Goto ER
+:KX²/(2MG)→H
+:"GIVEN"+"!"+"SPRING K="+toString(Y₀(K))+" N/M"+"!"+"SQUISH="+toString(Y₀(X))+" M"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"1/2KX²=MGH"+"!"+"H=KX²/(2MG)"→Str0
+:Str0+"!"+"H="+toString(Y₀(K))+"*"+toString(Y₀(X))+"²/(2*"+toString(Y₀(M))+"*"+toString(Y₀(G))+")"+"!"+"H="+toString(Y₀(H))+" M"→Str0
+:"S0"→Str7
+:Goto WK
+:Lbl S6
+:ClrHome
+:Disp "DROP ONTO A SPRING","H=DROP TO THE SPRING TOP"
+:Input "MASS (KG) ",M
+:Input "DROP (M) ",H
+:Input "SPRING K (N/M) ",K
+:"S0"→Str7
+:If M≤0 or K≤0 or H<0
+:Goto ER
+:(MG+√(M²G²+2KMGH))/K→X
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"DROP="+toString(Y₀(H))+" M"+"!"+"SPRING K="+toString(Y₀(K))+" N/M"+"!"+"MG(H+X)=1/2KX²"+"!"+"1/2KX²-MGX-MGH=0"→Str0
+:Str0+"!"+"X=(MG+√((MG)²+2K*MGH))/K"+"!"+"X=("+toString(Y₀(MG))+"+√("+toString(Y₀(MG))+"²+2*"+toString(Y₀(K))+"*"+toString(Y₀(MGH))+"))/"+toString(Y₀(K))+"!"+"X="+toString(Y₀(X))+" M"+"!"+"MAX FORCE=KX="+toString(Y₀(KX))+" N"→Str0
+:"S0"→Str7
+:Goto WK
+:Lbl EC
+:ClrHome
+:Disp "COASTER POINTS","NO FRICTION. POINT A IS","THE START. THEN TYPE EACH","POINT AND WHAT THE TRACK","DOES THERE. MASS 0 IF","IT ISN'T GIVEN"
+:Input "MASS (KG) ",M
+:Input "START H (M) ",H
+:Input "START V (M/S) ",U
+:U²+2GH→S
+:1→P
+:"BCDEFGHIJKLMNOPQRSTUVWXYZ"→Str8
+:"GIVEN"+"!"+"POINT A H="+toString(Y₀(H))+" M V="+toString(Y₀(U))+" M/S"+"!"+"EVERY POINT E=E'"+"!"+"V²=VA²+2G(HA-H)"→Str0
+:If M>0
+:Then
+:Str0+"!"+"TOTAL E=MGH+1/2MV²"+"!"+"="+toString(Y₀(MGH))+"+"+toString(Y₀(.5MU²))+"="+toString(Y₀(MGH+.5MU²))+" J"→Str0
+:End
+:Str0→Str1
+:Lbl ED
+:ClrHome
+:Disp "POINT "+sub(Str8,P,1)
+:Input "HEIGHT (M) ",J
+:S-2GJ→R
+:Menu("THE TRACK HERE","FLAT/JUST SPEED",EF,"TOP OF A HILL",EG,"BOTTOM OF A DIP",EH,"TOP OF A LOOP",EI,"BOTTOM OF LOOP",EJ
+:Lbl EF
+:0→Z
+:Goto EK
+:Lbl EG
+:1→Z
+:Goto EK
+:Lbl EH
+:2→Z
+:Goto EK
+:Lbl EI
+:3→Z
+:Goto EK
+:Lbl EJ
+:4→Z
+:Lbl EK
+:If Z>0
+:Then
+:ClrHome
+:Disp "POINT "+sub(Str8,P,1),"CURVE RADIUS (M)"
+:If M=0
+:Input "MASS (KG) ",M
+:Input "RADIUS (M) ",Q
+:End
+:If R≥0
+:Then
+:√(R)→V
+:If Z>0
+:MV²/Q→K
+:If Z=1
+:MG-K→N
+:If Z=2 or Z=4
+:MG+K→N
+:If Z=3
+:K-MG→N
+:End
+:Str1+"!POINT "+sub(Str8,P,1)+" H="+toString(Y₀(J))+" M"→Str0
+:If R<0
+:Then
+:Str0+"!"+"V²="+toString(Y₀(R))+", NEGATIVE IT CAN'T"+"!"+"GET THIS HIGH. IT ROLLS BACK"→Str0
+:End
+:If R≥0
+:Then
+:Str0+"!"+"V²="+toString(Y₀(U))+"²+2*"+toString(Y₀(G))+"*("+toString(Y₀(H))+"-"+toString(Y₀(J))+")"+"!"+"V²="+toString(Y₀(R))+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:End
+:If R≥0 and Z=0 and M>0
+:Then
+:Str0+"!"+"KE="+toString(Y₀(.5MV²))+" J PE="+toString(Y₀(MGJ))+" J"→Str0
+:End
+:If R≥0 and Z=1
+:Then
+:Str0+"!"+"HILL TOP MG-N=MV²/R"+"!"+"N="+toString(Y₀(MG))+"-"+toString(Y₀(M))+"*"+toString(Y₀(V))+"²/"+toString(Y₀(Q))+"!"+"N="+toString(Y₀(N))+" N"→Str0
+:End
+:If R≥0 and Z=2
+:Then
+:Str0+"!"+"DIP BOTTOM N-MG=MV²/R"+"!"+"N="+toString(Y₀(MG))+"+"+toString(Y₀(M))+"*"+toString(Y₀(V))+"²/"+toString(Y₀(Q))+"!"+"N="+toString(Y₀(N))+" N"→Str0
+:End
+:If R≥0 and Z=3
+:Then
+:Str0+"!"+"LOOP TOP N+MG=MV²/R"+"!"+"N="+toString(Y₀(M))+"*"+toString(Y₀(V))+"²/"+toString(Y₀(Q))+"-"+toString(Y₀(MG))+"!"+"N="+toString(Y₀(N))+" N"+"!"+"MIN SPEED HERE=√(GR)"+"!"+"="+toString(Y₀(√(GQ)))+" M/S"→Str0
+:End
+:If R≥0 and Z=4
+:Then
+:Str0+"!"+"LOOP BOTTOM N-MG=MV²/R"+"!"+"N="+toString(Y₀(MG))+"+"+toString(Y₀(M))+"*"+toString(Y₀(V))+"²/"+toString(Y₀(Q))+"!"+"N="+toString(Y₀(N))+" N"→Str0
+:End
+:If R≥0 and Z≥1 and N<0
+:Then
+:Str0+"!"+"N<0 SO IT LEAVES THE TRACK"→Str0
+:End
+:If R≥0 and Z≥1 and N≥0
+:Then
+:Str0+"!"+"FEELS LIKE "+toString(Y₀(N/(MG)))+" G'S"→Str0
+:End
+:Str0→Str1
+:"EM"→Str7
+:Goto WK
+:Lbl EM
+:Menu("COASTER","NEXT POINT",EN,"START OVER",EC,"DONE",E0
+:Lbl EN
+:P+1→P
+:Goto ED
+:Lbl W1
+:ClrHome
+:Disp "WORK BY A FORCE","ANGLE BETWEEN FORCE AND","MOTION (0 IF SAME WAY)"
+:Input "FORCE (N) ",F
+:Input "DISTANCE (M) ",D
+:Input "ANGLE (DEG) ",θ
+:FDcos(θ)→W
+:"GIVEN"+"!"+"FORCE="+toString(Y₀(F))+" N"+"!"+"DISTANCE="+toString(Y₀(D))+" M"+"!"+"ANGLE="+toString(Y₀(θ))+" DEG"+"!"+"W=F*D*COS θ"+"!"+"W="+toString(Y₀(F))+"*"+toString(Y₀(D))+"*COS "+toString(Y₀(θ))→Str0
+:Str0+"!"+"W="+toString(Y₀(W))+" J"→Str0
+:If abs(W)<1ᴇ⁻9
+:Then
+:Str0+"!"+"90 DEGREES NO WORK"→Str0
+:End
+:If W<⁻1ᴇ⁻9
+:Then
+:Str0+"!"+"NEGATIVE THE FORCE IS"+"!"+"AGAINST THE MOTION"→Str0
+:End
+:"W0"→Str7
+:Goto WK
+:Lbl W2
+:ClrHome
+:Disp "WORK = CHANGE IN KE","DISTANCE 0 IF NOT GIVEN"
+:Input "MASS (KG) ",M
+:Input "START V (M/S) ",U
+:Input "END V (M/S) ",V
+:Input "DISTANCE (M) ",D
+:"W0"→Str7
+:If M≤0
+:Goto ER
+:.5M(V²-U²)→W
+:If D>0
+:W/D→F
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"START V="+toString(Y₀(U))+" M/S"+"!"+"END V="+toString(Y₀(V))+" M/S"+"!"+"DISTANCE="+toString(Y₀(D))+" M"+"!"+"NET WORK=CHANGE IN KE"→Str0
+:Str0+"!"+"W=1/2MV²-1/2MV0²"+"!"+"W=1/2*"+toString(Y₀(M))+"*("+toString(Y₀(V))+"²-"+toString(Y₀(U))+"²)"+"!"+"W="+toString(Y₀(W))+" J"→Str0
+:If D>0
+:Then
+:Str0+"!"+"AVERAGE NET FORCE=W/D"+"!"+"F="+toString(Y₀(W))+"/"+toString(Y₀(D))+"="+toString(Y₀(F))+" N"→Str0
+:End
+:"W0"→Str7
+:Goto WK
+:Lbl W3
+:ClrHome
+:Disp "POWER = WORK/TIME"
+:Input "WORK (J) ",W
+:Input "TIME (S) ",T
+:"W0"→Str7
+:If T≤0
+:Goto ER
+:W/T→P
+:"GIVEN"+"!"+"WORK="+toString(Y₀(W))+" J"+"!"+"TIME="+toString(Y₀(T))+" S"+"!"+"P=W/T="+toString(Y₀(W))+"/"+toString(Y₀(T))+"!"+"P="+toString(Y₀(P))+" W"+"!"+"="+toString(Y₀(P/1000))+" KW"→Str0
+:Str0+"!"+"="+toString(Y₀(P/746))+" HP"→Str0
+:"W0"→Str7
+:Goto WK
+:Lbl W4
+:ClrHome
+:Disp "POWER TO LIFT","CLIMBING STAIRS, LIFTING"
+:Input "MASS (KG) ",M
+:Input "HEIGHT (M) ",H
+:Input "TIME (S) ",T
+:"W0"→Str7
+:If T≤0
+:Goto ER
+:MGH→W
+:W/T→P
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"HEIGHT="+toString(Y₀(H))+" M"+"!"+"TIME="+toString(Y₀(T))+" S"+"!"+"WORK=MGH="+toString(Y₀(M))+"*"+toString(Y₀(G))+"*"+toString(Y₀(H))+"!"+"W="+toString(Y₀(W))+" J"→Str0
+:Str0+"!"+"P=W/T="+toString(Y₀(W))+"/"+toString(Y₀(T))+"!"+"P="+toString(Y₀(P))+" W"+"!"+"="+toString(Y₀(P/746))+" HP"→Str0
+:"W0"→Str7
+:Goto WK
+:Lbl W5
+:ClrHome
+:Disp "POWER = FORCE*SPEED","CONSTANT SPEED: F=FRICTION"
+:Input "FORCE (N) ",F
+:Input "SPEED (M/S) ",V
+:F*V→P
+:"GIVEN"+"!"+"FORCE="+toString(Y₀(F))+" N"+"!"+"SPEED="+toString(Y₀(V))+" M/S"+"!"+"P=F*V="+toString(Y₀(F))+"*"+toString(Y₀(V))+"!"+"P="+toString(Y₀(P))+" W"+"!"+"="+toString(Y₀(P/746))+" HP"→Str0
+:"W0"→Str7
+:Goto WK
+:Lbl W6
+:Menu("F-D GRAPH SHAPE","RECTANGLE",WA,"TRIANGLE",WB,"TRAPEZOID",WC,"BACK",W0
+:Lbl WA
+:ClrHome
+:Disp "F-D GRAPH: RECTANGLE","WORK=AREA UNDER F-D"
+:Input "FORCE (N) ",F
+:Input "DISTANCE (M) ",D
+:FD→W
+:"GIVEN"+"!"+"FORCE="+toString(Y₀(F))+" N"+"!"+"DISTANCE="+toString(Y₀(D))+" M"+"!"+"AREA=F*D="+toString(Y₀(F))+"*"+toString(Y₀(D))+"!"+"W="+toString(Y₀(W))+" J"→Str0
+:"W6"→Str7
+:Goto WK
+:Lbl WB
+:ClrHome
+:Disp "F-D GRAPH: TRIANGLE","WORK=AREA UNDER F-D"
+:Input "PEAK FORCE (N) ",F
+:Input "DISTANCE (M) ",D
+:.5FD→W
+:"GIVEN"+"!"+"PEAK FORCE="+toString(Y₀(F))+" N"+"!"+"DISTANCE="+toString(Y₀(D))+" M"+"!"+"AREA=1/2*F*D=1/2*"+toString(Y₀(F))+"*"+toString(Y₀(D))+"!"+"W="+toString(Y₀(W))+" J"→Str0
+:"W6"→Str7
+:Goto WK
+:Lbl WC
+:ClrHome
+:Disp "F-D GRAPH: TRAPEZOID","WORK=AREA UNDER F-D"
+:Input "START F (N) ",A
+:Input "END F (N) ",B
+:Input "DISTANCE (M) ",D
+:.5(A+B)D→W
+:"GIVEN"+"!"+"START F="+toString(Y₀(A))+" N"+"!"+"END F="+toString(Y₀(B))+" N"+"!"+"DISTANCE="+toString(Y₀(D))+" M"+"!"+"AREA=1/2(F1+F2)*D"+"!"+"=1/2("+toString(Y₀(A))+"+"+toString(Y₀(B))+")*"+toString(Y₀(D))→Str0
+:Str0+"!"+"W="+toString(Y₀(W))+" J"→Str0
+:"W6"→Str7
+:Goto WK
+:Lbl P1
+:ClrHome
+:Disp "STICK TOGETHER","LEFT/DOWN: USE (-) KEY","V=0 IF AT REST"
+:Input "MASS 1 (KG) ",A
+:Input "V1 (M/S) ",U
+:Input "MASS 2 (KG) ",B
+:Input "V2 (M/S) ",V
+:"P0"→Str7
+:If A≤0 or B≤0
+:Goto ER
+:(AU+BV)/(A+B)→W
+:.5AU²+.5BV²→K
+:.5(A+B)W²→L
+:"GIVEN"+"!"+"MASS 1="+toString(Y₀(A))+" KG"+"!"+"V1="+toString(Y₀(U))+" M/S"+"!"+"MASS 2="+toString(Y₀(B))+" KG"+"!"+"V2="+toString(Y₀(V))+" M/S"+"!"+"P BEFORE=M1V1+M2V2"→Str0
+:Str0+"!"+"="+toString(Y₀(A))+"*"+toString(Y₀(U))+"+"+toString(Y₀(B))+"*"+toString(Y₀(V))+"="+toString(Y₀(AU+BV))+"!"+"P AFTER=(M1+M2)V'"+"!"+"V'="+toString(Y₀(AU+BV))+"/"+toString(Y₀(A+B))+"!"+"V'="+toString(Y₀(W))+" M/S"+"!"+"KE BEFORE="+toString(Y₀(K))+" J"+"!"+"KE AFTER="+toString(Y₀(L))+" J"→Str0
+:Str0+"!"+"KE LOST="+toString(Y₀(K-L))+" J"+"!"+"(HEAT AND SOUND)"→Str0
+:If W<0
+:Then
+:Str0+"!"+"NEGATIVE MOVES LEFT/BACK"→Str0
+:End
+:"P0"→Str7
+:Goto WK
+:Lbl P2
+:ClrHome
+:Disp "BOUNCE OFF (1 KNOWN)","LEFT/DOWN: USE (-) KEY","TYPE V1 AFTER THE CRASH"
+:Input "MASS 1 (KG) ",A
+:Input "V1 (M/S) ",U
+:Input "MASS 2 (KG) ",B
+:Input "V2 (M/S) ",V
+:Input "V1 AFTER (M/S) ",X
+:"P0"→Str7
+:If A≤0 or B≤0
+:Goto ER
+:(AU+BV-AX)/B→Y
+:.5AU²+.5BV²→K
+:.5AX²+.5BY²→L
+:"GIVEN"+"!"+"MASS 1="+toString(Y₀(A))+" KG"+"!"+"V1="+toString(Y₀(U))+" M/S"+"!"+"MASS 2="+toString(Y₀(B))+" KG"+"!"+"V2="+toString(Y₀(V))+" M/S"+"!"+"V1 AFTER="+toString(Y₀(X))+" M/S"→Str0
+:Str0+"!"+"P BEFORE=P AFTER"+"!"+"M1V1+M2V2=M1V1'+M2V2'"+"!"+toString(Y₀(AU+BV))+"="+toString(Y₀(A))+"*"+toString(Y₀(X))+"+"+toString(Y₀(B))+"V2'"+"!"+"V2'=("+toString(Y₀(AU+BV))+"-"+toString(Y₀(AX))+")/"+toString(Y₀(B))+"!"+"V2'="+toString(Y₀(Y))+" M/S"+"!"+"KE BEFORE="+toString(Y₀(K))+" J"→Str0
+:Str0+"!"+"KE AFTER="+toString(Y₀(L))+" J"→Str0
+:If abs(K-L)<1ᴇ⁻6
+:Then
+:Str0+"!"+"KE THE SAME ELASTIC"→Str0
+:End
+:If L<K-1ᴇ⁻6
+:Then
+:Str0+"!"+"KE LOST="+toString(Y₀(K-L))+" J INELASTIC"→Str0
+:End
+:If L>K+1ᴇ⁻6
+:Then
+:Str0+"!"+"KE WENT UP? CHECK YOUR"+"!"+"SIGNS (OR IT'S AN EXPLOSION)"→Str0
+:End
+:"P0"→Str7
+:Goto WK
+:Lbl P3
+:ClrHome
+:Disp "DROP INTO A MOVING CART","SOMETHING FALLS STRAIGHT","DOWN INTO THE CART"
+:Input "CART MASS (KG) ",A
+:Input "CART V (M/S) ",U
+:Input "DROPPED (KG) ",B
+:"P0"→Str7
+:If A≤0 or B≤0
+:Goto ER
+:AU/(A+B)→W
+:.5AU²→K
+:.5(A+B)W²→L
+:"GIVEN"+"!"+"CART MASS="+toString(Y₀(A))+" KG"+"!"+"CART V="+toString(Y₀(U))+" M/S"+"!"+"DROPPED="+toString(Y₀(B))+" KG"+"!"+"IT FALLS STRAIGHT DOWN, SO"+"!"+"IT BRINGS NO SIDEWAYS P"→Str0
+:Str0+"!"+"P BEFORE=M CART*V="+toString(Y₀(AU))+"!"+"P AFTER=(M CART+M DROP)V'"+"!"+"V'="+toString(Y₀(AU))+"/"+toString(Y₀(A+B))+"!"+"V'="+toString(Y₀(W))+" M/S (SLOWER)"+"!"+"KE BEFORE="+toString(Y₀(K))+" J"+"!"+"KE AFTER="+toString(Y₀(L))+" J"→Str0
+:Str0+"!"+"KE LOST="+toString(Y₀(K-L))+" J"+"!"+"THROWN IN SIDEWAYS? USE"+"!"+"STICK TOGETHER"+"!"+"SAND LEAKING OUT? THE"+"!"+"SPEED STAYS THE SAME"→Str0
+:"P0"→Str7
+:Goto WK
+:Lbl P4
+:ClrHome
+:Disp "PUSH APART/RECOIL/BLAST","V BEFORE=0 IF AT REST","LEFT/DOWN: USE (-) KEY"
+:Input "MASS 1 (KG) ",A
+:Input "MASS 2 (KG) ",B
+:Input "V BEFORE (M/S) ",V
+:Input "V1 AFTER (M/S) ",X
+:"P0"→Str7
+:If A≤0 or B≤0
+:Goto ER
+:((A+B)V-AX)/B→Y
+:.5(A+B)V²→K
+:.5AX²+.5BY²→L
+:"GIVEN"+"!"+"MASS 1="+toString(Y₀(A))+" KG"+"!"+"MASS 2="+toString(Y₀(B))+" KG"+"!"+"V BEFORE="+toString(Y₀(V))+" M/S"+"!"+"V1 AFTER="+toString(Y₀(X))+" M/S"+"!"+"P BEFORE=(M1+M2)V"→Str0
+:Str0+"!"+"="+toString(Y₀(A+B))+"*"+toString(Y₀(V))+"="+toString(Y₀((A+B)V))+"!"+"P AFTER=M1V1'+M2V2'"+"!"+"V2'=("+toString(Y₀((A+B)V))+"-"+toString(Y₀(A))+"*"+toString(Y₀(X))+")/"+toString(Y₀(B))+"!"+"V2'="+toString(Y₀(Y))+" M/S"+"!"+"KE BEFORE="+toString(Y₀(K))+" J"+"!"+"KE AFTER="+toString(Y₀(L))+" J"→Str0
+:Str0+"!"+"KE MADE="+toString(Y₀(L-K))+" J (FROM THE"+"!"+"SPRING, PUSH OR BLAST)"→Str0
+:If Y<0
+:Then
+:Str0+"!"+"NEGATIVE IT GOES LEFT/BACK"→Str0
+:End
+:"P0"→Str7
+:Goto WK
+:Lbl P5
+:ClrHome
+:Disp "BULLET+BLOCK (BALLISTIC)","STRING L 0 IF NONE"
+:Input "BULLET (KG) ",A
+:Input "BULLET V (M/S) ",U
+:Input "BLOCK (KG) ",B
+:Input "STRING L (M) ",L
+:"P0"→Str7
+:If A≤0 or B≤0
+:Goto ER
+:AU/(A+B)→W
+:W²/(2G)→H
+:0→E
+:If L>0 and H≤L
+:Then
+:cos⁻¹(1-H/L)→θ
+:1→E
+:End
+:"GIVEN"+"!"+"BULLET="+toString(Y₀(A))+" KG"+"!"+"BULLET V="+toString(Y₀(U))+" M/S"+"!"+"BLOCK="+toString(Y₀(B))+" KG"+"!"+"STRING L="+toString(Y₀(L))+" M"+"!"+"STEP 1 CRASH P=P'"→Str0
+:Str0+"!"+"M1V=(M1+M2)V'"+"!"+"V'="+toString(Y₀(AU))+"/"+toString(Y₀(A+B))+"!"+"V'="+toString(Y₀(W))+" M/S"+"!"+"STEP 2 SWING E=E'"+"!"+"1/2V'²=GH"+"!"+"H=V'²/(2G)="+toString(Y₀(W))+"²/(2*"+toString(Y₀(G))+")"→Str0
+:Str0+"!"+"H="+toString(Y₀(H))+" M"+"!"+"KE LOST IN THE CRASH"+"!"+"="+toString(Y₀(.5AU²))+"-"+toString(Y₀(.5(A+B)W²))+"="+toString(Y₀(.5AU²-.5(A+B)W²))+" J"→Str0
+:If E=1
+:Then
+:Str0+"!"+"SWING ANGLE=COS⁻¹(1-H/L)"+"!"+"="+toString(Y₀(θ))+"°"→Str0
+:End
+:"P0"→Str7
+:Goto WK
+:Lbl PC
+:ClrHome
+:Disp "HEIGHT TO BULLET SPEED","BACKWARDS BALLISTIC"
+:Input "BULLET (KG) ",A
+:Input "BLOCK (KG) ",B
+:Input "RISE (M) ",H
+:"P9"→Str7
+:If A≤0 or B≤0
+:Goto ER
+:√(2GH)→W
+:(A+B)W/A→U
+:"GIVEN"+"!"+"BULLET="+toString(Y₀(A))+" KG"+"!"+"BLOCK="+toString(Y₀(B))+" KG"+"!"+"RISE="+toString(Y₀(H))+" M"+"!"+"STEP 1 SWING (BACKWARDS)"+"!"+"V'=√(2GH)=√(2*"+toString(Y₀(G))+"*"+toString(Y₀(H))+")"→Str0
+:Str0+"!"+"V'="+toString(Y₀(W))+" M/S"+"!"+"STEP 2 CRASH P=P'"+"!"+"M1V=(M1+M2)V'"+"!"+"V=("+toString(Y₀(A+B))+")*"+toString(Y₀(W))+"/"+toString(Y₀(A))+"!"+"BULLET V="+toString(Y₀(U))+" M/S"→Str0
+:"P9"→Str7
+:Goto WK
+:Lbl PB
+:ClrHome
+:Disp "BULLET GOES THROUGH","BLOCK STARTS AT REST"
+:Input "BULLET (KG) ",A
+:Input "V IN (M/S) ",U
+:Input "V OUT (M/S) ",X
+:Input "BLOCK (KG) ",B
+:"P9"→Str7
+:If A≤0 or B≤0
+:Goto ER
+:A(U-X)/B→Y
+:.5AU²→K
+:.5AX²+.5BY²→L
+:"GIVEN"+"!"+"BULLET="+toString(Y₀(A))+" KG"+"!"+"V IN="+toString(Y₀(U))+" M/S"+"!"+"V OUT="+toString(Y₀(X))+" M/S"+"!"+"BLOCK="+toString(Y₀(B))+" KG"+"!"+"P BEFORE=P AFTER"→Str0
+:Str0+"!"+"M1V=M1V OUT+M2V BLOCK"+"!"+"V BLOCK="+toString(Y₀(A))+"*("+toString(Y₀(U))+"-"+toString(Y₀(X))+")/"+toString(Y₀(B))+"!"+"V BLOCK="+toString(Y₀(Y))+" M/S"+"!"+"KE LOST="+toString(Y₀(K-L))+" J"→Str0
+:"P9"→Str7
+:Goto WK
+:Lbl P6
+:ClrHome
+:Disp "ELASTIC (BOTH UNKNOWN)","LEFT/DOWN: USE (-) KEY","KE IS KEPT"
+:Input "MASS 1 (KG) ",A
+:Input "V1 (M/S) ",U
+:Input "MASS 2 (KG) ",B
+:Input "V2 (M/S) ",V
+:"P9"→Str7
+:If A≤0 or B≤0
+:Goto ER
+:((A-B)U+2BV)/(A+B)→X
+:((B-A)V+2AU)/(A+B)→Y
+:"GIVEN"+"!"+"MASS 1="+toString(Y₀(A))+" KG"+"!"+"V1="+toString(Y₀(U))+" M/S"+"!"+"MASS 2="+toString(Y₀(B))+" KG"+"!"+"V2="+toString(Y₀(V))+" M/S"+"!"+"P AND KE BOTH KEPT"→Str0
+:Str0+"!"+"V1'=((M1-M2)V1+2M2V2)/(M1+M2)"+"!"+"V1'="+toString(Y₀(X))+" M/S"+"!"+"V2'=((M2-M1)V2+2M1V1)/(M1+M2)"+"!"+"V2'="+toString(Y₀(Y))+" M/S"+"!"+"CHECK P="+toString(Y₀(AU+BV))+"="+toString(Y₀(AX+BY))+"!"+"CHECK KE="+toString(Y₀(.5AU²+.5BV²))→Str0
+:Str0+"!"+"="+toString(Y₀(.5AX²+.5BY²))+" J"→Str0
+:"P9"→Str7
+:Goto WK
+:Lbl P7
+:ClrHome
+:Disp "JUMP OFF A MOVING CART","JUMP V IS FROM THE GROUND","LEFT/DOWN: USE (-) KEY"
+:Input "CART (KG) ",A
+:Input "PERSON (KG) ",B
+:Input "V BEFORE (M/S) ",V
+:Input "JUMP V (M/S) ",X
+:"P9"→Str7
+:If A≤0 or B≤0
+:Goto ER
+:((A+B)V-BX)/A→Y
+:"GIVEN"+"!"+"CART="+toString(Y₀(A))+" KG"+"!"+"PERSON="+toString(Y₀(B))+" KG"+"!"+"V BEFORE="+toString(Y₀(V))+" M/S"+"!"+"JUMP V="+toString(Y₀(X))+" M/S"+"!"+"P BEFORE=(M CART+M)V"→Str0
+:Str0+"!"+"="+toString(Y₀(A+B))+"*"+toString(Y₀(V))+"="+toString(Y₀((A+B)V))+"!"+"P AFTER=M CART*V'+M*V JUMP"+"!"+"V'=("+toString(Y₀((A+B)V))+"-"+toString(Y₀(B))+"*"+toString(Y₀(X))+")/"+toString(Y₀(A))+"!"+"V'="+toString(Y₀(Y))+" M/S"+"!"+"JUST STEPS OFF (JUMP V=V)?"+"!"+"THEN THE CART KEEPS V"→Str0
+:"P9"→Str7
+:Goto WK
+:Lbl PA
+:ClrHome
+:Disp "3 OBJECTS STICK","LEFT/DOWN: USE (-) KEY"
+:Input "M1 (KG) ",A
+:Input "V1 (M/S) ",U
+:Input "M2 (KG) ",B
+:Input "V2 (M/S) ",V
+:Input "M3 (KG) ",C
+:Input "V3 (M/S) ",W
+:"P9"→Str7
+:If A≤0 or B≤0 or C≤0
+:Goto ER
+:(AU+BV+CW)/(A+B+C)→D
+:"GIVEN"+"!"+"M1="+toString(Y₀(A))+" KG"+"!"+"V1="+toString(Y₀(U))+" M/S"+"!"+"M2="+toString(Y₀(B))+" KG"+"!"+"V2="+toString(Y₀(V))+" M/S"+"!"+"M3="+toString(Y₀(C))+" KG"→Str0
+:Str0+"!"+"V3="+toString(Y₀(W))+" M/S"+"!"+"P BEFORE=M1V1+M2V2+M3V3"+"!"+"="+toString(Y₀(AU))+"+"+toString(Y₀(BV))+"+"+toString(Y₀(CW))+"="+toString(Y₀(AU+BV+CW))+"!"+"V'=P/(M1+M2+M3)"+"!"+"V'="+toString(Y₀(AU+BV+CW))+"/"+toString(Y₀(A+B+C))+"!"+"V'="+toString(Y₀(D))+" M/S"→Str0
+:"P9"→Str7
+:Goto WK
+:Lbl I1
+:ClrHome
+:Disp "MOMENTUM P=MV"
+:Input "MASS (KG) ",M
+:Input "SPEED (M/S) ",V
+:MV→P
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"SPEED="+toString(Y₀(V))+" M/S"+"!"+"P=MV="+toString(Y₀(M))+"*"+toString(Y₀(V))+"!"+"P="+toString(Y₀(P))+" KG*M/S"→Str0
+:"I0"→Str7
+:Goto WK
+:Lbl I2
+:ClrHome
+:Disp "SPEED AFTER A PUSH (F*T)","START V=0 IF AT REST"
+:Input "MASS (KG) ",M
+:Input "START V (M/S) ",U
+:Input "FORCE (N) ",F
+:Input "TIME (S) ",T
+:"I0"→Str7
+:If M≤0
+:Goto ER
+:FT→J
+:U+J/M→V
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"START V="+toString(Y₀(U))+" M/S"+"!"+"FORCE="+toString(Y₀(F))+" N"+"!"+"TIME="+toString(Y₀(T))+" S"+"!"+"IMPULSE J=F*T="+toString(Y₀(F))+"*"+toString(Y₀(T))→Str0
+:Str0+"!"+"J="+toString(Y₀(J))+" N*S"+"!"+"J=M*DV SO DV=J/M="+toString(Y₀(J/M))+"!"+"V=V0+DV="+toString(Y₀(U))+"+"+toString(Y₀(J/M))+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:"I0"→Str7
+:Goto WK
+:Lbl I3
+:ClrHome
+:Disp "FORCE FROM CHANGE IN V","BOUNCES BACK? V AFTER (-)"
+:Input "MASS (KG) ",M
+:Input "V BEFORE (M/S) ",U
+:Input "V AFTER (M/S) ",V
+:Input "TIME (S) ",T
+:"I0"→Str7
+:If T≤0
+:Goto ER
+:M(V-U)→J
+:J/T→F
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"V BEFORE="+toString(Y₀(U))+" M/S"+"!"+"V AFTER="+toString(Y₀(V))+" M/S"+"!"+"TIME="+toString(Y₀(T))+" S"+"!"+"IMPULSE=CHANGE IN P"→Str0
+:Str0+"!"+"J=M(V-V0)="+toString(Y₀(M))+"*("+toString(Y₀(V))+"-"+toString(Y₀(U))+")"+"!"+"J="+toString(Y₀(J))+" N*S"+"!"+"F=J/T="+toString(Y₀(J))+"/"+toString(Y₀(T))+"!"+"F="+toString(Y₀(F))+" N"→Str0
+:If F<0
+:Then
+:Str0+"!"+"NEGATIVE THE FORCE POINTS"+"!"+"BACKWARD (LEFT)"→Str0
+:End
+:"I0"→Str7
+:Goto WK
+:Lbl I4
+:Menu("F-T GRAPH SHAPE","RECTANGLE",IA,"TRIANGLE",IB,"TRAPEZOID",IC,"BACK",I0
+:Lbl IA
+:ClrHome
+:Disp "F-T GRAPH: RECTANGLE","IMPULSE=AREA UNDER F-T","MASS 0 TO SKIP SPEED"
+:Input "FORCE (N) ",F
+:Input "TIME (S) ",T
+:Input "MASS (KG) ",M
+:FT→J
+:If M>0
+:J/M→V
+:"GIVEN"+"!"+"FORCE="+toString(Y₀(F))+" N"+"!"+"TIME="+toString(Y₀(T))+" S"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"AREA=F*T="+toString(Y₀(F))+"*"+toString(Y₀(T))+"!"+"J="+toString(Y₀(J))+" N*S"→Str0
+:If M>0
+:Then
+:Str0+"!"+"CHANGE IN V=J/M="+toString(Y₀(V))+" M/S"→Str0
+:End
+:"I4"→Str7
+:Goto WK
+:Lbl IB
+:ClrHome
+:Disp "F-T GRAPH: TRIANGLE","IMPULSE=AREA UNDER F-T","MASS 0 TO SKIP SPEED"
+:Input "PEAK FORCE (N) ",F
+:Input "TIME (S) ",T
+:Input "MASS (KG) ",M
+:.5FT→J
+:If M>0
+:J/M→V
+:"GIVEN"+"!"+"PEAK FORCE="+toString(Y₀(F))+" N"+"!"+"TIME="+toString(Y₀(T))+" S"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"AREA=1/2*F*T=1/2*"+toString(Y₀(F))+"*"+toString(Y₀(T))+"!"+"J="+toString(Y₀(J))+" N*S"→Str0
+:If M>0
+:Then
+:Str0+"!"+"CHANGE IN V=J/M="+toString(Y₀(V))+" M/S"→Str0
+:End
+:"I4"→Str7
+:Goto WK
+:Lbl IC
+:ClrHome
+:Disp "F-T GRAPH: TRAPEZOID","IMPULSE=AREA UNDER F-T","MASS 0 TO SKIP SPEED"
+:Input "START F (N) ",A
+:Input "END F (N) ",B
+:Input "TIME (S) ",T
+:Input "MASS (KG) ",M
+:.5(A+B)T→J
+:If M>0
+:J/M→V
+:"GIVEN"+"!"+"START F="+toString(Y₀(A))+" N"+"!"+"END F="+toString(Y₀(B))+" N"+"!"+"TIME="+toString(Y₀(T))+" S"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"AREA=1/2(F1+F2)T"→Str0
+:Str0+"!"+"=1/2("+toString(Y₀(A))+"+"+toString(Y₀(B))+")*"+toString(Y₀(T))+"!"+"J="+toString(Y₀(J))+" N*S"→Str0
+:If M>0
+:Then
+:Str0+"!"+"CHANGE IN V=J/M="+toString(Y₀(V))+" M/S"→Str0
+:End
+:"I4"→Str7
+:Goto WK
+:Lbl I5
+:ClrHome
+:Disp "BOUNCE VS STOP","SAME BALL, SAME SPEED"
+:Input "MASS (KG) ",M
+:Input "SPEED (M/S) ",V
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"SPEED="+toString(Y₀(V))+" M/S"+"!"+"STOPS DV=V"+"!"+"J="+toString(Y₀(M))+"*"+toString(Y₀(V))+"="+toString(Y₀(MV))+" N*S"+"!"+"BOUNCES BACK SAME SPEED"→Str0
+:Str0+"!"+"DV=2V"+"!"+"J=2*"+toString(Y₀(M))+"*"+toString(Y₀(V))+"="+toString(Y₀(2MV))+" N*S"+"!"+"BOUNCING TAKES TWICE THE"+"!"+"IMPULSE (AND FORCE)"→Str0
+:"I0"→Str7
+:Goto WK
+:Lbl X1
+:ClrHome
+:Disp "SLIDE DOWN, THEN CRASH","NO FRICTION. MASS 2 IS AT","REST AND THEY STICK"
+:Input "MASS 1 (KG) ",A
+:Input "SLIDE DROP (M) ",H
+:Input "MASS 2 (KG) ",B
+:"X0"→Str7
+:If A≤0 or B≤0 or H<0
+:Goto ER
+:√(2GH)→U
+:AU/(A+B)→W
+:W²/(2G)→J
+:"GIVEN"+"!"+"MASS 1="+toString(Y₀(A))+" KG"+"!"+"SLIDE DROP="+toString(Y₀(H))+" M"+"!"+"MASS 2="+toString(Y₀(B))+" KG"+"!"+"STEP 1 SLIDE E=E'"+"!"+"V=√(2GH)=√(2*"+toString(Y₀(G))+"*"+toString(Y₀(H))+")"→Str0
+:Str0+"!"+"V="+toString(Y₀(U))+" M/S"+"!"+"STEP 2 CRASH P=P'"+"!"+"V'="+toString(Y₀(A))+"*"+toString(Y₀(U))+"/"+toString(Y₀(A+B))+"!"+"V'="+toString(Y₀(W))+" M/S"+"!"+"IF THEY RIDE UP A RAMP"+"!"+"H=V'²/(2G)="+toString(Y₀(J))+" M"→Str0
+:"X0"→Str7
+:Goto WK
+:Lbl X2
+:ClrHome
+:Disp "CRASH, THEN SLIDE TO STOP","THEY STICK, THEN SLIDE","ON A ROUGH FLOOR"
+:Input "MASS 1 (KG) ",A
+:Input "V1 (M/S) ",U
+:Input "MASS 2 (KG) ",B
+:Input "V2 (M/S) ",V
+:Input "MU ",K
+:"X0"→Str7
+:If A≤0 or B≤0 or K≤0
+:Goto ER
+:(AU+BV)/(A+B)→W
+:W²/(2KG)→D
+:"GIVEN"+"!"+"MASS 1="+toString(Y₀(A))+" KG"+"!"+"V1="+toString(Y₀(U))+" M/S"+"!"+"MASS 2="+toString(Y₀(B))+" KG"+"!"+"V2="+toString(Y₀(V))+" M/S"+"!"+"MU="+toString(Y₀(K))→Str0
+:Str0+"!"+"STEP 1 CRASH P=P'"+"!"+"V'=("+toString(Y₀(A))+"*"+toString(Y₀(U))+"+"+toString(Y₀(B))+"*"+toString(Y₀(V))+")/"+toString(Y₀(A+B))+"!"+"V'="+toString(Y₀(W))+" M/S"+"!"+"STEP 2 SLIDE FRICTION"+"!"+"D=V'²/(2*MU*G)"+"!"+"D="+toString(Y₀(W))+"²/(2*"+toString(Y₀(K))+"*"+toString(Y₀(G))+")"→Str0
+:Str0+"!"+"D="+toString(Y₀(D))+" M"→Str0
+:"X0"→Str7
+:Goto WK
+:Lbl X3
+:ClrHome
+:Disp "SPRING LAUNCH, THEN HIT","MASS 2 IS AT REST,","THEY STICK"
+:Input "SPRING K (N/M) ",K
+:Input "SQUISH (M) ",X
+:Input "MASS 1 (KG) ",A
+:Input "MASS 2 (KG) ",B
+:"X0"→Str7
+:If A≤0 or B≤0 or K≤0
+:Goto ER
+:X√(K/A)→U
+:AU/(A+B)→W
+:"GIVEN"+"!"+"SPRING K="+toString(Y₀(K))+" N/M"+"!"+"SQUISH="+toString(Y₀(X))+" M"+"!"+"MASS 1="+toString(Y₀(A))+" KG"+"!"+"MASS 2="+toString(Y₀(B))+" KG"+"!"+"STEP 1 SPRING 1/2KX²=1/2MV²"→Str0
+:Str0+"!"+"V=X√(K/M)="+toString(Y₀(X))+"*√("+toString(Y₀(K))+"/"+toString(Y₀(A))+")"+"!"+"V="+toString(Y₀(U))+" M/S"+"!"+"STEP 2 CRASH P=P'"+"!"+"V'="+toString(Y₀(A))+"*"+toString(Y₀(U))+"/"+toString(Y₀(A+B))+"!"+"V'="+toString(Y₀(W))+" M/S"→Str0
+:"X0"→Str7
+:Goto WK
+:Lbl X4
+:ClrHome
+:Disp "DROP AND BOUNCE","CONTACT TIME 0 TO SKIP"
+:Input "MASS (KG) ",M
+:Input "DROP (M) ",H
+:Input "BOUNCE UP (M) ",J
+:Input "CONTACT T (S) ",T
+:"X0"→Str7
+:If M≤0 or H<0 or J<0
+:Goto ER
+:√(2GH)→U
+:√(2GJ)→V
+:M(U+V)→D
+:If T>0
+:D/T→F
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"DROP="+toString(Y₀(H))+" M"+"!"+"BOUNCE UP="+toString(Y₀(J))+" M"+"!"+"CONTACT T="+toString(Y₀(T))+" S"+"!"+"HITS AT V=√(2GH)="+toString(Y₀(U))+" M/S"→Str0
+:Str0+"!"+"LEAVES AT V=√(2GJ)="+toString(Y₀(V))+" M/S"+"!"+"IMPULSE=M(V UP+V DOWN)"+"!"+"J="+toString(Y₀(M))+"*("+toString(Y₀(U))+"+"+toString(Y₀(V))+")"+"!"+"J="+toString(Y₀(D))+" N*S"+"!"+"ENERGY LOST=MG(H1-H2)"+"!"+"="+toString(Y₀(MG(H-J)))+" J"→Str0
+:If T>0
+:Then
+:Str0+"!"+"AVERAGE FORCE=J/T"+"!"+"F="+toString(Y₀(D))+"/"+toString(Y₀(T))+"="+toString(Y₀(F))+" N"→Str0
+:End
+:"X0"→Str7
+:Goto WK
+:Lbl X5
+:ClrHome
+:Disp "CRASH, THEN UP A HILL","THEY STICK, NO FRICTION"
+:Input "MASS 1 (KG) ",A
+:Input "V1 (M/S) ",U
+:Input "MASS 2 (KG) ",B
+:Input "V2 (M/S) ",V
+:"X0"→Str7
+:If A≤0 or B≤0
+:Goto ER
+:(AU+BV)/(A+B)→W
+:W²/(2G)→H
+:"GIVEN"+"!"+"MASS 1="+toString(Y₀(A))+" KG"+"!"+"V1="+toString(Y₀(U))+" M/S"+"!"+"MASS 2="+toString(Y₀(B))+" KG"+"!"+"V2="+toString(Y₀(V))+" M/S"+"!"+"STEP 1 CRASH P=P'"→Str0
+:Str0+"!"+"V'=("+toString(Y₀(A))+"*"+toString(Y₀(U))+"+"+toString(Y₀(B))+"*"+toString(Y₀(V))+")/"+toString(Y₀(A+B))+"!"+"V'="+toString(Y₀(W))+" M/S"+"!"+"STEP 2 CLIMB E=E'"+"!"+"H=V'²/(2G)="+toString(Y₀(W))+"²/(2*"+toString(Y₀(G))+")"+"!"+"H="+toString(Y₀(H))+" M"→Str0
+:"X0"→Str7
+:Goto WK
+:Lbl H1
+:ClrHome
+:Disp "WEIGHT TO MASS","WEIGHT IS IN NEWTONS"
+:Input "WEIGHT (N) ",W
+:W/G→M
+:"GIVEN"+"!"+"WEIGHT="+toString(Y₀(W))+" N"+"!"+"W=MG"+"!"+"M=W/G="+toString(Y₀(W))+"/"+toString(Y₀(G))+"!"+"M="+toString(Y₀(M))+" KG"→Str0
+:"H0"→Str7
+:Goto WK
+:Lbl H2
+:ClrHome
+:Disp "KM/H TO M/S"
+:Input "SPEED (KM/H) ",V
+:V/3.6→U
+:"GIVEN"+"!"+"SPEED="+toString(Y₀(V))+" KM/H"+"!"+"DIVIDE BY 3.6"+"!"+toString(Y₀(V))+"/3.6="+toString(Y₀(U))+" M/S"→Str0
+:"H0"→Str7
+:Goto WK
+:Lbl H3
+:ClrHome
+:Disp "SPEED FROM KE"
+:Input "KE (J) ",K
+:Input "MASS (KG) ",M
+:"H0"→Str7
+:If M≤0
+:Goto ER
+:√(2K/M)→V
+:"GIVEN"+"!"+"KE="+toString(Y₀(K))+" J"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"KE=1/2MV²"+"!"+"V=√(2KE/M)=√(2*"+toString(Y₀(K))+"/"+toString(Y₀(M))+")"+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:"H0"→Str7
+:Goto WK
+:Lbl H4
+:ClrHome
+:Disp "SPEED FROM MOMENTUM"
+:Input "MOMENTUM ",P
+:Input "MASS (KG) ",M
+:"H0"→Str7
+:If M≤0
+:Goto ER
+:P/M→V
+:"GIVEN"+"!"+"MOMENTUM="+toString(Y₀(P))+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"P=MV"+"!"+"V=P/M="+toString(Y₀(P))+"/"+toString(Y₀(M))+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:"H0"→Str7
+:Goto WK
+:Lbl H5
+:ClrHome
+:Disp "RAMP HEIGHT","LENGTH ALONG THE RAMP"
+:Input "RAMP LENGTH (M) ",D
+:Input "ANGLE (DEG) ",θ
+:Dsin(θ)→H
+:"GIVEN"+"!"+"RAMP LENGTH="+toString(Y₀(D))+" M"+"!"+"ANGLE="+toString(Y₀(θ))+" DEG"+"!"+"H=D SIN θ="+toString(Y₀(D))+"*SIN "+toString(Y₀(θ))+"!"+"H="+toString(Y₀(H))+" M"→Str0
+:"H0"→Str7
+:Goto WK
+:Lbl H6
+:ClrHome
+:Disp "GRAMS TO KG"
+:Input "MASS (G) ",W
+:W/1000→M
+:"GIVEN"+"!"+"MASS="+toString(Y₀(W))+" G"+"!"+"DIVIDE BY 1000"+"!"+"M="+toString(Y₀(M))+" KG"→Str0
+:"H0"→Str7
+:Goto WK
+:Lbl NM
+:Menu("NOTES","ENERGY",O1,"COASTERS",O2,"WORK+POWER",O3,"MOMENTUM",O4,"IMPULSE",O5,"MORE",NN,"BACK",M
+:Lbl NN
+:Menu("NOTES 2","MULTI-STEP",O6,"SCI NOTATION",O7,"BACK",NM
+:Lbl O1
+:1→A
+:3→B
+:Goto S
+:Lbl O2
+:4→A
+:6→B
+:Goto S
+:Lbl O3
+:7→A
+:8→B
+:Goto S
+:Lbl O4
+:9→A
+:12→B
+:Goto S
+:Lbl O5
+:13→A
+:13→B
+:Goto S
+:Lbl O6
+:14→A
+:15→B
+:Goto S
+:Lbl O7
+:16→A
+:17→B
+:Goto S
+:Lbl S
+:A→N
+:Lbl D
+:ClrHome
+:For(I,1,7
+:Output(I,1,sub(Str9,112(N-1)+16(I-1)+1,16
+:End
+:Output(8,1,"< >MOVE CLR=MENU"
+:0→K
+:Repeat max(K={24,26,45
+:getKey→K
+:End
+:If K=45
+:Goto NM
+:If K=26 and N<B
+:N+1→N
+:If K=24 and N>A
+:N-1→N
+:Goto D
+:Lbl ER
+:"CHECK YOUR NUMBERS!A MASS, LENGTH, RADIUS OR!TIME IS 0 OR LESS, OR AN!ANGLE IS TOO BIG!TRY AGAIN WITH THE REAL!VALUES FROM THE PROBLEM"→Str0
+:Goto WK
+:Lbl WK
+:{I,J,K,L,T}→L₆
+:If sub(Str0,1,1)≠"!"
+:"!"+Str0→Str0
+:"WORK AND ANSWER"+Str0→Str0
+:" "→Str6
+:1→I
+:length(Str0)→L
+:While I≤L
+:inString(Str0,"!",I)→J
+:If J=0
+:L+1→J
+:If J>I
+:Then
+:sub(Str0,I,J-I)→Str5
+:Else
+:" "→Str5
+:End
+:While length(Str5)>26
+:Str6+sub(Str5,1,26)→Str6
+:sub(Str5,27,length(Str5)-26)→Str5
+:End
+:If length(Str5)<26
+:Str5+sub("                          ",1,26-length(Str5))→Str5
+:Str6+Str5→Str6
+:J+1→I
+:End
+:sub(Str6,2,length(Str6)-1)→Str6
+:length(Str6)/26→L
+:Lbl WW
+:0→T
+:Lbl WP
+:ClrHome
+:For(I,1,9
+:If 9T+I≤L
+:Output(I,1,sub(Str6,26(9T+I-1)+1,26
+:End
+:Output(10,1,"UP/DOWN=MORE CLEAR=DONE"
+:0→K
+:Repeat max(K={25,34,45,105
+:getKey→K
+:End
+:If K=45
+:Goto WX
+:If K=105 and 9T+9≥L
+:Goto WX
+:If K=25 and T>0
+:T-1→T
+:If (K=34 or K=105) and 9T+9<L
+:T+1→T
+:Goto WP
+:Lbl WX
+:Menu("DONE","SEE WORK AGAIN",WW,"CONTINUE",WR,"MAIN MENU",M
+:Lbl WR
+:L₆(1)→I
+:L₆(2)→J
+:L₆(3)→K
+:L₆(4)→L
+:L₆(5)→T
+:If Str7="E0"
+:Goto E0
+:If Str7="E9"
+:Goto E9
+:If Str7="EM"
+:Goto EM
+:If Str7="H0"
+:Goto H0
+:If Str7="I0"
+:Goto I0
+:If Str7="I4"
+:Goto I4
+:If Str7="P0"
+:Goto P0
+:If Str7="P9"
+:Goto P9
+:If Str7="S0"
+:Goto S0
+:If Str7="W0"
+:Goto W0
+:If Str7="W6"
+:Goto W6
+:If Str7="X0"
+:Goto X0
+:Goto M
+:Lbl ZZ
+:ClrHome
+:Disp "TYPE 9.8 OR 10"
+:Input "G=",G
+:If G≤0
+:9.8→G
+:Goto M
+:Lbl Q
+:ClrHome
+:Disp "GOOD LUCK!"

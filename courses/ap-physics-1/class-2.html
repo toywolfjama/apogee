@@ -344,6 +344,90 @@
   <div class="quiz" data-src="quiz-concept-c2" data-tags='{"n": "Newton&#39;s laws", "f": "Forces & friction", "e": "Equilibrium & elevators"}'></div>
 </section>
 </div>
+<div class="chapter" id="calc-ch-c2" data-title="Calculator Program" data-short="TI-84 program">
+<section class="topic" id="calc-c2">
+  <h2>P2FORCE: the unit's solver program</h2>
+  <p class="sub">TI-84 Plus CE program for this unit.</p>
+  <p><b>P2FORCE</b> is a TI-84 Plus CE program for this unit. It solves Newton's laws: boxes pushed or pulled at angles with friction, ramps, elevators and scales, pulleys and connected blocks. Every solver ends on a <b>work and answer</b> screen: the givens, the equation, your numbers plugged in, each step and the answer with units, the way your teacher wants it on paper.</p>
+<div class="tblwrap"><table><tr><th>If the problem says…</th><th>Menu path</th></tr><tr><td>box pushed or pulled, maybe at an angle</td><td>BOXES+FRICTION → PUSH/PULL A BOX</td></tr><tr><td>elevator or scale reading</td><td>BOXES+FRICTION → ELEVATOR/SCALE</td></tr><tr><td>ramps</td><td>RAMPS</td></tr><tr><td>pulleys, Atwood machines, blocks pushed together</td><td>PULLEYS+ROPES</td></tr></table></div><p><a class="navbtn solid" href="https://github.com/toywolfjama/apogee/raw/main/downloads/P2FORCE.8xp" download>Download P2FORCE.8xp</a> </p><p class="sub">Want to read the program itself? <a href="../../downloads/P2FORCE.txt">P2FORCE code</a> (every line, as you'd see it in the program editor).</p>
+<ol class="steps"><li>Install <b>TI Connect CE</b> (free from Texas Instruments) on a computer.</li>
+<li>Plug in the calculator with its USB cable and turn it on.</li>
+<li>Drag the .8xp file onto the calculator in TI Connect CE. If it asks where to send it, pick <b>RAM</b>.</li>
+<li>On the calculator press <span class="tikey">prgm</span>, pick the program and press <span class="tikey">enter</span> twice. It switches to degree mode for you.</li></ol>
+<div class="box tip"><b class="lbl">g = 9.8 and scientific notation</b>The physics programs use g = 9.8 m/s² like your class (MORE → SET G switches to 10). Type numbers like 6.67×10⁻¹¹ as 6.67 <span class="tikey">2nd</span> <span class="tikey">,</span> <span class="tikey">(-)</span> 11. The <span class="tikey">2nd</span> <span class="tikey">,</span> key makes the E. Tiny and huge answers show the same way, like 3.27ᴇ⁻7, instead of rounding to 0.</div>
+<div class="box plain"><b class="lbl">If something goes wrong</b><b>ERR:ARCHIVED</b>: press <span class="tikey">2nd</span> <span class="tikey">+</span> (MEM), choose Mem Management, then Prgm, pick the program and press enter to unarchive it. <b>ERR:SYNTAX</b> on a line with toString: update the calculator to OS 5.2 or newer with TI Connect CE. To stop a program while it's running, press <span class="tikey">on</span>.</div>
+<div class="box tip"><b class="lbl">No computer?</b>A friend with the program can send it to you calculator-to-calculator with the link cable: on both, press 2nd X,θ,T,n (LINK). On theirs pick SEND, Prgm, the program; on yours pick RECEIVE. Typing it in by hand is possible but long, so the cable is the easy way.</div>
+<div class="box trap"><b class="lbl">Check with your teacher first</b>Some teachers allow programs on tests and some don't. Even if yours doesn't, the program is great for checking homework: do the problem by hand, then compare with the work screen step by step.</div>
+  
+</section>
+<section class="topic" id="calc-map-c2">
+  <h2>The menus</h2>
+  
+  <div class="ti-row"><figure><pre class="ti-scr" role="img" aria-label="Calculator menu P2FORCE UNIT 2"><span class="ti-hd">P2FORCE UNIT 2</span>
+1:FIND WHAT?
+2:BOXES+FRICTION
+3:RAMPS
+4:PULLEYS+ROPES
+5:CIRCLES+GRAVITY
+6:NOTES
+7:MORE</pre></figure><figure><pre class="ti-scr" role="img" aria-label="Calculator menu BOXES+FRICTION"><span class="ti-hd">BOXES+FRICTION</span>
+1:PUSH/PULL A BOX
+2:FRICTION FORCE
+3:SLIDES TO STOP
+4:ADD FORCES
+5:ELEVATOR/SCALE
+6:BACK</pre></figure></div>
+  
+</section>
+<section class="topic" id="calc-walk-c2">
+  <h2>Walkthroughs</h2>
+  <p class="sub">Real screens from the program.</p>
+  <div class="ti-walk"><h4>Pulling a box at an angle</h4><p>A 50 kg box is pulled with 200 N at 37° above horizontal. μs = 0.5 and μk = 0.2. Does it move, and what's its acceleration?</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P2FORCE</b>, then press <span class="tikey">enter</span> <span class="tikey">enter</span>.</li><li>On <b>P2FORCE UNIT 2</b> pick <b>BOXES+FRICTION</b> (press <span class="tikey">2</span>).</li><li>On <b>BOXES+FRICTION</b> pick <b>PUSH/PULL A BOX</b> (press <span class="tikey">1</span>).</li><li><b>MASS (KG)?</b> type <span class="tikey">50</span> then <span class="tikey">enter</span>.</li><li><b>FORCE (N)?</b> type <span class="tikey">200</span> then <span class="tikey">enter</span>.</li><li><b>ANGLE (DEG)?</b> type <span class="tikey">37</span> then <span class="tikey">enter</span>.</li><li><b>1 OR 2??</b> type <span class="tikey">1</span> then <span class="tikey">enter</span>.</li><li><b>MU STATIC?</b> type <span class="tikey">.5</span> then <span class="tikey">enter</span>.</li><li><b>MU KINETIC?</b> type <span class="tikey">.2</span> then <span class="tikey">enter</span>.</li><li>Read the work. <span class="tikey">▼</span> scrolls, <span class="tikey">clear</span> when you're done, then pick <b>CONTINUE</b> to solve another.</li></ol><div class="ti-row"><figure><pre class="ti-scr " role="img" aria-label="Calculator input screen for Pulling a box at an angle">PUSH/PULL A BOX
+ANGLE 0 = FLAT
+MU 0 = NO FRICTION
+1=PULL UP AT ANGLE
+MASS (KG) 50
+FORCE (N) 200
+ANGLE (DEG) 37
+1 OR 2? 1
+MU STATIC .5
+MU KINETIC .2</pre><figcaption>What you type</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Calculator work and answer screen for Pulling a box at an angle">WORK AND ANSWER
+GIVEN
+M=50 KG
+F=200 N AT 37 DEG
+MU S=.5 MU K=.2
+FN UP-DOWN=0
+FN=MG-F SIN θ
+FN=490-120.363
+FN=369.637 N
+PUSH ALONG=F COS θ=159.727
+ N
+MAX STATIC=MU*FN
+=.5*369.637=184.818 N
+PUSH &lt; MAX STATIC
+SO IT DOES NOT MOVE
+FRICTION=PUSH=159.727 N
+A=0</pre><figcaption>The work screen (scroll it on the calculator)</figcaption></figure></div><ul class="ti-notes"><li>For an angle it asks pull up (1) or push down (2).</li><li>Pulling up at an angle lifts some weight off the floor, so the normal force (and friction) gets smaller.</li></ul></div><div class="ti-walk"><h4>Elevator scale</h4><p>A 60 kg person stands on a scale in an elevator accelerating upward at 2 m/s². What does the scale read?</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P2FORCE</b>, then press <span class="tikey">enter</span> <span class="tikey">enter</span>.</li><li>On <b>P2FORCE UNIT 2</b> pick <b>BOXES+FRICTION</b> (press <span class="tikey">2</span>).</li><li>On <b>BOXES+FRICTION</b> pick <b>ELEVATOR/SCALE</b> (press <span class="tikey">5</span>).</li><li><b>MASS (KG)?</b> type <span class="tikey">60</span> then <span class="tikey">enter</span>.</li><li><b>ACCEL (M/S²)?</b> type <span class="tikey">2</span> then <span class="tikey">enter</span>.</li><li>Read the work. <span class="tikey">▼</span> scrolls, <span class="tikey">clear</span> when you're done, then pick <b>CONTINUE</b> to solve another.</li></ol><div class="ti-row"><figure><pre class="ti-scr " role="img" aria-label="Calculator input screen for Elevator scale">ELEVATOR, SCALE OR ROPE
+ACCEL UP = +
+ACCEL DOWN = -
+CONST SPEED = 0
+MASS (KG) 60
+ACCEL (M/S²) 2</pre><figcaption>What you type</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Calculator work and answer screen for Elevator scale">WORK AND ANSWER
+GIVEN
+M=60 KG
+A=2 M/S² (UP +)
+UP IS +
+FN-MG=MA
+FN=M(G+A)
+FN=60*(9.8+2)
+FN=708 N
+(SCALE READING OR
+ROPE TENSION)
+WEIGHT MG=588 N
+READS MORE THAN WEIGHT</pre><figcaption>The work screen (scroll it on the calculator)</figcaption></figure></div><ul class="ti-notes"><li>Accelerating down? Type the acceleration negative with <span class="tikey">(-)</span>.</li></ul></div>
+  
+</section>
+</div>
 <div class="chapter" id="practice-c2" data-title="Practice Questions" data-short="Practice">
 <section class="topic" id="practice-quiz-c2">
   <h2>Practice questions</h2>

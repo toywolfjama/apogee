@@ -15,8 +15,13 @@ def _seg(ln):
             p = p.replace(':', '').replace('"', "'")
             if p: seg.append('"' + p + '"')
         else:
-            seg.append(f'toString(round({p},3))')
+            seg.append(f'toString(Y₀({p}))')
     return "+".join(seg) if seg else '" "'
+
+# Y₀(X) = X rounded for display: 3 decimals from .1 up to a million, otherwise 4 significant figures
+# (so 6.67ᴇ⁻11 and 5.97ᴇ24 show in scientific notation instead of rounding to 0)
+FMT = ["Func", '"(abs(X)≥.1 and abs(X)<1ᴇ6)round(X,3)+not(abs(X)≥.1 and abs(X)<1ᴇ6)round(X10^(3-int(log(abs(X)+(X=0)))),0)10^(int(log(abs(X)+(X=0)))-3)"→Y₀',
+       "FnOff 0"]
 
 def assign(lines, append=False):
     out, chunk = [], []
@@ -66,7 +71,9 @@ def viewer(rets, fallback):
         v += [f'If Str7="{r}"', f"Goto {r}"]
     return v + [f"Goto {fallback}"]
 
-def solver(lab, title, hints, inputs, calc, work, ret, extra=None):
+ERR_BLOCK = ["Lbl ER", '"CHECK YOUR NUMBERS!A MASS, LENGTH, RADIUS OR!TIME IS 0 OR LESS, OR AN!ANGLE IS TOO BIG!TRY AGAIN WITH THE REAL!VALUES FROM THE PROBLEM"→Str0', "Goto WK"]
+
+def solver(lab, title, hints, inputs, calc, work, ret, extra=None, guard=None):
     """inputs: list of (var, name, unit). Prompt = 'NAME (UNIT) '.
     work: list of lines with {expr}; extra: TI code appended after work (e.g. cond())."""
     code = [f"Lbl {lab}", "ClrHome"]
@@ -78,6 +85,8 @@ def solver(lab, title, hints, inputs, calc, work, ret, extra=None):
         p = f"{name} ({unit}) " if unit else f"{name} "
         assert len(p) <= 16, (lab, p)
         code.append(f'Input "{p}",{var}')
+    if guard:   # impossible input (0 mass, 0 radius, angle too big...): explain instead of ERR:DIVIDE BY 0
+        code += [f'"{ret}"→Str7', f"If {guard}", "Goto ER"]
     code += calc
     given = ["GIVEN"] + [f"{name}={{{var}}}" + (f" {unit}" if unit else "") for var, name, unit in inputs]
     code += assign(given + list(work))
@@ -204,7 +213,7 @@ def build(name, lines, outdir="."):
         return '"'.join(seg)
     fixed = []
     for l in lines:
-        mode = "max" if l.endswith("→Str1") else "smart"
+        mode = "max" if l.endswith("→Str1") or l.endswith("→Y₀") else "smart"
         if l == "Pause": l = "Pause "                      # tivars' name for the Pause token
         l = outside(l, lambda t: t.replace("inStr(", "inString(").replace("R²", "R^2").replace("π", "pi"))
         if mode == "max": l = l.replace("R²", "R^2").replace("π", "pi")

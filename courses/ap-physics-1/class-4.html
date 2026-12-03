@@ -371,6 +371,231 @@
   <div class="quiz" data-src="quiz-concept-c5" data-tags='{"c": "Describing circles", "f": "Forces & FBDs", "v": "Vertical circles", "g": "Gravitation & orbits"}'></div>
 </section>
 </div>
+<div class="chapter" id="calc-ch-c5" data-title="Calculator Program" data-short="TI-84 program">
+<section class="topic" id="calc-c5">
+  <h2>P4CIRCLE: circular motion and gravity, with the work shown</h2>
+  <p class="sub">TI-84 Plus CE program for Unit 4.</p>
+  <p><b>P4CIRCLE</b> is a TI-84 Plus CE program for this unit. It covers circular motion and gravity in lots of detail: periods and rpm, curves, strings, vertical circles, roller coaster loops, hills and dips, Ferris wheels, water buckets, universal gravitation, g on planets, orbits and ratio questions. Every solver ends on a <b>work and answer</b> screen: the givens, the equation, your numbers plugged in, each step and the answer with units, the way your teacher wants it on paper.</p>
+<div class="tblwrap"><table><tr><th>If the problem says…</th><th>Menu path</th></tr><tr><td>speed from the period or rpm</td><td>CIRCLE BASICS → SPEED FROM T / RPM/FREQUENCY</td></tr><tr><td>car on a flat curve, max speed, μ needed</td><td>CURVES+STRINGS → FLAT CURVE / MAX SPEED CURVE</td></tr><tr><td>banked curve, conical pendulum, rotor ride</td><td>CURVES+STRINGS</td></tr><tr><td>ball on a string in a vertical circle (top and bottom tension)</td><td>LOOPS+COASTERS → STRING TOP/BOTTM</td></tr><tr><td>roller coaster loop starting from a height</td><td>LOOPS+COASTERS → FROM A HEIGHT</td></tr><tr><td>minimum speed at the top, minimum starting height</td><td>LOOPS+COASTERS → MIN TOP SPEED / MIN START HEIGHT</td></tr><tr><td>over a hill or through a dip (feel lighter/heavier)</td><td>LOOPS+COASTERS → HILLS AND DIPS</td></tr><tr><td>water bucket, Ferris wheel, pendulum, coaster point</td><td>LOOPS+COASTERS → MORE</td></tr><tr><td>gravity force between two masses</td><td>GRAVITY+ORBITS → FORCE GMM/R²</td></tr><tr><td>g on a planet or at a height</td><td>GRAVITY+ORBITS → G ON A PLANET / G AT A HEIGHT</td></tr><tr><td>satellite speed and period, orbit radius from a period</td><td>GRAVITY+ORBITS → ORBIT SPEED+T / R FROM PERIOD</td></tr><tr><td>"what happens if the radius doubles?"</td><td>MORE → RATIO QUESTIONS</td></tr></table></div><p><a class="navbtn solid" href="https://github.com/toywolfjama/apogee/raw/main/downloads/P4CIRCLE.8xp" download>Download P4CIRCLE.8xp</a> </p><p class="sub">Want to read the program itself? <a href="../../downloads/P4CIRCLE.txt">P4CIRCLE code</a> (every line, as you'd see it in the program editor).</p>
+<ol class="steps"><li>Install <b>TI Connect CE</b> (free from Texas Instruments) on a computer.</li>
+<li>Plug in the calculator with its USB cable and turn it on.</li>
+<li>Drag the .8xp file onto the calculator in TI Connect CE. If it asks where to send it, pick <b>RAM</b>.</li>
+<li>On the calculator press <span class="tikey">prgm</span>, pick the program and press <span class="tikey">enter</span> twice. It switches to degree mode for you.</li></ol>
+<div class="box tip"><b class="lbl">g = 9.8 and scientific notation</b>The physics programs use g = 9.8 m/s² like your class (MORE → SET G switches to 10). Type numbers like 6.67×10⁻¹¹ as 6.67 <span class="tikey">2nd</span> <span class="tikey">,</span> <span class="tikey">(-)</span> 11. The <span class="tikey">2nd</span> <span class="tikey">,</span> key makes the E. Tiny and huge answers show the same way, like 3.27ᴇ⁻7, instead of rounding to 0.</div>
+<div class="box plain"><b class="lbl">If something goes wrong</b><b>ERR:ARCHIVED</b>: press <span class="tikey">2nd</span> <span class="tikey">+</span> (MEM), choose Mem Management, then Prgm, pick the program and press enter to unarchive it. <b>ERR:SYNTAX</b> on a line with toString: update the calculator to OS 5.2 or newer with TI Connect CE. To stop a program while it's running, press <span class="tikey">on</span>.</div>
+<div class="box tip"><b class="lbl">No computer?</b>A friend with the program can send it to you calculator-to-calculator with the link cable: on both, press 2nd X,θ,T,n (LINK). On theirs pick SEND, Prgm, the program; on yours pick RECEIVE. Typing it in by hand is possible but long, so the cable is the easy way.</div>
+<div class="box trap"><b class="lbl">Check with your teacher first</b>Some teachers allow programs on tests and some don't. Even if yours doesn't, the program is great for checking homework: do the problem by hand, then compare with the work screen step by step.</div>
+  
+</section>
+<section class="topic" id="calc-map-c5">
+  <h2>The menus</h2>
+  <p class="sub">Every main menu. FIND WHAT? on the main menu sends you to the right solver by what you're solving for.</p>
+  <div class="ti-row"><figure><pre class="ti-scr" role="img" aria-label="Calculator menu P4CIRCLE UNIT 4"><span class="ti-hd">P4CIRCLE UNIT 4</span>
+1:FIND WHAT?
+2:CIRCLE BASICS
+3:CURVES+STRINGS
+4:LOOPS+COASTERS
+5:GRAVITY+ORBITS
+6:NOTES
+7:MORE</pre></figure><figure><pre class="ti-scr" role="img" aria-label="Calculator menu CIRCLE BASICS"><span class="ti-hd">CIRCLE BASICS</span>
+1:SPEED FROM T
+2:PERIOD FROM V
+3:RPM/FREQUENCY
+4:CENTER ACCEL
+5:CENTER FORCE
+6:FIND V, R OR M
+7:BACK</pre></figure><figure><pre class="ti-scr" role="img" aria-label="Calculator menu CURVES+STRINGS"><span class="ti-hd">CURVES+STRINGS</span>
+1:FLAT CURVE
+2:MAX SPEED CURVE
+3:BANKED CURVE
+4:FLAT STRING
+5:CONICAL PEND
+6:ROTOR RIDE
+7:MORE</pre></figure><figure><pre class="ti-scr" role="img" aria-label="Calculator menu LOOPS+COASTERS"><span class="ti-hd">LOOPS+COASTERS</span>
+1:STRING TOP/BOTTM
+2:LOOP TOP/BOTTOM
+3:MIN TOP SPEED
+4:MIN START HEIGHT
+5:FROM A HEIGHT
+6:HILLS AND DIPS
+7:MORE</pre></figure><figure><pre class="ti-scr" role="img" aria-label="Calculator menu LOOPS MORE"><span class="ti-hd">LOOPS MORE</span>
+1:WATER BUCKET
+2:FERRIS WHEEL
+3:PENDULUM SWING
+4:LEAVES A HILL
+5:COASTER POINT
+6:BACK</pre></figure><figure><pre class="ti-scr" role="img" aria-label="Calculator menu GRAVITY+ORBITS"><span class="ti-hd">GRAVITY+ORBITS</span>
+1:FORCE GMM/R²
+2:G ON A PLANET
+3:G AT A HEIGHT
+4:ORBIT SPEED+T
+5:R FROM PERIOD
+6:PLANET MASS
+7:MORE</pre></figure><figure><pre class="ti-scr" role="img" aria-label="Calculator menu GRAVITY MORE"><span class="ti-hd">GRAVITY MORE</span>
+1:WEIGHT ON PLANET
+2:WEIGHT IN ORBIT
+3:FORCE=0 POINT
+4:PLANET DATA
+5:BACK</pre></figure></div>
+  
+</section>
+<section class="topic" id="calc-walk-c5">
+  <h2>Walkthroughs</h2>
+  <p class="sub">Real screens from the program, with the exact keys to press.</p>
+  <div class="ti-walk"><h4>Roller coaster loop from a height</h4><p>A 500 kg coaster starts from rest 30 m above the bottom of a loop with radius 10 m. Find the speed and track force at the bottom, side and top. Does it make it?</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P4CIRCLE</b>, then press <span class="tikey">enter</span> <span class="tikey">enter</span>.</li><li>On <b>P4CIRCLE UNIT 4</b> pick <b>LOOPS+COASTERS</b> (press <span class="tikey">4</span>).</li><li>On <b>LOOPS+COASTERS</b> pick <b>FROM A HEIGHT</b> (press <span class="tikey">5</span>).</li><li><b>START H (M)?</b> type <span class="tikey">30</span> then <span class="tikey">enter</span>.</li><li><b>START V (M/S)?</b> type <span class="tikey">0</span> then <span class="tikey">enter</span>.</li><li><b>LOOP R (M)?</b> type <span class="tikey">10</span> then <span class="tikey">enter</span>.</li><li><b>MASS (KG)?</b> type <span class="tikey">500</span> then <span class="tikey">enter</span>.</li><li>Read the work. <span class="tikey">▼</span> scrolls, <span class="tikey">clear</span> when you're done, then pick <b>CONTINUE</b> to solve another.</li></ol><div class="ti-row"><figure><pre class="ti-scr " role="img" aria-label="Calculator input screen for Roller coaster loop from a height">COASTER LOOP FROM A HEIGHT
+H=START ABOVE LOOP BOTTOM
+NO FRICTION. START V 0
+START H (M) 30
+START V (M/S) 0
+LOOP R (M) 10
+MASS (KG) 500</pre><figcaption>What you type</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Calculator work and answer screen for Roller coaster loop from a height">WORK AND ANSWER
+GIVEN
+START H=30 M
+START V=0 M/S
+LOOP R=10 M
+MASS=500 KG
+E=E&#x27; FOR EVERY SPEED
+BOTTOM V²=V0²+2GH
+V²=0²+2*9.8*30=588
+V BOTTOM=24.249 M/S
+FN-MG=MV²/R
+FN=4900+500*24.249²/10=343
+00 N
+FEELS LIKE 7 G&#x27;S
+SIDE V²=V0²+2G(H-R)=392
+V SIDE=19.799 M/S
+FN=MV²/R=19600 N
+TOP V²=V0²+2G(H-2R)=196
+V TOP=14 M/S
+FN+MG=MV²/R
+FN=500*14²/10-4900
+FN TOP=4900 N
+FN≥0 IT MAKES IT AROUND
+FEELS LIKE 1 G&#x27;S AT TOP
+MIN START H=2.5R-V0²/(2G)
+=25 M</pre><figcaption>The work screen (scroll it on the calculator)</figcaption></figure></div><ul class="ti-notes"><li>Energy gives the speed at each point (bottom, halfway, top). Then F = mv²/r gives the track force.</li><li>At the bottom the track pushes up and has to beat gravity too: FN = mg + mv²/r (7 g's here!).</li><li>At the top gravity helps: FN = mv²/r − mg. If that's negative, the coaster falls off. The last line is the lowest start height that works (2.5r).</li></ul></div><div class="ti-walk"><h4>Ball on a string in a vertical circle</h4><p>A 0.4 kg ball on a 0.9 m string goes 4 m/s at the top. Find the tension at the top, side and bottom.</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P4CIRCLE</b>, then press <span class="tikey">enter</span> <span class="tikey">enter</span>.</li><li>On <b>P4CIRCLE UNIT 4</b> pick <b>LOOPS+COASTERS</b> (press <span class="tikey">4</span>).</li><li>On <b>LOOPS+COASTERS</b> pick <b>STRING TOP/BOTTM</b> (press <span class="tikey">1</span>).</li><li><b>MASS (KG)?</b> type <span class="tikey">.4</span> then <span class="tikey">enter</span>.</li><li><b>STRING (M)?</b> type <span class="tikey">.9</span> then <span class="tikey">enter</span>.</li><li>On <b>SPEED GIVEN AT</b> pick <b>THE TOP</b> (press <span class="tikey">1</span>).</li><li><b>TOP V (M/S)?</b> type <span class="tikey">4</span> then <span class="tikey">enter</span>.</li><li>Read the work. <span class="tikey">▼</span> scrolls, <span class="tikey">clear</span> when you're done, then pick <b>CONTINUE</b> to solve another.</li></ol><div class="ti-row"><figure><pre class="ti-scr " role="img" aria-label="Calculator input screen for Ball on a string in a vertical circle">BALL ON A STRING IN A
+VERTICAL CIRCLE
+MASS (KG) .4
+STRING (M) .9
+TOP V (M/S) 4</pre><figcaption>What you type</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Calculator work and answer screen for Ball on a string in a vertical circle">WORK AND ANSWER
+GIVEN
+MASS=.4 KG  STRING=.9 M
+TOP V=4 M/S
+ENERGY TO THE BOTTOM
+VB²=VT²+2G(2R)
+VB=√(4²+4*9.8*.9)=7.161 M/
+S
+TOP T+MG=MV²/R
+T=.4*4²/.9-3.92
+T TOP=3.191 N
+SIDE T=MV²/R
+T SIDE=14.951 N
+BOTTOM T-MG=MV²/R
+T=.4*7.161²/.9+3.92
+T BOTTOM=26.711 N
+BOTTOM-TOP=23.52 N
+MIN TOP SPEED=√(GR)
+=2.97 M/S</pre><figcaption>The work screen (scroll it on the calculator)</figcaption></figure></div><ul class="ti-notes"><li>It asks where the speed is given (top, bottom or constant speed), then uses energy to get the other one.</li><li>Tension is biggest at the bottom and smallest at the top. The difference is always 6mg when only gravity changes the speed.</li></ul></div><div class="ti-walk"><h4>Over a hill</h4><p>An 800 kg car goes 15 m/s over the top of a hill with radius 30 m. Find the normal force. How fast before it leaves the road?</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P4CIRCLE</b>, then press <span class="tikey">enter</span> <span class="tikey">enter</span>.</li><li>On <b>P4CIRCLE UNIT 4</b> pick <b>LOOPS+COASTERS</b> (press <span class="tikey">4</span>).</li><li>On <b>LOOPS+COASTERS</b> pick <b>HILLS AND DIPS</b> (press <span class="tikey">6</span>).</li><li><b>MASS (KG)?</b> type <span class="tikey">800</span> then <span class="tikey">enter</span>.</li><li><b>SPEED (M/S)?</b> type <span class="tikey">15</span> then <span class="tikey">enter</span>.</li><li><b>RADIUS (M)?</b> type <span class="tikey">30</span> then <span class="tikey">enter</span>.</li><li>On <b>WHERE?</b> pick <b>TOP OF A HILL</b> (press <span class="tikey">1</span>).</li><li>Read the work. <span class="tikey">▼</span> scrolls, <span class="tikey">clear</span> when you're done, then pick <b>CONTINUE</b> to solve another.</li></ol><div class="ti-row"><figure><pre class="ti-scr " role="img" aria-label="Calculator input screen for Over a hill">HILLS AND DIPS
+MASS (KG) 800
+SPEED (M/S) 15
+RADIUS (M) 30</pre><figcaption>What you type</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Calculator work and answer screen for Over a hill">WORK AND ANSWER
+GIVEN
+M=800 KG V=15 M/S R=30 M
+MV²/R=6000 N  MG=7840 N
+HILL TOP MG-FN=MV²/R
+FN=7840-6000
+FN=1840 N (LIGHTER)
+WEIGHTLESS AT V=√(GR)
+=17.146 M/S
+FEELS LIKE .235 G&#x27;S</pre><figcaption>The work screen (scroll it on the calculator)</figcaption></figure></div><ul class="ti-notes"><li>Over a hill you feel lighter: FN = mg − mv²/r. Above √(gr) the normal force would be negative, so the car goes airborne.</li></ul></div><div class="ti-walk"><h4>Car on a flat curve</h4><p>An 1800 kg car takes a 40 m radius flat curve at 14 m/s. What friction force is needed, and what's the smallest μ?</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P4CIRCLE</b>, then press <span class="tikey">enter</span> <span class="tikey">enter</span>.</li><li>On <b>P4CIRCLE UNIT 4</b> pick <b>CURVES+STRINGS</b> (press <span class="tikey">3</span>).</li><li>On <b>CURVES+STRINGS</b> pick <b>FLAT CURVE</b> (press <span class="tikey">1</span>).</li><li><b>MASS (KG)?</b> type <span class="tikey">1800</span> then <span class="tikey">enter</span>.</li><li><b>SPEED (M/S)?</b> type <span class="tikey">14</span> then <span class="tikey">enter</span>.</li><li><b>RADIUS (M)?</b> type <span class="tikey">40</span> then <span class="tikey">enter</span>.</li><li>Read the work. <span class="tikey">▼</span> scrolls, <span class="tikey">clear</span> when you're done, then pick <b>CONTINUE</b> to solve another.</li></ol><div class="ti-row"><figure><pre class="ti-scr " role="img" aria-label="Calculator input screen for Car on a flat curve">CAR ON A FLAT CURVE
+FRICTION IS THE CENTER
+FORCE
+MASS (KG) 1800
+SPEED (M/S) 14
+RADIUS (M) 40</pre><figcaption>What you type</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Calculator work and answer screen for Car on a flat curve">WORK AND ANSWER
+GIVEN
+MASS=1800 KG
+SPEED=14 M/S
+RADIUS=40 M
+FRICTION=MV²/R
+F=1800*14²/40=8820 N
+FN=MG=17640 N
+MU NEEDED=F/FN=V²/(GR)
+MU=14²/(9.8*40)=.5
+LESS MU THAN THAT SKIDS</pre><figcaption>The work screen (scroll it on the calculator)</figcaption></figure></div><ul class="ti-notes"><li>Friction is the force that turns the car. If μ is smaller than this, the car skids outward (really: it keeps going straight).</li></ul></div><div class="ti-walk"><h4>Conical pendulum</h4><p>A 0.4 kg ball on a 1.5 m string swings in a horizontal circle with the string 30° from vertical. Find the tension, speed and period.</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P4CIRCLE</b>, then press <span class="tikey">enter</span> <span class="tikey">enter</span>.</li><li>On <b>P4CIRCLE UNIT 4</b> pick <b>CURVES+STRINGS</b> (press <span class="tikey">3</span>).</li><li>On <b>CURVES+STRINGS</b> pick <b>CONICAL PEND</b> (press <span class="tikey">5</span>).</li><li><b>STRING (M)?</b> type <span class="tikey">1.5</span> then <span class="tikey">enter</span>.</li><li><b>ANGLE (DEG)?</b> type <span class="tikey">30</span> then <span class="tikey">enter</span>.</li><li><b>MASS (KG)?</b> type <span class="tikey">.4</span> then <span class="tikey">enter</span>.</li><li>Read the work. <span class="tikey">▼</span> scrolls, <span class="tikey">clear</span> when you're done, then pick <b>CONTINUE</b> to solve another.</li></ol><div class="ti-row"><figure><pre class="ti-scr " role="img" aria-label="Calculator input screen for Conical pendulum">CONICAL PENDULUM
+ANGLE FROM STRAIGHT DOWN
+STRING (M) 1.5
+ANGLE (DEG) 30
+MASS (KG) .4</pre><figcaption>What you type</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Calculator work and answer screen for Conical pendulum">WORK AND ANSWER
+GIVEN
+STRING=1.5 M
+ANGLE=30 DEG
+MASS=.4 KG
+CIRCLE RADIUS R=L SIN θ
+R=1.5*SIN 30=.75 M
+UP-DOWN T COS θ=MG
+T=3.92/COS 30=4.526 N
+IN T SIN θ=MV²/R
+V=√(GR TAN θ)=2.06 M/S
+PERIOD=2πR/V=2.288 S</pre><figcaption>The work screen (scroll it on the calculator)</figcaption></figure></div><ul class="ti-notes"><li>The vertical part of the tension holds up the weight, and the sideways part is the center force.</li></ul></div><div class="ti-walk"><h4>Gravity between two people (scientific notation)</h4><p>Find the gravitational force between two 70 kg people 1 m apart.</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P4CIRCLE</b>, then press <span class="tikey">enter</span> <span class="tikey">enter</span>.</li><li>On <b>P4CIRCLE UNIT 4</b> pick <b>GRAVITY+ORBITS</b> (press <span class="tikey">5</span>).</li><li>On <b>GRAVITY+ORBITS</b> pick <b>FORCE GMM/R²</b> (press <span class="tikey">1</span>).</li><li><b>MASS 1 (KG)?</b> type <span class="tikey">70</span> then <span class="tikey">enter</span>.</li><li><b>MASS 2 (KG)?</b> type <span class="tikey">70</span> then <span class="tikey">enter</span>.</li><li><b>DISTANCE (M)?</b> type <span class="tikey">1</span> then <span class="tikey">enter</span>.</li><li>Read the work. <span class="tikey">▼</span> scrolls, <span class="tikey">clear</span> when you're done, then pick <b>CONTINUE</b> to solve another.</li></ol><div class="ti-row"><figure><pre class="ti-scr " role="img" aria-label="Calculator input screen for Gravity between two people (scientific notation)">GRAVITY F=GM1M2/R²
+SCI NOTATION: 2ND , = E
+R=CENTER TO CENTER
+MASS 1 (KG) 70
+MASS 2 (KG) 70
+DISTANCE (M) 1</pre><figcaption>What you type</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Calculator work and answer screen for Gravity between two people (scientific notation)">WORK AND ANSWER
+GIVEN
+MASS 1=70 KG
+MASS 2=70 KG
+DISTANCE=1 M
+F=GM1M2/R²
+F=6.67ᴇ⁻11*70*70/1²
+F=3.268ᴇ⁻7 N
+SAME FORCE ON BOTH (3RD LA
+W)
+ACCEL OF 1=F/M1=4.669ᴇ⁻9 M
+/S²
+ACCEL OF 2=F/M2=4.669ᴇ⁻9 M
+/S²</pre><figcaption>The work screen (scroll it on the calculator)</figcaption></figure></div><ul class="ti-notes"><li>The answer is about 3.27 × 10⁻⁷ N. The program shows it in scientific notation instead of rounding it to 0.</li></ul></div><div class="ti-walk"><h4>Satellite orbit (type 0 for Earth)</h4><p>A satellite orbits 400 km above Earth. Find its speed and period.</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P4CIRCLE</b>, then press <span class="tikey">enter</span> <span class="tikey">enter</span>.</li><li>On <b>P4CIRCLE UNIT 4</b> pick <b>GRAVITY+ORBITS</b> (press <span class="tikey">5</span>).</li><li>On <b>GRAVITY+ORBITS</b> pick <b>ORBIT SPEED+T</b> (press <span class="tikey">4</span>).</li><li><b>PLANET M (KG)?</b> type <span class="tikey">0</span> then <span class="tikey">enter</span>.</li><li><b>PLANET R (M)?</b> type <span class="tikey">0</span> then <span class="tikey">enter</span>.</li><li><b>HEIGHT (M)?</b> type <span class="tikey">400000</span> then <span class="tikey">enter</span>.</li><li>Read the work. <span class="tikey">▼</span> scrolls, <span class="tikey">clear</span> when you're done, then pick <b>CONTINUE</b> to solve another.</li></ol><div class="ti-row"><figure><pre class="ti-scr " role="img" aria-label="Calculator input screen for Satellite orbit (type 0 for Earth)">ORBIT SPEED AND PERIOD
+SCI NOTATION: 2ND , = E
+0=EARTH. H=ABOVE SURFACE
+PLANET M (KG) 0
+PLANET R (M) 0
+HEIGHT (M) 400000</pre><figcaption>What you type</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Calculator work and answer screen for Satellite orbit (type 0 for Earth)">WORK AND ANSWER
+GIVEN
+PLANET M=5.97ᴇ24 KG
+PLANET R=6370000 M
+HEIGHT=400000 M
+USING EARTH M=5.97ᴇ24 KG
+R=6.37ᴇ6 M
+ORBIT R=R PLANET+H=6770000
+ M
+GRAVITY=CENTER FORCE
+GMM/R²=MV²/R
+V=√(GM/R)
+V=√(6.67ᴇ⁻11*5.97ᴇ24/67700
+00)
+V=7669.3 M/S
+T=2πR/V=5546.42 S
+=1.541 HOURS
+=.06419 DAYS
+G THERE=V²/R=8.688 M/S²
+SATELLITE MASS CANCELS</pre><figcaption>The work screen (scroll it on the calculator)</figcaption></figure></div><ul class="ti-notes"><li>Type <span class="tikey">0</span> for the planet's mass and radius and it uses Earth's (5.97ᴇ24 kg, 6.37ᴇ6 m). For other planets, type the mass like 6.42 <span class="tikey">2nd</span> <span class="tikey">,</span> 23.</li><li>The orbit radius is from Earth's <b>center</b>, so it adds Earth's radius to the height for you.</li></ul></div><div class="ti-walk"><h4>Ratio question</h4><p>A car goes around a curve. If its speed doubles and the radius is cut in half, what happens to the center force?</p><ol class="steps ti-steps"><li>Press <span class="tikey">prgm</span>, choose <b>P4CIRCLE</b>, then press <span class="tikey">enter</span> <span class="tikey">enter</span>.</li><li>On <b>P4CIRCLE UNIT 4</b> pick <b>MORE</b> (press <span class="tikey">7</span>).</li><li>On <b>MORE</b> pick <b>RATIO QUESTIONS</b> (press <span class="tikey">1</span>).</li><li>On <b>RATIO QUESTIONS</b> pick <b>CENTER FORCE</b> (press <span class="tikey">1</span>).</li><li><b>MASS TIMES?</b> type <span class="tikey">1</span> then <span class="tikey">enter</span>.</li><li><b>SPEED TIMES?</b> type <span class="tikey">2</span> then <span class="tikey">enter</span>.</li><li><b>RADIUS TIMES?</b> type <span class="tikey">.5</span> then <span class="tikey">enter</span>.</li><li>Read the work. <span class="tikey">▼</span> scrolls, <span class="tikey">clear</span> when you're done, then pick <b>CONTINUE</b> to solve another.</li></ol><div class="ti-row"><figure><pre class="ti-scr " role="img" aria-label="Calculator input screen for Ratio question">RATIO: CENTER FORCE
+TYPE HOW MANY TIMES EACH
+CHANGES (1=SAME, .5=HALF)
+MASS TIMES 1
+SPEED TIMES 2
+RADIUS TIMES .5</pre><figcaption>What you type</figcaption></figure><figure><pre class="ti-scr tall" role="img" aria-label="Calculator work and answer screen for Ratio question">WORK AND ANSWER
+GIVEN
+MASS TIMES=1
+SPEED TIMES=2
+RADIUS TIMES=.5
+F=MV²/R
+F TIMES=M*V²/R
+=1*2²/.5
+NEW F=8 TIMES THE OLD</pre><figcaption>The work screen (scroll it on the calculator)</figcaption></figure></div><ul class="ti-notes"><li>Type how many times each thing changes (1 = the same). F = mv²/r, so the force goes up 2² ÷ ½ = 8 times.</li></ul></div>
+  
+</section>
+</div>
 <div class="chapter" id="practice-c5" data-title="Practice Questions" data-short="Practice">
 <section class="topic" id="practice-quiz-c5">
   <h2>Practice questions</h2>

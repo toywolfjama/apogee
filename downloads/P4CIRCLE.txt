@@ -1,0 +1,1189 @@
+P4CIRCLE (TI-84 Plus CE) - TI-BASIC source
+Every line below is one program line. → is the STO> key.
+
+:ClrHome
+:Disp "LOADING..."
+:"CIRCLE MOTION   SPEED STAYS THE SAME, DIRECTION CHANGES, SO IT  ACCELERATES     A=V²/R          TOWARD CENTER   "→Str9
+:Str9+"PERIOD          T=TIME FOR 1     LAP            V=2PI*R/T       F=1/T           RPM T=60/RPM                    "→Str9
+:Str9+"CENTER FORCE    F=MV²/R         IT IS A JOB,    NOT A NEW FORCE WHO DOES IT?    CAR CURVE=FRICT STRING=TENSION  "→Str9
+:Str9+"MORE            ORBIT=GRAVITY   LOOP=FN+GRAVITY LET GO=FLIES    OFF STRAIGHT    (TANGENT LINE)  NOT OUTWARD     "→Str9
+:Str9+"VERTICAL CIRCLE TOP               T+MG=MV²/R    BOTTOM            T-MG=MV²/R    TENSION BIGGEST AT THE BOTTOM   "→Str9
+:Str9+"MIN SPEED TOP   V=SQRT(G*R)     (TENSION OR FN   =0 THERE)      MIN START H     =2.5R ABOVE THE BOTTOM          "→Str9
+:Str9+"LOOP + ENERGY   E=E' FOR THE    SPEED AT EACH   POINT, THEN     F=MV²/R FOR     THE FORCE                       "→Str9
+:Str9+"HILL TOP        MG-FN=MV²/R     FEEL LIGHTER    FN=0 WHEN       V=SQRT(G*R)                                     "→Str9
+:Str9+"DIP BOTTOM      FN-MG=MV²/R     FEEL HEAVIER    G'S=FN/MG                                                       "→Str9
+:Str9+"FLAT CURVE      FRICTION=MV²/R  MU*MG=MV²/R     VMAX=            SQRT(MU*G*R)   MASS CANCELS                    "→Str9
+:Str9+"BANKED          TAN θ=V²/(GR)   NO FRICTION     NEEDED AT       THAT SPEED                                      "→Str9
+:Str9+"GRAVITY         F=GM1M2/R²      G=6.67E-11      R=CENTER TO      CENTER         2X R=1/4 F                      "→Str9
+:Str9+"G ON A PLANET   G=GM/R²         AT HEIGHT H     R=R PLANET+H    2X DISTANCE=    1/4 THE G                       "→Str9
+:Str9+"ORBITS          GRAVITY IS THE  CENTER FORCE    V=SQRT(GM/R)    T=2PI*R/V       SATELLITE MASS  DOESNT MATTER   "→Str9
+:Str9+"FLOATING        ASTRONAUTS ARE  IN FREE FALL    GRAVITY THERE   IS STILL ABOUT  9/10 OF EARTH'S                 "→Str9
+:Str9+"EARTH           M=5.97E24 KG    R=6.37E6 M      MOON            M=7.35E22 KG    R=1.74E6 M      DIST=3.84E8 M   "→Str9
+:Str9+"SUN             M=1.99E30 KG    EARTH ORBIT     R=1.5E11 M      MARS            M=6.42E23 KG    R=3.39E6 M      "→Str9
+:Str9+"JUPITER         M=1.90E27 KG    R=6.99E7 M      1 DAY=86400 S   1 YEAR=          3.16E7 S                       "→Str9
+:Str9+"RATIOS          F=MV²/R         2X SPEED=4X F   2X R=1/2 F      GRAVITY         2X DISTANCE=    1/4 FORCE       "→Str9
+:Str9+"SCI NOTATION    TYPE 6.67E-11                   6.67 2ND ,      (-) 11          2ND , GIVES E                   "→Str9
+:9.8→G
+:Degree
+:Func
+:"(abs(X)≥.1 and abs(X)<1ᴇ6)round(X,3)+not(abs(X)≥.1 and abs(X)<1ᴇ6)round(X10^(3-int(log(abs(X)+(X=0)))),0)10^(int(log(abs(X)+(X=0)))-3)"→Y₀
+:FnOff 0
+:Lbl M
+:Menu("P4CIRCLE UNIT 4","FIND WHAT?",FW,"CIRCLE BASICS",B0,"CURVES+STRINGS",C0,"LOOPS+COASTERS",L0,"GRAVITY+ORBITS",G0,"NOTES",NM,"MORE",MO
+:Lbl MO
+:Menu("MORE","RATIO QUESTIONS",R0,"HIDDEN VALUES",H0,"SET G (9.8/10)",ZZ,"QUIT",Q,"BACK",M
+:Lbl FW
+:Menu("FIND WHAT?","SPEED",F1,"FORCE/TENSION",F2,"PERIOD/RPM",B0,"MIN SPEED/HEIGHT",F3,"G OR WEIGHT",F4,"ORBITS",G0,"BACK",M
+:Lbl F1
+:Menu("SPEED","FROM PERIOD",B1,"FROM RPM",B3,"FROM CENTER F",BV,"MAX ON A CURVE",C2,"LOOP (ENERGY)",L5,"ORBIT SPEED",G4,"BACK",FW
+:Lbl F2
+:Menu("FORCE/TENSION","CENTER FORCE",B5,"FLAT CURVE",C1,"STRING TENSION",L1,"TRACK FORCE",F6,"GRAVITY GMM/R²",G1,"CONICAL PEND",C5,"BACK",FW
+:Lbl F6
+:Menu("TRACK FORCE","LOOP TOP/BOTTOM",L2,"HILL OR DIP",L6,"FROM A HEIGHT",L5,"FERRIS WHEEL",L8,"COASTER POINT",LC,"BACK",F2
+:Lbl F3
+:Menu("MIN SPEED/HEIGHT","LOOP TOP SPEED",L3,"LOOP START H",L4,"WATER BUCKET",L7,"LEAVES A HILL",LB,"ROTOR RIDE",C6,"BACK",FW
+:Lbl F4
+:Menu("G OR WEIGHT","G ON A PLANET",G2,"G AT A HEIGHT",G3,"WEIGHT ON PLANET",G7,"WEIGHT IN ORBIT",GB,"BACK",FW
+:Lbl B0
+:Menu("CIRCLE BASICS","SPEED FROM T",B1,"PERIOD FROM V",B2,"RPM/FREQUENCY",B3,"CENTER ACCEL",B4,"CENTER FORCE",B5,"FIND V, R OR M",B6,"BACK",M
+:Lbl B6
+:Menu("FROM F=MV²/R","FIND SPEED",BV,"FIND RADIUS",BR,"FIND MASS",BM,"BACK",B0
+:Lbl C0
+:Menu("CURVES+STRINGS","FLAT CURVE",C1,"MAX SPEED CURVE",C2,"BANKED CURVE",C3,"FLAT STRING",C4,"CONICAL PEND",C5,"ROTOR RIDE",C6,"MORE",C9
+:Lbl C9
+:Menu("CURVES MORE","COIN ON TURNTABL",C7,"TABLE+HANGING M",C8,"BANK ANGLE",CA,"BACK",C0
+:Lbl L0
+:Menu("LOOPS+COASTERS","STRING TOP/BOTTM",L1,"LOOP TOP/BOTTOM",L2,"MIN TOP SPEED",L3,"MIN START HEIGHT",L4,"FROM A HEIGHT",L5,"HILLS AND DIPS",L6,"MORE",L9
+:Lbl L9
+:Menu("LOOPS MORE","WATER BUCKET",L7,"FERRIS WHEEL",L8,"PENDULUM SWING",LA,"LEAVES A HILL",LB,"COASTER POINT",LC,"BACK",L0
+:Lbl G0
+:Menu("GRAVITY+ORBITS","FORCE GMM/R²",G1,"G ON A PLANET",G2,"G AT A HEIGHT",G3,"ORBIT SPEED+T",G4,"R FROM PERIOD",G5,"PLANET MASS",G6,"MORE",G9
+:Lbl G9
+:Menu("GRAVITY MORE","WEIGHT ON PLANET",G7,"WEIGHT IN ORBIT",GB,"FORCE=0 POINT",GA,"PLANET DATA",GD,"BACK",G0
+:Lbl G6
+:Menu("PLANET MASS FROM","ORBIT R AND T",GE,"ORBIT R AND V",GF,"SURFACE G AND R",GG,"BACK",G0
+:Lbl R0
+:Menu("RATIO QUESTIONS","CENTER FORCE",RA,"GRAVITY FORCE",RB,"ORBIT V AND T",RC,"G ON A PLANET",RD,"BACK",MO
+:Lbl H0
+:Menu("HIDDEN VALUES","RPM TO PERIOD",H1,"KM/H TO M/S",H2,"WEIGHT TO MASS",H3,"KM TO M",H4,"DIAMETER TO R",H5,"HEIGHT TO R",H6,"BACK",MO
+:Lbl B1
+:ClrHome
+:Disp "SPEED FROM THE PERIOD","PERIOD T=TIME FOR 1 LAP"
+:Input "RADIUS (M) ",R
+:Input "PERIOD (S) ",T
+:"B0"→Str7
+:If R≤0 or T≤0
+:Goto ER
+:2piR/T→V
+:V²/R→A
+:"GIVEN"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"PERIOD="+toString(Y₀(T))+" S"+"!"+"ONE LAP=2πR IN TIME T"+"!"+"V=2πR/T=2π*"+toString(Y₀(R))+"/"+toString(Y₀(T))+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:Str0+"!"+"FREQUENCY F=1/T="+toString(Y₀(1/T))+" HZ"+"!"+"RPM=60/T="+toString(Y₀(60/T))+"!"+"CENTER ACCEL A=V²/R"+"!"+"A="+toString(Y₀(V))+"²/"+toString(Y₀(R))+"="+toString(Y₀(A))+" M/S²"→Str0
+:"B0"→Str7
+:Goto WK
+:Lbl B2
+:ClrHome
+:Disp "PERIOD FROM THE SPEED"
+:Input "RADIUS (M) ",R
+:Input "SPEED (M/S) ",V
+:"B0"→Str7
+:If R≤0 or V≤0
+:Goto ER
+:2piR/V→T
+:"GIVEN"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"SPEED="+toString(Y₀(V))+" M/S"+"!"+"V=2πR/T SO T=2πR/V"+"!"+"T=2π*"+toString(Y₀(R))+"/"+toString(Y₀(V))+"!"+"T="+toString(Y₀(T))+" S"→Str0
+:Str0+"!"+"FREQUENCY="+toString(Y₀(1/T))+" HZ"+"!"+"RPM="+toString(Y₀(60/T))→Str0
+:"B0"→Str7
+:Goto WK
+:Lbl B3
+:ClrHome
+:Disp "RPM OR FREQUENCY","RADIUS 0 TO SKIP SPEED"
+:Input "RPM ",N
+:Input "RADIUS (M) ",R
+:"B0"→Str7
+:If N≤0 or R<0
+:Goto ER
+:N/60→F
+:60/N→T
+:2piRF→V
+:"GIVEN"+"!"+"RPM="+toString(Y₀(N))+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"F=RPM/60="+toString(Y₀(N))+"/60="+toString(Y₀(F))+" HZ"+"!"+"PERIOD T=1/F=60/RPM"+"!"+"T="+toString(Y₀(T))+" S"→Str0
+:If R>0
+:Then
+:Str0+"!"+"V=2πR/T=2π*"+toString(Y₀(R))+"/"+toString(Y₀(T))+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"A=V²/R="+toString(Y₀(V²/R))+" M/S²"→Str0
+:End
+:"B0"→Str7
+:Goto WK
+:Lbl B4
+:ClrHome
+:Disp "CENTRIPETAL ACCELERATION","IT POINTS TO THE CENTER"
+:Input "SPEED (M/S) ",V
+:Input "RADIUS (M) ",R
+:"B0"→Str7
+:If R≤0
+:Goto ER
+:V²/R→A
+:"GIVEN"+"!"+"SPEED="+toString(Y₀(V))+" M/S"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"A=V²/R="+toString(Y₀(V))+"²/"+toString(Y₀(R))+"!"+"A="+toString(Y₀(A))+" M/S²"+"!"+"THAT IS "+toString(Y₀(A/G))+" G'S"→Str0
+:"B0"→Str7
+:Goto WK
+:Lbl B5
+:ClrHome
+:Disp "CENTER FORCE F=MV²/R","THE NET FORCE TOWARD","THE CENTER"
+:Input "MASS (KG) ",M
+:Input "SPEED (M/S) ",V
+:Input "RADIUS (M) ",R
+:"B0"→Str7
+:If R≤0
+:Goto ER
+:MV²/R→F
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"SPEED="+toString(Y₀(V))+" M/S"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"F=MV²/R="+toString(Y₀(M))+"*"+toString(Y₀(V))+"²/"+toString(Y₀(R))+"!"+"F="+toString(Y₀(F))+" N"→Str0
+:Str0+"!"+"A=V²/R="+toString(Y₀(V²/R))+" M/S²"→Str0
+:"B0"→Str7
+:Goto WK
+:Lbl BV
+:ClrHome
+:Disp "SPEED FROM CENTER FORCE","STRING BREAKS AT A FORCE?","THAT GIVES THE MAX SPEED"
+:Input "FORCE (N) ",F
+:Input "MASS (KG) ",M
+:Input "RADIUS (M) ",R
+:"B6"→Str7
+:If M≤0 or F*R<0
+:Goto ER
+:√(FR/M)→V
+:"GIVEN"+"!"+"FORCE="+toString(Y₀(F))+" N"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"F=MV²/R SO V=√(FR/M)"+"!"+"V=√("+toString(Y₀(F))+"*"+toString(Y₀(R))+"/"+toString(Y₀(M))+")"→Str0
+:Str0+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:"B6"→Str7
+:Goto WK
+:Lbl BR
+:ClrHome
+:Disp "RADIUS FROM CENTER FORCE"
+:Input "FORCE (N) ",F
+:Input "MASS (KG) ",M
+:Input "SPEED (M/S) ",V
+:"B6"→Str7
+:If F≤0
+:Goto ER
+:MV²/F→R
+:"GIVEN"+"!"+"FORCE="+toString(Y₀(F))+" N"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"SPEED="+toString(Y₀(V))+" M/S"+"!"+"F=MV²/R SO R=MV²/F"+"!"+"R="+toString(Y₀(M))+"*"+toString(Y₀(V))+"²/"+toString(Y₀(F))→Str0
+:Str0+"!"+"R="+toString(Y₀(R))+" M"→Str0
+:"B6"→Str7
+:Goto WK
+:Lbl BM
+:ClrHome
+:Disp "MASS FROM CENTER FORCE"
+:Input "FORCE (N) ",F
+:Input "SPEED (M/S) ",V
+:Input "RADIUS (M) ",R
+:"B6"→Str7
+:If V=0
+:Goto ER
+:FR/V²→M
+:"GIVEN"+"!"+"FORCE="+toString(Y₀(F))+" N"+"!"+"SPEED="+toString(Y₀(V))+" M/S"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"F=MV²/R SO M=FR/V²"+"!"+"M="+toString(Y₀(F))+"*"+toString(Y₀(R))+"/"+toString(Y₀(V))+"²"→Str0
+:Str0+"!"+"M="+toString(Y₀(M))+" KG"→Str0
+:"B6"→Str7
+:Goto WK
+:Lbl C1
+:ClrHome
+:Disp "CAR ON A FLAT CURVE","FRICTION IS THE CENTER","FORCE"
+:Input "MASS (KG) ",M
+:Input "SPEED (M/S) ",V
+:Input "RADIUS (M) ",R
+:"C0"→Str7
+:If R≤0
+:Goto ER
+:MV²/R→F
+:MG→N
+:V²/(GR)→K
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"SPEED="+toString(Y₀(V))+" M/S"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"FRICTION=MV²/R"+"!"+"F="+toString(Y₀(M))+"*"+toString(Y₀(V))+"²/"+toString(Y₀(R))+"="+toString(Y₀(F))+" N"→Str0
+:Str0+"!"+"FN=MG="+toString(Y₀(N))+" N"+"!"+"MU NEEDED=F/FN=V²/(GR)"+"!"+"MU="+toString(Y₀(V))+"²/("+toString(Y₀(G))+"*"+toString(Y₀(R))+")="+toString(Y₀(K))+"!"+"LESS MU THAN THAT SKIDS"→Str0
+:"C0"→Str7
+:Goto WK
+:Lbl C2
+:ClrHome
+:Disp "MAX SPEED ON A CURVE","FLAT CURVE, MASS CANCELS"
+:Input "MU ",K
+:Input "RADIUS (M) ",R
+:"C0"→Str7
+:If K<0 or R<0
+:Goto ER
+:√(KGR)→V
+:"GIVEN"+"!"+"MU="+toString(Y₀(K))+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"MU*MG=MV²/R"+"!"+"V=√(MU*G*R)"+"!"+"V=√("+toString(Y₀(K))+"*"+toString(Y₀(G))+"*"+toString(Y₀(R))+")"→Str0
+:Str0+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"="+toString(Y₀(3.6V))+" KM/H"+"!"+"="+toString(Y₀(2.237V))+" MPH"→Str0
+:"C0"→Str7
+:Goto WK
+:Lbl C3
+:ClrHome
+:Disp "BANKED CURVE (NO FRICTION)","ANGLE OF THE BANK"
+:Input "ANGLE (DEG) ",θ
+:Input "RADIUS (M) ",R
+:"C0"→Str7
+:If R≤0 or θ≤0 or θ≥90
+:Goto ER
+:√(GRtan(θ))→V
+:"GIVEN"+"!"+"ANGLE="+toString(Y₀(θ))+" DEG"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"FN COS θ=MG"+"!"+"FN SIN θ=MV²/R"+"!"+"DIVIDE TAN θ=V²/(GR)"→Str0
+:Str0+"!"+"V=√(GR TAN θ)"+"!"+"V=√("+toString(Y₀(G))+"*"+toString(Y₀(R))+"*TAN "+toString(Y₀(θ))+")"+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"AT THIS SPEED NO FRICTION"+"!"+"IS NEEDED"→Str0
+:"C0"→Str7
+:Goto WK
+:Lbl CA
+:ClrHome
+:Disp "BANK ANGLE FOR A SPEED"
+:Input "SPEED (M/S) ",V
+:Input "RADIUS (M) ",R
+:"C9"→Str7
+:If R≤0
+:Goto ER
+:tan⁻¹(V²/(GR))→θ
+:"GIVEN"+"!"+"SPEED="+toString(Y₀(V))+" M/S"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"TAN θ=V²/(GR)"+"!"+"="+toString(Y₀(V))+"²/("+toString(Y₀(G))+"*"+toString(Y₀(R))+")="+toString(Y₀(V²/(GR)))+"!"+"θ="+toString(Y₀(θ))+"°"→Str0
+:"C9"→Str7
+:Goto WK
+:Lbl C4
+:ClrHome
+:Disp "BALL ON A FLAT STRING","HORIZONTAL CIRCLE ON A","TABLE: TENSION=MV²/R"
+:Input "MASS (KG) ",M
+:Input "SPEED (M/S) ",V
+:Input "STRING (M) ",R
+:"C0"→Str7
+:If R≤0
+:Goto ER
+:MV²/R→T
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"SPEED="+toString(Y₀(V))+" M/S"+"!"+"STRING="+toString(Y₀(R))+" M"+"!"+"TENSION=MV²/R"+"!"+"T="+toString(Y₀(M))+"*"+toString(Y₀(V))+"²/"+toString(Y₀(R))→Str0
+:Str0+"!"+"T="+toString(Y₀(T))+" N"+"!"+"IF IT BREAKS IT FLIES OFF"+"!"+"IN A STRAIGHT LINE"→Str0
+:"C0"→Str7
+:Goto WK
+:Lbl C5
+:ClrHome
+:Disp "CONICAL PENDULUM","ANGLE FROM STRAIGHT DOWN"
+:Input "STRING (M) ",L
+:Input "ANGLE (DEG) ",θ
+:Input "MASS (KG) ",M
+:"C0"→Str7
+:If L≤0 or θ≤0 or θ≥90
+:Goto ER
+:Lsin(θ)→R
+:MG/cos(θ)→T
+:√(GRtan(θ))→V
+:2piR/V→P
+:"GIVEN"+"!"+"STRING="+toString(Y₀(L))+" M"+"!"+"ANGLE="+toString(Y₀(θ))+" DEG"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"CIRCLE RADIUS R=L SIN θ"+"!"+"R="+toString(Y₀(L))+"*SIN "+toString(Y₀(θ))+"="+toString(Y₀(R))+" M"→Str0
+:Str0+"!"+"UP-DOWN T COS θ=MG"+"!"+"T="+toString(Y₀(MG))+"/COS "+toString(Y₀(θ))+"="+toString(Y₀(T))+" N"+"!"+"IN T SIN θ=MV²/R"+"!"+"V=√(GR TAN θ)="+toString(Y₀(V))+" M/S"+"!"+"PERIOD=2πR/V="+toString(Y₀(P))+" S"→Str0
+:"C0"→Str7
+:Goto WK
+:Lbl C6
+:ClrHome
+:Disp "ROTOR RIDE","WALL PUSHES IN (FN),","FRICTION HOLDS YOU UP"
+:Input "RADIUS (M) ",R
+:Input "MU ",K
+:Input "MASS (KG) ",M
+:"C0"→Str7
+:If R≤0 or K≤0
+:Goto ER
+:√(GR/K)→V
+:2piR/V→T
+:MV²/R→N
+:"GIVEN"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"MU="+toString(Y₀(K))+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"FRICTION=MG AND"+"!"+"FRICTION=MU*FN=MU*MV²/R"→Str0
+:Str0+"!"+"MU*MV²/R=MG"+"!"+"MIN V=√(GR/MU)"+"!"+"V=√("+toString(Y₀(G))+"*"+toString(Y₀(R))+"/"+toString(Y₀(K))+")="+toString(Y₀(V))+" M/S"+"!"+"PERIOD=2πR/V="+toString(Y₀(T))+" S"+"!"+"WALL FN=MV²/R="+toString(Y₀(N))+" N"+"!"+"FRICTION=MG="+toString(Y₀(MG))+" N"→Str0
+:"C0"→Str7
+:Goto WK
+:Lbl C7
+:ClrHome
+:Disp "COIN ON A TURNTABLE","HOW FAST BEFORE IT SLIDES"
+:Input "MU ",K
+:Input "RADIUS (M) ",R
+:"C9"→Str7
+:If R≤0 or K<0
+:Goto ER
+:√(KGR)→V
+:60V/(2piR)→N
+:"GIVEN"+"!"+"MU="+toString(Y₀(K))+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"FRICTION=CENTER FORCE"+"!"+"MU*MG=MV²/R"+"!"+"V MAX=√(MU*G*R)"→Str0
+:Str0+"!"+"=√("+toString(Y₀(K))+"*"+toString(Y₀(G))+"*"+toString(Y₀(R))+")="+toString(Y₀(V))+" M/S"+"!"+"MAX RPM=60V/(2πR)="+toString(Y₀(N))→Str0
+:"C9"→Str7
+:Goto WK
+:Lbl C8
+:ClrHome
+:Disp "TABLE + HANGING MASS","STRING THROUGH A HOLE:","HANGING WEIGHT=TENSION"
+:Input "PUCK (KG) ",A
+:Input "RADIUS (M) ",R
+:Input "HANGING (KG) ",B
+:"C9"→Str7
+:If A≤0 or R≤0 or B<0
+:Goto ER
+:BG→T
+:√(TR/A)→V
+:2piR/V→P
+:"GIVEN"+"!"+"PUCK="+toString(Y₀(A))+" KG"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"HANGING="+toString(Y₀(B))+" KG"+"!"+"TENSION=HANGING WEIGHT"+"!"+"T="+toString(Y₀(B))+"*"+toString(Y₀(G))+"="+toString(Y₀(T))+" N"→Str0
+:Str0+"!"+"T=M PUCK*V²/R"+"!"+"V=√(TR/M)=√("+toString(Y₀(T))+"*"+toString(Y₀(R))+"/"+toString(Y₀(A))+")"+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"PERIOD="+toString(Y₀(P))+" S"→Str0
+:"C9"→Str7
+:Goto WK
+:Lbl L1
+:ClrHome
+:Disp "BALL ON A STRING IN A","VERTICAL CIRCLE"
+:Input "MASS (KG) ",M
+:Input "STRING (M) ",R
+:"L0"→Str7
+:If R≤0 or M≤0
+:Goto ER
+:Menu("SPEED GIVEN AT","THE TOP",LD,"THE BOTTOM",LE,"CONSTANT SPEED",LG
+:Lbl LD
+:Input "TOP V (M/S) ",V
+:√(V²+4GR)→U
+:1→Z
+:Goto LF
+:Lbl LE
+:Input "BOTTOM V (M/S) ",U
+:U²-4GR→X
+:0→V
+:If X≥0
+:√(X)→V
+:2→Z
+:If X<0
+:4→Z
+:Goto LF
+:Lbl LG
+:Input "SPEED (M/S) ",V
+:V→U
+:3→Z
+:Lbl LF
+:√((U²+V²)/2)→W
+:MV²/R-MG→T
+:MU²/R+MG→B
+:MW²/R→S
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG  STRING="+toString(Y₀(R))+" M"→Str0
+:If Z=1
+:Then
+:Str0+"!"+"TOP V="+toString(Y₀(V))+" M/S"+"!"+"ENERGY TO THE BOTTOM"+"!"+"VB²=VT²+2G(2R)"+"!"+"VB=√("+toString(Y₀(V))+"²+4*"+toString(Y₀(G))+"*"+toString(Y₀(R))+")="+toString(Y₀(U))+" M/S"→Str0
+:End
+:If Z=2 or Z=4
+:Then
+:Str0+"!"+"BOTTOM V="+toString(Y₀(U))+" M/S"+"!"+"ENERGY TO THE TOP"+"!"+"VT²=VB²-2G(2R)"+"!"+"VT²="+toString(Y₀(U))+"²-4*"+toString(Y₀(G))+"*"+toString(Y₀(R))+"="+toString(Y₀(X))→Str0
+:End
+:If Z=4
+:Then
+:Str0+"!"+"NEGATIVE IT NEVER"+"!"+"REACHES THE TOP"→Str0
+:End
+:If Z=2
+:Then
+:Str0+"!"+"VT="+toString(Y₀(V))+" M/S"→Str0
+:End
+:If Z=3
+:Then
+:Str0+"!"+"CONSTANT SPEED "+toString(Y₀(V))+" M/S"→Str0
+:End
+:If Z≠4
+:Then
+:Str0+"!"+"TOP T+MG=MV²/R"+"!"+"T="+toString(Y₀(M))+"*"+toString(Y₀(V))+"²/"+toString(Y₀(R))+"-"+toString(Y₀(MG))+"!"+"T TOP="+toString(Y₀(T))+" N"+"!"+"SIDE T=MV²/R"+"!"+"T SIDE="+toString(Y₀(S))+" N"+"!"+"BOTTOM T-MG=MV²/R"→Str0
+:Str0+"!"+"T="+toString(Y₀(M))+"*"+toString(Y₀(U))+"²/"+toString(Y₀(R))+"+"+toString(Y₀(MG))+"!"+"T BOTTOM="+toString(Y₀(B))+" N"+"!"+"BOTTOM-TOP="+toString(Y₀(B-T))+" N"→Str0
+:End
+:If Z≠4 and T<0
+:Then
+:Str0+"!"+"T TOP<0 STRING GOES"+"!"+"SLACK, TOO SLOW AT THE TOP"→Str0
+:End
+:If Z≠4
+:Then
+:Str0+"!"+"MIN TOP SPEED=√(GR)"+"!"+"="+toString(Y₀(√(GR)))+" M/S"→Str0
+:End
+:"L0"→Str7
+:Goto WK
+:Lbl L2
+:ClrHome
+:Disp "RIDER INSIDE A LOOP","TRACK PUSHES IN (FN)"
+:Input "MASS (KG) ",M
+:Input "RADIUS (M) ",R
+:Input "SPEED (M/S) ",V
+:"L0"→Str7
+:If R≤0 or M≤0
+:Goto ER
+:MV²/R→F
+:Menu("WHERE ON LOOP?","TOP OF THE LOOP",LH,"BOTTOM",LI,"SIDE (HALFWAY)",LJ
+:Lbl LH
+:F-MG→N
+:1→Z
+:Goto LK
+:Lbl LI
+:F+MG→N
+:2→Z
+:Goto LK
+:Lbl LJ
+:F→N
+:3→Z
+:Lbl LK
+:"GIVEN"+"!"+"M="+toString(Y₀(M))+" KG R="+toString(Y₀(R))+" M V="+toString(Y₀(V))+" M/S"+"!"+"MV²/R="+toString(Y₀(M))+"*"+toString(Y₀(V))+"²/"+toString(Y₀(R))+"="+toString(Y₀(F))+" N"→Str0
+:If Z=1
+:Then
+:Str0+"!"+"TOP FN+MG=MV²/R"+"!"+"FN="+toString(Y₀(F))+"-"+toString(Y₀(MG))+"!"+"FN="+toString(Y₀(N))+" N"→Str0
+:End
+:If Z=2
+:Then
+:Str0+"!"+"BOTTOM FN-MG=MV²/R"+"!"+"FN="+toString(Y₀(F))+"+"+toString(Y₀(MG))+"!"+"FN="+toString(Y₀(N))+" N"→Str0
+:End
+:If Z=3
+:Then
+:Str0+"!"+"SIDE FN=MV²/R (GRAVITY"+"!"+"IS ALONG THE TRACK)"+"!"+"FN="+toString(Y₀(N))+" N"→Str0
+:End
+:If N<0
+:Then
+:Str0+"!"+"FN<0 NOT FAST ENOUGH,"+"!"+"IT FALLS OFF THE TRACK"→Str0
+:Else
+:Str0+"!"+"FEELS LIKE "+toString(Y₀(N/(MG)))+" G'S"→Str0
+:End
+:"L0"→Str7
+:Goto WK
+:Lbl L3
+:ClrHome
+:Disp "MIN SPEED AT THE TOP","LOOP OR STRING: AT THE MIN","ONLY GRAVITY PULLS IN"
+:Input "RADIUS (M) ",R
+:"L0"→Str7
+:If R≤0
+:Goto ER
+:√(GR)→V
+:√(5GR)→U
+:"GIVEN"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"AT THE MIN FN (OR T)=0"+"!"+"MG=MV²/R"+"!"+"V=√(GR)=√("+toString(Y₀(G))+"*"+toString(Y₀(R))+")"+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:Str0+"!"+"MATCHING BOTTOM SPEED"+"!"+"=√(5GR)="+toString(Y₀(U))+" M/S"→Str0
+:"L0"→Str7
+:Goto WK
+:Lbl L4
+:ClrHome
+:Disp "MIN START HEIGHT (LOOP)","NO FRICTION. START V 0","IF IT STARTS AT REST"
+:Input "RADIUS (M) ",R
+:Input "START V (M/S) ",U
+:"L0"→Str7
+:If R≤0
+:Goto ER
+:2.5R-U²/(2G)→H
+:"GIVEN"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"START V="+toString(Y₀(U))+" M/S"+"!"+"TOP OF LOOP NEEDS V²=GR"+"!"+"E=E' GH+1/2V0²=G(2R)+1/2GR"+"!"+"H=2.5R-V0²/(2G)"→Str0
+:Str0+"!"+"H=2.5*"+toString(Y₀(R))+"-"+toString(Y₀(U))+"²/(2*"+toString(Y₀(G))+")"+"!"+"H="+toString(Y₀(H))+" M"+"!"+"(ABOVE THE LOOP BOTTOM)"→Str0
+:If H<0
+:Then
+:Str0+"!"+"NEGATIVE IT MAKES IT EVEN"+"!"+"FROM THE BOTTOM"→Str0
+:End
+:"L0"→Str7
+:Goto WK
+:Lbl L5
+:ClrHome
+:Disp "COASTER LOOP FROM A HEIGHT","H=START ABOVE LOOP BOTTOM","NO FRICTION. START V 0"
+:Input "START H (M) ",H
+:Input "START V (M/S) ",U
+:Input "LOOP R (M) ",R
+:Input "MASS (KG) ",M
+:"L0"→Str7
+:If R≤0 or M≤0 or H<0
+:Goto ER
+:U²+2GH→A
+:U²+2G(H-R)→B
+:U²+2G(H-2R)→C
+:√(A)→X
+:MX²/R+MG→N
+:0→Y
+:0→W
+:If B≥0
+:√(B)→W
+:If C≥0
+:√(C)→Y
+:MW²/R→S
+:MY²/R-MG→T
+:"GIVEN"+"!"+"START H="+toString(Y₀(H))+" M"+"!"+"START V="+toString(Y₀(U))+" M/S"+"!"+"LOOP R="+toString(Y₀(R))+" M"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"E=E' FOR EVERY SPEED"→Str0
+:Str0+"!"+"BOTTOM V²=V0²+2GH"+"!"+"V²="+toString(Y₀(U))+"²+2*"+toString(Y₀(G))+"*"+toString(Y₀(H))+"="+toString(Y₀(A))+"!"+"V BOTTOM="+toString(Y₀(X))+" M/S"+"!"+"FN-MG=MV²/R"+"!"+"FN="+toString(Y₀(MG))+"+"+toString(Y₀(M))+"*"+toString(Y₀(X))+"²/"+toString(Y₀(R))+"="+toString(Y₀(N))+" N"+"!"+"FEELS LIKE "+toString(Y₀(N/(MG)))+" G'S"→Str0
+:If B<0
+:Then
+:Str0+"!"+"IT NEVER GETS HALFWAY UP"→Str0
+:End
+:If B≥0
+:Then
+:Str0+"!"+"SIDE V²=V0²+2G(H-R)="+toString(Y₀(B))+"!"+"V SIDE="+toString(Y₀(W))+" M/S"+"!"+"FN=MV²/R="+toString(Y₀(S))+" N"→Str0
+:End
+:If C<0 and B≥0
+:Then
+:Str0+"!"+"TOP V²="+toString(Y₀(C))+", IT NEVER"+"!"+"REACHES THE TOP"→Str0
+:End
+:If C≥0
+:Then
+:Str0+"!"+"TOP V²=V0²+2G(H-2R)="+toString(Y₀(C))+"!"+"V TOP="+toString(Y₀(Y))+" M/S"+"!"+"FN+MG=MV²/R"+"!"+"FN="+toString(Y₀(M))+"*"+toString(Y₀(Y))+"²/"+toString(Y₀(R))+"-"+toString(Y₀(MG))+"!"+"FN TOP="+toString(Y₀(T))+" N"→Str0
+:End
+:If C≥0 and T≥0
+:Then
+:Str0+"!"+"FN≥0 IT MAKES IT AROUND"+"!"+"FEELS LIKE "+toString(Y₀(T/(MG)))+" G'S AT TOP"→Str0
+:End
+:If C≥0 and T<0
+:Then
+:Str0+"!"+"FN<0 TOO SLOW, IT FALLS"+"!"+"OFF NEAR THE TOP"→Str0
+:End
+:Str0+"!"+"MIN START H=2.5R-V0²/(2G)"+"!"+"="+toString(Y₀(2.5R-U²/(2G)))+" M"→Str0
+:"L0"→Str7
+:Goto WK
+:Lbl L6
+:ClrHome
+:Disp "HILLS AND DIPS"
+:Input "MASS (KG) ",M
+:Input "SPEED (M/S) ",V
+:Input "RADIUS (M) ",R
+:"L0"→Str7
+:If R≤0 or M≤0
+:Goto ER
+:MV²/R→F
+:Menu("WHERE?","TOP OF A HILL",LL,"BOTTOM OF A DIP",LM
+:Lbl LL
+:MG-F→N
+:1→Z
+:Goto LN
+:Lbl LM
+:MG+F→N
+:2→Z
+:Lbl LN
+:"GIVEN"+"!"+"M="+toString(Y₀(M))+" KG V="+toString(Y₀(V))+" M/S R="+toString(Y₀(R))+" M"+"!"+"MV²/R="+toString(Y₀(F))+" N  MG="+toString(Y₀(MG))+" N"→Str0
+:If Z=1
+:Then
+:Str0+"!"+"HILL TOP MG-FN=MV²/R"+"!"+"FN="+toString(Y₀(MG))+"-"+toString(Y₀(F))+"!"+"FN="+toString(Y₀(N))+" N (LIGHTER)"+"!"+"WEIGHTLESS AT V=√(GR)"+"!"+"="+toString(Y₀(√(GR)))+" M/S"→Str0
+:End
+:If Z=2
+:Then
+:Str0+"!"+"DIP FN-MG=MV²/R"+"!"+"FN="+toString(Y₀(MG))+"+"+toString(Y₀(F))+"!"+"FN="+toString(Y₀(N))+" N (HEAVIER)"→Str0
+:End
+:If N<0
+:Then
+:Str0+"!"+"FN<0 THE CAR LEAVES THE"+"!"+"ROAD (AIRBORNE)"→Str0
+:Else
+:Str0+"!"+"FEELS LIKE "+toString(Y₀(N/(MG)))+" G'S"→Str0
+:End
+:"L0"→Str7
+:Goto WK
+:Lbl L7
+:ClrHome
+:Disp "WATER BUCKET","SPEED AT TOP 0 TO JUST","FIND THE MINIMUM"
+:Input "RADIUS (M) ",R
+:Input "WATER (KG) ",M
+:Input "TOP V (M/S) ",V
+:"L9"→Str7
+:If R≤0
+:Goto ER
+:√(GR)→U
+:60U/(2piR)→N
+:MV²/R-MG→F
+:"GIVEN"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"WATER="+toString(Y₀(M))+" KG"+"!"+"TOP V="+toString(Y₀(V))+" M/S"+"!"+"AT THE TOP GRAVITY ALONE"+"!"+"MUST BE ENOUGH MG≤MV²/R"→Str0
+:Str0+"!"+"MIN V=√(GR)="+toString(Y₀(U))+" M/S"+"!"+"MIN RPM=60V/(2πR)="+toString(Y₀(N))→Str0
+:If V>0 and F≥0
+:Then
+:Str0+"!"+"AT "+toString(Y₀(V))+" M/S THE BUCKET"+"!"+"PUSHES ON THE WATER"+"!"+"FN=MV²/R-MG="+toString(Y₀(F))+" N"→Str0
+:End
+:If V>0 and F<0
+:Then
+:Str0+"!"+"AT "+toString(Y₀(V))+" M/S IT'S TOO SLOW"+"!"+"THE WATER FALLS OUT"→Str0
+:End
+:"L9"→Str7
+:Goto WK
+:Lbl L8
+:ClrHome
+:Disp "FERRIS WHEEL","PERIOD=TIME FOR 1 TURN"
+:Input "MASS (KG) ",M
+:Input "RADIUS (M) ",R
+:Input "PERIOD (S) ",T
+:"L9"→Str7
+:If R≤0 or T≤0 or M≤0
+:Goto ER
+:2piR/T→V
+:MV²/R→F
+:MG-F→A
+:MG+F→B
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"PERIOD="+toString(Y₀(T))+" S"+"!"+"V=2πR/T="+toString(Y₀(V))+" M/S"+"!"+"MV²/R="+toString(Y₀(F))+" N"→Str0
+:Str0+"!"+"TOP MG-FN=MV²/R"+"!"+"FN TOP="+toString(Y₀(A))+" N (LIGHTER)"+"!"+"BOTTOM FN-MG=MV²/R"+"!"+"FN BOTTOM="+toString(Y₀(B))+" N (HEAVIER)"+"!"+"NORMAL WEIGHT MG="+toString(Y₀(MG))+" N"→Str0
+:"L9"→Str7
+:Goto WK
+:Lbl LA
+:ClrHome
+:Disp "PENDULUM SWING","ANGLE FROM STRAIGHT DOWN,","RELEASED FROM REST"
+:Input "MASS (KG) ",M
+:Input "STRING (M) ",L
+:Input "ANGLE (DEG) ",θ
+:"L9"→Str7
+:If L≤0 or M≤0
+:Goto ER
+:L(1-cos(θ))→H
+:√(2GH)→V
+:MG+MV²/L→T
+:MGcos(θ)→A
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"STRING="+toString(Y₀(L))+" M"+"!"+"ANGLE="+toString(Y₀(θ))+" DEG"+"!"+"DROP H=L(1-COS θ)="+toString(Y₀(H))+" M"+"!"+"BOTTOM SPEED V=√(2GH)"→Str0
+:Str0+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"BOTTOM T-MG=MV²/L"+"!"+"T="+toString(Y₀(MG))+"+"+toString(Y₀(M))+"*"+toString(Y₀(V))+"²/"+toString(Y₀(L))+"!"+"T BOTTOM="+toString(Y₀(T))+" N"+"!"+"AT THE RELEASE POINT V=0"+"!"+"T=MG COS θ="+toString(Y₀(A))+" N"→Str0
+:"L9"→Str7
+:Goto WK
+:Lbl LB
+:ClrHome
+:Disp "FASTEST OVER A HILL","FASTER THAN THIS AND IT","LEAVES THE ROAD"
+:Input "RADIUS (M) ",R
+:"L9"→Str7
+:If R≤0
+:Goto ER
+:√(GR)→V
+:"GIVEN"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"AIRBORNE WHEN FN=0"+"!"+"MG=MV²/R"+"!"+"V=√(GR)=√("+toString(Y₀(G))+"*"+toString(Y₀(R))+")"+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:Str0+"!"+"="+toString(Y₀(3.6V))+" KM/H"→Str0
+:"L9"→Str7
+:Goto WK
+:Lbl LC
+:ClrHome
+:Disp "COASTER POINT","SPEED FROM ENERGY, THEN","THE TRACK FORCE"
+:Input "START H (M) ",H
+:Input "START V (M/S) ",U
+:Input "POINT H (M) ",J
+:Input "RADIUS (M) ",R
+:Input "MASS (KG) ",M
+:"L9"→Str7
+:If R≤0 or M≤0
+:Goto ER
+:Menu("THE POINT IS","TOP OF A HILL",LO,"BOTTOM OF A DIP",LP,"TOP OF A LOOP",LQ,"BOTTOM OF LOOP",LR
+:Lbl LO
+:1→Z
+:Goto LS
+:Lbl LP
+:2→Z
+:Goto LS
+:Lbl LQ
+:3→Z
+:Goto LS
+:Lbl LR
+:4→Z
+:Lbl LS
+:U²+2G(H-J)→A
+:0→V
+:If A≥0
+:√(A)→V
+:MV²/R→F
+:MG-F→N
+:If Z=2 or Z=4
+:MG+F→N
+:If Z=3
+:F-MG→N
+:"GIVEN"+"!"+"START H="+toString(Y₀(H))+" M V="+toString(Y₀(U))+" M/S"+"!"+"POINT H="+toString(Y₀(J))+" M  R="+toString(Y₀(R))+" M"+"!"+"M="+toString(Y₀(M))+" KG"+"!"+"E=E' V²=V0²+2G(H0-H)"+"!"+"V²="+toString(Y₀(U))+"²+2*"+toString(Y₀(G))+"*("+toString(Y₀(H))+"-"+toString(Y₀(J))+")"→Str0
+:Str0+"!"+"V²="+toString(Y₀(A))→Str0
+:If A<0
+:Then
+:Str0+"!"+"NEGATIVE IT NEVER GETS"+"!"+"TO THIS POINT"→Str0
+:End
+:If A≥0
+:Then
+:Str0+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"MV²/R="+toString(Y₀(F))+" N"→Str0
+:End
+:If A≥0 and Z=1
+:Then
+:Str0+"!"+"HILL FN=MG-MV²/R"→Str0
+:End
+:If A≥0 and (Z=2 or Z=4)
+:Then
+:Str0+"!"+"BOTTOM FN=MG+MV²/R"→Str0
+:End
+:If A≥0 and Z=3
+:Then
+:Str0+"!"+"LOOP TOP FN=MV²/R-MG"→Str0
+:End
+:If A≥0
+:Then
+:Str0+"!"+"FN="+toString(Y₀(N))+" N"→Str0
+:End
+:If A≥0 and N<0
+:Then
+:Str0+"!"+"FN<0 IT LEAVES THE TRACK"→Str0
+:End
+:If A≥0 and N≥0
+:Then
+:Str0+"!"+"FEELS LIKE "+toString(Y₀(N/(MG)))+" G'S"→Str0
+:End
+:"L9"→Str7
+:Goto WK
+:Lbl G1
+:ClrHome
+:Disp "GRAVITY F=GM1M2/R²","SCI NOTATION: 2ND , = E","R=CENTER TO CENTER"
+:Input "MASS 1 (KG) ",A
+:Input "MASS 2 (KG) ",B
+:Input "DISTANCE (M) ",R
+:"G0"→Str7
+:If R≤0
+:Goto ER
+:6.67ᴇ⁻11AB/R^2→F
+:"GIVEN"+"!"+"MASS 1="+toString(Y₀(A))+" KG"+"!"+"MASS 2="+toString(Y₀(B))+" KG"+"!"+"DISTANCE="+toString(Y₀(R))+" M"+"!"+"F=GM1M2/R²"+"!"+"F=6.67ᴇ⁻11*"+toString(Y₀(A))+"*"+toString(Y₀(B))+"/"+toString(Y₀(R))+"²"→Str0
+:Str0+"!"+"F="+toString(Y₀(F))+" N"+"!"+"SAME FORCE ON BOTH (3RD LAW)"+"!"+"ACCEL OF 1=F/M1="+toString(Y₀(F/A))+" M/S²"+"!"+"ACCEL OF 2=F/M2="+toString(Y₀(F/B))+" M/S²"→Str0
+:"G0"→Str7
+:Goto WK
+:Lbl G2
+:ClrHome
+:Disp "G ON A PLANET","SCI NOTATION: 2ND , = E","TYPE 0 FOR EARTH"
+:Input "PLANET M (KG) ",M
+:Input "PLANET R (M) ",R
+:"G0"→Str7
+:If M<0 or R<0
+:Goto ER
+:0→E
+:If M=0
+:Then
+:5.97ᴇ24→M
+:1→E
+:End
+:If R=0
+:Then
+:6.37ᴇ6→R
+:1→E
+:End
+:6.67ᴇ⁻11M/R^2→A
+:"GIVEN"+"!"+"PLANET M="+toString(Y₀(M))+" KG"+"!"+"PLANET R="+toString(Y₀(R))+" M"→Str0
+:If E=1
+:Then
+:Str0+"!"+"USING EARTH M=5.97ᴇ24 KG"+"!"+"R=6.37ᴇ6 M"→Str0
+:End
+:Str0+"!"+"G=GM/R²"+"!"+"G=6.67ᴇ⁻11*"+toString(Y₀(M))+"/"+toString(Y₀(R))+"²"+"!"+"G="+toString(Y₀(A))+" M/S²"+"!"+"THAT IS "+toString(Y₀(A/9.8))+" TIMES EARTH'S"→Str0
+:"G0"→Str7
+:Goto WK
+:Lbl G3
+:ClrHome
+:Disp "G AT A HEIGHT","SCI NOTATION: 2ND , = E","0 FOR EARTH. H=ABOVE THE","SURFACE"
+:Input "PLANET M (KG) ",M
+:Input "PLANET R (M) ",R
+:Input "HEIGHT (M) ",H
+:"G0"→Str7
+:If M<0 or R<0 or H<0
+:Goto ER
+:0→E
+:If M=0
+:Then
+:5.97ᴇ24→M
+:1→E
+:End
+:If R=0
+:Then
+:6.37ᴇ6→R
+:1→E
+:End
+:R+H→D
+:6.67ᴇ⁻11M/D²→A
+:6.67ᴇ⁻11M/R^2→B
+:"GIVEN"+"!"+"PLANET M="+toString(Y₀(M))+" KG"+"!"+"PLANET R="+toString(Y₀(R))+" M"+"!"+"HEIGHT="+toString(Y₀(H))+" M"→Str0
+:If E=1
+:Then
+:Str0+"!"+"USING EARTH M=5.97ᴇ24 KG"+"!"+"R=6.37ᴇ6 M"→Str0
+:End
+:Str0+"!"+"DISTANCE R=R PLANET+H"+"!"+"R="+toString(Y₀(R))+"+"+toString(Y₀(H))+"="+toString(Y₀(D))+" M"+"!"+"G=GM/R²=6.67ᴇ⁻11*"+toString(Y₀(M))+"/"+toString(Y₀(D))+"²"+"!"+"G="+toString(Y₀(A))+" M/S²"+"!"+"SURFACE G="+toString(Y₀(B))+" M/S²"+"!"+"RATIO=(R PLANET/R)²="+toString(Y₀(A/B))→Str0
+:"G0"→Str7
+:Goto WK
+:Lbl G4
+:ClrHome
+:Disp "ORBIT SPEED AND PERIOD","SCI NOTATION: 2ND , = E","0=EARTH. H=ABOVE SURFACE"
+:Input "PLANET M (KG) ",M
+:Input "PLANET R (M) ",R
+:Input "HEIGHT (M) ",H
+:"G0"→Str7
+:If M<0 or R<0 or H<0
+:Goto ER
+:0→E
+:If M=0
+:Then
+:5.97ᴇ24→M
+:1→E
+:End
+:If R=0
+:Then
+:6.37ᴇ6→R
+:1→E
+:End
+:R+H→D
+:√(6.67ᴇ⁻11M/D)→V
+:2piD/V→T
+:"GIVEN"+"!"+"PLANET M="+toString(Y₀(M))+" KG"+"!"+"PLANET R="+toString(Y₀(R))+" M"+"!"+"HEIGHT="+toString(Y₀(H))+" M"→Str0
+:If E=1
+:Then
+:Str0+"!"+"USING EARTH M=5.97ᴇ24 KG"+"!"+"R=6.37ᴇ6 M"→Str0
+:End
+:Str0+"!"+"ORBIT R=R PLANET+H="+toString(Y₀(D))+" M"+"!"+"GRAVITY=CENTER FORCE"+"!"+"GMM/R²=MV²/R"+"!"+"V=√(GM/R)"+"!"+"V=√(6.67ᴇ⁻11*"+toString(Y₀(M))+"/"+toString(Y₀(D))+")"+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:Str0+"!"+"T=2πR/V="+toString(Y₀(T))+" S"+"!"+"="+toString(Y₀(T/3600))+" HOURS"+"!"+"="+toString(Y₀(T/86400))+" DAYS"+"!"+"G THERE=V²/R="+toString(Y₀(V²/D))+" M/S²"+"!"+"SATELLITE MASS CANCELS"→Str0
+:"G0"→Str7
+:Goto WK
+:Lbl G5
+:ClrHome
+:Disp "ORBIT RADIUS FROM PERIOD","SCI NOTATION: 2ND , = E","0 FOR EARTH. 1 DAY=86400 S"
+:Input "PLANET M (KG) ",M
+:Input "PERIOD (S) ",T
+:Input "PLANET R (M) ",R
+:"G0"→Str7
+:If M<0 or T≤0 or R<0
+:Goto ER
+:0→E
+:If M=0
+:Then
+:5.97ᴇ24→M
+:1→E
+:End
+:If R=0
+:Then
+:6.37ᴇ6→R
+:1→E
+:End
+:(6.67ᴇ⁻11MT²/(4pi²))^(1/3)→D
+:D-R→H
+:"GIVEN"+"!"+"PLANET M="+toString(Y₀(M))+" KG"+"!"+"PERIOD="+toString(Y₀(T))+" S"+"!"+"PLANET R="+toString(Y₀(R))+" M"→Str0
+:If E=1
+:Then
+:Str0+"!"+"USING EARTH M=5.97ᴇ24 KG"+"!"+"R=6.37ᴇ6 M"→Str0
+:End
+:Str0+"!"+"GM/R²=4π²R/T²"+"!"+"R³=GMT²/(4π²)"+"!"+"R=(6.67ᴇ⁻11*"+toString(Y₀(M))+"*"+toString(Y₀(T))+"²/(4π²))^(1/3)"+"!"+"R="+toString(Y₀(D))+" M (FROM THE CENTER)"+"!"+"HEIGHT=R-R PLANET="+toString(Y₀(H))+" M"+"!"+"="+toString(Y₀(H/1000))+" KM"→Str0
+:"G0"→Str7
+:Goto WK
+:Lbl GE
+:ClrHome
+:Disp "PLANET MASS: ORBIT R AND T","SCI NOTATION: 2ND , = E"
+:Input "ORBIT R (M) ",D
+:Input "PERIOD (S) ",T
+:"G6"→Str7
+:If D≤0 or T≤0
+:Goto ER
+:4pi²D^3/(6.67ᴇ⁻11T²)→M
+:"GIVEN"+"!"+"ORBIT R="+toString(Y₀(D))+" M"+"!"+"PERIOD="+toString(Y₀(T))+" S"+"!"+"GM/R²=4π²R/T²"+"!"+"M=4π²R³/(GT²)"+"!"+"M=4π²*"+toString(Y₀(D))+"³/(6.67ᴇ⁻11*"+toString(Y₀(T))+"²)"→Str0
+:Str0+"!"+"M="+toString(Y₀(M))+" KG"→Str0
+:"G6"→Str7
+:Goto WK
+:Lbl GF
+:ClrHome
+:Disp "PLANET MASS: ORBIT R AND V","SCI NOTATION: 2ND , = E"
+:Input "ORBIT R (M) ",D
+:Input "SPEED (M/S) ",V
+:"G6"→Str7
+:If D≤0
+:Goto ER
+:V²D/6.67ᴇ⁻11→M
+:"GIVEN"+"!"+"ORBIT R="+toString(Y₀(D))+" M"+"!"+"SPEED="+toString(Y₀(V))+" M/S"+"!"+"GM/R²=V²/R"+"!"+"M=V²R/G"+"!"+"M="+toString(Y₀(V))+"²*"+toString(Y₀(D))+"/6.67ᴇ⁻11"→Str0
+:Str0+"!"+"M="+toString(Y₀(M))+" KG"→Str0
+:"G6"→Str7
+:Goto WK
+:Lbl GG
+:ClrHome
+:Disp "PLANET MASS: G AND R","SCI NOTATION: 2ND , = E"
+:Input "G THERE (M/S²) ",A
+:Input "PLANET R (M) ",R
+:"G6"→Str7
+:If R≤0
+:Goto ER
+:AR^2/6.67ᴇ⁻11→M
+:"GIVEN"+"!"+"G THERE="+toString(Y₀(A))+" M/S²"+"!"+"PLANET R="+toString(Y₀(R))+" M"+"!"+"G=GM/R² SO M=GR²/G"+"!"+"M="+toString(Y₀(A))+"*"+toString(Y₀(R))+"²/6.67ᴇ⁻11"+"!"+"M="+toString(Y₀(M))+" KG"→Str0
+:"G6"→Str7
+:Goto WK
+:Lbl G7
+:ClrHome
+:Disp "WEIGHT ON A PLANET","SCI NOTATION: 2ND , = E","0 FOR EARTH"
+:Input "YOUR MASS (KG) ",W
+:Input "PLANET M (KG) ",M
+:Input "PLANET R (M) ",R
+:"G9"→Str7
+:If M<0 or R<0
+:Goto ER
+:0→E
+:If M=0
+:Then
+:5.97ᴇ24→M
+:1→E
+:End
+:If R=0
+:Then
+:6.37ᴇ6→R
+:1→E
+:End
+:6.67ᴇ⁻11M/R^2→A
+:WA→F
+:"GIVEN"+"!"+"YOUR MASS="+toString(Y₀(W))+" KG"+"!"+"PLANET M="+toString(Y₀(M))+" KG"+"!"+"PLANET R="+toString(Y₀(R))+" M"→Str0
+:If E=1
+:Then
+:Str0+"!"+"USING EARTH M=5.97ᴇ24 KG"+"!"+"R=6.37ᴇ6 M"→Str0
+:End
+:Str0+"!"+"G=GM/R²="+toString(Y₀(A))+" M/S²"+"!"+"WEIGHT=MG="+toString(Y₀(W))+"*"+toString(Y₀(A))+"!"+"WEIGHT="+toString(Y₀(F))+" N"+"!"+"ON EARTH="+toString(Y₀(9.8W))+" N"+"!"+"MASS STAYS "+toString(Y₀(W))+" KG"→Str0
+:"G9"→Str7
+:Goto WK
+:Lbl GB
+:ClrHome
+:Disp "WEIGHT IN ORBIT","AROUND EARTH","H=HEIGHT ABOVE THE SURFACE"
+:Input "YOUR MASS (KG) ",W
+:Input "HEIGHT (M) ",H
+:"G9"→Str7
+:If H<0
+:Goto ER
+:6.37ᴇ6+H→D
+:6.67ᴇ⁻11*5.97ᴇ24/D²→A
+:WA→F
+:"GIVEN"+"!"+"YOUR MASS="+toString(Y₀(W))+" KG"+"!"+"HEIGHT="+toString(Y₀(H))+" M"+"!"+"R=6.37ᴇ6+"+toString(Y₀(H))+"="+toString(Y₀(D))+" M"+"!"+"G THERE=GM/R²="+toString(Y₀(A))+" M/S²"+"!"+"GRAVITY ON YOU="+toString(Y₀(F))+" N"→Str0
+:Str0+"!"+"="+toString(Y₀(A/9.8))+" OF YOUR EARTH WEIGHT"+"!"+"YOU FLOAT BECAUSE YOU AND"+"!"+"THE SHIP ARE BOTH FALLING"+"!"+"(FREE FALL), NOT BECAUSE"+"!"+"GRAVITY IS GONE"→Str0
+:"G9"→Str7
+:Goto WK
+:Lbl GA
+:ClrHome
+:Disp "WHERE GRAVITY CANCELS","POINT BETWEEN 2 MASSES","SCI NOTATION: 2ND , = E"
+:Input "MASS 1 (KG) ",A
+:Input "MASS 2 (KG) ",B
+:Input "DISTANCE (M) ",D
+:"G9"→Str7
+:If A≤0 or B≤0 or D≤0
+:Goto ER
+:D/(1+√(B/A))→X
+:"GIVEN"+"!"+"MASS 1="+toString(Y₀(A))+" KG"+"!"+"MASS 2="+toString(Y₀(B))+" KG"+"!"+"DISTANCE="+toString(Y₀(D))+" M"+"!"+"GM1/X²=GM2/(D-X)²"+"!"+"X=D/(1+√(M2/M1))"→Str0
+:Str0+"!"+"X="+toString(Y₀(D))+"/(1+√("+toString(Y₀(B))+"/"+toString(Y₀(A))+"))"+"!"+"X="+toString(Y₀(X))+" M FROM MASS 1"+"!"+"="+toString(Y₀(D-X))+" M FROM MASS 2"→Str0
+:"G9"→Str7
+:Goto WK
+:Lbl GD
+:16→A
+:18→B
+:Goto S
+:Lbl RA
+:ClrHome
+:Disp "RATIO: CENTER FORCE","TYPE HOW MANY TIMES EACH","CHANGES (1=SAME, .5=HALF)"
+:Input "MASS TIMES ",X
+:Input "SPEED TIMES ",Y
+:Input "RADIUS TIMES ",Z
+:"R0"→Str7
+:If Z=0
+:Goto ER
+:XY²/Z→F
+:"GIVEN"+"!"+"MASS TIMES="+toString(Y₀(X))+"!"+"SPEED TIMES="+toString(Y₀(Y))+"!"+"RADIUS TIMES="+toString(Y₀(Z))+"!"+"F=MV²/R"+"!"+"F TIMES=M*V²/R"→Str0
+:Str0+"!"+"="+toString(Y₀(X))+"*"+toString(Y₀(Y))+"²/"+toString(Y₀(Z))+"!"+"NEW F="+toString(Y₀(F))+" TIMES THE OLD"→Str0
+:"R0"→Str7
+:Goto WK
+:Lbl RB
+:ClrHome
+:Disp "RATIO: GRAVITY FORCE","1=SAME, 2=DOUBLE, .5=HALF"
+:Input "MASS 1 TIMES ",X
+:Input "MASS 2 TIMES ",Y
+:Input "DIST TIMES ",Z
+:"R0"→Str7
+:If Z=0
+:Goto ER
+:XY/Z²→F
+:"GIVEN"+"!"+"MASS 1 TIMES="+toString(Y₀(X))+"!"+"MASS 2 TIMES="+toString(Y₀(Y))+"!"+"DIST TIMES="+toString(Y₀(Z))+"!"+"F=GM1M2/R²"+"!"+"F TIMES="+toString(Y₀(X))+"*"+toString(Y₀(Y))+"/"+toString(Y₀(Z))+"²"→Str0
+:Str0+"!"+"NEW F="+toString(Y₀(F))+" TIMES THE OLD"→Str0
+:"R0"→Str7
+:Goto WK
+:Lbl RC
+:ClrHome
+:Disp "RATIO: ORBIT SPEED + T","SAME PLANET, NEW RADIUS"
+:Input "RADIUS TIMES ",K
+:"R0"→Str7
+:If K≤0
+:Goto ER
+:1/√(K)→V
+:K^1.5→T
+:"GIVEN"+"!"+"RADIUS TIMES="+toString(Y₀(K))+"!"+"V=√(GM/R) V TIMES 1/√(K)"+"!"+"V TIMES "+toString(Y₀(V))+"!"+"T=2πR/V T TIMES K^1.5"+"!"+"T TIMES "+toString(Y₀(T))→Str0
+:Str0+"!"+"BIGGER ORBIT=SLOWER, LONGER"→Str0
+:"R0"→Str7
+:Goto WK
+:Lbl RD
+:ClrHome
+:Disp "RATIO: G ON A PLANET","COMPARED TO EARTH"
+:Input "MASS TIMES ",X
+:Input "RADIUS TIMES ",Y
+:"R0"→Str7
+:If Y=0
+:Goto ER
+:X/Y²→A
+:"GIVEN"+"!"+"MASS TIMES="+toString(Y₀(X))+"!"+"RADIUS TIMES="+toString(Y₀(Y))+"!"+"G=GM/R²"+"!"+"G TIMES="+toString(Y₀(X))+"/"+toString(Y₀(Y))+"²="+toString(Y₀(A))+"!"+"G THERE="+toString(Y₀(9.8A))+" M/S²"→Str0
+:"R0"→Str7
+:Goto WK
+:Lbl H1
+:ClrHome
+:Disp "RPM TO PERIOD"
+:Input "RPM ",N
+:"H0"→Str7
+:If N=0
+:Goto ER
+:60/N→T
+:"GIVEN"+"!"+"RPM="+toString(Y₀(N))+"!"+"T=60/RPM=60/"+toString(Y₀(N))+"!"+"T="+toString(Y₀(T))+" S"+"!"+"F="+toString(Y₀(N/60))+" HZ"→Str0
+:"H0"→Str7
+:Goto WK
+:Lbl H2
+:ClrHome
+:Disp "KM/H TO M/S"
+:Input "SPEED (KM/H) ",V
+:V/3.6→U
+:"GIVEN"+"!"+"SPEED="+toString(Y₀(V))+" KM/H"+"!"+"DIVIDE BY 3.6"+"!"+toString(Y₀(V))+"/3.6="+toString(Y₀(U))+" M/S"→Str0
+:"H0"→Str7
+:Goto WK
+:Lbl H3
+:ClrHome
+:Disp "WEIGHT TO MASS","WEIGHT IS IN NEWTONS"
+:Input "WEIGHT (N) ",W
+:W/G→M
+:"GIVEN"+"!"+"WEIGHT="+toString(Y₀(W))+" N"+"!"+"M=W/G="+toString(Y₀(W))+"/"+toString(Y₀(G))+"!"+"M="+toString(Y₀(M))+" KG"→Str0
+:"H0"→Str7
+:Goto WK
+:Lbl H4
+:ClrHome
+:Disp "KM TO M"
+:Input "DISTANCE (KM) ",D
+:1000D→X
+:"GIVEN"+"!"+"DISTANCE="+toString(Y₀(D))+" KM"+"!"+"TIMES 1000"+"!"+toString(Y₀(D))+" KM="+toString(Y₀(X))+" M"→Str0
+:"H0"→Str7
+:Goto WK
+:Lbl H5
+:ClrHome
+:Disp "DIAMETER TO RADIUS"
+:Input "DIAMETER (M) ",D
+:D/2→R
+:"GIVEN"+"!"+"DIAMETER="+toString(Y₀(D))+" M"+"!"+"R=D/2="+toString(Y₀(R))+" M"→Str0
+:"H0"→Str7
+:Goto WK
+:Lbl H6
+:ClrHome
+:Disp "HEIGHT TO ORBIT RADIUS","0 FOR EARTH"
+:Input "PLANET R (M) ",R
+:Input "HEIGHT (M) ",H
+:0→E
+:If R=0
+:Then
+:6.37ᴇ6→R
+:1→E
+:End
+:R+H→D
+:"GIVEN"+"!"+"PLANET R="+toString(Y₀(R))+" M"+"!"+"HEIGHT="+toString(Y₀(H))+" M"→Str0
+:If E=1
+:Then
+:Str0+"!"+"EARTH R=6.37ᴇ6 M"→Str0
+:End
+:Str0+"!"+"ORBIT R=R PLANET+H"+"!"+"R="+toString(Y₀(R))+"+"+toString(Y₀(H))+"="+toString(Y₀(D))+" M"→Str0
+:"H0"→Str7
+:Goto WK
+:Lbl NM
+:Menu("NOTES","CIRCLE BASICS",O1,"CENTER FORCE",O2,"LOOPS",O3,"HILLS+DIPS",O4,"CURVES",O5,"MORE",NN,"BACK",M
+:Lbl NN
+:Menu("NOTES 2","GRAVITY",O6,"PLANET DATA",O7,"RATIOS",O8,"SCI NOTATION",O9,"BACK",NM
+:Lbl O1
+:1→A
+:2→B
+:Goto S
+:Lbl O2
+:3→A
+:4→B
+:Goto S
+:Lbl O3
+:5→A
+:7→B
+:Goto S
+:Lbl O4
+:8→A
+:9→B
+:Goto S
+:Lbl O5
+:10→A
+:11→B
+:Goto S
+:Lbl O6
+:12→A
+:15→B
+:Goto S
+:Lbl O7
+:16→A
+:18→B
+:Goto S
+:Lbl O8
+:19→A
+:19→B
+:Goto S
+:Lbl O9
+:20→A
+:20→B
+:Goto S
+:Lbl S
+:A→N
+:Lbl D
+:ClrHome
+:For(I,1,7
+:Output(I,1,sub(Str9,112(N-1)+16(I-1)+1,16
+:End
+:Output(8,1,"< >MOVE CLR=MENU"
+:0→K
+:Repeat max(K={24,26,45
+:getKey→K
+:End
+:If K=45
+:Goto NM
+:If K=26 and N<B
+:N+1→N
+:If K=24 and N>A
+:N-1→N
+:Goto D
+:Lbl ER
+:"CHECK YOUR NUMBERS!A MASS, LENGTH, RADIUS OR!TIME IS 0 OR LESS, OR AN!ANGLE IS TOO BIG!TRY AGAIN WITH THE REAL!VALUES FROM THE PROBLEM"→Str0
+:Goto WK
+:Lbl WK
+:{I,J,K,L,T}→L₆
+:If sub(Str0,1,1)≠"!"
+:"!"+Str0→Str0
+:"WORK AND ANSWER"+Str0→Str0
+:" "→Str6
+:1→I
+:length(Str0)→L
+:While I≤L
+:inString(Str0,"!",I)→J
+:If J=0
+:L+1→J
+:If J>I
+:Then
+:sub(Str0,I,J-I)→Str5
+:Else
+:" "→Str5
+:End
+:While length(Str5)>26
+:Str6+sub(Str5,1,26)→Str6
+:sub(Str5,27,length(Str5)-26)→Str5
+:End
+:If length(Str5)<26
+:Str5+sub("                          ",1,26-length(Str5))→Str5
+:Str6+Str5→Str6
+:J+1→I
+:End
+:sub(Str6,2,length(Str6)-1)→Str6
+:length(Str6)/26→L
+:Lbl WW
+:0→T
+:Lbl WP
+:ClrHome
+:For(I,1,9
+:If 9T+I≤L
+:Output(I,1,sub(Str6,26(9T+I-1)+1,26
+:End
+:Output(10,1,"UP/DOWN=MORE CLEAR=DONE"
+:0→K
+:Repeat max(K={25,34,45,105
+:getKey→K
+:End
+:If K=45
+:Goto WX
+:If K=105 and 9T+9≥L
+:Goto WX
+:If K=25 and T>0
+:T-1→T
+:If (K=34 or K=105) and 9T+9<L
+:T+1→T
+:Goto WP
+:Lbl WX
+:Menu("DONE","SEE WORK AGAIN",WW,"CONTINUE",WR,"MAIN MENU",M
+:Lbl WR
+:L₆(1)→I
+:L₆(2)→J
+:L₆(3)→K
+:L₆(4)→L
+:L₆(5)→T
+:If Str7="B0"
+:Goto B0
+:If Str7="B6"
+:Goto B6
+:If Str7="C0"
+:Goto C0
+:If Str7="C9"
+:Goto C9
+:If Str7="G0"
+:Goto G0
+:If Str7="G6"
+:Goto G6
+:If Str7="G9"
+:Goto G9
+:If Str7="H0"
+:Goto H0
+:If Str7="L0"
+:Goto L0
+:If Str7="L9"
+:Goto L9
+:If Str7="R0"
+:Goto R0
+:Goto M
+:Lbl ZZ
+:ClrHome
+:Disp "TYPE 9.8 OR 10"
+:Input "G=",G
+:If G≤0
+:9.8→G
+:Goto M
+:Lbl Q
+:ClrHome
+:Disp "GOOD LUCK!"

@@ -4,6 +4,22 @@ import math, re
 from tivars import TIProgram
 
 class TIError(Exception): pass
+
+def tidisp(x):
+    """how a TI-84 shows a number in Normal Float mode"""
+    x = float(x)
+    if x == 0: return "0"
+    a = abs(x)
+    if 1e-3 <= a < 1e10:
+        s = ("%.10g" % float("%.10g" % x))
+        if "e" in s: s = ("%.12f" % x).rstrip("0").rstrip(".")
+        if s.startswith("0."): s = s[1:]
+        if s.startswith("-0."): s = "-" + s[2:]
+    else:
+        m, e = ("%.9e" % x).split("e")
+        m = m.rstrip("0").rstrip(".")
+        s = f"{m}ᴇ{int(e)}"
+    return s.replace("-", "⁻")
 class Done(Exception): pass
 
 FUNCS = {
@@ -11,7 +27,7 @@ FUNCS = {
  "√(": "_sqrt(", "round(": "_round(", "toString(": "_tostr(", "sub(": "_sub(", "inStr(": "_instr(",
  "length(": "_len(", "inString(": "_instr(", "max(": "_max(", "min(": "_min(", "abs(": "abs(", "R►Pr(": "_rpr(", "R►Pθ(": "_rpt(",
  "sum(": "_sum(", "int(": "_int(", "solve(": "_solve(", "dim(": "_len(",
- "fPart(": "_fpart(", "not(": "_not(", "iPart(": "_ipart(", "gcd(": "_gcd(",
+ "fPart(": "_fpart(", "not(": "_not(", "Y₀(": "_Y0(", "log(": "_log(", "iPart(": "_ipart(", "gcd(": "_gcd(",
 }
 VARNAMES = {"θ": "TH"}
 
@@ -113,8 +129,7 @@ class Calc:
             return math.sqrt(x)
         def tostr(x):
             if isinstance(x, str): raise TIError("DATA TYPE toString(str)")
-            if float(x).is_integer() and abs(x) < 1e10: return str(int(x)).replace("-", "⁻")
-            return ("%.10g" % x).replace("-", "⁻").replace("e", "ᴇ")
+            return tidisp(x)
         def rnd(x, n=9):
             return round(x, int(n))
         def sub(s, a, n):
@@ -138,7 +153,15 @@ class Calc:
                 "_min": lambda *a: min(a[0]) if len(a) == 1 else min(a),
                 "_rpr": lambda x, y: math.hypot(x, y), "_rpt": lambda x, y: math.degrees(math.atan2(y, x)),
                 "_sum": sum, "_int": math.floor, "_solve": self.solve,
-                "_fpart": lambda x: math.fmod(x, 1), "_not": lambda x: float(not x), "_ipart": lambda x: float(int(x)), "_gcd": self.gcd}
+                "_fpart": lambda x: math.fmod(x, 1), "_not": lambda x: float(not x), "_Y0": self.y0, "_log": self.log10, "_ipart": lambda x: float(int(x)), "_gcd": self.gcd}
+    def log10(self, x):
+        if x <= 0: raise TIError(f"DOMAIN log({x})")
+        return math.log10(x)
+    def y0(self, x):
+        if not getattr(self, "Y0", None): raise TIError("UNDEFINED Y0")
+        save = self.V["X"]; self.V["X"] = x
+        try: return self.ev(self.Y0)
+        finally: self.V["X"] = save
     def gcd(self, a, b):
         if a < 0 or b < 0 or a != int(a) or b != int(b): raise TIError(f"DOMAIN gcd({a},{b})")
         return float(math.gcd(int(a), int(b)))
@@ -188,6 +211,9 @@ class Calc:
             n = m.group(1); idx = int(self.ev(m.group(2)))
             if n not in self.L or not 1 <= idx <= len(self.L[n]): raise TIError("INVALID DIM " + tgt)
             self.L[n][idx - 1] = float(val); return
+        if tgt == "Y₀":
+            if not isinstance(val, str): raise TIError("DATA TYPE store to Y0")
+            self.Y0 = val; return
         if tgt.startswith("Str"):
             if not isinstance(val, str) and getattr(self, "auto", None): val = "M"
             if not isinstance(val, str): raise TIError("DATA TYPE store to " + tgt)
@@ -223,7 +249,7 @@ class Calc:
                 steps += 1
                 if steps > self.maxsteps: raise TIError("too many steps (infinite loop?)")
                 l = L[pc]
-                if l.startswith("Lbl ") or l == "" or l == "Degree" or l.startswith("Pause") or l == "ClrHome":
+                if l.startswith("Lbl ") or l == "" or l in ("Degree", "Func", "FnOff 0") or l.startswith("Pause") or l == "ClrHome":
                     pc += 1; continue
                 if l.startswith("Goto "):
                     lab = l[5:]

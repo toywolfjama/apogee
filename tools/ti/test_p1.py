@@ -1,8 +1,8 @@
 import sys, math, re
 from tisim import *
-L=load("P1MOTION.8xp")
+L=load(sys.argv[1] if len(sys.argv)>1 else "P1MOTION.8xp")
 def go(path, ins, expect=None, show=False, keys=(34,34,45)):
-    sc=[("menu",m) for m in path]+[("in",v) for v in ins]+[("key",k) for k in keys]+[("menu","CONTINUE")]
+    sc=[("menu","MORE"),("menu","SET G (10/9.8)"),("in",10)]+[("menu",m) for m in path]+[("in",v) for v in ins]+[("key",k) for k in keys]+[("menu","CONTINUE")]
     c=Calc(L,sc); c.run()
     w=c.works[-1] if c.works else ""
     ok=True
@@ -58,4 +58,4 @@ c=go(["MORE","CUSTOM EQUATION","DX=V0T+1/2AT²"],["T",30,0,10],["T=2.4495"],show
 c=go(["MORE","CUSTOM EQUATION","V=V0+AT"],["A",20,0,4],["A=5"])
 # notes viewer and entry dispatch
 c=Calc(L,[("menu","NOTES"),("menu","PROJECTILES"),("key",26),("key",26),("key",24),("key",45),("menu","BACK"),("menu","MORE"),("menu","QUIT")]); print("notes:",c.run(), c.menus)
-c=Calc(L,[("menu","LEVEL GROUND")]); c.V["Z"]=77113; print("entry:",c.run(), c.menus)
+c=Calc(L,[("in",20),("in",30),("key",45),("menu","MAIN MENU"),("menu","MORE"),("menu","QUIT")]); c.V["Z"]=77113; print("entry:",c.run(), "RANGE" in c.works[-1])

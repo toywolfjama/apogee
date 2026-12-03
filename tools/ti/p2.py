@@ -175,7 +175,7 @@ add = L.extend
 add(["ClrHome", 'Disp "LOADING..."'])
 code, ranges = slides(NOTES)
 add(code)
-add(["10→G", "Degree", "If Z<77200 or Z>77299", "Goto M", "Z-77200→E", "0→Z"])
+add(["9.8→G", "Degree"] + FMT + [ "If Z<77200 or Z>77299", "Goto M", "Z-77200→E", "0→Z"])
 ENTRY = {1: "FW", 2: "BX", 3: "RP", 4: "PL", 5: "CG", 6: "NM", 7: "B1", 8: "R1", 9: "A1", 10: "A2", 11: "E1", 12: "C1", 13: "C3", 14: "G1", 15: "S0", 16: "N1", 17: "C2", 18: "G3", 19: "F5", 20: "F1", 21: "F2", 22: "S0"}
 for k, v in ENTRY.items():
     add([f"If E={k}", f"Goto {v}"])
@@ -383,7 +383,7 @@ S += custom([
   ("V=2(PI)R/T", "V-2πR/T", "VRT", ["V=SPEED", "R=RADIUS", "T=PERIOD (S)"]),
   ("FN=MG COS θ", "N-MGcos(θ)", "NMθ", ["N=NORMAL F", "M=MASS", "θ=ANGLE (DEG)"]),
 ], "MO", "X")
-S += ["Lbl ZZ", "ClrHome", 'Disp "TYPE 10 OR 9.8"', 'Input "G=",G', "If G≤0", "10→G", "Goto M",
+S += ["Lbl ZZ", "ClrHome", 'Disp "TYPE 9.8 OR 10"', 'Input "G=",G', "If G≤0", "9.8→G", "Goto M",
       "Lbl Q", "ClrHome", 'Disp "GOOD LUCK"']
 add(S)
 rets = [l[1:l.index('"', 1)] for l in L if l.endswith('→Str7') and l.startswith('"')]

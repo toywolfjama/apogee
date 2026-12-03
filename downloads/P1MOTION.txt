@@ -1,0 +1,812 @@
+P1MOTION (TI-84 Plus CE) - TI-BASIC source
+Every line below is one program line. → is the STO> key.
+
+:ClrHome
+:Disp "LOADING..."
+:"5 THINGS        V0 START SPEED  V  END SPEED    A  ACCELERATION T  TIME         DX DISTANCE     KNOW 3, FIND 1  "→Str9
+:Str9+"WHICH EQUATION  NO DX?           V=V0+AT        NO A?            DX=1/2(V+V0)T  NO V?            DX=V0T+1/2AT²  "→Str9
+:Str9+"WHICH EQUATION 2NO T?            V²=V0²+2ADX                    PICK THE ONE    MISSING THE ONE YOU DONT NEED   "→Str9
+:Str9+"EVERY PROBLEM   1 PICK + SIDE   2 LIST V0 V A T   AND DX        3 ADD HIDDEN 0S 4 PICK EQUATION 5 SOLVE+UNITS   "→Str9
+:Str9+"HIDDEN VALUES   AT REST V=0     FROM REST V0=0  DROPPED V0=0    STOPS V=0       TOP OF THROW      V=0           "→Str9
+:Str9+"MORE            FREE FALL         A=-10 (UP +)  CONST SPEED A=0 HORIZONTAL       LAUNCH VY0=0   LEVEL GROUND    "→Str9
+:Str9+"MORE 2           SAME H START    AND END        KM/H /3.6=M/S   BACK/LEFT/DOWN    NEGATIVE      BRAKES A<0      "→Str9
+:Str9+"FREE FALL       A=-G ALWAYS     EVEN AT TOP     TOP V=0 A=-10   MASS DOESNT       MATTER        G=10 M/S²       "→Str9
+:Str9+"DROPPED         T=SQRT(2H/G)    V=SQRT(2GH)     EX H=45         T=SQRT(9)=3S    V=30 M/S                        "→Str9
+:Str9+"THROWN UP       T TOP=V0/G      H MAX=V0²/(2G)  BACK DOWN SAME    SPEED         TOTAL T=2V0/G   (SAME HEIGHT)   "→Str9
+:Str9+"X-T GRAPH       SLOPE=VELOCITY  FLAT=AT REST    STRAIGHT=CONST VCURVE UP=         SPEEDING UP +                 "→Str9
+:Str9+"V-T GRAPH       SLOPE=ACCEL     AREA=DX         FLAT=CONST V    CROSS 0=TURNS     AROUND        BELOW AXIS=-DX  "→Str9
+:Str9+"A-T GRAPH       AREA=CHANGE IN V                SPEEDING UP?    V,A SAME SIGN   SLOWING DOWN?   V,A OPPOSITE    "→Str9
+:Str9+"PROJECTILES     X AND Y SEPARATEONLY T IS SHAREDX  VX CONSTANT    DX=VX*T       Y  FREE FALL      A=-10         "→Str9
+:Str9+"AT AN ANGLE     VX=V0 COS θ     VY=V0 SIN θ     T UP=VY/G       T TOTAL=2VY/G   RANGE=VX*T      H=VY²/(2G)      "→Str9
+:Str9+"OFF A CLIFF     VY0=0           T=SQRT(2H/G)    RANGE=V0*T      TOP OF PATH      VY=0, VX SAME  45 DEG=MAX RANGE"→Str9
+:Str9+"COMPONENTS      AX=A COS θ      AY=A SIN θ      θ FROM X AXIS   BACK TO ONE     A=SQRT(AX²+AY²) θ=TAN-1(AY/AX)  "→Str9
+:Str9+"ADDING          ADD ALL X       ADD ALL Y       THEN REBUILD    3-4-5 TRIANGLE  SIN 30=.5       COS 60=.5       "→Str9
+:Str9+"RELATIVE MOTION V GROUND=        V REL TRAIN     +V TRAIN       TOWARD EACH      OTHER  ADD     SAME WAY  SUB   "→Str9
+:Str9+"RIVER           AIM ACROSS      T=WIDTH/VBOAT   DRIFT=VRIVER*T  V=SQRT(VB²+VR²) LAND STRAIGHT   V=SQRT(VB²-VR²) "→Str9
+:9.8→G
+:Degree
+:Func
+:"(abs(X)≥.1 and abs(X)<1ᴇ6)round(X,3)+not(abs(X)≥.1 and abs(X)<1ᴇ6)round(X10^(3-int(log(abs(X)+(X=0)))),0)10^(int(log(abs(X)+(X=0)))-3)"→Y₀
+:FnOff 0
+:If Z<77100 or Z>77199
+:Goto M
+:Z-77100→E
+:0→Z
+:If E=1
+:Goto FW
+:If E=2
+:Goto PJ
+:If E=3
+:Goto VC
+:If E=4
+:Goto GR
+:If E=5
+:Goto NM
+:If E=6
+:Goto K1
+:If E=7
+:Goto K2
+:If E=8
+:Goto K4
+:If E=9
+:Goto K5
+:If E=10
+:Goto K9
+:If E=11
+:Goto KE
+:If E=12
+:Goto KF
+:If E=13
+:Goto P1
+:If E=14
+:Goto P2
+:If E=15
+:Goto P3
+:If E=16
+:Goto V4
+:If E=17
+:Goto F1
+:If E=18
+:Goto F2
+:If E=19
+:Goto F3
+:If E=20
+:Goto F4
+:If E=21
+:Goto F5
+:Lbl M
+:Menu("P1MOTION UNIT 1","FIND WHAT?",FW,"PROJECTILES",PJ,"VECTORS+RIVER",VC,"GRAPHS",GR,"HIDDEN VALUES",H0,"NOTES",NM,"MORE",MO
+:Lbl MO
+:Menu("MORE","CUSTOM EQUATION",C0,"SET G (10/9.8)",ZZ,"QUIT",Q,"BACK",M
+:Lbl FW
+:Menu("FIND WHAT?","FINAL SPEED V",F1,"DISTANCE DX",F2,"ACCELERATION A",F3,"TIME T",F4,"START SPEED V0",F5,"PROJECTILE",PJ,"BACK",M
+:Lbl F1
+:Menu("FIND V. YOU HAVE","V0, A, T",K1,"V0, A, DX",K2,"V0, DX, T",K3,"DROPPED FROM H",K4,"THROWN UP,LANDS",KF,"BACK",FW
+:Lbl F2
+:Menu("FIND DX. HAVE","V0, A, T",K5,"V0, V, T",K6,"V0, V, A",K7,"MAX HEIGHT UP",K8,"GRAPH AREA",GR,"BACK",FW
+:Lbl F3
+:Menu("FIND A. YOU HAVE","V0, V, T",K9,"V0, V, DX",KA,"V0, DX, T",KB,"GRAPH SLOPE",R1,"BACK",FW
+:Lbl F4
+:Menu("FIND T. YOU HAVE","V0, V, A",KC,"V0, V, DX",KD,"V0, A, DX",KE,"DROPPED FROM H",K4,"THROWN UP,LANDS",KF,"TIME TO TOP",K8,"BACK",FW
+:Lbl F5
+:Menu("FIND V0. HAVE","V, A, T",KG,"V, A, DX",KH,"DX, A, T",KI,"HOW HIGH IT WENT",KJ,"BACK",FW
+:Lbl K1
+:ClrHome
+:Disp "FIND V","V=V0+AT","BACKWARD/DOWN = NEGATIVE"
+:Input "V0 (M/S) ",U
+:Input "A (M/S²) ",A
+:Input "T (S) ",T
+:U+AT→V
+:"GIVEN"+"!"+"V0="+toString(Y₀(U))+" M/S"+"!"+"A="+toString(Y₀(A))+" M/S²"+"!"+"T="+toString(Y₀(T))+" S"+"!"+"V=V0+AT"+"!"+"V="+toString(Y₀(U))+"+"+toString(Y₀(A))+"*"+toString(Y₀(T))→Str0
+:Str0+"!"+"V="+toString(Y₀(U))+"+"+toString(Y₀(AT))+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:"F1"→Str7
+:Goto WK
+:Lbl K2
+:ClrHome
+:Disp "FIND V (NO TIME)","V²=V0²+2ADX"
+:Input "V0 (M/S) ",U
+:Input "A (M/S²) ",A
+:Input "DX (M) ",D
+:U²+2AD→S
+:"GIVEN"+"!"+"V0="+toString(Y₀(U))+" M/S"+"!"+"A="+toString(Y₀(A))+" M/S²"+"!"+"DX="+toString(Y₀(D))+" M"+"!"+"V²=V0²+2ADX"+"!"+"V²="+toString(Y₀(U))+"²+2*"+toString(Y₀(A))+"*"+toString(Y₀(D))→Str0
+:Str0+"!"+"V²="+toString(Y₀(U²))+"+"+toString(Y₀(2AD))+"!"+"V²="+toString(Y₀(S))→Str0
+:If S≥0
+:Then
+:Str0+"!"+"V=SQRT("+toString(Y₀(S))+")"+"!"+"V=+/-"+toString(Y₀(√(S)))+" M/S"+"!"+"(SIGN = DIRECTION)"→Str0
+:Else
+:Str0+"!"+"V² IS NEGATIVE"+"!"+"IT NEVER GETS THAT FAR"→Str0
+:End
+:"F1"→Str7
+:Goto WK
+:Lbl K3
+:ClrHome
+:Disp "FIND V (NO ACCEL)","DX=1/2(V+V0)T"
+:Input "V0 (M/S) ",U
+:Input "DX (M) ",D
+:Input "T (S) ",T
+:2D/T-U→V
+:"GIVEN"+"!"+"V0="+toString(Y₀(U))+" M/S"+"!"+"DX="+toString(Y₀(D))+" M"+"!"+"T="+toString(Y₀(T))+" S"+"!"+"DX=1/2(V+V0)T"+"!"+"V=2DX/T-V0"→Str0
+:Str0+"!"+"V=2*"+toString(Y₀(D))+"/"+toString(Y₀(T))+"-"+toString(Y₀(U))+"!"+"V="+toString(Y₀(2D/T))+"-"+toString(Y₀(U))+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:"F1"→Str7
+:Goto WK
+:Lbl K4
+:ClrHome
+:Disp "DROPPED FROM HEIGHT","V0=0, FALLS DOWN"
+:Input "HEIGHT (M) ",H
+:√(2H/G)→T
+:√(2GH)→V
+:"GIVEN"+"!"+"HEIGHT="+toString(Y₀(H))+" M"+"!"+"DROPPED SO V0=0"+"!"+"DX=1/2GT²"+"!"+"T=SQRT(2H/G)"+"!"+"T=SQRT(2*"+toString(Y₀(H))+"/"+toString(Y₀(G))+")"→Str0
+:Str0+"!"+"T="+toString(Y₀(T))+" S"+"!"+"V²=2GH"+"!"+"V=SQRT(2*"+toString(Y₀(G))+"*"+toString(Y₀(H))+")"+"!"+"V="+toString(Y₀(V))+" M/S (DOWN)"→Str0
+:"F1"→Str7
+:Goto WK
+:Lbl K5
+:ClrHome
+:Disp "FIND DX (NO FINAL V)","DX=V0T+1/2AT²"
+:Input "V0 (M/S) ",U
+:Input "A (M/S²) ",A
+:Input "T (S) ",T
+:UT+.5AT²→D
+:"GIVEN"+"!"+"V0="+toString(Y₀(U))+" M/S"+"!"+"A="+toString(Y₀(A))+" M/S²"+"!"+"T="+toString(Y₀(T))+" S"+"!"+"DX=V0T+1/2AT²"+"!"+"DX="+toString(Y₀(U))+"*"+toString(Y₀(T))+"+.5*"+toString(Y₀(A))+"*"+toString(Y₀(T))+"²"→Str0
+:Str0+"!"+"DX="+toString(Y₀(UT))+"+"+toString(Y₀(.5AT²))+"!"+"DX="+toString(Y₀(D))+" M"→Str0
+:"F2"→Str7
+:Goto WK
+:Lbl K6
+:ClrHome
+:Disp "FIND DX (NO ACCEL)","DX=1/2(V+V0)T"
+:Input "V0 (M/S) ",U
+:Input "V (M/S) ",V
+:Input "T (S) ",T
+:.5(V+U)T→D
+:"GIVEN"+"!"+"V0="+toString(Y₀(U))+" M/S"+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"T="+toString(Y₀(T))+" S"+"!"+"DX=1/2(V+V0)T"+"!"+"DX=.5*("+toString(Y₀(V))+"+"+toString(Y₀(U))+")*"+toString(Y₀(T))→Str0
+:Str0+"!"+"DX=.5*"+toString(Y₀(V+U))+"*"+toString(Y₀(T))+"!"+"DX="+toString(Y₀(D))+" M"→Str0
+:"F2"→Str7
+:Goto WK
+:Lbl K7
+:ClrHome
+:Disp "FIND DX (NO TIME)","V²=V0²+2ADX","STOPPING? V=0, A NEGATIVE"
+:Input "V0 (M/S) ",U
+:Input "V (M/S) ",V
+:Input "A (M/S²) ",A
+:(V²-U²)/(2A)→D
+:"GIVEN"+"!"+"V0="+toString(Y₀(U))+" M/S"+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"A="+toString(Y₀(A))+" M/S²"+"!"+"V²=V0²+2ADX"+"!"+"DX=(V²-V0²)/(2A)"→Str0
+:Str0+"!"+"DX=("+toString(Y₀(V))+"²-"+toString(Y₀(U))+"²)/(2*"+toString(Y₀(A))+")"+"!"+"DX="+toString(Y₀(V²-U²))+"/"+toString(Y₀(2A))+"!"+"DX="+toString(Y₀(D))+" M"→Str0
+:"F2"→Str7
+:Goto WK
+:Lbl K8
+:ClrHome
+:Disp "THROWN STRAIGHT UP","AT THE TOP V=0"
+:Input "SPEED UP (M/S) ",U
+:U²/(2G)→H
+:U/G→T
+:"GIVEN"+"!"+"SPEED UP="+toString(Y₀(U))+" M/S"+"!"+"TOP V=0, A=-G"+"!"+"0=V0²-2GH"+"!"+"H=V0²/(2G)"+"!"+"H="+toString(Y₀(U))+"²/(2*"+toString(Y₀(G))+")"→Str0
+:Str0+"!"+"H="+toString(Y₀(H))+" M"+"!"+"0=V0-GT"+"!"+"T TOP=V0/G="+toString(Y₀(U))+"/"+toString(Y₀(G))+"!"+"T TOP="+toString(Y₀(T))+" S"+"!"+"UP AND BACK="+toString(Y₀(2T))+" S"→Str0
+:"F2"→Str7
+:Goto WK
+:Lbl K9
+:ClrHome
+:Disp "FIND A (NO DISTANCE)","A=(V-V0)/T"
+:Input "V0 (M/S) ",U
+:Input "V (M/S) ",V
+:Input "T (S) ",T
+:(V-U)/T→A
+:"GIVEN"+"!"+"V0="+toString(Y₀(U))+" M/S"+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"T="+toString(Y₀(T))+" S"+"!"+"V=V0+AT"+"!"+"A=(V-V0)/T"→Str0
+:Str0+"!"+"A=("+toString(Y₀(V))+"-"+toString(Y₀(U))+")/"+toString(Y₀(T))+"!"+"A="+toString(Y₀(V-U))+"/"+toString(Y₀(T))+"!"+"A="+toString(Y₀(A))+" M/S²"→Str0
+:If A*V<0
+:Then
+:Str0+"!"+"V AND A OPPOSITE SIGNS"+"!"+"SO IT IS SLOWING DOWN"→Str0
+:End
+:"F3"→Str7
+:Goto WK
+:Lbl KA
+:ClrHome
+:Disp "FIND A (NO TIME)","V²=V0²+2ADX"
+:Input "V0 (M/S) ",U
+:Input "V (M/S) ",V
+:Input "DX (M) ",D
+:(V²-U²)/(2D)→A
+:"GIVEN"+"!"+"V0="+toString(Y₀(U))+" M/S"+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"DX="+toString(Y₀(D))+" M"+"!"+"V²=V0²+2ADX"+"!"+"A=(V²-V0²)/(2DX)"→Str0
+:Str0+"!"+"A=("+toString(Y₀(V))+"²-"+toString(Y₀(U))+"²)/(2*"+toString(Y₀(D))+")"+"!"+"A="+toString(Y₀(V²-U²))+"/"+toString(Y₀(2D))+"!"+"A="+toString(Y₀(A))+" M/S²"→Str0
+:"F3"→Str7
+:Goto WK
+:Lbl KB
+:ClrHome
+:Disp "FIND A (NO FINAL V)","DX=V0T+1/2AT²"
+:Input "V0 (M/S) ",U
+:Input "DX (M) ",D
+:Input "T (S) ",T
+:2(D-UT)/T²→A
+:"GIVEN"+"!"+"V0="+toString(Y₀(U))+" M/S"+"!"+"DX="+toString(Y₀(D))+" M"+"!"+"T="+toString(Y₀(T))+" S"+"!"+"DX=V0T+1/2AT²"+"!"+"A=2(DX-V0T)/T²"→Str0
+:Str0+"!"+"A=2*("+toString(Y₀(D))+"-"+toString(Y₀(U))+"*"+toString(Y₀(T))+")/"+toString(Y₀(T))+"²"+"!"+"A=2*"+toString(Y₀(D-UT))+"/"+toString(Y₀(T²))+"!"+"A="+toString(Y₀(A))+" M/S²"→Str0
+:"F3"→Str7
+:Goto WK
+:Lbl KC
+:ClrHome
+:Disp "FIND T (NO DISTANCE)","T=(V-V0)/A"
+:Input "V0 (M/S) ",U
+:Input "V (M/S) ",V
+:Input "A (M/S²) ",A
+:(V-U)/A→T
+:"GIVEN"+"!"+"V0="+toString(Y₀(U))+" M/S"+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"A="+toString(Y₀(A))+" M/S²"+"!"+"V=V0+AT"+"!"+"T=(V-V0)/A"→Str0
+:Str0+"!"+"T=("+toString(Y₀(V))+"-"+toString(Y₀(U))+")/"+toString(Y₀(A))+"!"+"T="+toString(Y₀(V-U))+"/"+toString(Y₀(A))+"!"+"T="+toString(Y₀(T))+" S"→Str0
+:If T<0
+:Then
+:Str0+"!"+"T<0 CHECK YOUR SIGNS"→Str0
+:End
+:"F4"→Str7
+:Goto WK
+:Lbl KD
+:ClrHome
+:Disp "FIND T (NO ACCEL)","DX=1/2(V+V0)T"
+:Input "V0 (M/S) ",U
+:Input "V (M/S) ",V
+:Input "DX (M) ",D
+:2D/(V+U)→T
+:"GIVEN"+"!"+"V0="+toString(Y₀(U))+" M/S"+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"DX="+toString(Y₀(D))+" M"+"!"+"DX=1/2(V+V0)T"+"!"+"T=2DX/(V+V0)"→Str0
+:Str0+"!"+"T=2*"+toString(Y₀(D))+"/("+toString(Y₀(V))+"+"+toString(Y₀(U))+")"+"!"+"T="+toString(Y₀(2D))+"/"+toString(Y₀(V+U))+"!"+"T="+toString(Y₀(T))+" S"→Str0
+:"F4"→Str7
+:Goto WK
+:Lbl KE
+:ClrHome
+:Disp "FIND T (NO FINAL V)","DX=V0T+1/2AT²","USES QUADRATIC FORMULA"
+:Input "V0 (M/S) ",U
+:Input "A (M/S²) ",A
+:Input "DX (M) ",D
+:U²+2AD→S
+:If A=0
+:D/U→T
+:If A≠0 and S≥0
+:(⁻U+√(S))/A→P
+:If A≠0 and S≥0
+:(⁻U-√(S))/A→Q
+:If A≠0 and S≥0
+:max(P,Q)→T
+:If A≠0 and S≥0 and min(P,Q)>0
+:min(P,Q)→T
+:"GIVEN"+"!"+"V0="+toString(Y₀(U))+" M/S"+"!"+"A="+toString(Y₀(A))+" M/S²"+"!"+"DX="+toString(Y₀(D))+" M"+"!"+"DX=V0T+1/2AT²"→Str0
+:If A=0
+:Then
+:Str0+"!"+"A=0 SO DX=V0T"+"!"+"T=DX/V0="+toString(Y₀(D))+"/"+toString(Y₀(U))+"!"+"T="+toString(Y₀(T))+" S"→Str0
+:End
+:If A≠0
+:Then
+:Str0+"!"+"1/2AT²+V0T-DX=0"+"!"+"a="+toString(Y₀(.5A))+" b="+toString(Y₀(U))+" c="+toString(Y₀(⁻D))+"!"+"T=(-b+/-SQRT(b²-4ac))/2a"+"!"+"b²-4ac=V0²+2A*DX="+toString(Y₀(S))→Str0
+:End
+:If A≠0 and S<0
+:Then
+:Str0+"!"+"NEGATIVE NEVER REACHES DX"→Str0
+:End
+:If A≠0 and S≥0
+:Then
+:Str0+"!"+"T1="+toString(Y₀(P))+" S"+"!"+"T2="+toString(Y₀(Q))+" S"+"!"+"USE THE POSITIVE ONE"+"!"+"T="+toString(Y₀(T))+" S"→Str0
+:End
+:"F4"→Str7
+:Goto WK
+:Lbl KF
+:ClrHome
+:Disp "THROWN UP, LANDS LOWER","TYPE 0 IF IT LANDS AT","THE SAME HEIGHT"
+:Input "SPEED UP (M/S) ",U
+:Input "START H (M) ",H
+:(U+√(U²+2GH))/G→T
+:U-GT→V
+:U²/(2G)→R
+:"GIVEN"+"!"+"SPEED UP="+toString(Y₀(U))+" M/S"+"!"+"START H="+toString(Y₀(H))+" M"+"!"+"UP IS +, A=-G, DY=-H"+"!"+"-H=V0T-1/2GT²"+"!"+"1/2GT²-V0T-H=0"→Str0
+:Str0+"!"+"T=(V0+SQRT(V0²+2GH))/G"+"!"+"T=("+toString(Y₀(U))+"+SQRT("+toString(Y₀(U))+"²+2*"+toString(Y₀(G))+"*"+toString(Y₀(H))+"))/"+toString(Y₀(G))+"!"+"T="+toString(Y₀(T))+" S"+"!"+"V=V0-GT="+toString(Y₀(U))+"-"+toString(Y₀(G))+"*"+toString(Y₀(T))+"!"+"V="+toString(Y₀(V))+" M/S (-=DOWN)"+"!"+"RISES "+toString(Y₀(R))+" M ABOVE START"→Str0
+:"F4"→Str7
+:Goto WK
+:Lbl KG
+:ClrHome
+:Disp "FIND V0 (NO DISTANCE)","V0=V-AT"
+:Input "V (M/S) ",V
+:Input "A (M/S²) ",A
+:Input "T (S) ",T
+:V-AT→U
+:"GIVEN"+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"A="+toString(Y₀(A))+" M/S²"+"!"+"T="+toString(Y₀(T))+" S"+"!"+"V=V0+AT"+"!"+"V0=V-AT"→Str0
+:Str0+"!"+"V0="+toString(Y₀(V))+"-"+toString(Y₀(A))+"*"+toString(Y₀(T))+"!"+"V0="+toString(Y₀(U))+" M/S"→Str0
+:"F5"→Str7
+:Goto WK
+:Lbl KH
+:ClrHome
+:Disp "FIND V0 (NO TIME)","V0²=V²-2ADX"
+:Input "V (M/S) ",V
+:Input "A (M/S²) ",A
+:Input "DX (M) ",D
+:V²-2AD→S
+:"GIVEN"+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"A="+toString(Y₀(A))+" M/S²"+"!"+"DX="+toString(Y₀(D))+" M"+"!"+"V²=V0²+2ADX"+"!"+"V0²=V²-2ADX"→Str0
+:Str0+"!"+"V0²="+toString(Y₀(V))+"²-2*"+toString(Y₀(A))+"*"+toString(Y₀(D))+"!"+"V0²="+toString(Y₀(S))→Str0
+:If S≥0
+:Then
+:Str0+"!"+"V0="+toString(Y₀(√(S)))+" M/S"→Str0
+:Else
+:Str0+"!"+"NEGATIVE CHECK SIGNS"→Str0
+:End
+:"F5"→Str7
+:Goto WK
+:Lbl KI
+:ClrHome
+:Disp "FIND V0 (NO FINAL V)","DX=V0T+1/2AT²"
+:Input "DX (M) ",D
+:Input "A (M/S²) ",A
+:Input "T (S) ",T
+:(D-.5AT²)/T→U
+:"GIVEN"+"!"+"DX="+toString(Y₀(D))+" M"+"!"+"A="+toString(Y₀(A))+" M/S²"+"!"+"T="+toString(Y₀(T))+" S"+"!"+"DX=V0T+1/2AT²"+"!"+"V0=(DX-1/2AT²)/T"→Str0
+:Str0+"!"+"V0=("+toString(Y₀(D))+"-"+toString(Y₀(.5AT²))+")/"+toString(Y₀(T))+"!"+"V0="+toString(Y₀(U))+" M/S"→Str0
+:"F5"→Str7
+:Goto WK
+:Lbl KJ
+:ClrHome
+:Disp "LAUNCH SPEED FROM HEIGHT","THROWN UP, MAX HEIGHT H"
+:Input "MAX H (M) ",H
+:√(2GH)→U
+:"GIVEN"+"!"+"MAX H="+toString(Y₀(H))+" M"+"!"+"TOP V=0"+"!"+"0=V0²-2GH"+"!"+"V0=SQRT(2GH)"+"!"+"V0=SQRT(2*"+toString(Y₀(G))+"*"+toString(Y₀(H))+")"→Str0
+:Str0+"!"+"V0="+toString(Y₀(U))+" M/S"→Str0
+:"F5"→Str7
+:Goto WK
+:Lbl PJ
+:Menu("PROJECTILE","LEVEL GROUND",P1,"FLAT OFF A CLIFF",P2,"ANGLE + HEIGHT",P3,"LAUNCH SPEED",P4,"V AT A TIME",P5,"BACK",M
+:Lbl P1
+:ClrHome
+:Disp "LEVEL GROUND","LANDS AT LAUNCH HEIGHT"
+:Input "V0 (M/S) ",U
+:Input "ANGLE (DEG) ",θ
+:Ucos(θ)→X
+:Usin(θ)→Y
+:2Y/G→T
+:XT→R
+:Y²/(2G)→H
+:"GIVEN"+"!"+"V0="+toString(Y₀(U))+" M/S"+"!"+"ANGLE="+toString(Y₀(θ))+" DEG"+"!"+"VX=V0 COS θ="+toString(Y₀(U))+"*"+toString(Y₀(cos(θ)))+"!"+"VX="+toString(Y₀(X))+" M/S"+"!"+"VY=V0 SIN θ="+toString(Y₀(U))+"*"+toString(Y₀(sin(θ)))→Str0
+:Str0+"!"+"VY="+toString(Y₀(Y))+" M/S"+"!"+"T UP=VY/G="+toString(Y₀(Y/G))+" S"+"!"+"T TOTAL=2VY/G"+"!"+"T="+toString(Y₀(T))+" S"+"!"+"RANGE=VX*T="+toString(Y₀(X))+"*"+toString(Y₀(T))+"!"+"RANGE="+toString(Y₀(R))+" M"→Str0
+:Str0+"!"+"MAX H=VY²/(2G)"+"!"+"H="+toString(Y₀(Y))+"²/(2*"+toString(Y₀(G))+")"+"!"+"H="+toString(Y₀(H))+" M"+"!"+"SPEED AT TOP=VX="+toString(Y₀(X))→Str0
+:"PJ"→Str7
+:Goto WK
+:Lbl P2
+:ClrHome
+:Disp "LAUNCHED FLAT (HORIZ)","VY0=0"
+:Input "V0 (M/S) ",U
+:Input "HEIGHT (M) ",H
+:√(2H/G)→T
+:UT→R
+:GT→Y
+:√(U²+Y²)→V
+:tan⁻¹(Y/U)→θ
+:"GIVEN"+"!"+"V0="+toString(Y₀(U))+" M/S"+"!"+"HEIGHT="+toString(Y₀(H))+" M"+"!"+"Y H=1/2GT²"+"!"+"T=SQRT(2H/G)"+"!"+"T=SQRT(2*"+toString(Y₀(H))+"/"+toString(Y₀(G))+")"→Str0
+:Str0+"!"+"T="+toString(Y₀(T))+" S"+"!"+"X RANGE=V0*T"+"!"+"RANGE="+toString(Y₀(U))+"*"+toString(Y₀(T))+"!"+"RANGE="+toString(Y₀(R))+" M"+"!"+"LANDING VY=GT="+toString(Y₀(Y))+" M/S"+"!"+"V=SQRT(VX²+VY²)"→Str0
+:Str0+"!"+"V=SQRT("+toString(Y₀(U))+"²+"+toString(Y₀(Y))+"²)"+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"ANGLE "+toString(Y₀(θ))+" DEG BELOW FLAT"→Str0
+:"PJ"→Str7
+:Goto WK
+:Lbl P3
+:ClrHome
+:Disp "ANGLE FROM A HEIGHT","H=HOW HIGH ABOVE LANDING"
+:Input "V0 (M/S) ",U
+:Input "ANGLE (DEG) ",θ
+:Input "HEIGHT (M) ",H
+:Ucos(θ)→X
+:Usin(θ)→Y
+:(Y+√(Y²+2GH))/G→T
+:XT→R
+:H+Y²/(2G)→P
+:Y-GT→W
+:√(X²+W²)→V
+:"GIVEN"+"!"+"V0="+toString(Y₀(U))+" M/S"+"!"+"ANGLE="+toString(Y₀(θ))+" DEG"+"!"+"HEIGHT="+toString(Y₀(H))+" M"+"!"+"VX="+toString(Y₀(X))+" M/S"+"!"+"VY="+toString(Y₀(Y))+" M/S"→Str0
+:Str0+"!"+"UP + -H=VYT-1/2GT²"+"!"+"T=(VY+SQRT(VY²+2GH))/G"+"!"+"T=("+toString(Y₀(Y))+"+SQRT("+toString(Y₀(Y))+"²+2*"+toString(Y₀(G))+"*"+toString(Y₀(H))+"))/"+toString(Y₀(G))+"!"+"T="+toString(Y₀(T))+" S"+"!"+"RANGE=VX*T="+toString(Y₀(X))+"*"+toString(Y₀(T))+"!"+"RANGE="+toString(Y₀(R))+" M"→Str0
+:Str0+"!"+"MAX HEIGHT="+toString(Y₀(P))+" M"+"!"+"LAND VY=VY-GT="+toString(Y₀(W))+"!"+"LAND SPEED="+toString(Y₀(V))+" M/S"→Str0
+:"PJ"→Str7
+:Goto WK
+:Lbl P4
+:ClrHome
+:Disp "FIND LAUNCH SPEED","LAUNCHED FLAT FROM","HEIGHT H, LANDS AT RANGE"
+:Input "HEIGHT (M) ",H
+:Input "RANGE (M) ",R
+:√(2H/G)→T
+:R/T→U
+:"GIVEN"+"!"+"HEIGHT="+toString(Y₀(H))+" M"+"!"+"RANGE="+toString(Y₀(R))+" M"+"!"+"FALL TIME FIRST"+"!"+"T=SQRT(2H/G)"+"!"+"T=SQRT(2*"+toString(Y₀(H))+"/"+toString(Y₀(G))+")"→Str0
+:Str0+"!"+"T="+toString(Y₀(T))+" S"+"!"+"V0=RANGE/T"+"!"+"V0="+toString(Y₀(R))+"/"+toString(Y₀(T))+"!"+"V0="+toString(Y₀(U))+" M/S"→Str0
+:"PJ"→Str7
+:Goto WK
+:Lbl P5
+:ClrHome
+:Disp "POSITION AND V AT TIME","START AT HEIGHT 0"
+:Input "V0 (M/S) ",U
+:Input "ANGLE (DEG) ",θ
+:Input "TIME (S) ",T
+:Ucos(θ)→X
+:Usin(θ)→Y
+:Y-GT→W
+:XT→R
+:YT-.5GT²→H
+:√(X²+W²)→V
+:"GIVEN"+"!"+"V0="+toString(Y₀(U))+" M/S"+"!"+"ANGLE="+toString(Y₀(θ))+" DEG"+"!"+"TIME="+toString(Y₀(T))+" S"+"!"+"VX="+toString(Y₀(X))+" M/S (SAME ALL T)"+"!"+"VY=V0 SIN θ-GT"→Str0
+:Str0+"!"+"VY="+toString(Y₀(Y))+"-"+toString(Y₀(G))+"*"+toString(Y₀(T))+"="+toString(Y₀(W))+"!"+"X=VX*T="+toString(Y₀(R))+" M"+"!"+"Y=VYT-1/2GT²"+"!"+"Y="+toString(Y₀(Y))+"*"+toString(Y₀(T))+"-.5*"+toString(Y₀(G))+"*"+toString(Y₀(T))+"²"+"!"+"Y="+toString(Y₀(H))+" M"+"!"+"SPEED="+toString(Y₀(V))+" M/S"→Str0
+:"PJ"→Str7
+:Goto WK
+:Lbl VC
+:Menu("VECTORS+RIVER","COMPONENTS",V1,"FROM X AND Y",V2,"ADD 2 VECTORS",V3,"RIVER BOAT",V4,"RELATIVE V",V5,"BACK",M
+:Lbl V1
+:ClrHome
+:Disp "COMPONENTS","ANGLE FROM THE +X AXIS"
+:Input "SIZE ",A
+:Input "ANGLE (DEG) ",θ
+:Acos(θ)→X
+:Asin(θ)→Y
+:"GIVEN"+"!"+"SIZE="+toString(Y₀(A))+"!"+"ANGLE="+toString(Y₀(θ))+" DEG"+"!"+"AX=A COS θ"+"!"+"AX="+toString(Y₀(A))+"*"+toString(Y₀(cos(θ)))+"!"+"AX="+toString(Y₀(X))→Str0
+:Str0+"!"+"AY=A SIN θ"+"!"+"AY="+toString(Y₀(A))+"*"+toString(Y₀(sin(θ)))+"!"+"AY="+toString(Y₀(Y))→Str0
+:"VC"→Str7
+:Goto WK
+:Lbl V2
+:ClrHome
+:Disp "BUILD FROM X AND Y","LEFT/DOWN = NEGATIVE"
+:Input "X PART ",X
+:Input "Y PART ",Y
+:R►Pr(X,Y)→A
+:R►Pθ(X,Y)→θ
+:"GIVEN"+"!"+"X PART="+toString(Y₀(X))+"!"+"Y PART="+toString(Y₀(Y))+"!"+"A=SQRT(AX²+AY²)"+"!"+"A=SQRT("+toString(Y₀(X))+"²+"+toString(Y₀(Y))+"²)"+"!"+"A="+toString(Y₀(A))→Str0
+:Str0+"!"+"θ=TAN-1(AY/AX)"+"!"+"θ="+toString(Y₀(θ))+" DEG FROM +X"→Str0
+:"VC"→Str7
+:Goto WK
+:Lbl V3
+:ClrHome
+:Disp "ADD TWO VECTORS","ANGLES FROM +X AXIS"
+:Input "A SIZE ",A
+:Input "A ANGLE (DEG) ",P
+:Input "B SIZE ",B
+:Input "B ANGLE (DEG) ",Q
+:Acos(P)+Bcos(Q)→X
+:Asin(P)+Bsin(Q)→Y
+:R►Pr(X,Y)→R
+:R►Pθ(X,Y)→θ
+:"GIVEN"+"!"+"A SIZE="+toString(Y₀(A))+"!"+"A ANGLE="+toString(Y₀(P))+" DEG"+"!"+"B SIZE="+toString(Y₀(B))+"!"+"B ANGLE="+toString(Y₀(Q))+" DEG"+"!"+"ADD X PARTS"→Str0
+:Str0+"!"+"X="+toString(Y₀(Acos(P)))+"+"+toString(Y₀(Bcos(Q)))+"!"+"X="+toString(Y₀(X))+"!"+"ADD Y PARTS"+"!"+"Y="+toString(Y₀(Asin(P)))+"+"+toString(Y₀(Bsin(Q)))+"!"+"Y="+toString(Y₀(Y))+"!"+"SIZE=SQRT(X²+Y²)"→Str0
+:Str0+"!"+"SIZE="+toString(Y₀(R))+"!"+"ANGLE="+toString(Y₀(θ))+" DEG FROM +X"→Str0
+:"VC"→Str7
+:Goto WK
+:Lbl V4
+:ClrHome
+:Disp "RIVER BOAT","1=AIMS STRAIGHT ACROSS","2=LANDS STRAIGHT ACROSS"
+:Input "1 OR 2? ",Z
+:Input "BOAT V (M/S) ",B
+:Input "RIVER V (M/S) ",C
+:Input "WIDTH (M) ",W
+:If Z=2
+:Goto V6
+:W/B→T
+:CT→D
+:√(B²+C²)→V
+:tan⁻¹(C/B)→θ
+:"GIVEN"+"!"+"BOAT="+toString(Y₀(B))+" M/S"+"!"+"RIVER="+toString(Y₀(C))+" M/S"+"!"+"WIDTH="+toString(Y₀(W))+" M"+"!"+"AIMS STRAIGHT ACROSS"+"!"+"T=WIDTH/VBOAT="+toString(Y₀(W))+"/"+toString(Y₀(B))→Str0
+:Str0+"!"+"T="+toString(Y₀(T))+" S"+"!"+"DRIFT=VRIVER*T="+toString(Y₀(C))+"*"+toString(Y₀(T))+"!"+"DRIFT="+toString(Y₀(D))+" M DOWNSTREAM"+"!"+"V=SQRT(VB²+VR²)"+"!"+"V=SQRT("+toString(Y₀(B))+"²+"+toString(Y₀(C))+"²)="+toString(Y₀(V))+" M/S"+"!"+toString(Y₀(θ))+" DEG OFF STRAIGHT"→Str0
+:"VC"→Str7
+:Goto WK
+:Lbl V6
+:If C≥B
+:Then
+:"GIVEN!BOAT="+toString(B)+"!RIVER="+toString(C)+"!BOAT MUST BE FASTER!THAN THE RIVER"→Str0
+:Else
+:√(B²-C²)→V
+:W/V→T
+:sin⁻¹(C/B)→θ
+:"GIVEN"+"!"+"BOAT="+toString(Y₀(B))+" M/S"+"!"+"RIVER="+toString(Y₀(C))+" M/S"+"!"+"WIDTH="+toString(Y₀(W))+" M"+"!"+"AIM UPSTREAM"+"!"+"SIN(AIM)=VR/VB="+toString(Y₀(C))+"/"+toString(Y₀(B))→Str0
+:Str0+"!"+"AIM="+toString(Y₀(θ))+" DEG UPSTREAM"+"!"+"V ACROSS=SQRT(VB²-VR²)"+"!"+"V=SQRT("+toString(Y₀(B))+"²-"+toString(Y₀(C))+"²)="+toString(Y₀(V))+" M/S"+"!"+"T=WIDTH/V="+toString(Y₀(W))+"/"+toString(Y₀(V))+"!"+"T="+toString(Y₀(T))+" S"→Str0
+:End
+:"VC"→Str7
+:Goto WK
+:Lbl V5
+:ClrHome
+:Disp "RELATIVE VELOCITY","BOTH MEASURED FROM GROUND","SAME DIRECTION = SAME SIGN"
+:Input "V OF A (M/S) ",A
+:Input "V OF B (M/S) ",B
+:A-B→C
+:"GIVEN"+"!"+"V OF A="+toString(Y₀(A))+" M/S"+"!"+"V OF B="+toString(Y₀(B))+" M/S"+"!"+"A AS SEEN BY B"+"!"+"V=VA-VB"+"!"+"V="+toString(Y₀(A))+"-"+toString(Y₀(B))→Str0
+:Str0+"!"+"V="+toString(Y₀(C))+" M/S"+"!"+"B AS SEEN BY A="+toString(Y₀(⁻C))+" M/S"+"!"+"WALKING ON A TRAIN?"+"!"+"V GROUND=V WALK+V TRAIN"+"!"+"SO V WALK=VA-VB TOO"→Str0
+:"VC"→Str7
+:Goto WK
+:Lbl GR
+:Menu("GRAPHS","SLOPE 2 POINTS",R1,"AREA TRIANGLE",R2,"AREA TRAPEZOID",R3,"AREA RECTANGLE",R4,"AVG SPEED+VEL",R5,"BACK",M
+:Lbl R1
+:ClrHome
+:Disp "SLOPE FROM 2 POINTS","X-T SLOPE=VELOCITY","V-T SLOPE=ACCELERATION"
+:Input "TIME 1 (S) ",P
+:Input "VALUE 1 ",A
+:Input "TIME 2 (S) ",Q
+:Input "VALUE 2 ",B
+:(B-A)/(Q-P)→S
+:"GIVEN"+"!"+"TIME 1="+toString(Y₀(P))+" S"+"!"+"VALUE 1="+toString(Y₀(A))+"!"+"TIME 2="+toString(Y₀(Q))+" S"+"!"+"VALUE 2="+toString(Y₀(B))+"!"+"SLOPE=RISE/RUN"→Str0
+:Str0+"!"+"=("+toString(Y₀(B))+"-"+toString(Y₀(A))+")/("+toString(Y₀(Q))+"-"+toString(Y₀(P))+")"+"!"+"="+toString(Y₀(B-A))+"/"+toString(Y₀(Q-P))+"!"+"SLOPE="+toString(Y₀(S))→Str0
+:"GR"→Str7
+:Goto WK
+:Lbl R2
+:ClrHome
+:Disp "TRIANGLE AREA","V-T AREA=DISPLACEMENT"
+:Input "BASE TIME (S) ",T
+:Input "HEIGHT V (M/S) ",V
+:.5TV→D
+:"GIVEN"+"!"+"BASE TIME="+toString(Y₀(T))+" S"+"!"+"HEIGHT V="+toString(Y₀(V))+" M/S"+"!"+"AREA=1/2*BASE*HEIGHT"+"!"+"=.5*"+toString(Y₀(T))+"*"+toString(Y₀(V))+"!"+"DX="+toString(Y₀(D))+" M"→Str0
+:"GR"→Str7
+:Goto WK
+:Lbl R3
+:ClrHome
+:Disp "TRAPEZOID AREA","V-T AREA=DISPLACEMENT"
+:Input "TIME (S) ",T
+:Input "V START (M/S) ",U
+:Input "V END (M/S) ",V
+:.5(U+V)T→D
+:"GIVEN"+"!"+"TIME="+toString(Y₀(T))+" S"+"!"+"V START="+toString(Y₀(U))+" M/S"+"!"+"V END="+toString(Y₀(V))+" M/S"+"!"+"AREA=1/2(V1+V2)T"+"!"+"=.5*("+toString(Y₀(U))+"+"+toString(Y₀(V))+")*"+toString(Y₀(T))→Str0
+:Str0+"!"+"DX="+toString(Y₀(D))+" M"→Str0
+:"GR"→Str7
+:Goto WK
+:Lbl R4
+:ClrHome
+:Disp "RECTANGLE AREA","V-T AREA=DISPLACEMENT"
+:Input "TIME (S) ",T
+:Input "V (M/S) ",V
+:TV→D
+:"GIVEN"+"!"+"TIME="+toString(Y₀(T))+" S"+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"AREA=V*T"+"!"+"="+toString(Y₀(V))+"*"+toString(Y₀(T))+"!"+"DX="+toString(Y₀(D))+" M"→Str0
+:"GR"→Str7
+:Goto WK
+:Lbl R5
+:ClrHome
+:Disp "AVERAGE SPEED + VELOCITY","DISTANCE=TOTAL PATH","DISPLACEMENT=START TO END"
+:Input "DISTANCE (M) ",D
+:Input "DISPLACE (M) ",X
+:Input "TIME (S) ",T
+:D/T→S
+:X/T→V
+:"GIVEN"+"!"+"DISTANCE="+toString(Y₀(D))+" M"+"!"+"DISPLACE="+toString(Y₀(X))+" M"+"!"+"TIME="+toString(Y₀(T))+" S"+"!"+"AVG SPEED=DIST/T"+"!"+"="+toString(Y₀(D))+"/"+toString(Y₀(T))+"="+toString(Y₀(S))+" M/S"→Str0
+:Str0+"!"+"AVG VEL=DISPL/T"+"!"+"="+toString(Y₀(X))+"/"+toString(Y₀(T))+"="+toString(Y₀(V))+" M/S"→Str0
+:"GR"→Str7
+:Goto WK
+:Lbl H0
+:Menu("HIDDEN VALUES","CLUE WORDS",N2,"KM/H TO M/S",H1,"MPH TO M/S",H2,"BACK",M
+:Lbl H1
+:ClrHome
+:Disp "KM/H TO M/S","DIVIDE BY 3.6"
+:Input "SPEED (KM/H) ",K
+:K/3.6→V
+:"GIVEN"+"!"+"SPEED="+toString(Y₀(K))+" KM/H"+"!"+"1 KM/H=1000M/3600S"+"!"+"V="+toString(Y₀(K))+"/3.6"+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:"H0"→Str7
+:Goto WK
+:Lbl H2
+:ClrHome
+:Disp "MPH TO M/S","MULTIPLY BY .447"
+:Input "SPEED (MPH) ",K
+:K*.44704→V
+:"GIVEN"+"!"+"SPEED="+toString(Y₀(K))+" MPH"+"!"+"1 MPH=.447 M/S"+"!"+"V="+toString(Y₀(K))+"*.447"+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:"H0"→Str7
+:Goto WK
+:Lbl NM
+:Menu("NOTES","HOW TO PICK",N1,"CLUE WORDS",N2,"FREE FALL",N3,"GRAPHS",N4,"PROJECTILES",N5,"MORE",NN,"BACK",M
+:Lbl NN
+:Menu("NOTES 2","VECTORS",N6,"RELATIVE",N7,"BACK",NM
+:Lbl N1
+:1→A
+:4→B
+:Goto S
+:Lbl N2
+:5→A
+:7→B
+:Goto S
+:Lbl N3
+:8→A
+:10→B
+:Goto S
+:Lbl N4
+:11→A
+:13→B
+:Goto S
+:Lbl N5
+:14→A
+:16→B
+:Goto S
+:Lbl N6
+:17→A
+:18→B
+:Goto S
+:Lbl N7
+:19→A
+:20→B
+:Goto S
+:Lbl S
+:A→N
+:Lbl D
+:ClrHome
+:For(I,1,7
+:Output(I,1,sub(Str9,112(N-1)+16(I-1)+1,16
+:End
+:Output(8,1,"< >MOVE CLR=MENU"
+:0→K
+:Repeat max(K={24,26,45
+:getKey→K
+:End
+:If K=45
+:Goto NM
+:If K=26 and N<B
+:N+1→N
+:If K=24 and N>A
+:N-1→N
+:Goto D
+:Lbl C0
+:Menu("CUSTOM EQUATION","V=V0+AT",C1,"DX=V0T+1/2AT²",C2,"V²=V0²+2ADX",C3,"DX=1/2(V+V0)T",C4,"AX=A COS θ",C5,"V=DX/T",C6,"BACK",MO
+:Lbl C1
+:"V-U-AT"→Str1
+:"VUAT"→Str3
+:"V=V0+AT"→Str2
+:ClrHome
+:Disp "V=V0+AT","V=FINAL V (M/S)","U=V0 START (M/S)","A=ACCEL (M/S²)","T=TIME (S)"
+:Goto CZ
+:Lbl C2
+:"D-UT-.5AT²"→Str1
+:"DUAT"→Str3
+:"DX=V0T+1/2AT²"→Str2
+:ClrHome
+:Disp "DX=V0T+1/2AT²","D=DX (M)","U=V0 (M/S)","A=ACCEL (M/S²)","T=TIME (S)"
+:Goto CZ
+:Lbl C3
+:"V²-U²-2AD"→Str1
+:"VUAD"→Str3
+:"V²=V0²+2ADX"→Str2
+:ClrHome
+:Disp "V²=V0²+2ADX","V=FINAL V (M/S)","U=V0 (M/S)","A=ACCEL","D=DX (M)"
+:Goto CZ
+:Lbl C4
+:"D-.5(V+U)T"→Str1
+:"DVUT"→Str3
+:"DX=1/2(V+V0)T"→Str2
+:ClrHome
+:Disp "DX=1/2(V+V0)T","D=DX (M)","V=FINAL V","U=V0","T=TIME (S)"
+:Goto CZ
+:Lbl C5
+:"X-Acos(θ)"→Str1
+:"XAθ"→Str3
+:"AX=A COS θ"→Str2
+:ClrHome
+:Disp "AX=A COS θ","X=X PART","A=SIZE","θ=ANGLE (DEG)"
+:Goto CZ
+:Lbl C6
+:"V-D/T"→Str1
+:"VDT"→Str3
+:"V=DX/T"→Str2
+:ClrHome
+:Disp "V=DX/T","V=VELOCITY (M/S)","D=DX (M)","T=TIME (S)"
+:Goto CZ
+:Lbl CZ
+:Disp "FIND WHICH LETTER?"
+:Input "LETTER? ",Str4
+:If inString(Str3,Str4)=0
+:Then
+:Disp "NOT IN THIS EQUATION"
+:Pause 
+:End
+:If inString(Str3,Str4)=0
+:Goto C0
+:String►Equ(Str1,Y₁
+:ClrHome
+:Disp "TYPE EACH VALUE"
+:"EQUATION!"+Str2+"!KNOWN VALUES"→Str0
+:For(I,1,length(Str3
+:sub(Str3,I,1)→Str5
+:If Str5≠Str4
+:Then
+:Disp Str5+" ="
+:Input Z
+:If Str5="V"
+:Z→V
+:If Str5="U"
+:Z→U
+:If Str5="A"
+:Z→A
+:If Str5="T"
+:Z→T
+:If Str5="D"
+:Z→D
+:If Str5="X"
+:Z→X
+:If Str5="θ"
+:Z→θ
+:Str0+"!"+Str5+"="+toString(Z)→Str0
+:End
+:End
+:If Str4="V"
+:solve(Y₁,V,1)→Z
+:If Str4="U"
+:solve(Y₁,U,1)→Z
+:If Str4="A"
+:solve(Y₁,A,1)→Z
+:If Str4="T"
+:solve(Y₁,T,1)→Z
+:If Str4="D"
+:solve(Y₁,D,1)→Z
+:If Str4="X"
+:solve(Y₁,X,1)→Z
+:If Str4="θ"
+:solve(Y₁,θ,45)→Z
+:Str0+"!SOLVE FOR "+Str4+"!"+Str4+"="+toString(round(Z,4))→Str0
+:"C0"→Str7
+:Goto WK
+:Lbl WK
+:{I,J,K,L,T}→L₆
+:If sub(Str0,1,1)≠"!"
+:"!"+Str0→Str0
+:"WORK AND ANSWER"+Str0→Str0
+:" "→Str6
+:1→I
+:length(Str0)→L
+:While I≤L
+:inString(Str0,"!",I)→J
+:If J=0
+:L+1→J
+:If J>I
+:Then
+:sub(Str0,I,J-I)→Str5
+:Else
+:" "→Str5
+:End
+:While length(Str5)>26
+:Str6+sub(Str5,1,26)→Str6
+:sub(Str5,27,length(Str5)-26)→Str5
+:End
+:If length(Str5)<26
+:Str5+sub("                          ",1,26-length(Str5))→Str5
+:Str6+Str5→Str6
+:J+1→I
+:End
+:sub(Str6,2,length(Str6)-1)→Str6
+:length(Str6)/26→L
+:Lbl WW
+:0→T
+:Lbl WP
+:ClrHome
+:For(I,1,9
+:If 9T+I≤L
+:Output(I,1,sub(Str6,26(9T+I-1)+1,26
+:End
+:Output(10,1,"UP/DOWN=MORE CLEAR=DONE"
+:0→K
+:Repeat max(K={25,34,45,105
+:getKey→K
+:End
+:If K=45
+:Goto WX
+:If K=105 and 9T+9≥L
+:Goto WX
+:If K=25 and T>0
+:T-1→T
+:If (K=34 or K=105) and 9T+9<L
+:T+1→T
+:Goto WP
+:Lbl WX
+:Menu("DONE","SEE WORK AGAIN",WW,"CONTINUE",WR,"MAIN MENU",M
+:Lbl WR
+:L₆(1)→I
+:L₆(2)→J
+:L₆(3)→K
+:L₆(4)→L
+:L₆(5)→T
+:If Str7="C0"
+:Goto C0
+:If Str7="F1"
+:Goto F1
+:If Str7="F2"
+:Goto F2
+:If Str7="F3"
+:Goto F3
+:If Str7="F4"
+:Goto F4
+:If Str7="F5"
+:Goto F5
+:If Str7="GR"
+:Goto GR
+:If Str7="H0"
+:Goto H0
+:If Str7="PJ"
+:Goto PJ
+:If Str7="VC"
+:Goto VC
+:Goto M
+:Lbl ZZ
+:ClrHome
+:Disp "TYPE 9.8 OR 10"
+:Input "G=",G
+:If G≤0
+:9.8→G
+:Goto M
+:Lbl Q
+:ClrHome
+:Disp "GOOD LUCK"

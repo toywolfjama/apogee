@@ -179,6 +179,9 @@ CH[_i:_i] = [_P, _R, _C]
 shuffle(PQ, 201); shuffle(EX["mcq"], 203)
 DATA = {"quiz-c2": PQ, "exam-c2": EX, **AP.data}
 DATA.update(_XD)
+from ti_guide import unit12_calc_chapter
+_j = next(i for i, c in enumerate(CH) if 'id="practice-c2"' in c)
+CH.insert(_j, unit12_calc_chapter(2))
 HTML = class_page(2, "Newton's Laws", "Newton's<br><span class=\"hl\">Laws</span>",
   f"Components and trig, Newton's three laws, mass vs. weight, free-body diagrams, equilibrium, elevators, friction, inclines, multi-object systems, third-law pairs in space, gravity at Earth's center and ranking tasks, plus your labs worked out. {len(PQ)} practice questions and a practice test.",
   "Newton's laws for AP Physics 1, in your class's order, with g = 9.8 m/s²: FBDs, friction, inclines, elevators, equilibrium and labs.", CH, DATA, sources=AP.sources)

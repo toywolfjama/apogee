@@ -528,7 +528,7 @@ def notes_code(NOTES, back="M"):
 def program(name, title, sections, NOTES, main_items):
     L = ["ClrHome", 'Disp "LOADING..."']
     code, menu, ranges, labs = notes_code(NOTES)
-    L += code + ["Degree", "Lbl M", f'Menu("{title}",' + ",".join(f'"{t}",{lab}' for t, lab in main_items) + ',"NOTES",NM,"QUIT",Q']
+    L += code + ["Degree"] + FMT + ["Lbl M", f'Menu("{title}",' + ",".join(f'"{t}",{lab}' for t, lab in main_items) + ',"NOTES",NM,"QUIT",Q']
     for s in sections: L += s
     if "TW" in "".join(L):
         a, b = ranges["WHICH LAW?"]

@@ -168,6 +168,9 @@ CH[_i:_i] = [_P, _R, _C]
 shuffle(PQ, 101); shuffle(EX["mcq"], 103)
 DATA = {"quiz-c1": PQ, "exam-c1": EX, **AP.data}
 DATA.update(_XD)
+from ti_guide import unit12_calc_chapter
+_j = next(i for i, c in enumerate(CH) if 'id="practice-c1"' in c)
+CH.insert(_j, unit12_calc_chapter(1))
 HTML = class_page(1, "1-D Kinematics", '1-D<br><span class="hl">Kinematics</span>',
   f"Distance and displacement, speed and velocity, the four kinematics equations, motion graphs, free fall with g = −9.8 m/s², unit conversions, and your labs (Buggy, Reaction Time, Hang Time, Motion Detector) worked out. {len(PQ)} practice questions and a practice test.",
   "1-D kinematics for AP Physics 1, in your class's order: equations, motion graphs, free fall with g = 9.8 m/s², unit conversions and labs.", CH, DATA, sources=AP.sources)

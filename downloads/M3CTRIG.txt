@@ -24,6 +24,9 @@ Every line below is one program line. → is the STO> key.
 :Str9+"MISTAKES        SSA- FORGETTING THE 2ND TRIANGLESINES FOR AN    OBTUSE ANGLE    (USE COSINES)                   "→Str9
 :Str9+"MISTAKES 2      ROUNDING EARLY  KEEP DECIMALS   TO THE END      ANGLES ADD      TO 180                          "→Str9
 :Degree
+:Func
+:"(abs(X)≥.1 and abs(X)<1ᴇ6)round(X,3)+not(abs(X)≥.1 and abs(X)<1ᴇ6)round(X10^(3-int(log(abs(X)+(X=0)))),0)10^(int(log(abs(X)+(X=0)))-3)"→Y₀
+:FnOff 0
 :Lbl M
 :Menu("M3CTRIG UNIT 4","SOLVE A TRIANGLE",T0,"NOTES",NM,"QUIT",Q
 :Lbl T0
@@ -46,14 +49,14 @@ Every line below is one program line. → is the STO> key.
 :180-A-C→B
 :.5UVsin(C)→R
 :End
-:"GIVEN"+"!"+"SIDE a="+toString(round(U,3))+"!"+"SIDE b="+toString(round(V,3))+"!"+"SIDE c="+toString(round(W,3))→Str0
+:"GIVEN"+"!"+"SIDE a="+toString(Y₀(U))+"!"+"SIDE b="+toString(Y₀(V))+"!"+"SIDE c="+toString(Y₀(W))→Str0
 :If E=1
 :Then
 :Str0+"!"+"NOT A TRIANGLE"+"!"+"ANY 2 SIDES MUST ADD UP"+"!"+"TO MORE THAN THE 3RD"→Str0
 :Else
-:Str0+"!"+"LAW OF COSINES FOR C"+"!"+"COS C=(a²+b²-c²)/(2ab)"+"!"+"=("+toString(round(U,3))+"²+"+toString(round(V,3))+"²-"+toString(round(W,3))+"²)/(2*"+toString(round(U,3))+"*"+toString(round(V,3))+")"+"!"+"="+toString(round((U²+V²-W²)/(2UV),3))+"!"+"C=COS⁻¹("+toString(round((U²+V²-W²)/(2UV),3))+")"+"!"+"C="+toString(round(C,3))+"°"→Str0
-:Str0+"!"+"SAME WAY FOR A"+"!"+"COS A=(b²+c²-a²)/(2bc)"+"!"+"="+toString(round((V²+W²-U²)/(2VW),3))+"!"+"A="+toString(round(A,3))+"°"+"!"+"B=180-A-C="+toString(round(B,3))+"°"+"!"+"AREA=1/2 ab SIN C"→Str0
-:Str0+"!"+"AREA="+toString(round(R,3))→Str0
+:Str0+"!"+"LAW OF COSINES FOR C"+"!"+"COS C=(a²+b²-c²)/(2ab)"+"!"+"=("+toString(Y₀(U))+"²+"+toString(Y₀(V))+"²-"+toString(Y₀(W))+"²)/(2*"+toString(Y₀(U))+"*"+toString(Y₀(V))+")"+"!"+"="+toString(Y₀((U²+V²-W²)/(2UV)))+"!"+"C=COS⁻¹("+toString(Y₀((U²+V²-W²)/(2UV)))+")"+"!"+"C="+toString(Y₀(C))+"°"→Str0
+:Str0+"!"+"SAME WAY FOR A"+"!"+"COS A=(b²+c²-a²)/(2bc)"+"!"+"="+toString(Y₀((V²+W²-U²)/(2VW)))+"!"+"A="+toString(Y₀(A))+"°"+"!"+"B=180-A-C="+toString(Y₀(B))+"°"+"!"+"AREA=1/2 ab SIN C"→Str0
+:Str0+"!"+"AREA="+toString(Y₀(R))→Str0
 :End
 :"T0"→Str7
 :Goto WK
@@ -73,13 +76,13 @@ Every line below is one program line. → is the STO> key.
 :180-A-C→B
 :.5UVsin(C)→R
 :End
-:"GIVEN"+"!"+"SIDE a="+toString(round(U,3))+"!"+"SIDE b="+toString(round(V,3))+"!"+"ANGLE C="+toString(round(C,3))+" DEG"→Str0
+:"GIVEN"+"!"+"SIDE a="+toString(Y₀(U))+"!"+"SIDE b="+toString(Y₀(V))+"!"+"ANGLE C="+toString(Y₀(C))+" DEG"→Str0
 :If E=1
 :Then
 :Str0+"!"+"ANGLE MUST BE 0 TO 180"+"!"+"AND SIDES MORE THAN 0"→Str0
 :Else
-:Str0+"!"+"LAW OF COSINES"+"!"+"c²=a²+b²-2ab COS C"+"!"+"c²="+toString(round(U,3))+"²+"+toString(round(V,3))+"²-2*"+toString(round(U,3))+"*"+toString(round(V,3))+"*COS "+toString(round(C,3))+"!"+"c²="+toString(round(W²,3))+"!"+"c=√("+toString(round(W²,3))+")="+toString(round(W,3))+"!"+"NOW ANGLE A (COSINES AGAIN,"→Str0
-:Str0+"!"+"SAFE EVEN IF IT'S OBTUSE)"+"!"+"COS A=(b²+c²-a²)/(2bc)"+"!"+"="+toString(round((V²+W²-U²)/(2VW),3))+"!"+"A="+toString(round(A,3))+"°"+"!"+"B=180-A-C="+toString(round(B,3))+"°"+"!"+"AREA=1/2 ab SIN C="+toString(round(R,3))→Str0
+:Str0+"!"+"LAW OF COSINES"+"!"+"c²=a²+b²-2ab COS C"+"!"+"c²="+toString(Y₀(U))+"²+"+toString(Y₀(V))+"²-2*"+toString(Y₀(U))+"*"+toString(Y₀(V))+"*COS "+toString(Y₀(C))+"!"+"c²="+toString(Y₀(W²))+"!"+"c=√("+toString(Y₀(W²))+")="+toString(Y₀(W))+"!"+"NOW ANGLE A (COSINES AGAIN,"→Str0
+:Str0+"!"+"SAFE EVEN IF IT'S OBTUSE)"+"!"+"COS A=(b²+c²-a²)/(2bc)"+"!"+"="+toString(Y₀((V²+W²-U²)/(2VW)))+"!"+"A="+toString(Y₀(A))+"°"+"!"+"B=180-A-C="+toString(Y₀(B))+"°"+"!"+"AREA=1/2 ab SIN C="+toString(Y₀(R))→Str0
 :End
 :"T0"→Str7
 :Goto WK
@@ -89,10 +92,10 @@ Every line below is one program line. → is the STO> key.
 :Input "ANGLE A (DEG) ",A
 :Input "ANGLE B (DEG) ",B
 :180-A-B→C
-:"GIVEN"+"!"+"A="+toString(round(A,3))+"° B="+toString(round(B,3))+"°"→Str0
+:"GIVEN"+"!"+"A="+toString(Y₀(A))+"° B="+toString(Y₀(B))+"°"→Str0
 :If not(C≤0 or A≤0 or B≤0)
 :Goto TN
-:Str0+"!"+"A+B="+toString(round(A+B,3))+"°"+"!"+"ANGLES ADD TO 180, SO"+"!"+"A+B MUST BE UNDER 180"→Str0
+:Str0+"!"+"A+B="+toString(Y₀(A+B))+"°"+"!"+"ANGLES ADD TO 180, SO"+"!"+"A+B MUST BE UNDER 180"→Str0
 :"T0"→Str7
 :Goto WK
 :Lbl TN
@@ -118,18 +121,18 @@ Every line below is one program line. → is the STO> key.
 :.5UVsin(C)→R
 :If E=1
 :Then
-:Str0+"!"+"a="+toString(round(U,3))+" (ACROSS FROM A)"→Str0
+:Str0+"!"+"a="+toString(Y₀(U))+" (ACROSS FROM A)"→Str0
 :End
 :If E=2
 :Then
-:Str0+"!"+"b="+toString(round(V,3))+" (ACROSS FROM B)"→Str0
+:Str0+"!"+"b="+toString(Y₀(V))+" (ACROSS FROM B)"→Str0
 :End
 :If E=3
 :Then
-:Str0+"!"+"c="+toString(round(W,3))+" (ACROSS FROM C)"→Str0
+:Str0+"!"+"c="+toString(Y₀(W))+" (ACROSS FROM C)"→Str0
 :End
-:Str0+"!"+"C=180-A-B="+toString(round(C,3))+"°"+"!"+"LAW OF SINES"+"!"+"a/SIN A=b/SIN B=c/SIN C"+"!"+"RATIO=GIVEN SIDE/SIN(ITS"+"!"+"ANGLE)="+toString(round(F,3))+"!"+"a="+toString(round(F,3))+"*SIN "+toString(round(A,3))+"="+toString(round(U,3))→Str0
-:Str0+"!"+"b="+toString(round(F,3))+"*SIN "+toString(round(B,3))+"="+toString(round(V,3))+"!"+"c="+toString(round(F,3))+"*SIN "+toString(round(C,3))+"="+toString(round(W,3))+"!"+"AREA=1/2 ab SIN C="+toString(round(R,3))→Str0
+:Str0+"!"+"C=180-A-B="+toString(Y₀(C))+"°"+"!"+"LAW OF SINES"+"!"+"a/SIN A=b/SIN B=c/SIN C"+"!"+"RATIO=GIVEN SIDE/SIN(ITS"+"!"+"ANGLE)="+toString(Y₀(F))+"!"+"a="+toString(Y₀(F))+"*SIN "+toString(Y₀(A))+"="+toString(Y₀(U))→Str0
+:Str0+"!"+"b="+toString(Y₀(F))+"*SIN "+toString(Y₀(B))+"="+toString(Y₀(V))+"!"+"c="+toString(Y₀(F))+"*SIN "+toString(Y₀(C))+"="+toString(Y₀(W))+"!"+"AREA=1/2 ab SIN C="+toString(Y₀(R))→Str0
 :"T0"→Str7
 :Goto WK
 :Lbl T4
@@ -166,11 +169,11 @@ Every line below is one program line. → is the STO> key.
 :Usin(E)/sin(A)→F
 :.5UVsin(E)→G
 :End
-:"GIVEN"+"!"+"ANGLE A="+toString(round(A,3))+" DEG"+"!"+"SIDE a="+toString(round(U,3))+"!"+"SIDE b="+toString(round(V,3))+"!"+"LAW OF SINES"+"!"+"SIN B/b=SIN A/a"→Str0
-:Str0+"!"+"SIN B="+toString(round(V,3))+"*SIN "+toString(round(A,3))+"/"+toString(round(U,3))+"!"+"SIN B="+toString(round(S,3))+"!"+"HEIGHT h=b SIN A="+toString(round(H,3))→Str0
+:"GIVEN"+"!"+"ANGLE A="+toString(Y₀(A))+" DEG"+"!"+"SIDE a="+toString(Y₀(U))+"!"+"SIDE b="+toString(Y₀(V))+"!"+"LAW OF SINES"+"!"+"SIN B/b=SIN A/a"→Str0
+:Str0+"!"+"SIN B="+toString(Y₀(V))+"*SIN "+toString(Y₀(A))+"/"+toString(Y₀(U))+"!"+"SIN B="+toString(Y₀(S))+"!"+"HEIGHT h=b SIN A="+toString(Y₀(H))→Str0
 :If N=0 and A<90
 :Then
-:Str0+"!"+"NO TRIANGLE"+"!"+"SIN B CAN'T BE OVER 1"+"!"+"a="+toString(round(U,3))+" IS SHORTER THAN"+"!"+"THE HEIGHT h="+toString(round(H,3))→Str0
+:Str0+"!"+"NO TRIANGLE"+"!"+"SIN B CAN'T BE OVER 1"+"!"+"a="+toString(Y₀(U))+" IS SHORTER THAN"+"!"+"THE HEIGHT h="+toString(Y₀(H))→Str0
 :End
 :If N=0 and A≥90
 :Then
@@ -178,13 +181,13 @@ Every line below is one program line. → is the STO> key.
 :End
 :If N=1
 :Then
-:Str0+"!"+"ONE TRIANGLE"+"!"+"B=SIN⁻¹("+toString(round(S,3))+")="+toString(round(B,3))+"°"+"!"+"C=180-A-B="+toString(round(C,3))+"°"+"!"+"c=a SIN C/SIN A"+"!"+"c="+toString(round(U,3))+"*SIN "+toString(round(C,3))+"/SIN "+toString(round(A,3))+"!"+"c="+toString(round(W,3))→Str0
-:Str0+"!"+"AREA=1/2 ab SIN C="+toString(round(R,3))→Str0
+:Str0+"!"+"ONE TRIANGLE"+"!"+"B=SIN⁻¹("+toString(Y₀(S))+")="+toString(Y₀(B))+"°"+"!"+"C=180-A-B="+toString(Y₀(C))+"°"+"!"+"c=a SIN C/SIN A"+"!"+"c="+toString(Y₀(U))+"*SIN "+toString(Y₀(C))+"/SIN "+toString(Y₀(A))+"!"+"c="+toString(Y₀(W))→Str0
+:Str0+"!"+"AREA=1/2 ab SIN C="+toString(Y₀(R))→Str0
 :End
 :If N=2
 :Then
-:Str0+"!"+"TWO TRIANGLES (h<a<b)"+"!"+"TRIANGLE 1 (B ACUTE)"+"!"+"B=SIN⁻¹("+toString(round(S,3))+")="+toString(round(B,3))+"°"+"!"+"C=180-A-B="+toString(round(C,3))+"°"+"!"+"c="+toString(round(W,3))+"!"+"AREA="+toString(round(R,3))→Str0
-:Str0+"!"+"TRIANGLE 2 (B OBTUSE)"+"!"+"B'=180-"+toString(round(B,3))+"="+toString(round(D,3))+"°"+"!"+"C'=180-A-B'="+toString(round(E,3))+"°"+"!"+"c'="+toString(round(F,3))+"!"+"AREA'="+toString(round(G,3))→Str0
+:Str0+"!"+"TWO TRIANGLES (h<a<b)"+"!"+"TRIANGLE 1 (B ACUTE)"+"!"+"B=SIN⁻¹("+toString(Y₀(S))+")="+toString(Y₀(B))+"°"+"!"+"C=180-A-B="+toString(Y₀(C))+"°"+"!"+"c="+toString(Y₀(W))+"!"+"AREA="+toString(Y₀(R))→Str0
+:Str0+"!"+"TRIANGLE 2 (B OBTUSE)"+"!"+"B'=180-"+toString(Y₀(B))+"="+toString(Y₀(D))+"°"+"!"+"C'=180-A-B'="+toString(Y₀(E))+"°"+"!"+"c'="+toString(Y₀(F))+"!"+"AREA'="+toString(Y₀(G))→Str0
 :End
 :"T0"→Str7
 :Goto WK
@@ -199,8 +202,8 @@ Every line below is one program line. → is the STO> key.
 :tan⁻¹(U/V)→A
 :90-A→B
 :.5UV→R
-:"GIVEN"+"!"+"LEG a="+toString(round(U,3))+"!"+"LEG b="+toString(round(V,3))+"!"+"PYTHAGORAS c²=a²+b²"+"!"+"c=√("+toString(round(U,3))+"²+"+toString(round(V,3))+"²)="+toString(round(W,3))+"!"+"TAN A=OPP/ADJ=a/b"→Str0
-:Str0+"!"+"TAN A="+toString(round(U,3))+"/"+toString(round(V,3))+"="+toString(round(U/V,3))+"!"+"A=TAN⁻¹("+toString(round(U/V,3))+")="+toString(round(A,3))+"°"+"!"+"B=90-A="+toString(round(B,3))+"°"+"!"+"AREA=1/2 ab="+toString(round(R,3))→Str0
+:"GIVEN"+"!"+"LEG a="+toString(Y₀(U))+"!"+"LEG b="+toString(Y₀(V))+"!"+"PYTHAGORAS c²=a²+b²"+"!"+"c=√("+toString(Y₀(U))+"²+"+toString(Y₀(V))+"²)="+toString(Y₀(W))+"!"+"TAN A=OPP/ADJ=a/b"→Str0
+:Str0+"!"+"TAN A="+toString(Y₀(U))+"/"+toString(Y₀(V))+"="+toString(Y₀(U/V))+"!"+"A=TAN⁻¹("+toString(Y₀(U/V))+")="+toString(Y₀(A))+"°"+"!"+"B=90-A="+toString(Y₀(B))+"°"+"!"+"AREA=1/2 ab="+toString(Y₀(R))→Str0
 :"T5"→Str7
 :Goto WK
 :Lbl T7
@@ -217,12 +220,12 @@ Every line below is one program line. → is the STO> key.
 :sin⁻¹(U/W)→A
 :90-A→B
 :End
-:"GIVEN"+"!"+"LEG a="+toString(round(U,3))+"!"+"HYPOTENUSE="+toString(round(W,3))→Str0
+:"GIVEN"+"!"+"LEG a="+toString(Y₀(U))+"!"+"HYPOTENUSE="+toString(Y₀(W))→Str0
 :If E=1
 :Then
 :Str0+"!"+"THE HYPOTENUSE MUST BE"+"!"+"THE LONGEST SIDE"→Str0
 :Else
-:Str0+"!"+"b=√(c²-a²)=√("+toString(round(W,3))+"²-"+toString(round(U,3))+"²)"+"!"+"b="+toString(round(V,3))+"!"+"SIN A=OPP/HYP="+toString(round(U,3))+"/"+toString(round(W,3))+"!"+"A=SIN⁻¹("+toString(round(U/W,3))+")="+toString(round(A,3))+"°"+"!"+"B=90-A="+toString(round(B,3))+"°"→Str0
+:Str0+"!"+"b=√(c²-a²)=√("+toString(Y₀(W))+"²-"+toString(Y₀(U))+"²)"+"!"+"b="+toString(Y₀(V))+"!"+"SIN A=OPP/HYP="+toString(Y₀(U))+"/"+toString(Y₀(W))+"!"+"A=SIN⁻¹("+toString(Y₀(U/W))+")="+toString(Y₀(A))+"°"+"!"+"B=90-A="+toString(Y₀(B))+"°"→Str0
 :End
 :"T5"→Str7
 :Goto WK
@@ -234,8 +237,8 @@ Every line below is one program line. → is the STO> key.
 :Wsin(A)→U
 :Wcos(A)→V
 :90-A→B
-:"GIVEN"+"!"+"HYPOTENUSE="+toString(round(W,3))+"!"+"ANGLE A="+toString(round(A,3))+" DEG"+"!"+"SIN A=OPP/HYP SO"+"!"+"a=c SIN A="+toString(round(W,3))+"*SIN "+toString(round(A,3))+"="+toString(round(U,3))+"!"+"COS A=ADJ/HYP SO"→Str0
-:Str0+"!"+"b=c COS A="+toString(round(W,3))+"*COS "+toString(round(A,3))+"="+toString(round(V,3))+"!"+"B=90-A="+toString(round(B,3))+"°"→Str0
+:"GIVEN"+"!"+"HYPOTENUSE="+toString(Y₀(W))+"!"+"ANGLE A="+toString(Y₀(A))+" DEG"+"!"+"SIN A=OPP/HYP SO"+"!"+"a=c SIN A="+toString(Y₀(W))+"*SIN "+toString(Y₀(A))+"="+toString(Y₀(U))+"!"+"COS A=ADJ/HYP SO"→Str0
+:Str0+"!"+"b=c COS A="+toString(Y₀(W))+"*COS "+toString(Y₀(A))+"="+toString(Y₀(V))+"!"+"B=90-A="+toString(Y₀(B))+"°"→Str0
 :"T5"→Str7
 :Goto WK
 :Lbl TH
@@ -248,8 +251,8 @@ Every line below is one program line. → is the STO> key.
 :U/sin(A)→W
 :U/tan(A)→V
 :90-A→B
-:"GIVEN"+"!"+"A="+toString(round(A,3))+"°"+"!"+"a="+toString(round(U,3))+" (ACROSS FROM A)"+"!"+"SIN A=a/c SO c=a/SIN A"+"!"+"c="+toString(round(U,3))+"/SIN "+toString(round(A,3))+"="+toString(round(W,3))+"!"+"TAN A=a/b SO b=a/TAN A"→Str0
-:Str0+"!"+"b="+toString(round(U,3))+"/TAN "+toString(round(A,3))+"="+toString(round(V,3))+"!"+"B=90-A="+toString(round(B,3))+"°"→Str0
+:"GIVEN"+"!"+"A="+toString(Y₀(A))+"°"+"!"+"a="+toString(Y₀(U))+" (ACROSS FROM A)"+"!"+"SIN A=a/c SO c=a/SIN A"+"!"+"c="+toString(Y₀(U))+"/SIN "+toString(Y₀(A))+"="+toString(Y₀(W))+"!"+"TAN A=a/b SO b=a/TAN A"→Str0
+:Str0+"!"+"b="+toString(Y₀(U))+"/TAN "+toString(Y₀(A))+"="+toString(Y₀(V))+"!"+"B=90-A="+toString(Y₀(B))+"°"→Str0
 :"T5"→Str7
 :Goto WK
 :Lbl TJ
@@ -257,8 +260,8 @@ Every line below is one program line. → is the STO> key.
 :V/cos(A)→W
 :Vtan(A)→U
 :90-A→B
-:"GIVEN"+"!"+"A="+toString(round(A,3))+"°"+"!"+"b="+toString(round(V,3))+" (NEXT TO A)"+"!"+"COS A=b/c SO c=b/COS A"+"!"+"c="+toString(round(V,3))+"/COS "+toString(round(A,3))+"="+toString(round(W,3))+"!"+"TAN A=a/b SO a=b TAN A"→Str0
-:Str0+"!"+"a="+toString(round(V,3))+"*TAN "+toString(round(A,3))+"="+toString(round(U,3))+"!"+"B=90-A="+toString(round(B,3))+"°"→Str0
+:"GIVEN"+"!"+"A="+toString(Y₀(A))+"°"+"!"+"b="+toString(Y₀(V))+" (NEXT TO A)"+"!"+"COS A=b/c SO c=b/COS A"+"!"+"c="+toString(Y₀(V))+"/COS "+toString(Y₀(A))+"="+toString(Y₀(W))+"!"+"TAN A=a/b SO a=b TAN A"→Str0
+:Str0+"!"+"a="+toString(Y₀(V))+"*TAN "+toString(Y₀(A))+"="+toString(Y₀(U))+"!"+"B=90-A="+toString(Y₀(B))+"°"→Str0
 :"T5"→Str7
 :Goto WK
 :Lbl T9
@@ -270,8 +273,8 @@ Every line below is one program line. → is the STO> key.
 :Input "SIDE b ",V
 :Input "ANGLE C (DEG) ",C
 :.5UVsin(C)→R
-:"GIVEN"+"!"+"SIDE a="+toString(round(U,3))+"!"+"SIDE b="+toString(round(V,3))+"!"+"ANGLE C="+toString(round(C,3))+" DEG"+"!"+"AREA=1/2 ab SIN C"+"!"+"=1/2*"+toString(round(U,3))+"*"+toString(round(V,3))+"*SIN "+toString(round(C,3))→Str0
-:Str0+"!"+"="+toString(round(R,3))→Str0
+:"GIVEN"+"!"+"SIDE a="+toString(Y₀(U))+"!"+"SIDE b="+toString(Y₀(V))+"!"+"ANGLE C="+toString(Y₀(C))+" DEG"+"!"+"AREA=1/2 ab SIN C"+"!"+"=1/2*"+toString(Y₀(U))+"*"+toString(Y₀(V))+"*SIN "+toString(Y₀(C))→Str0
+:Str0+"!"+"="+toString(Y₀(R))→Str0
 :"T9"→Str7
 :Goto WK
 :Lbl TB
@@ -286,12 +289,12 @@ Every line below is one program line. → is the STO> key.
 :(U+V+W)/2→S
 :If E=0
 :√(S(S-U)(S-V)(S-W))→R
-:"GIVEN"+"!"+"SIDE a="+toString(round(U,3))+"!"+"SIDE b="+toString(round(V,3))+"!"+"SIDE c="+toString(round(W,3))→Str0
+:"GIVEN"+"!"+"SIDE a="+toString(Y₀(U))+"!"+"SIDE b="+toString(Y₀(V))+"!"+"SIDE c="+toString(Y₀(W))→Str0
 :If E=1
 :Then
 :Str0+"!"+"NOT A TRIANGLE"→Str0
 :Else
-:Str0+"!"+"s=(a+b+c)/2="+toString(round(S,3))+"!"+"AREA=√(s(s-a)(s-b)(s-c))"+"!"+"=√("+toString(round(S,3))+"*"+toString(round(S-U,3))+"*"+toString(round(S-V,3))+"*"+toString(round(S-W,3))+")"+"!"+"="+toString(round(R,3))→Str0
+:Str0+"!"+"s=(a+b+c)/2="+toString(Y₀(S))+"!"+"AREA=√(s(s-a)(s-b)(s-c))"+"!"+"=√("+toString(Y₀(S))+"*"+toString(Y₀(S-U))+"*"+toString(Y₀(S-V))+"*"+toString(Y₀(S-W))+")"+"!"+"="+toString(Y₀(R))→Str0
 :End
 :"T9"→Str7
 :Goto WK
@@ -301,7 +304,7 @@ Every line below is one program line. → is the STO> key.
 :Input "BASE ",U
 :Input "HEIGHT ",H
 :.5UH→R
-:"GIVEN"+"!"+"BASE="+toString(round(U,3))+"!"+"HEIGHT="+toString(round(H,3))+"!"+"AREA=1/2*BASE*HEIGHT"+"!"+"=1/2*"+toString(round(U,3))+"*"+toString(round(H,3))+"="+toString(round(R,3))→Str0
+:"GIVEN"+"!"+"BASE="+toString(Y₀(U))+"!"+"HEIGHT="+toString(Y₀(H))+"!"+"AREA=1/2*BASE*HEIGHT"+"!"+"=1/2*"+toString(Y₀(U))+"*"+toString(Y₀(H))+"="+toString(Y₀(R))→Str0
 :"T9"→Str7
 :Goto WK
 :Lbl TK
@@ -311,8 +314,8 @@ Every line below is one program line. → is the STO> key.
 :Input "PATH 2 ",V
 :Input "ANGLE (DEG) ",C
 :√(U²+V²-2UVcos(C))→W
-:"GIVEN"+"!"+"PATH 1="+toString(round(U,3))+"!"+"PATH 2="+toString(round(V,3))+"!"+"ANGLE="+toString(round(C,3))+" DEG"+"!"+"IT'S SAS LAW OF COSINES"+"!"+"d²=a²+b²-2ab COS C"→Str0
-:Str0+"!"+"d²="+toString(round(U,3))+"²+"+toString(round(V,3))+"²-2*"+toString(round(U,3))+"*"+toString(round(V,3))+"*COS "+toString(round(C,3))+"!"+"d²="+toString(round(W²,3))+"!"+"d="+toString(round(W,3))→Str0
+:"GIVEN"+"!"+"PATH 1="+toString(Y₀(U))+"!"+"PATH 2="+toString(Y₀(V))+"!"+"ANGLE="+toString(Y₀(C))+" DEG"+"!"+"IT'S SAS LAW OF COSINES"+"!"+"d²=a²+b²-2ab COS C"→Str0
+:Str0+"!"+"d²="+toString(Y₀(U))+"²+"+toString(Y₀(V))+"²-2*"+toString(Y₀(U))+"*"+toString(Y₀(V))+"*COS "+toString(Y₀(C))+"!"+"d²="+toString(Y₀(W²))+"!"+"d="+toString(Y₀(W))→Str0
 :"TM"→Str7
 :Goto WK
 :Lbl TW

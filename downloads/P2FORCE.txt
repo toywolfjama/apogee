@@ -1,0 +1,865 @@
+P2FORCE (TI-84 Plus CE) - TI-BASIC source
+Every line below is one program line. → is the STO> key.
+
+:ClrHome
+:Disp "LOADING..."
+:"EVERY PROBLEM   1 DRAW THE DOT  2 DRAW FORCES     MG DOWN         FN OFF SURFACE  FRICTION,ROPE 3 PICK + WAY    "→Str9
+:Str9+"EVERY PROBLEM 2 4 SUM F=MA        ONE WAY AT A    TIME          5 NOT MOVING     THAT WAY? SUM=06 SOLVE         "→Str9
+:Str9+"CONNECTED       WHOLE SYSTEM     A=OUTSIDE F/      TOTAL MASS   THEN ONE OBJECT  FOR TENSION OR  CONTACT FORCE  "→Str9
+:Str9+"HIDDEN VALUES   CONST SPEED       A=0 SUM F=0   AT REST A=0     SMOOTH/ICE        NO FRICTION   ROPE  SAME T    "→Str9
+:Str9+"MORE            WEIGHT 50N        M=5KG         ABOUT TO SLIP     FSF=MU*FN     JUST LEAVES       TRACK FN=0    "→Str9
+:Str9+"MORE 2          SCALE READS FN  ORBIT=GRAVITY     IS CENTER F   FLAT CURVE=       FRICTION      STRING=TENSION  "→Str9
+:Str9+"1ST LAW         NO NET FORCE=    CONSTANT V      (OR AT REST)   MOVING DOESNT    NEED A FORCE                   "→Str9
+:Str9+"2ND LAW         SUM F=MA        A SAME WAY AS     NET FORCE     MA IS NOT A       FORCE ARROW                   "→Str9
+:Str9+"3RD LAW         A PUSHES B,     B PUSHES A BACK SAME SIZE       OPPOSITE WAY    DIFFERENT OBJECTNEVER CANCEL    "→Str9
+:Str9+"FRICTION        SLIDING          FKF=MU*FN      NOT SLIDING      FSF≤MU*FN       (ONLY AS BIG     AS NEEDED)    "→Str9
+:Str9+"FN IS NOT MG IF RAMP MGCOSθ     PULL UP AT θ     MG-FSINθ       PUSH DOWN AT θ   MG+FSINθ       ELEVATOR M(G+A) "→Str9
+:Str9+"RAMPS           TILT THE AXES   DOWN RAMP         MG SIN θ      INTO RAMP         MG COS θ      FN=MG COS θ     "→Str9
+:Str9+"RAMP RESULTS    NO FRICTION      A=G SIN θ      WITH FRICTION    A=G(SINθ-          MU COSθ)    SLIPS IF TANθ>MU"→Str9
+:Str9+"ATWOOD          A=(M2-M1)G/        (M1+M2)      T=M1(G+A)       TABLE+HANGING   A=(M2G-MU M1G)/    (M1+M2)      "→Str9
+:Str9+"TENSION         ACCELERATING?   T NOT = MG      HANGING MASS     GOING DOWN      T=M(G-A)       REST  T=MG      "→Str9
+:Str9+"SPRINGS         FS=KX           X=STRETCH FROM    NATURAL LENGTHK=N/M STIFFNESS HANGING AT REST  KX=MG          "→Str9
+:Str9+"GRAVITY         F=GM1M2/R²      G=6.67E-11      R=CENTER TO       CENTER        2X DIST=1/4 F   3X DIST=1/9 F   "→Str9
+:Str9+"LITTLE G        G=GM/R²         2X MASS=2X G    2X RADIUS=1/4 G ORBIT            V=SQRT(GM/R)                   "→Str9
+:Str9+"CIRCLES         A=V²/R TO CENTERF=MV²/R         V=2(PI)R/T      NO OUTWARD        FORCE         STRING CUT=     "→Str9
+:Str9+"CIRCLES 2        GOES TANGENT   FLAT CURVE       V=SQRT(MU G R) LOOP TOP MIN     V=SQRT(GR)                     "→Str9
+:Str9+"HILL AND DIP    TOP OF HILL      FN=MG-MV²/R    BOTTOM OF DIP    FN=MG+MV²/R    TOP OF LOOP      FN=MV²/R-MG    "→Str9
+:9.8→G
+:Degree
+:Func
+:"(abs(X)≥.1 and abs(X)<1ᴇ6)round(X,3)+not(abs(X)≥.1 and abs(X)<1ᴇ6)round(X10^(3-int(log(abs(X)+(X=0)))),0)10^(int(log(abs(X)+(X=0)))-3)"→Y₀
+:FnOff 0
+:If Z<77200 or Z>77299
+:Goto M
+:Z-77200→E
+:0→Z
+:If E=1
+:Goto FW
+:If E=2
+:Goto BX
+:If E=3
+:Goto RP
+:If E=4
+:Goto PL
+:If E=5
+:Goto CG
+:If E=6
+:Goto NM
+:If E=7
+:Goto B1
+:If E=8
+:Goto R1
+:If E=9
+:Goto A1
+:If E=10
+:Goto A2
+:If E=11
+:Goto E1
+:If E=12
+:Goto C1
+:If E=13
+:Goto C3
+:If E=14
+:Goto G1
+:If E=15
+:Goto S0
+:If E=16
+:Goto N1
+:If E=17
+:Goto C2
+:If E=18
+:Goto G3
+:If E=19
+:Goto F5
+:If E=20
+:Goto F1
+:If E=21
+:Goto F2
+:If E=22
+:Goto S0
+:Lbl M
+:Menu("P2FORCE UNIT 2","FIND WHAT?",FW,"BOXES+FRICTION",BX,"RAMPS",RP,"PULLEYS+ROPES",PL,"CIRCLES+GRAVITY",CG,"NOTES",NM,"MORE",MO
+:Lbl MO
+:Menu("MORE","SPRINGS",S0,"HIDDEN VALUES",H0,"CENTER OF MASS",CM,"CUSTOM EQUATION",X0,"SET G (10/9.8)",ZZ,"QUIT",Q,"BACK",M
+:Lbl FW
+:Menu("FIND WHAT?","ACCELERATION",F1,"A FORCE",F2,"NET FORCE",F3,"MASS",F4,"SPEED",F5,"MU, K OR G",F6,"BACK",M
+:Lbl F1
+:Menu("ACCELERATION","BOX PUSH/PULL",B1,"RAMP",RP,"ATWOOD 2 HANGING",A1,"TABLE+HANGING",A2,"BLOCKS PUSHED",A3,"CIRCLE V²/R",C1,"BACK",FW
+:Lbl F2
+:Menu("WHICH FORCE?","FRICTION",B2,"NORMAL/SCALE",F7,"TENSION",F8,"SPRING KX",S1,"GRAVITY GMM/R²",G1,"CENTER FORCE",C1,"BACK",FW
+:Lbl F7
+:Menu("NORMAL FORCE","FLAT/ANGLED PULL",B1,"RAMP",R1,"ELEVATOR/SCALE",E1,"HILL/DIP/LOOP",C3,"BACK",F2
+:Lbl F8
+:Menu("TENSION","ATWOOD 2 HANGING",A1,"TABLE+HANGING",A2,"LIFTED/LOWERED",E1,"STRING CIRCLE",C1,"CONTACT FORCE",A3,"BACK",F2
+:Lbl F3
+:Menu("NET FORCE","ADD FORCES",N1,"FROM M AND A",N2,"BACK",FW
+:Lbl F4
+:Menu("MASS","FROM WEIGHT",H1,"FROM F AND A",N3,"BACK",FW
+:Lbl F5
+:Menu("SPEED","MAX CURVE SPEED",C2,"LOOP TOP MIN",C4,"ORBIT SPEED",G3,"FROM PERIOD",C5,"BACK",FW
+:Lbl F6
+:Menu("FIND","MU",M1,"SPRING K",S2,"G ON A PLANET",G2,"BACK",FW
+:Lbl BX
+:Menu("BOXES+FRICTION","PUSH/PULL A BOX",B1,"FRICTION FORCE",B2,"SLIDES TO STOP",B3,"ADD FORCES",N1,"ELEVATOR/SCALE",E1,"BACK",M
+:Lbl B1
+:ClrHome
+:Disp "PUSH/PULL A BOX","ANGLE 0 = FLAT","MU 0 = NO FRICTION"
+:Input "MASS (KG) ",M
+:Input "FORCE (N) ",F
+:Input "ANGLE (DEG) ",θ
+:1→Z
+:If θ≠0
+:Then
+:Disp "1=PULL UP AT ANGLE","2=PUSH DOWN AT ANGLE"
+:Input "1 OR 2? ",Z
+:End
+:Input "MU STATIC ",P
+:Input "MU KINETIC ",Q
+:If Z=2
+:MG+Fsin(θ)→N
+:If Z≠2
+:MG-Fsin(θ)→N
+:Fcos(θ)→X
+:PN→S
+:QN→K
+:0→A
+:If X>S or P=0
+:(X-K)/M→A
+:If X≤S and P≠0
+:X→K
+:"GIVEN"+"!"+"M="+toString(Y₀(M))+" KG"+"!"+"F="+toString(Y₀(F))+" N AT "+toString(Y₀(θ))+" DEG"+"!"+"MU S="+toString(Y₀(P))+" MU K="+toString(Y₀(Q))+"!"+"FN UP-DOWN=0"→Str0
+:If Z=2
+:Then
+:Str0+"!"+"FN=MG+F SIN θ"+"!"+"FN="+toString(Y₀(MG))+"+"+toString(Y₀(Fsin(θ)))→Str0
+:Else
+:Str0+"!"+"FN=MG-F SIN θ"+"!"+"FN="+toString(Y₀(MG))+"-"+toString(Y₀(Fsin(θ)))→Str0
+:End
+:Str0+"!"+"FN="+toString(Y₀(N))+" N"+"!"+"PUSH ALONG=F COS θ="+toString(Y₀(X))+" N"→Str0
+:If P≠0
+:Then
+:Str0+"!"+"MAX STATIC=MU*FN"+"!"+"="+toString(Y₀(P))+"*"+toString(Y₀(N))+"="+toString(Y₀(S))+" N"→Str0
+:End
+:If X≤S and P≠0
+:Then
+:Str0+"!"+"PUSH < MAX STATIC"+"!"+"SO IT DOES NOT MOVE"+"!"+"FRICTION=PUSH="+toString(Y₀(X))+" N"+"!"+"A=0"→Str0
+:Else
+:Str0+"!"+"IT SLIDES FKF=MU*FN"+"!"+"FKF="+toString(Y₀(Q))+"*"+toString(Y₀(N))+"="+toString(Y₀(K))+" N"+"!"+"SUM F=MA"+"!"+"FCOSθ-FKF=MA"+"!"+"A=("+toString(Y₀(X))+"-"+toString(Y₀(K))+")/"+toString(Y₀(M))+"!"+"A="+toString(Y₀(A))+" M/S²"→Str0
+:End
+:"BX"→Str7
+:Goto WK
+:Lbl B2
+:ClrHome
+:Disp "FRICTION FORCE","PUSH 0 IF NOT GIVEN","FLAT FLOOR, FN=MG"
+:Input "MASS (KG) ",M
+:Input "MU STATIC ",P
+:Input "MU KINETIC ",Q
+:Input "PUSH (N) ",F
+:MG→N
+:PN→S
+:QN→K
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"MU STATIC="+toString(Y₀(P))+"!"+"MU KINETIC="+toString(Y₀(Q))+"!"+"PUSH="+toString(Y₀(F))+" N"+"!"+"FN=MG="+toString(Y₀(M))+"*"+toString(Y₀(G))+"="+toString(Y₀(N))+" N"→Str0
+:Str0+"!"+"MAX STATIC FSF=MU*FN"+"!"+"="+toString(Y₀(P))+"*"+toString(Y₀(N))+"="+toString(Y₀(S))+" N"+"!"+"SLIDING FKF=MU*FN"+"!"+"="+toString(Y₀(Q))+"*"+toString(Y₀(N))+"="+toString(Y₀(K))+" N"→Str0
+:If F>0 and F≤S
+:Then
+:Str0+"!"+"PUSH "+toString(Y₀(F))+" N < "+toString(Y₀(S))+" N"+"!"+"STAYS PUT FRICTION="+toString(Y₀(F))+" N"→Str0
+:End
+:If F>S
+:Then
+:Str0+"!"+"PUSH "+toString(Y₀(F))+" N > "+toString(Y₀(S))+" N"+"!"+"SLIDES FRICTION="+toString(Y₀(K))+" N"+"!"+"A=("+toString(Y₀(F))+"-"+toString(Y₀(K))+")/"+toString(Y₀(M))+"="+toString(Y₀((F-K)/M))+" M/S²"→Str0
+:End
+:"BX"→Str7
+:Goto WK
+:Lbl B3
+:ClrHome
+:Disp "SLIDES TO A STOP","ONLY FRICTION SLOWS IT"
+:Input "MU KINETIC ",Q
+:Input "START V (M/S) ",U
+:QG→A
+:U²/(2A)→D
+:U/A→T
+:"GIVEN"+"!"+"MU KINETIC="+toString(Y₀(Q))+"!"+"START V="+toString(Y₀(U))+" M/S"+"!"+"SUM F=MA"+"!"+"MU*M*G=MA"+"!"+"A=MU*G="+toString(Y₀(Q))+"*"+toString(Y₀(G))→Str0
+:Str0+"!"+"A="+toString(Y₀(A))+" M/S² (SLOWING)"+"!"+"V²=V0²-2AD"+"!"+"D=V0²/(2A)"+"!"+"D="+toString(Y₀(U))+"²/(2*"+toString(Y₀(A))+")="+toString(Y₀(D))+" M"+"!"+"T=V0/A="+toString(Y₀(T))+" S"→Str0
+:"BX"→Str7
+:Goto WK
+:Lbl N1
+:ClrHome
+:Disp "ADD FORCES","ANGLE FROM +X: RIGHT=0","UP=90 LEFT=180 DOWN=270"
+:Input "HOW MANY? ",N
+:0→X
+:0→Y
+:"GIVEN"→Str0
+:For(J,1,N
+:Disp "FORCE "+toString(J)
+:Input "SIZE (N) ",F
+:Input "ANGLE (DEG) ",θ
+:X+Fcos(θ)→X
+:Y+Fsin(θ)→Y
+:Str0+"!F"+toString(J)+"="+toString(F)+" N AT "+toString(θ)+"!  X="+toString(round(Fcos(θ),3))+" Y="+toString(round(Fsin(θ),3))→Str0
+:End
+:Input "MASS (0=SKIP) ",M
+:R►Pr(X,Y)→R
+:R►Pθ(X,Y)→θ
+:Str0+"!"+"ADD X PARTS="+toString(Y₀(X))+" N"+"!"+"ADD Y PARTS="+toString(Y₀(Y))+" N"+"!"+"NET=SQRT(X²+Y²)"+"!"+"NET F="+toString(Y₀(R))+" N"+"!"+"AT "+toString(Y₀(θ))+" DEG"→Str0
+:If M>0
+:Then
+:Str0+"!"+"A=FNET/M="+toString(Y₀(R))+"/"+toString(Y₀(M))+"!"+"A="+toString(Y₀(R/M))+" M/S²"→Str0
+:End
+:"BX"→Str7
+:Goto WK
+:Lbl N2
+:ClrHome
+:Disp "NET FORCE FROM M AND A","SUM F=MA"
+:Input "MASS (KG) ",M
+:Input "ACCEL (M/S²) ",A
+:MA→F
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"ACCEL="+toString(Y₀(A))+" M/S²"+"!"+"SUM F=MA"+"!"+"F="+toString(Y₀(M))+"*"+toString(Y₀(A))+"!"+"F="+toString(Y₀(F))+" N"→Str0
+:"FW"→Str7
+:Goto WK
+:Lbl N3
+:ClrHome
+:Disp "MASS FROM F AND A","F MUST BE THE NET FORCE"
+:Input "NET F (N) ",F
+:Input "ACCEL (M/S²) ",A
+:F/A→M
+:"GIVEN"+"!"+"NET F="+toString(Y₀(F))+" N"+"!"+"ACCEL="+toString(Y₀(A))+" M/S²"+"!"+"SUM F=MA"+"!"+"M=F/A="+toString(Y₀(F))+"/"+toString(Y₀(A))+"!"+"M="+toString(Y₀(M))+" KG"→Str0
+:"FW"→Str7
+:Goto WK
+:Lbl E1
+:ClrHome
+:Disp "ELEVATOR, SCALE OR ROPE","ACCEL UP = +","ACCEL DOWN = -","CONST SPEED = 0"
+:Input "MASS (KG) ",M
+:Input "ACCEL (M/S²) ",A
+:M(G+A)→N
+:"GIVEN"+"!"+"M="+toString(Y₀(M))+" KG"+"!"+"A="+toString(Y₀(A))+" M/S² (UP +)"+"!"+"UP IS +"+"!"+"FN-MG=MA"+"!"+"FN=M(G+A)"→Str0
+:Str0+"!"+"FN="+toString(Y₀(M))+"*("+toString(Y₀(G))+"+"+toString(Y₀(A))+")"+"!"+"FN="+toString(Y₀(N))+" N"+"!"+"(SCALE READING OR"+"!"+"ROPE TENSION)"+"!"+"WEIGHT MG="+toString(Y₀(MG))+" N"→Str0
+:If A>0
+:Then
+:Str0+"!"+"READS MORE THAN WEIGHT"→Str0
+:End
+:If A<0
+:Then
+:Str0+"!"+"READS LESS THAN WEIGHT"→Str0
+:End
+:"BX"→Str7
+:Goto WK
+:Lbl RP
+:Menu("RAMPS","SLIDE DOWN?",R1,"COASTING UP",R2,"PUSH UP CONST V",R3,"FORCE TO HOLD",R4,"PUSH UP FIND A",R5,"BACK",M
+:Lbl R1
+:ClrHome
+:Disp "RAMP: DOES IT SLIDE?","MU 0 = NO FRICTION"
+:Input "MASS (KG) ",M
+:Input "ANGLE (DEG) ",θ
+:Input "MU STATIC ",P
+:Input "MU KINETIC ",Q
+:MGcos(θ)→N
+:MGsin(θ)→X
+:PN→S
+:0→A
+:If X>S or P=0
+:G(sin(θ)-Qcos(θ))→A
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"ANGLE="+toString(Y₀(θ))+" DEG"+"!"+"MU STATIC="+toString(Y₀(P))+"!"+"MU KINETIC="+toString(Y₀(Q))+"!"+"FN=MG COS θ"→Str0
+:Str0+"!"+"FN="+toString(Y₀(MG))+"*"+toString(Y₀(cos(θ)))+"="+toString(Y₀(N))+" N"+"!"+"DOWN RAMP=MG SIN θ"+"!"+"="+toString(Y₀(MG))+"*"+toString(Y₀(sin(θ)))+"="+toString(Y₀(X))+" N"→Str0
+:If P≠0
+:Then
+:Str0+"!"+"MAX STATIC=MU*FN="+toString(Y₀(S))+" N"→Str0
+:End
+:If X≤S and P≠0
+:Then
+:Str0+"!"+toString(Y₀(X))+" < "+toString(Y₀(S))+" SO IT STAYS"+"!"+"STATIC FRICTION="+toString(Y₀(X))+" N UP"+"!"+"A=0"→Str0
+:Else
+:Str0+"!"+"IT SLIDES DOWN"+"!"+"A=G(SIN θ-MU COS θ)"+"!"+"A="+toString(Y₀(G))+"*("+toString(Y₀(sin(θ)))+"-"+toString(Y₀(Q))+"*"+toString(Y₀(cos(θ)))+")"+"!"+"A="+toString(Y₀(A))+" M/S²"→Str0
+:End
+:"RP"→Str7
+:Goto WK
+:Lbl R2
+:ClrHome
+:Disp "COASTING UP A RAMP","GRAVITY+FRICTION SLOW IT"
+:Input "ANGLE (DEG) ",θ
+:Input "MU KINETIC ",Q
+:Input "SPEED (M/S) ",U
+:G(sin(θ)+Qcos(θ))→A
+:U²/(2A)→D
+:"GIVEN"+"!"+"ANGLE="+toString(Y₀(θ))+" DEG"+"!"+"MU KINETIC="+toString(Y₀(Q))+"!"+"SPEED="+toString(Y₀(U))+" M/S"+"!"+"BOTH POINT DOWN RAMP"+"!"+"A=G(SIN θ+MU COS θ)"→Str0
+:Str0+"!"+"A="+toString(Y₀(G))+"*("+toString(Y₀(sin(θ)))+"+"+toString(Y₀(Q))+"*"+toString(Y₀(cos(θ)))+")"+"!"+"A="+toString(Y₀(A))+" M/S² (SLOWING)"+"!"+"DISTANCE UP=V²/(2A)"+"!"+"D="+toString(Y₀(U))+"²/(2*"+toString(Y₀(A))+")"+"!"+"D="+toString(Y₀(D))+" M"→Str0
+:"RP"→Str7
+:Goto WK
+:Lbl R3
+:ClrHome
+:Disp "PUSH UP AT CONSTANT V","PUSH ALONG THE RAMP","A=0 SO FORCES BALANCE"
+:Input "MASS (KG) ",M
+:Input "ANGLE (DEG) ",θ
+:Input "MU KINETIC ",Q
+:MGsin(θ)+QMGcos(θ)→F
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"ANGLE="+toString(Y₀(θ))+" DEG"+"!"+"MU KINETIC="+toString(Y₀(Q))+"!"+"FRICTION POINTS DOWN"+"!"+"F=MG SIN θ+MU MG COS θ"→Str0
+:Str0+"!"+"F="+toString(Y₀(MGsin(θ)))+"+"+toString(Y₀(QMGcos(θ)))+"!"+"F="+toString(Y₀(F))+" N"→Str0
+:"RP"→Str7
+:Goto WK
+:Lbl R4
+:ClrHome
+:Disp "FORCE TO HOLD STILL","PUSH ALONG THE RAMP"
+:Input "MASS (KG) ",M
+:Input "ANGLE (DEG) ",θ
+:Input "MU STATIC ",P
+:MGsin(θ)-PMGcos(θ)→F
+:MGsin(θ)+PMGcos(θ)→W
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"ANGLE="+toString(Y₀(θ))+" DEG"+"!"+"MU STATIC="+toString(Y₀(P))+"!"+"DOWN RAMP="+toString(Y₀(MGsin(θ)))+" N"+"!"+"MAX STATIC="+toString(Y₀(PMGcos(θ)))+" N"→Str0
+:Str0+"!"+"SMALLEST PUSH="+"!"+"MG SIN θ-MU MG COS θ"+"!"+"="+toString(Y₀(F))+" N"+"!"+"(0 OR LESS=HOLDS ITSELF)"+"!"+"LARGEST BEFORE IT SLIDES"+"!"+"UP="+toString(Y₀(W))+" N"→Str0
+:"RP"→Str7
+:Goto WK
+:Lbl R5
+:ClrHome
+:Disp "PUSH UP, FIND A","PUSH ALONG THE RAMP"
+:Input "MASS (KG) ",M
+:Input "ANGLE (DEG) ",θ
+:Input "MU KINETIC ",Q
+:Input "PUSH (N) ",F
+:(F-MGsin(θ)-QMGcos(θ))/M→A
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"ANGLE="+toString(Y₀(θ))+" DEG"+"!"+"MU KINETIC="+toString(Y₀(Q))+"!"+"PUSH="+toString(Y₀(F))+" N"+"!"+"SUM F=MA (UP +)"→Str0
+:Str0+"!"+"F-MG SIN θ-MU MG COS θ"+"!"+"  =MA"+"!"+"A=("+toString(Y₀(F))+"-"+toString(Y₀(MGsin(θ)))+"-"+toString(Y₀(QMGcos(θ)))+")/"+toString(Y₀(M))+"!"+"A="+toString(Y₀(A))+" M/S²"→Str0
+:"RP"→Str7
+:Goto WK
+:Lbl PL
+:Menu("PULLEYS+ROPES","ATWOOD 2 HANGING",A1,"TABLE+HANGING",A2,"BLOCKS PUSHED",A3,"LIFTED/LOWERED",E1,"BACK",M
+:Lbl A1
+:ClrHome
+:Disp "ATWOOD (2 HANGING)","FRICTIONLESS PULLEY"
+:Input "M1 (KG) ",A
+:Input "M2 (KG) ",B
+:abs(B-A)G/(A+B)→C
+:2ABG/(A+B)→T
+:"GIVEN"+"!"+"M1="+toString(Y₀(A))+" KG"+"!"+"M2="+toString(Y₀(B))+" KG"+"!"+"WHOLE SYSTEM"+"!"+"A=(HEAVY-LIGHT)G/TOTAL"+"!"+"A="+toString(Y₀(abs(B-A)))+"*"+toString(Y₀(G))+"/"+toString(Y₀(A+B))→Str0
+:Str0+"!"+"A="+toString(Y₀(C))+" M/S²"+"!"+"LIGHT ONE GOES UP"+"!"+"T-MLIGHT*G=MLIGHT*A"+"!"+"T=M(G+A)"+"!"+"T="+toString(Y₀(T))+" N"→Str0
+:"PL"→Str7
+:Goto WK
+:Lbl A2
+:ClrHome
+:Disp "TABLE + HANGING MASS","M1 ON TABLE, M2 HANGS","MU 0 = NO FRICTION"
+:Input "M1 TABLE (KG) ",A
+:Input "M2 HANG (KG) ",B
+:Input "MU KINETIC ",Q
+:BG→W
+:QAG→K
+:0→C
+:If W>K
+:(W-K)/(A+B)→C
+:B(G-C)→T
+:"GIVEN"+"!"+"M1="+toString(Y₀(A))+" KG ON TABLE"+"!"+"M2="+toString(Y₀(B))+" KG HANGING"+"!"+"MU="+toString(Y₀(Q))+"!"+"PULL=M2G="+toString(Y₀(W))+" N"+"!"+"FRICTION=MU M1 G="+toString(Y₀(K))+" N"→Str0
+:If W>K
+:Then
+:Str0+"!"+"SYSTEM A=(M2G-MU M1G)"+"!"+"  /(M1+M2)"+"!"+"A=("+toString(Y₀(W))+"-"+toString(Y₀(K))+")/"+toString(Y₀(A+B))+"!"+"A="+toString(Y₀(C))+" M/S²"+"!"+"HANGING M2G-T=M2A"+"!"+"T=M2(G-A)="+toString(Y₀(B))+"*("+toString(Y₀(G))+"-"+toString(Y₀(C))+")"→Str0
+:Str0+"!"+"T="+toString(Y₀(T))+" N"→Str0
+:Else
+:Str0+"!"+"PULL <= FRICTION"+"!"+"NOTHING MOVES, A=0"+"!"+"T=M2G="+toString(Y₀(T))+" N"→Str0
+:End
+:"PL"→Str7
+:Goto WK
+:Lbl A3
+:ClrHome
+:Disp "BLOCKS PUSHED TOGETHER","PUSH ON BLOCK 1,","IT PUSHES BLOCK 2","MU 0 = NO FRICTION"
+:Input "PUSH (N) ",F
+:Input "M1 PUSHED (KG) ",A
+:Input "M2 FRONT (KG) ",B
+:Input "MU KINETIC ",Q
+:(F-Q(A+B)G)/(A+B)→C
+:BC+QBG→P
+:"GIVEN"+"!"+"PUSH="+toString(Y₀(F))+" N"+"!"+"M1 PUSHED="+toString(Y₀(A))+" KG"+"!"+"M2 FRONT="+toString(Y₀(B))+" KG"+"!"+"MU KINETIC="+toString(Y₀(Q))+"!"+"WHOLE SYSTEM"→Str0
+:Str0+"!"+"A=(F-MU(M1+M2)G)/(M1+M2)"+"!"+"A=("+toString(Y₀(F))+"-"+toString(Y₀(Q(A+B)G))+")/"+toString(Y₀(A+B))+"!"+"A="+toString(Y₀(C))+" M/S²"+"!"+"FRONT BLOCK ONLY"+"!"+"P-MU M2 G=M2 A"+"!"+"P="+toString(Y₀(B))+"*"+toString(Y₀(C))+"+"+toString(Y₀(QBG))→Str0
+:Str0+"!"+"CONTACT FORCE="+toString(Y₀(P))+" N"→Str0
+:"PL"→Str7
+:Goto WK
+:Lbl CG
+:Menu("CIRCLES+GRAVITY","SPEED IN CIRCLE",C1,"FLAT CURVE",C2,"HILL/DIP/LOOP",C3,"GRAVITY FORCE",G1,"G ON A PLANET",G2,"ORBIT",G3,"MORE",CH
+:Lbl CH
+:Menu("MORE CIRCLES","LOOP TOP MIN V",C4,"FROM PERIOD",C5,"RATIOS",G4,"BACK",CG
+:Lbl C1
+:ClrHome
+:Disp "MOVING IN A CIRCLE","MASS 0 IF NOT GIVEN"
+:Input "SPEED (M/S) ",V
+:Input "RADIUS (M) ",R
+:Input "MASS (KG) ",M
+:V²/R→A
+:MA→F
+:2piR/V→T
+:"GIVEN"+"!"+"SPEED="+toString(Y₀(V))+" M/S"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"A=V²/R TO THE CENTER"+"!"+"A="+toString(Y₀(V))+"²/"+toString(Y₀(R))→Str0
+:Str0+"!"+"A="+toString(Y₀(A))+" M/S²"+"!"+"NET F=MV²/R"+"!"+"F="+toString(Y₀(M))+"*"+toString(Y₀(A))+"!"+"F="+toString(Y₀(F))+" N TO CENTER"+"!"+"(TENSION, FRICTION OR"+"!"+"GRAVITY PROVIDES IT)"→Str0
+:Str0+"!"+"ONE LAP T=2(PI)R/V="+toString(Y₀(T))+" S"→Str0
+:"CG"→Str7
+:Goto WK
+:Lbl C2
+:ClrHome
+:Disp "MAX SPEED ON FLAT CURVE","FRICTION HOLDS IT ON"
+:Input "MU STATIC ",P
+:Input "RADIUS (M) ",R
+:√(PGR)→V
+:"GIVEN"+"!"+"MU STATIC="+toString(Y₀(P))+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"MU MG=MV²/R (M CANCELS)"+"!"+"V=SQRT(MU G R)"+"!"+"V=SQRT("+toString(Y₀(P))+"*"+toString(Y₀(G))+"*"+toString(Y₀(R))+")"→Str0
+:Str0+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:"CG"→Str7
+:Goto WK
+:Lbl C3
+:ClrHome
+:Disp "HILL, DIP OR LOOP","1=TOP OF HILL","2=BOTTOM OF DIP/LOOP","3=TOP OF LOOP (INSIDE)"
+:Input "1, 2 OR 3? ",Z
+:Input "MASS (KG) ",M
+:Input "SPEED (M/S) ",V
+:Input "RADIUS (M) ",R
+:MV²/R→K
+:If Z=1
+:MG-K→N
+:If Z=2
+:MG+K→N
+:If Z=3
+:K-MG→N
+:"GIVEN"+"!"+"M="+toString(Y₀(M))+" KG V="+toString(Y₀(V))+" M/S"+"!"+"R="+toString(Y₀(R))+" M"+"!"+"MV²/R="+toString(Y₀(K))+" N"+"!"+"MG="+toString(Y₀(MG))+" N"→Str0
+:If Z=1
+:Then
+:Str0+"!"+"TOP OF HILL"+"!"+"MG-FN=MV²/R"+"!"+"FN=MG-MV²/R="+toString(Y₀(MG))+"-"+toString(Y₀(K))→Str0
+:End
+:If Z=2
+:Then
+:Str0+"!"+"BOTTOM"+"!"+"FN-MG=MV²/R"+"!"+"FN=MG+MV²/R="+toString(Y₀(MG))+"+"+toString(Y₀(K))→Str0
+:End
+:If Z=3
+:Then
+:Str0+"!"+"TOP OF LOOP"+"!"+"FN+MG=MV²/R"+"!"+"FN=MV²/R-MG="+toString(Y₀(K))+"-"+toString(Y₀(MG))→Str0
+:End
+:Str0+"!"+"FN="+toString(Y₀(N))+" N"→Str0
+:If N<0
+:Then
+:Str0+"!"+"FN<0 LEAVES THE TRACK"→Str0
+:End
+:"CG"→Str7
+:Goto WK
+:Lbl C4
+:ClrHome
+:Disp "LOOP TOP MINIMUM SPEED","AT MINIMUM FN=0"
+:Input "RADIUS (M) ",R
+:√(GR)→V
+:"GIVEN"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"ONLY GRAVITY AT TOP"+"!"+"MG=MV²/R"+"!"+"V=SQRT(GR)"+"!"+"V=SQRT("+toString(Y₀(G))+"*"+toString(Y₀(R))+")"→Str0
+:Str0+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:"CH"→Str7
+:Goto WK
+:Lbl C5
+:ClrHome
+:Disp "SPEED FROM PERIOD","T = TIME FOR ONE LAP"
+:Input "RADIUS (M) ",R
+:Input "PERIOD (S) ",T
+:2piR/T→V
+:V²/R→A
+:"GIVEN"+"!"+"RADIUS="+toString(Y₀(R))+" M"+"!"+"PERIOD="+toString(Y₀(T))+" S"+"!"+"V=2(PI)R/T"+"!"+"V=2*3.1416*"+toString(Y₀(R))+"/"+toString(Y₀(T))+"!"+"V="+toString(Y₀(V))+" M/S"→Str0
+:Str0+"!"+"A=V²/R="+toString(Y₀(A))+" M/S²"→Str0
+:"CH"→Str7
+:Goto WK
+:Lbl G1
+:ClrHome
+:Disp "GRAVITY BETWEEN MASSES","E NUMBERS: 2ND , KEY","EX 6E24 FOR 6X10^24","R CENTER TO CENTER"
+:Input "M1 (KG) ",A
+:Input "M2 (KG) ",B
+:Input "DISTANCE (M) ",R
+:6.67ᴇ⁻11AB/R^2→F
+:"GIVEN"+"!"+"M1="+toString(Y₀(A))+" KG"+"!"+"M2="+toString(Y₀(B))+" KG"+"!"+"DISTANCE="+toString(Y₀(R))+" M"+"!"+"F=GM1M2/R²"+"!"+"G=6.67E-11"→Str0
+:Str0+"!"+"F=6.67E-11*"+toString(Y₀(A))+"*"+toString(Y₀(B))+"!"+"  /"+toString(Y₀(R))+"²"+"!"+"F="+toString(Y₀(F))+" N"→Str0
+:"CG"→Str7
+:Goto WK
+:Lbl G2
+:ClrHome
+:Disp "G ON A PLANET","1=COMPARE TO EARTH","2=REAL MASS + RADIUS"
+:Input "1 OR 2? ",Z
+:If Z=2
+:Goto G5
+:Input "X EARTH MASS ",A
+:Input "X EARTH RADIUS ",B
+:10A/B²→C
+:"GIVEN"+"!"+"MASS="+toString(Y₀(A))+" X EARTH"+"!"+"RADIUS="+toString(Y₀(B))+" X EARTH"+"!"+"G=GM/R²"+"!"+"G=10*"+toString(Y₀(A))+"/"+toString(Y₀(B))+"²"+"!"+"G="+toString(Y₀(C))+" M/S²"→Str0
+:"CG"→Str7
+:Goto WK
+:Lbl G5
+:Input "MASS (KG) ",A
+:Input "RADIUS (M) ",R
+:6.67ᴇ⁻11A/R^2→C
+:"GIVEN"+"!"+"M="+toString(Y₀(A))+" KG"+"!"+"R="+toString(Y₀(R))+" M"+"!"+"G=GM/R²"+"!"+"G=6.67E-11*"+toString(Y₀(A))+"/"+toString(Y₀(R))+"²"+"!"+"G="+toString(Y₀(C))+" M/S²"→Str0
+:"CG"→Str7
+:Goto WK
+:Lbl G3
+:ClrHome
+:Disp "ORBIT","PLANET MASS, ORBIT RADIUS","(FROM CENTER)","E NUMBERS: 2ND , KEY"
+:Input "PLANET M (KG) ",A
+:Input "ORBIT R (M) ",R
+:√(6.67ᴇ⁻11A/R)→V
+:2piR/V→T
+:"GIVEN"+"!"+"PLANET M="+toString(Y₀(A))+" KG"+"!"+"ORBIT R="+toString(Y₀(R))+" M"+"!"+"GRAVITY=CENTER FORCE"+"!"+"GMM/R²=MV²/R"+"!"+"V=SQRT(GM/R)"→Str0
+:Str0+"!"+"V=SQRT(6.67E-11*"+toString(Y₀(A))+"/"+toString(Y₀(R))+")"+"!"+"V="+toString(Y₀(V))+" M/S"+"!"+"PERIOD=2(PI)R/V"+"!"+"T="+toString(Y₀(T))+" S"+"!"+"T="+toString(Y₀(T/3600))+" HOURS"→Str0
+:"CG"→Str7
+:Goto WK
+:Lbl G4
+:ClrHome
+:Disp "GRAVITY RATIOS","TYPE THE MULTIPLIERS","EX DOUBLED=2 HALVED=.5"
+:Input "M1 TIMES ",A
+:Input "M2 TIMES ",B
+:Input "DIST TIMES ",C
+:AB/C²→F
+:"GIVEN"+"!"+"M1 TIMES="+toString(Y₀(A))+"!"+"M2 TIMES="+toString(Y₀(B))+"!"+"DIST TIMES="+toString(Y₀(C))+"!"+"F IS PROPORTIONAL TO"+"!"+"M1*M2/R²"→Str0
+:Str0+"!"+"F TIMES="+toString(Y₀(A))+"*"+toString(Y₀(B))+"/"+toString(Y₀(C))+"²"+"!"+"NEW F="+toString(Y₀(F))+" X OLD F"→Str0
+:"CH"→Str7
+:Goto WK
+:Lbl S0
+:Menu("SPRINGS","FORCE KX",S1,"FIND K",S2,"FIND STRETCH",S3,"BACK",M
+:Lbl S1
+:ClrHome
+:Disp "SPRING FORCE","X FROM NATURAL LENGTH"
+:Input "K (N/M) ",K
+:Input "STRETCH (M) ",X
+:KX→F
+:"GIVEN"+"!"+"K="+toString(Y₀(K))+" N/M"+"!"+"STRETCH="+toString(Y₀(X))+" M"+"!"+"FS=KX"+"!"+"FS="+toString(Y₀(K))+"*"+toString(Y₀(X))+"!"+"FS="+toString(Y₀(F))+" N"→Str0
+:"S0"→Str7
+:Goto WK
+:Lbl S2
+:ClrHome
+:Disp "FIND SPRING K","HANGING MASS AT REST:","KX=MG"
+:Input "MASS (KG) ",M
+:Input "STRETCH (M) ",X
+:MG/X→K
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"STRETCH="+toString(Y₀(X))+" M"+"!"+"AT REST KX=MG"+"!"+"K=MG/X"+"!"+"K="+toString(Y₀(M))+"*"+toString(Y₀(G))+"/"+toString(Y₀(X))→Str0
+:Str0+"!"+"K="+toString(Y₀(K))+" N/M"→Str0
+:"S0"→Str7
+:Goto WK
+:Lbl S3
+:ClrHome
+:Disp "FIND STRETCH","HANGING MASS AT REST"
+:Input "MASS (KG) ",M
+:Input "K (N/M) ",K
+:MG/K→X
+:"GIVEN"+"!"+"MASS="+toString(Y₀(M))+" KG"+"!"+"K="+toString(Y₀(K))+" N/M"+"!"+"KX=MG"+"!"+"X=MG/K"+"!"+"X="+toString(Y₀(M))+"*"+toString(Y₀(G))+"/"+toString(Y₀(K))→Str0
+:Str0+"!"+"X="+toString(Y₀(X))+" M"→Str0
+:"S0"→Str7
+:Goto WK
+:Lbl M1
+:ClrHome
+:Disp "FIND MU","1=FRICTION AND FN","2=RAMP ANGLE WHERE IT","  SLIPS OR SLIDES AT","  CONSTANT SPEED"
+:Input "1 OR 2? ",Z
+:If Z=2
+:Goto M2
+:Input "FRICTION (N) ",F
+:Input "FN (N) ",N
+:F/N→Q
+:"GIVEN"+"!"+"FRICTION="+toString(Y₀(F))+" N"+"!"+"FN="+toString(Y₀(N))+" N"+"!"+"F=MU*FN"+"!"+"MU=F/FN="+toString(Y₀(F))+"/"+toString(Y₀(N))+"!"+"MU="+toString(Y₀(Q))→Str0
+:"FW"→Str7
+:Goto WK
+:Lbl M2
+:Input "ANGLE (DEG) ",θ
+:tan(θ)→Q
+:"GIVEN"+"!"+"ANGLE="+toString(Y₀(θ))+" DEG"+"!"+"MG SIN θ=MU MG COS θ"+"!"+"MU=TAN θ"+"!"+"MU="+toString(Y₀(Q))→Str0
+:"FW"→Str7
+:Goto WK
+:Lbl CM
+:ClrHome
+:Disp "CENTER OF MASS","TYPE EACH MASS AND", "ITS POSITION"
+:Input "HOW MANY? ",N
+:0→A
+:0→B
+:"GIVEN"→Str0
+:For(J,1,N
+:Disp "OBJECT "+toString(J)
+:Input "MASS (KG) ",M
+:Input "X (M) ",X
+:A+M→A
+:B+MX→B
+:Str0+"!M"+toString(J)+"="+toString(M)+" AT X="+toString(X)→Str0
+:End
+:B/A→C
+:Str0+"!"+"XCM=SUM(MX)/SUM(M)"+"!"+"XCM="+toString(Y₀(B))+"/"+toString(Y₀(A))+"!"+"XCM="+toString(Y₀(C))+" M"→Str0
+:"MO"→Str7
+:Goto WK
+:Lbl H0
+:Menu("HIDDEN VALUES","CLUE WORDS",O2,"WEIGHT TO MASS",H1,"GRAMS TO KG",H2,"BACK",M
+:Lbl H1
+:ClrHome
+:Disp "WEIGHT TO MASS","WEIGHT IS IN NEWTONS"
+:Input "WEIGHT (N) ",W
+:W/G→M
+:"GIVEN"+"!"+"WEIGHT="+toString(Y₀(W))+" N"+"!"+"W=MG"+"!"+"M=W/G="+toString(Y₀(W))+"/"+toString(Y₀(G))+"!"+"M="+toString(Y₀(M))+" KG"→Str0
+:"H0"→Str7
+:Goto WK
+:Lbl H2
+:ClrHome
+:Disp "GRAMS TO KG","DIVIDE BY 1000"
+:Input "MASS (G) ",W
+:W/1000→M
+:"GIVEN"+"!"+"MASS="+toString(Y₀(W))+" G"+"!"+"M="+toString(Y₀(W))+"/1000"+"!"+"M="+toString(Y₀(M))+" KG"→Str0
+:"H0"→Str7
+:Goto WK
+:Lbl NM
+:Menu("NOTES","HOW TO START",O1,"CLUE WORDS",O2,"NEWTON LAWS",O3,"FRICTION",O4,"RAMPS",O5,"MORE",NN,"BACK",M
+:Lbl NN
+:Menu("NOTES 2","PULLEYS",O6,"SPRINGS",O7,"GRAVITY",O8,"CIRCLES",O9,"BACK",NM
+:Lbl O1
+:1→A
+:3→B
+:Goto S
+:Lbl O2
+:4→A
+:6→B
+:Goto S
+:Lbl O3
+:7→A
+:9→B
+:Goto S
+:Lbl O4
+:10→A
+:11→B
+:Goto S
+:Lbl O5
+:12→A
+:13→B
+:Goto S
+:Lbl O6
+:14→A
+:15→B
+:Goto S
+:Lbl O7
+:16→A
+:16→B
+:Goto S
+:Lbl O8
+:17→A
+:18→B
+:Goto S
+:Lbl O9
+:19→A
+:21→B
+:Goto S
+:Lbl S
+:A→N
+:Lbl D
+:ClrHome
+:For(I,1,7
+:Output(I,1,sub(Str9,112(N-1)+16(I-1)+1,16
+:End
+:Output(8,1,"< >MOVE CLR=MENU"
+:0→K
+:Repeat max(K={24,26,45
+:getKey→K
+:End
+:If K=45
+:Goto NM
+:If K=26 and N<B
+:N+1→N
+:If K=24 and N>A
+:N-1→N
+:Goto D
+:Lbl X0
+:Menu("CUSTOM EQUATION","FNET=MA",X1,"FKF=MU*FN",X2,"FS=KX",X3,"F=MV²/R",X4,"FG=GM1M2/R²",X5,"V=2(PI)R/T",X6,"MORE",XY
+:Lbl XY
+:Menu("MORE EQUATIONS","FN=MG COS θ",X7,"BACK",X0
+:Lbl X1
+:"F-MA"→Str1
+:"FMA"→Str3
+:"FNET=MA"→Str2
+:ClrHome
+:Disp "FNET=MA","F=NET FORCE (N)","M=MASS (KG)","A=ACCEL (M/S²)"
+:Goto XZ
+:Lbl X2
+:"F-QN"→Str1
+:"FQN"→Str3
+:"FKF=MU*FN"→Str2
+:ClrHome
+:Disp "FKF=MU*FN","F=FRICTION (N)","Q=MU","N=NORMAL F (N)"
+:Goto XZ
+:Lbl X3
+:"F-KX"→Str1
+:"FKX"→Str3
+:"FS=KX"→Str2
+:ClrHome
+:Disp "FS=KX","F=SPRING F (N)","K=N/M","X=STRETCH (M)"
+:Goto XZ
+:Lbl X4
+:"F-MV²/R"→Str1
+:"FMVR"→Str3
+:"F=MV²/R"→Str2
+:ClrHome
+:Disp "F=MV²/R","F=CENTER F (N)","M=MASS","V=SPEED","R=RADIUS"
+:Goto XZ
+:Lbl X5
+:"F-6.67ᴇ⁻11AB/R^2"→Str1
+:"FABR"→Str3
+:"FG=GM1M2/R²"→Str2
+:ClrHome
+:Disp "FG=GM1M2/R²","F=FORCE (N)","A=MASS 1","B=MASS 2","R=DISTANCE (M)"
+:Goto XZ
+:Lbl X6
+:"V-2piR/T"→Str1
+:"VRT"→Str3
+:"V=2(PI)R/T"→Str2
+:ClrHome
+:Disp "V=2(PI)R/T","V=SPEED","R=RADIUS","T=PERIOD (S)"
+:Goto XZ
+:Lbl X7
+:"N-MGcos(θ)"→Str1
+:"NMθ"→Str3
+:"FN=MG COS θ"→Str2
+:ClrHome
+:Disp "FN=MG COS θ","N=NORMAL F","M=MASS","θ=ANGLE (DEG)"
+:Goto XZ
+:Lbl XZ
+:Disp "FIND WHICH LETTER?"
+:Input "LETTER? ",Str4
+:If inString(Str3,Str4)=0
+:Then
+:Disp "NOT IN THIS EQUATION"
+:Pause 
+:End
+:If inString(Str3,Str4)=0
+:Goto X0
+:String►Equ(Str1,Y₁
+:ClrHome
+:Disp "TYPE EACH VALUE"
+:"EQUATION!"+Str2+"!KNOWN VALUES"→Str0
+:For(I,1,length(Str3
+:sub(Str3,I,1)→Str5
+:If Str5≠Str4
+:Then
+:Disp Str5+" ="
+:Input Z
+:If Str5="F"
+:Z→F
+:If Str5="M"
+:Z→M
+:If Str5="A"
+:Z→A
+:If Str5="Q"
+:Z→Q
+:If Str5="N"
+:Z→N
+:If Str5="K"
+:Z→K
+:If Str5="X"
+:Z→X
+:If Str5="V"
+:Z→V
+:If Str5="R"
+:Z→R
+:If Str5="B"
+:Z→B
+:If Str5="T"
+:Z→T
+:If Str5="θ"
+:Z→θ
+:Str0+"!"+Str5+"="+toString(Z)→Str0
+:End
+:End
+:If Str4="F"
+:solve(Y₁,F,1)→Z
+:If Str4="M"
+:solve(Y₁,M,1)→Z
+:If Str4="A"
+:solve(Y₁,A,1)→Z
+:If Str4="Q"
+:solve(Y₁,Q,1)→Z
+:If Str4="N"
+:solve(Y₁,N,1)→Z
+:If Str4="K"
+:solve(Y₁,K,1)→Z
+:If Str4="X"
+:solve(Y₁,X,1)→Z
+:If Str4="V"
+:solve(Y₁,V,1)→Z
+:If Str4="R"
+:solve(Y₁,R,1)→Z
+:If Str4="B"
+:solve(Y₁,B,1)→Z
+:If Str4="T"
+:solve(Y₁,T,1)→Z
+:If Str4="θ"
+:solve(Y₁,θ,45)→Z
+:Str0+"!SOLVE FOR "+Str4+"!"+Str4+"="+toString(round(Z,4))→Str0
+:"X0"→Str7
+:Goto WK
+:Lbl WK
+:{I,J,K,L,T}→L₆
+:If sub(Str0,1,1)≠"!"
+:"!"+Str0→Str0
+:"WORK AND ANSWER"+Str0→Str0
+:" "→Str6
+:1→I
+:length(Str0)→L
+:While I≤L
+:inString(Str0,"!",I)→J
+:If J=0
+:L+1→J
+:If J>I
+:Then
+:sub(Str0,I,J-I)→Str5
+:Else
+:" "→Str5
+:End
+:While length(Str5)>26
+:Str6+sub(Str5,1,26)→Str6
+:sub(Str5,27,length(Str5)-26)→Str5
+:End
+:If length(Str5)<26
+:Str5+sub("                          ",1,26-length(Str5))→Str5
+:Str6+Str5→Str6
+:J+1→I
+:End
+:sub(Str6,2,length(Str6)-1)→Str6
+:length(Str6)/26→L
+:Lbl WW
+:0→T
+:Lbl WP
+:ClrHome
+:For(I,1,9
+:If 9T+I≤L
+:Output(I,1,sub(Str6,26(9T+I-1)+1,26
+:End
+:Output(10,1,"UP/DOWN=MORE CLEAR=DONE"
+:0→K
+:Repeat max(K={25,34,45,105
+:getKey→K
+:End
+:If K=45
+:Goto WX
+:If K=105 and 9T+9≥L
+:Goto WX
+:If K=25 and T>0
+:T-1→T
+:If (K=34 or K=105) and 9T+9<L
+:T+1→T
+:Goto WP
+:Lbl WX
+:Menu("DONE","SEE WORK AGAIN",WW,"CONTINUE",WR,"MAIN MENU",M
+:Lbl WR
+:L₆(1)→I
+:L₆(2)→J
+:L₆(3)→K
+:L₆(4)→L
+:L₆(5)→T
+:If Str7="BX"
+:Goto BX
+:If Str7="CG"
+:Goto CG
+:If Str7="CH"
+:Goto CH
+:If Str7="FW"
+:Goto FW
+:If Str7="H0"
+:Goto H0
+:If Str7="MO"
+:Goto MO
+:If Str7="PL"
+:Goto PL
+:If Str7="RP"
+:Goto RP
+:If Str7="S0"
+:Goto S0
+:If Str7="X0"
+:Goto X0
+:Goto M
+:Lbl ZZ
+:ClrHome
+:Disp "TYPE 9.8 OR 10"
+:Input "G=",G
+:If G≤0
+:9.8→G
+:Goto M
+:Lbl Q
+:ClrHome
+:Disp "GOOD LUCK"

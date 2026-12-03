@@ -171,6 +171,9 @@ CH[_i:_i] = [_P, _R, _C]
 shuffle(PQ, 301); shuffle(EX["mcq"], 303)
 DATA = {"quiz-c3": PQ, "exam-c3": EX, **AP.data}
 DATA.update(_XD)
+from ti_guide import unit3_calc_chapter
+_j = next(i for i, c in enumerate(CH) if 'id="practice-c3"' in c)
+CH.insert(_j, unit3_calc_chapter())
 HTML = class_page(3, "Energy & Momentum", 'Energy<br><span class="hl">&amp; Momentum</span>',
   f"Work, kinetic and potential energy, the work-energy theorem, power, conservation of energy with bar charts and dissipation, then momentum, impulse, collisions and explosions, matching your class's Energy & Momentum unit. Plain-language big ideas, packet problems solved step by step, ranking tasks, concept checks, practice and a timed test.",
   "Energy and momentum for AP Physics 1, in your class's order: work, energy, power, momentum, impulse and collisions, with g = 9.8 m/s².", CH, DATA, extra_js=("cs-sims.js",), sources=AP.sources)
