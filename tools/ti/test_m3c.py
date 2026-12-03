@@ -45,14 +45,14 @@ go(FINAL, T + ["2 SIDE+ANGLE OUT"], [30, 5, 10], ["ONE TRIANGLE", "B=SIN⁻¹(1)
 go(FINAL, T + ["2 SIDE+ANGLE OUT"], [30, 12, 10], ["ONE TRIANGLE"])
 go(FINAL, T + ["2 SIDE+ANGLE OUT"], [120, 8, 10], ["NO TRIANGLE", "LONGEST"])
 go(FINAL, T + ["2 SIDE+ANGLE OUT"], [120, 12, 10], ["ONE TRIANGLE"])
-go(FINAL, T + ["RIGHT TRIANGLE", "2 LEGS"], [5, 12], ["c=√(5²+12²)=13", "=22.62°"])
-go(FINAL, T + ["RIGHT TRIANGLE", "LEG+HYPOTENUSE"], [5, 13], ["b=12"])
-go(FINAL, T + ["RIGHT TRIANGLE", "HYP+ANGLE"], [20, 35], ["a=c SIN A=20*SIN 35=11.472", "=16.383"])
-go(FINAL, T + ["RIGHT TRIANGLE", "LEG+ANGLE"], [28, "ACROSS FROM A", 12], ["c=12/SIN 28=25.56", "=22.569"])
-go(FINAL, T + ["RIGHT TRIANGLE", "LEG+ANGLE"], [40, "NEXT TO A", 15], ["a=15*TAN 40=12.586"])
-go(FINAL, T + ["AREA", "2 SIDES+ANGLE"], [8, 11, 40], ["=28.283"])
-go(FINAL, T + ["AREA", "3 SIDES (HERON)"], [5, 7, 9], ["s=(a+b+c)/2=10.5", "=17.412"])
-go(FINAL, T + ["AREA", "BASE+HEIGHT"], [12, 8], ["=48"])
+go(FINAL, T + ["MORE", "RIGHT TRIANGLE", "2 LEGS"], [5, 12], ["c=√(5²+12²)=13", "=22.62°"])
+go(FINAL, T + ["MORE", "RIGHT TRIANGLE", "LEG+HYPOTENUSE"], [5, 13], ["b=12"])
+go(FINAL, T + ["MORE", "RIGHT TRIANGLE", "HYP+ANGLE"], [20, 35], ["a=c SIN A=20*SIN 35=11.472", "=16.383"])
+go(FINAL, T + ["MORE", "RIGHT TRIANGLE", "LEG+ANGLE"], [28, "ACROSS FROM A", 12], ["c=12/SIN 28=25.56", "=22.569"])
+go(FINAL, T + ["MORE", "RIGHT TRIANGLE", "LEG+ANGLE"], [40, "NEXT TO A", 15], ["a=15*TAN 40=12.586"])
+go(FINAL, T + ["MORE", "AREA", "2 SIDES+ANGLE"], [8, 11, 40], ["=28.283"])
+go(FINAL, T + ["MORE", "AREA", "3 SIDES (HERON)"], [5, 7, 9], ["s=(a+b+c)/2=10.5", "=17.412"])
+go(FINAL, T + ["MORE", "AREA", "BASE+HEIGHT"], [12, 8], ["=48"])
 go(FINAL, T + ["MORE", "2 PATHS APART"], [300, 400, 60], ["d=360.555"])
 # ---- quadratics
 Q = ["QUADRATICS (U1)"]
@@ -141,4 +141,33 @@ c = Calc(FINAL, [("menu", "NOTES"), ("menu", "MORE"), ("menu", "CIRCLES"), ("key
 print("notes:", c.run(), c.menus)
 c = Calc(TRIG, [("menu", "SOLVE A TRIANGLE"), ("menu", "MORE"), ("menu", "WHICH LAW? NOTES"), ("key", 26), ("key", 45), ("menu", "BACK"), ("menu", "QUIT")])
 print("trig notes:", c.run(), c.menus)
+# ---- Law of Sines / Law of Cosines (their own menus, both programs)
+for prog, pre in ((FINAL, T), (TRIG, ["SOLVE A TRIANGLE"])):
+    b = 10 * math.sin(math.radians(60)) / math.sin(math.radians(40))
+    go(prog, pre + ["LAW OF SINES", "FIND A SIDE"], [40, 10, 60], ["b=a*SIN B/SIN A", f"b={f(b)}", "C=180-A-B=80°"])
+    B = math.degrees(math.asin(10 * math.sin(math.radians(30)) / 6))
+    go(prog, pre + ["LAW OF SINES", "FIND AN ANGLE"], [30, 6, 10], [f"B=SIN⁻¹(.833)={f(B)}°", f"B'=180-B={f(180 - B)}°"])
+    go(prog, pre + ["LAW OF SINES", "FIND AN ANGLE"], [30, 10, 6], ["ONLY ONE ANSWER"])
+    go(prog, pre + ["LAW OF SINES", "FIND AN ANGLE"], [30, 3, 10], ["NO TRIANGLE"])
+    go(prog, pre + ["LAW OF COSINES", "FIND A SIDE"], [7, 9, 50], ["c²=a²+b²-2ab COS C", f"c=√(49.009)={f(math.sqrt(130 - 126 * math.cos(math.radians(50))))}"])
+    go(prog, pre + ["LAW OF COSINES", "FIND AN ANGLE"], [5, 7, 9], ["COS C=⁻.1", f"C=COS⁻¹(⁻.1)={f(math.degrees(math.acos(-.1)))}°", "OBTUSE"])
+    go(prog, pre + ["LAW OF COSINES", "FIND AN ANGLE"], [2, 3, 9], ["NOT A TRIANGLE"])
+    # bad numbers go to the "check your numbers" screen instead of crashing
+    go(prog, pre + ["LAW OF SINES", "FIND A SIDE"], [0, 10, 60], ["CHECK YOUR NUMBERS"])
+    go(prog, pre + ["LAW OF COSINES", "FIND A SIDE"], [7, -9, 50], ["CHECK YOUR NUMBERS"])
+go(FINAL, T + ["MORE", "RIGHT TRIANGLE", "HYP+ANGLE"], [20, 95], ["CHECK YOUR NUMBERS"])
+go(FINAL, T + ["MORE", "AREA", "3 SIDES (HERON)"], [-5, 7, 9], ["NOT A TRIANGLE"])
+go(FINAL, T + ["MORE", "AREA", "BASE+HEIGHT"], [0, 8], ["CHECK YOUR NUMBERS"])
+
+# ---- the work screen scrolls one line at a time and waits until CLEAR
+c = Calc(FINAL, [("menu", t) for t in T + ["2 SIDES+ANGLE IN"]] + [("in", 7), ("in", 9), ("in", 50)] + [("key", 34), ("key", 34), ("key", 25), ("key", 26), ("key", 24), ("key", 45), ("menu", "SEE WORK AGAIN"), ("key", 45), ("menu", "CONTINUE")])
+c.run()
+first = [g for g in c.snaps]
+top = [g[0].strip() for g in first]
+# DOWN, DOWN, UP, RIGHT (next page), LEFT (back a page), CLEAR, SEE WORK AGAIN
+ok = len(first) >= 7 and top[0] == top[5] == top[6] == "WORK AND ANSWER" and top[1] == top[3] == "GIVEN" and top[2] == "SIDE a=7" and top[4].startswith("c=")
+ok = ok and "/" in first[0][9] and first[0][9].startswith("UP/DOWN")
+if not ok: fails += 1
+print("OK  " if ok else "FAIL", "scroll:", top, "|", first[0][9])
+
 print("FAILURES:", fails)

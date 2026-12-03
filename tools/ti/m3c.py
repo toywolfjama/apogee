@@ -145,8 +145,34 @@ FINAL_NOTES = [
 # ---------------------------------------------------------------- Unit 4: triangles
 def triangles(back):
     S = ["Lbl T0",
-         'Menu("WHAT DO I KNOW?","3 SIDES (SSS)",T1,"2 SIDES+ANGLE IN",T2,"2 ANGLES+A SIDE",T3,"2 SIDE+ANGLE OUT",T4,"RIGHT TRIANGLE",T5,"AREA",T9,"MORE",TM',
-         "Lbl TM", f'Menu("MORE","2 PATHS APART",TK,"WHICH LAW? NOTES",TW,"MAIN MENU",{back}']
+         'Menu("WHAT DO I KNOW?","LAW OF SINES",LS,"LAW OF COSINES",LK,"3 SIDES (SSS)",T1,"2 SIDES+ANGLE IN",T2,"2 ANGLES+A SIDE",T3,"2 SIDE+ANGLE OUT",T4,"MORE",TM',
+         "Lbl TM", f'Menu("MORE","RIGHT TRIANGLE",T5,"AREA",T9,"2 PATHS APART",TK,"WHICH LAW? NOTES",TW,"BACK",T0,"MAIN MENU",{back}',
+         "Lbl LS", 'Menu("LAW OF SINES","FIND A SIDE",L1,"FIND AN ANGLE",L2,"BACK",T0',
+         "Lbl LK", 'Menu("LAW OF COSINES","FIND A SIDE",L3,"FIND AN ANGLE",L4,"BACK",T0']
+    # Law of Sines / Law of Cosines on their own, for "use the Law of ___ to find x"
+    S += solver("L1", "LAW OF SINES: FIND A SIDE", ["a IS ACROSS FROM ANGLE A", "FINDS b, ACROSS FROM B"],
+        [("A", "ANGLE A", "DEG"), ("U", "SIDE a", ""), ("B", "ANGLE B", "DEG")], ["Usin(B)/sin(A)→V"],
+        ["a/SIN A=b/SIN B", "b=a*SIN B/SIN A", "b={U}*SIN {B}/SIN {A}", "b={U}*{sin(B)}/{sin(A)}", "b={V}",
+         "3RD ANGLE C=180-A-B={180-A-B}°"], "LS", guard="A≤0 or B≤0 or A+B≥180 or U≤0")
+    S += solver("L2", "LAW OF SINES: FIND ANGLE", ["a IS ACROSS FROM ANGLE A", "FINDS B, ACROSS FROM b"],
+        [("A", "ANGLE A", "DEG"), ("U", "SIDE a", ""), ("V", "SIDE b", "")],
+        ["Vsin(A)/U→S", "0→E", "If S>1", "1→E", "If E=0", "Then", "sin⁻¹(S)→B", "180-B→D", "End"],
+        ["SIN B/b=SIN A/a", "SIN B=b*SIN A/a", "SIN B={V}*SIN {A}/{U}", "SIN B={S}"], "LS",
+        cond("E=1", ["SIN B>1, SO NO TRIANGLE", "FITS THESE NUMBERS"], ["B=SIN⁻¹({S})={B}°"]) +
+        cond("E=0 and A+D<180 and abs(D-B)>1ᴇ⁻9", ["B COULD ALSO BE OBTUSE:", "B'=180-B={D}°", "(CHECK THE PICTURE, OR USE", "2 SIDE+ANGLE OUT)"]) +
+        cond("E=0 and not(A+D<180 and abs(D-B)>1ᴇ⁻9)", ["ONLY ONE ANSWER WORKS HERE"]),
+        guard="A≤0 or A≥180 or U≤0 or V≤0")
+    S += solver("L3", "LAW OF COSINES: FIND SIDE", ["C IS THE ANGLE BETWEEN", "a AND b. FINDS c"],
+        [("U", "SIDE a", ""), ("V", "SIDE b", ""), ("C", "ANGLE C", "DEG")], ["√(U²+V²-2UVcos(C))→W"],
+        ["c²=a²+b²-2ab COS C", "c²={U}²+{V}²-2*{U}*{V}*COS {C}", "c²={U²}+{V²}-{2UVcos(C)}", "c²={W²}", "c=√({W²})={W}"], "LK",
+        guard="U≤0 or V≤0 or C≤0 or C≥180")
+    S += solver("L4", "LAW OF COSINES: FIND ANGLE", ["FINDS ANGLE C, THE ONE", "ACROSS FROM SIDE c"],
+        [("U", "SIDE a", ""), ("V", "SIDE b", ""), ("W", "SIDE c", "")],
+        ["0→E", "If U+V≤W or U+W≤V or V+W≤U", "1→E", "(U²+V²-W²)/(2UV)→S", "If E=0", "cos⁻¹(S)→C"],
+        ["COS C=(a²+b²-c²)/(2ab)", "=({U}²+{V}²-{W}²)/(2*{U}*{V})", "=({U²}+{V²}-{W²})/{2UV}", "COS C={S}"], "LK",
+        cond("E=1", ["NOT A TRIANGLE: 2 SIDES", "MUST ADD TO MORE THAN 3RD"], ["C=COS⁻¹({S})={C}°"]) +
+        cond("E=0 and S<0", ["COS C<0, SO C IS OBTUSE"]),
+        guard="U≤0 or V≤0 or W≤0")
     # SSS
     S += solver("T1", "3 SIDES (SSS)", ["LAW OF COSINES TWICE"], [("U", "SIDE a", ""), ("V", "SIDE b", ""), ("W", "SIDE c", "")],
         ["0→E", "If U+V≤W or U+W≤V or V+W≤U or min({U,V,W})≤0", "1→E", "If E=0", "Then",
@@ -189,21 +215,22 @@ def triangles(back):
         cond("N=1", ["ONE TRIANGLE", "B=SIN⁻¹({S})={B}°", "C=180-A-B={C}°", "c=a SIN C/SIN A", "c={U}*SIN {C}/SIN {A}",
                      "c={W}", "AREA=1/2 ab SIN C={R}"]) +
         cond("N=2", ["TWO TRIANGLES (h<a<b)", "TRIANGLE 1 (B ACUTE)", "B=SIN⁻¹({S})={B}°", "C=180-A-B={C}°", "c={W}",
-                     "AREA={R}", "TRIANGLE 2 (B OBTUSE)", "B'=180-{B}={D}°", "C'=180-A-B'={E}°", "c'={F}", "AREA'={G}"]))
+                     "AREA={R}", "TRIANGLE 2 (B OBTUSE)", "B'=180-{B}={D}°", "C'=180-A-B'={E}°", "c'={F}", "AREA'={G}"]), guard="A≤0 or A≥180 or U≤0 or V≤0")
     # right triangles
-    S += ["Lbl T5", 'Menu("RIGHT TRIANGLE","2 LEGS",T6,"LEG+HYPOTENUSE",T7,"HYP+ANGLE",T8,"LEG+ANGLE",TH,"BACK",T0']
+    S += ["Lbl T5", 'Menu("RIGHT TRIANGLE","2 LEGS",T6,"LEG+HYPOTENUSE",T7,"HYP+ANGLE",T8,"LEG+ANGLE",TH,"BACK",TM']
     S += solver("T6", "RIGHT TRIANGLE: 2 LEGS", ["ANGLE A IS ACROSS FROM a"], [("U", "LEG a", ""), ("V", "LEG b", "")],
         ["√(U²+V²)→W", "tan⁻¹(U/V)→A", "90-A→B", ".5UV→R"],
         ["PYTHAGORAS c²=a²+b²", "c=√({U}²+{V}²)={W}", "TAN A=OPP/ADJ=a/b", "TAN A={U}/{V}={U/V}", "A=TAN⁻¹({U/V})={A}°",
-         "B=90-A={B}°", "AREA=1/2 ab={R}"], "T5")
+         "B=90-A={B}°", "AREA=1/2 ab={R}"], "T5", guard="U≤0 or V≤0")
     S += solver("T7", "LEG + HYPOTENUSE", ["ANGLE A IS ACROSS FROM a"], [("U", "LEG a", ""), ("W", "HYPOTENUSE", "")],
         ["0→E", "If U≥W or U≤0", "1→E", "If E=0", "Then", "√(W²-U²)→V", "sin⁻¹(U/W)→A", "90-A→B", "End"], [], "T5",
         cond("E=1", ["THE HYPOTENUSE MUST BE", "THE LONGEST SIDE"],
              ["b=√(c²-a²)=√({W}²-{U}²)", "b={V}", "SIN A=OPP/HYP={U}/{W}", "A=SIN⁻¹({U/W})={A}°", "B=90-A={B}°"]))
     S += solver("T8", "HYPOTENUSE + ANGLE", ["A IS ONE OF THE ACUTE", "ANGLES"], [("W", "HYPOTENUSE", ""), ("A", "ANGLE A", "DEG")],
         ["Wsin(A)→U", "Wcos(A)→V", "90-A→B"],
-        ["SIN A=OPP/HYP SO", "a=c SIN A={W}*SIN {A}={U}", "COS A=ADJ/HYP SO", "b=c COS A={W}*COS {A}={V}", "B=90-A={B}°"], "T5")
+        ["SIN A=OPP/HYP SO", "a=c SIN A={W}*SIN {A}={U}", "COS A=ADJ/HYP SO", "b=c COS A={W}*COS {A}={V}", "B=90-A={B}°"], "T5", guard="W≤0 or A≤0 or A≥90")
     S += ["Lbl TH", "ClrHome", 'Disp "LEG + ANGLE"', 'Input "ANGLE A (DEG) ",A',
+          '"T5"→Str7', "If A≤0 or A≥90", "Goto ER",
           'Menu("THE LEG YOU KNOW","ACROSS FROM A",TI,"NEXT TO A",TJ,"BACK",T5',
           "Lbl TI", 'Input "LEG a ",U', "U/sin(A)→W", "U/tan(A)→V", "90-A→B"]
     S += assign(["GIVEN", "A={A}°", "a={U} (ACROSS FROM A)", "SIN A=a/c SO c=a/SIN A", "c={U}/SIN {A}={W}",
@@ -212,19 +239,19 @@ def triangles(back):
     S += assign(["GIVEN", "A={A}°", "b={V} (NEXT TO A)", "COS A=b/c SO c=b/COS A", "c={V}/COS {A}={W}",
                  "TAN A=a/b SO a=b TAN A", "a={V}*TAN {A}={U}", "B=90-A={B}°"]) + show("T5")
     # area
-    S += ["Lbl T9", 'Menu("TRIANGLE AREA","2 SIDES+ANGLE",TA,"3 SIDES (HERON)",TB,"BASE+HEIGHT",TC,"BACK",T0']
+    S += ["Lbl T9", 'Menu("TRIANGLE AREA","2 SIDES+ANGLE",TA,"3 SIDES (HERON)",TB,"BASE+HEIGHT",TC,"BACK",TM']
     S += solver("TA", "AREA: 2 SIDES + ANGLE", ["C IS THE ANGLE BETWEEN", "SIDES a AND b"], [("U", "SIDE a", ""), ("V", "SIDE b", ""), ("C", "ANGLE C", "DEG")],
-        [".5UVsin(C)→R"], ["AREA=1/2 ab SIN C", "=1/2*{U}*{V}*SIN {C}", "={R}"], "T9")
+        [".5UVsin(C)→R"], ["AREA=1/2 ab SIN C", "=1/2*{U}*{V}*SIN {C}", "={R}"], "T9", guard="U≤0 or V≤0 or C≤0 or C≥180")
     S += solver("TB", "AREA: 3 SIDES (HERON)", [], [("U", "SIDE a", ""), ("V", "SIDE b", ""), ("W", "SIDE c", "")],
         ["0→E", "If U+V≤W or U+W≤V or V+W≤U or min({U,V,W})≤0", "1→E", "(U+V+W)/2→S", "If E=0", "√(S(S-U)(S-V)(S-W))→R"], [], "T9",
         cond("E=1", ["NOT A TRIANGLE"],
              ["s=(a+b+c)/2={S}", "AREA=√(s(s-a)(s-b)(s-c))", "=√({S}*{S-U}*{S-V}*{S-W})", "={R}"]))
     S += solver("TC", "AREA: BASE + HEIGHT", ["HEIGHT IS STRAIGHT UP", "FROM THE BASE"], [("U", "BASE", ""), ("H", "HEIGHT", "")],
-        [".5UH→R"], ["AREA=1/2*BASE*HEIGHT", "=1/2*{U}*{H}={R}"], "T9")
+        [".5UH→R"], ["AREA=1/2*BASE*HEIGHT", "=1/2*{U}*{H}={R}"], "T9", guard="U≤0 or H≤0")
     S += solver("TK", "2 PATHS: HOW FAR APART", ["LENGTH=SPEED*TIME", "ANGLE BETWEEN THE PATHS"],
         [("U", "PATH 1", ""), ("V", "PATH 2", ""), ("C", "ANGLE", "DEG")],
         ["√(U²+V²-2UVcos(C))→W"],
-        ["IT'S SAS: LAW OF COSINES", "d²=a²+b²-2ab COS C", "d²={U}²+{V}²-2*{U}*{V}*COS {C}", "d²={W²}", "d={W}"], "TM")
+        ["IT'S SAS: LAW OF COSINES", "d²=a²+b²-2ab COS C", "d²={U}²+{V}²-2*{U}*{V}*COS {C}", "d²={W²}", "d={W}"], "TM", guard="U<0 or V<0")
     return S
 
 # ---------------------------------------------------------------- Unit 1: quadratics, radicals, absolute value
@@ -336,16 +363,16 @@ def quadratics():
         ["SIMPLIFY EACH FIRST", "{A}√({B})={E}√({F})", "{C}√({D})={X}√({Y})"], "QR",
         cond("F=Y", ["SAME RADICAND, SO ADD", "({E}+{X})√({F})", "ANSWER {E+X}√({F})"],
              ["DIFFERENT RADICANDS", "SO THEY CAN'T COMBINE", "ANSWER {E}√({F})+{X}√({Y})"]) +
-        assign(["DECIMAL {A√(B)+C√(D)}"], True))
+        assign(["DECIMAL {A√(B)+C√(D)}"], True), guard="B<0 or D<0")
     S += solver("R3", "MULTIPLY A√(B)*C√(D)", [], [("A", "A", ""), ("B", "B", ""), ("C", "C", ""), ("D", "D", "")],
         ["BD→N"] + rad(),
         ["OUTSIDES {A}*{C}={AC}", "INSIDES {B}*{D}={BD}", "{AC}√({BD})", "√({BD})={K}√({Z})"], "QR",
-        cond("Z=1", ["ANSWER {ACK}"], ["ANSWER {ACK}√({Z})"]) + assign(["DECIMAL {ACK√(Z)}"], True))
+        cond("Z=1", ["ANSWER {ACK}"], ["ANSWER {ACK}√({Z})"]) + assign(["DECIMAL {ACK√(Z)}"], True), guard="B<0 or D<0")
     S += solver("R4", "RATIONALIZE A/√(B)", ["NO RADICAL ALLOWED IN", "THE BOTTOM"], [("A", "A", ""), ("B", "B", "")],
         ["B→N"] + rad() + frac("A", "KZ", "Str3") + ['If inStr(Str3,"/")>0', '"("+Str3+")"→Str3'],
         ["MULTIPLY TOP AND BOTTOM", "BY √({B})", "{A}√({B})/{B}", "√({B})={K}√({Z})"], "QR",
         ["If Z=1", "Then"] + addw('"ANSWER "', "Str3") + ["Else"] + addw('"ANSWER "', "Str3", '"√("', "toString(Z)", '")"') + ["End"] +
-        assign(["DECIMAL {A/√(B)}"], True))
+        assign(["DECIMAL {A/√(B)}"], True), guard="B≤0")
     return S
 
 # ---------------------------------------------------------------- Unit 2: circles
@@ -386,7 +413,7 @@ def circles():
           "Lbl C6", "ClrHome", 'Input "DIAMETER ",D', "D/2→R", '"GIVEN!D="+toString(D)+"!R=D/2"→Str0', "Goto CR",
           "Lbl C7", "ClrHome", 'Disp "TYPE π WITH 2ND ^"', 'Input "CIRCUMFERENCE ",C', "C/(2π)→R",
           '"GIVEN!C="+toString(round(C,4))+"!C=2πR SO R=C/(2π)"→Str0', "Goto CR",
-          "Lbl C8", "ClrHome", 'Disp "TYPE π WITH 2ND ^"', 'Input "AREA ",A', "√(A/π)→R",
+          "Lbl C8", "ClrHome", 'Disp "TYPE π WITH 2ND ^"', 'Input "AREA ",A', '"C4"→Str7', "If A<0", "Goto ER", "√(A/π)→R",
           '"GIVEN!A="+toString(round(A,4))+"!A=πR² SO R=√(A/π)"→Str0',
           "Lbl CR"]
     S += assign(["R={R}", "DIAMETER={2R}", "AREA=πR²={R²}π", "AREA={πR²}", "CIRCUMF=2πR={2R}π", "CIRCUMF={2πR}"], True) + show("C4")
@@ -416,19 +443,19 @@ def area3a():
         addw('"="', "Str4", '"="', "toString(round(S,3))") +
         fracpi("(360-X)R", "180", "Str3") + fracpi("(360-X)R²", "360", "Str4") +
         assign(["BIG SLICE (360-{X}={360-X}°)"], True) + addw('"ARC="', "Str3", '"="', "toString(round(U,3))") +
-        addw('"AREA="', "Str4", '"="', "toString(round(V,3))"))
+        addw('"AREA="', "Str4", '"="', "toString(round(V,3))"), guard="R<0")
     S += solver("A2", "ANGLE FROM ARC LENGTH", ["TYPE π WITH 2ND ^"], [("R", "RADIUS", ""), ("L", "ARC LENGTH", "")],
-        ["360L/(2πR)→X"], ["(θ/360)*2πR=ARC", "θ=360*ARC/(2πR)", "θ=360*{L}/(2π*{R})", "θ={X}°"], "AH")
+        ["360L/(2πR)→X"], ["(θ/360)*2πR=ARC", "θ=360*ARC/(2πR)", "θ=360*{L}/(2π*{R})", "θ={X}°"], "AH", guard="R≤0")
     S += solver("A3", "ANGLE FROM SECTOR AREA", ["TYPE π WITH 2ND ^"], [("R", "RADIUS", ""), ("S", "SECTOR AREA", "")],
-        ["360S/(πR²)→X"], ["(θ/360)*πR²=AREA", "θ=360*AREA/(πR²)", "θ=360*{S}/(π*{R}²)", "θ={X}°"], "AH")
+        ["360S/(πR²)→X"], ["(θ/360)*πR²=AREA", "θ=360*AREA/(πR²)", "θ=360*{S}/(π*{R}²)", "θ={X}°"], "AH", guard="R≤0")
     S += solver("A4", "RADIUS FROM ARC + ANGLE", ["TYPE π WITH 2ND ^"], [("L", "ARC LENGTH", ""), ("X", "ANGLE", "DEG")],
-        ["360L/(2πX)→R"], ["(θ/360)*2πR=ARC", "R=360*ARC/(2πθ)", "R=360*{L}/(2π*{X})", "R={R}"], "AH")
+        ["360L/(2πX)→R"], ["(θ/360)*2πR=ARC", "R=360*ARC/(2πθ)", "R=360*{L}/(2π*{X})", "R={R}"], "AH", guard="X≤0")
     S += solver("AI", "RADIUS FROM AREA + ANGLE", ["TYPE π WITH 2ND ^"], [("S", "SECTOR AREA", ""), ("X", "ANGLE", "DEG")],
-        ["√(360S/(πX))→R"], ["(θ/360)*πR²=AREA", "R²=360*AREA/(πθ)", "R²={R²}", "R={R}"], "AH")
+        ["√(360S/(πX))→R"], ["(θ/360)*πR²=AREA", "R²=360*AREA/(πθ)", "R²={R²}", "R={R}"], "AH", guard="X≤0 or S<0")
     S += solver("A5", "SEGMENT AREA", ["AREA BETWEEN THE CHORD", "AND THE ARC"], [("R", "RADIUS", ""), ("X", "ANGLE", "DEG")],
         ["X/360*πR²→S", ".5R²sin(X)→T", "S-T→U"],
         ["SEGMENT=SECTOR-TRIANGLE", "SECTOR=({X}/360)π*{R}²={S}", "TRIANGLE=1/2 R² SIN θ", "=1/2*{R}²*SIN {X}={T}",
-         "SEGMENT={S}-{T}", "SEGMENT={U}"], "A0")
+         "SEGMENT={S}-{T}", "SEGMENT={U}"], "A0", guard="R<0")
     S += solver("A6", "REGULAR POLYGON", ["N SIDES, EACH THE SAME"], [("N", "SIDES N", ""), ("S", "SIDE LENGTH", "")],
         ["0→E", "If N<3 or fPart(N)≠0", "1→E", "If E=0", "Then", "360/N→C", "(S/2)/tan(180/N)→U", "NS→P", ".5UP→R",
          "180(N-2)/N→I", "(S/2)/sin(180/N)→W", "End"], [], "A0",
@@ -501,11 +528,11 @@ def solids():
     S += solver("VA", "SCALE: 2 LENGTHS", ["SMALL FIRST. TYPE 0 TO", "SKIP AREA OR VOLUME"],
         [("X", "SMALL LENGTH", ""), ("Y", "BIG LENGTH", ""), ("A", "SMALL AREA", ""), ("V", "SMALL VOLUME", "")],
         ["Y/X→K"], ["K=BIG/SMALL={Y}/{X}={K}"] + scale, "V9",
-        cond("A≠0", ["BIG AREA={A}*{K²}={AK²}"]) + cond("V≠0", ["BIG VOLUME={V}*{K^3}={VK^3}"]))
+        cond("A≠0", ["BIG AREA={A}*{K²}={AK²}"]) + cond("V≠0", ["BIG VOLUME={V}*{K^3}={VK^3}"]), guard="X=0")
     S += solver("VB", "SCALE: 2 AREAS", ["SMALL FIRST"], [("X", "SMALL AREA", ""), ("Y", "BIG AREA", "")],
-        ["√(Y/X)→K"], ["K²={Y}/{X}={Y/X}", "K=√({Y/X})={K}"] + scale, "V9")
+        ["√(Y/X)→K"], ["K²={Y}/{X}={Y/X}", "K=√({Y/X})={K}"] + scale, "V9", guard="X≤0 or Y<0")
     S += solver("VC", "SCALE: 2 VOLUMES", ["SMALL FIRST"], [("X", "SMALL VOLUME", ""), ("Y", "BIG VOLUME", "")],
-        ["(Y/X)^(1/3)→K"], ["K³={Y}/{X}={Y/X}", "K=CUBE ROOT={K}"] + scale, "V9")
+        ["(Y/X)^(1/3)→K"], ["K³={Y}/{X}={Y/X}", "K=CUBE ROOT={K}"] + scale, "V9", guard="X=0")
     return S
 
 # ---------------------------------------------------------------- assemble
@@ -535,7 +562,7 @@ def program(name, title, sections, NOTES, main_items):
         L += ["Lbl TW", f"{a}→A", f"{b}→B", "Goto S"]
     L += menu
     rets = [l[1:l.index('"', 1)] for l in L if l.endswith('→Str7') and l.startswith('"')]
-    L += viewer(rets, "M")
+    L += ERR_BLOCK + viewer(rets, "M")
     L += ["Lbl Q", "ClrHome", 'Disp "GOOD LUCK!"']
     return L
 

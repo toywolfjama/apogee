@@ -117,6 +117,7 @@ class Calc:
         self.V = {k: 0.0 for k in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}; self.V["TH"] = 0.0
         self.S = {}; self.L = {}; self.Y1 = None
         self.script = list(script); self.works = []; self.screens = []; self.prompts = []; self.maxsteps = maxsteps
+        self.grid = [' ' * 26 for _ in range(10)]; self.snaps = []
         self.verbose = verbose; self.menus = []; self.leak = 0
     # ---- functions
     def env(self):
@@ -249,6 +250,7 @@ class Calc:
                 steps += 1
                 if steps > self.maxsteps: raise TIError("too many steps (infinite loop?)")
                 l = L[pc]
+                if l == "ClrHome": self.grid = [' ' * 26 for _ in range(10)]
                 if l.startswith("Lbl ") or l == "" or l in ("Degree", "Func", "FnOff 0") or l.startswith("Pause") or l == "ClrHome":
                     pc += 1; continue
                 if l.startswith("Goto "):
@@ -277,7 +279,13 @@ class Calc:
                     pc += 1; continue
                 if l.startswith("Output("):
                     a = split_top(l[7:].rstrip(")"))
-                    self.ev(a[2]); pc += 1; continue
+                    r, col, txt = int(self.ev(a[0])), int(self.ev(a[1])), self.ev(a[2])
+                    if not (1 <= r <= 10 and 1 <= col <= 26): raise TIError(f"DOMAIN Output({r},{col})")
+                    txt = txt if isinstance(txt, str) else tidisp(txt)
+                    pos = (r - 1) * 26 + (col - 1); flat = "".join(self.grid)
+                    flat = (flat[:pos] + txt + flat[pos + len(txt):])[:260]
+                    self.grid = [flat[i:i + 26] for i in range(0, 260, 26)]
+                    pc += 1; continue
                 if l.startswith("String►Equ("):
                     a = split_top(l[len("String►Equ("):])
                     self.Y1 = self.ev(a[0]); pc += 1; continue
@@ -325,6 +333,7 @@ class Calc:
                 if "→" in l:
                     e, t = l.rsplit("→", 1)
                     if t.strip() == "K" and e.strip() == "getKey":
+                        self.snaps.append(list(self.grid))
                         self.V["K"] = float(self.take("key")); pc += 1; continue
                     self.store(self.ev(e), t); pc += 1; continue
                 if l.startswith('"') or l.startswith("Str"):

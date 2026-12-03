@@ -76,7 +76,7 @@ def walk(name, title, problem, path, ins, typed, notes, why=""):
         else:
             p = c.prompts[ii].strip(); shown = typed[ii]; ii += 1
             steps.append(f"<b>{esc(p)}?</b> type {k(shown)} then {k('enter')}.")
-    steps.append(f"Read the work. {k('▼')} scrolls, {k('clear')} when you're done, then pick <b>CONTINUE</b> to solve another.")
+    steps.append(f"The work opens on its own screen and stays there. {k('▼')} {k('▲')} move one line, {k('▶')} {k('◀')} jump a whole screen. Press {k('clear')} when you're done, then pick <b>CONTINUE</b> to solve another (or <b>SEE WORK AGAIN</b>).")
     disp = [s for s in c.screens[1:] if isinstance(s, str)]
     inscr = wrap([d for d in disp][:4] + [f"{p}{t}" for p, t in zip(c.prompts, typed)])
     work = wrap(["WORK AND ANSWER"] + c.works[-1].split("!"))
@@ -97,6 +97,7 @@ def install(names, physics=False):
 <li>Drag the .8xp file onto the calculator in TI Connect CE. If it asks where to send it, pick <b>RAM</b>.</li>
 <li>On the calculator press {k('prgm')}, pick the program and press {k('enter')} twice. It switches to degree mode for you.</li></ol>
 {box("tip", "g = 9.8 and scientific notation", f"The physics programs use g = 9.8 m/s² like your class (MORE → SET G switches to 10). Type numbers like 6.67×10⁻¹¹ as 6.67 {k('2nd')} {k(',')} {k('(-)')} 11. The {k('2nd')} {k(',')} key makes the E. Tiny and huge answers show the same way, like 3.27ᴇ⁻7, instead of rounding to 0.") if physics else ""}
+{box("tip", "Reading the work screen", f"After you type the last number, the work opens on its own screen and <b>waits for you</b>. It never closes by itself. {k('▼')} and {k('▲')} move one line at a time, {k('▶')} and {k('◀')} jump a whole screen. The bottom line, like <b>UP/DOWN CLEAR=DONE 9/18</b>, means you're seeing up to line 9 of 18. Press {k('clear')} when you're done, then pick <b>SEE WORK AGAIN</b> to scroll it from the top, <b>CONTINUE</b> to solve another, or <b>MAIN MENU</b>. If you type a number that can't work (a side of 0, an angle of 200°), you get a CHECK YOUR NUMBERS screen instead of an error.")}
 {box("plain", "If something goes wrong", f"<b>ERR:ARCHIVED</b>: press {k('2nd')} {k('+')} (MEM), choose Mem Management, then Prgm, pick the program and press enter to unarchive it. <b>ERR:SYNTAX</b> on a line with toString: update the calculator to OS 5.2 or newer with TI Connect CE. To stop a program while it's running, press {k('on')}.")}
 {box("tip", "No computer?", "A friend with the program can send it to you calculator-to-calculator with the link cable: on both, press 2nd X,θ,T,n (LINK). On theirs pick SEND, Prgm, the program; on yours pick RECEIVE. Typing it in by hand is possible but long, so the cable is the easy way.")}
 {box("trap", "Check with your teacher first", "Some teachers allow programs on tests and some don't. Even if yours doesn't, the program is great for checking homework: do the problem by hand, then compare with the work screen step by step.")}'''
@@ -107,17 +108,38 @@ def map_html(name, titles):
 
 # ======================================================================= Unit 4: M3CTRIG
 def unit4_chapter():
-    INTRO = f'''<p><b>M3CTRIG</b> is a TI-84 Plus CE program for this unit. You tell it what you know about the triangle, it picks the right law and shows the <b>whole work</b>: the formula, your numbers plugged in, every step and the answer, with exact angles in degrees. It also finds the area, handles every SSA case (0, 1 or 2 triangles) and has notes slides for the whole unit.</p>
+    INTRO = f'''<p><b>M3CTRIG</b> is a TI-84 Plus CE program for this unit. You tell it what you know about the triangle, it picks the right law and shows the <b>whole work</b>: the formula, your numbers plugged in, every step and the answer, with exact angles in degrees. It has its own <b>Law of Sines</b> and <b>Law of Cosines</b> solvers for "use the law to find x" questions, finds the area, handles every SSA case (0, 1 or 2 triangles) and has notes slides for the whole unit.</p>
 {box("plain", "Think of it as a tutor, not a shortcut", "The program never just prints an answer. It shows the same steps your teacher wants on paper, so you can learn the method from it and check your own work line by line.")}
 <div class="tblwrap"><table><tr><th>If the problem gives you…</th><th>Pick</th><th>What it uses</th></tr>
+<tr><td>"use the Law of Sines to find…"</td><td>LAW OF SINES → FIND A SIDE or FIND AN ANGLE</td><td>a/sin A = b/sin B, one step</td></tr>
+<tr><td>"use the Law of Cosines to find…"</td><td>LAW OF COSINES → FIND A SIDE or FIND AN ANGLE</td><td>c² = a² + b² − 2ab cos C, one step</td></tr>
 <tr><td>3 sides</td><td>3 SIDES (SSS)</td><td>Law of Cosines for two angles, then 180°</td></tr>
 <tr><td>2 sides and the angle between them</td><td>2 SIDES+ANGLE IN</td><td>Law of Cosines for the side, then Cosines again for an angle</td></tr>
 <tr><td>2 angles and any side</td><td>2 ANGLES+A SIDE</td><td>180° for the 3rd angle, then Law of Sines</td></tr>
 <tr><td>2 sides and an angle <i>not</i> between them</td><td>2 SIDE+ANGLE OUT</td><td>Law of Sines and the 0/1/2 triangle check</td></tr>
-<tr><td>a right triangle</td><td>RIGHT TRIANGLE</td><td>SOH CAH TOA and Pythagoras</td></tr>
-<tr><td>"find the area"</td><td>AREA</td><td>½ab sin C, Heron, or ½bh</td></tr>
+<tr><td>a right triangle</td><td>MORE → RIGHT TRIANGLE</td><td>SOH CAH TOA and Pythagoras</td></tr>
+<tr><td>"find the area"</td><td>MORE → AREA</td><td>½ab sin C, Heron, or ½bh</td></tr>
 <tr><td>two boats, planes or paths from one point</td><td>MORE → 2 PATHS APART</td><td>Law of Cosines (it's SAS)</td></tr></table></div>'''
     W = [
+     walk("M3CTRIG", "Law of Sines: find a side", "A = 40°, B = 60° and a = 10. Use the Law of Sines to find b.",
+          ["SOLVE A TRIANGLE", "LAW OF SINES", "FIND A SIDE"], [40, 10, 60], ["40", "10", "60"],
+          ["Type the pair you know fully first (angle A and the side a across from it), then the angle across from the side you want.",
+           "It also gives the third angle, C = 180° − A − B, in case the problem asks for it."],
+          "You know an angle <i>and the side across from it</i>. That full pair is what the Law of Sines needs."),
+     walk("M3CTRIG", "Law of Sines: find an angle", "A = 30°, a = 6 and b = 10. Use the Law of Sines to find B.",
+          ["SOLVE A TRIANGLE", "LAW OF SINES", "FIND AN ANGLE"], [30, 6, 10], ["30", "6", "10"],
+          ["sin⁻¹ only gives the acute answer, so the program also shows the obtuse one, 180° − B, when it could work too. Use the picture to choose, or use 2 SIDE+ANGLE OUT to solve both triangles.",
+           "If sin B comes out bigger than 1, it says no triangle fits."],
+          "You know the A–a pair and want the angle across from b."),
+     walk("M3CTRIG", "Law of Cosines: find a side", "a = 7, b = 9 and the angle between them is C = 50°. Use the Law of Cosines to find c.",
+          ["SOLVE A TRIANGLE", "LAW OF COSINES", "FIND A SIDE"], [7, 9, 50], ["7", "9", "50"],
+          ["C has to be the angle <b>between</b> a and b. It shows c² first, then the square root."],
+          "Two sides and the angle between them (SAS): no full angle-side pair, so Sines can't start."),
+     walk("M3CTRIG", "Law of Cosines: find an angle", "A triangle has sides a = 5, b = 7 and c = 9. Use the Law of Cosines to find C.",
+          ["SOLVE A TRIANGLE", "LAW OF COSINES", "FIND AN ANGLE"], [5, 7, 9], ["5", "7", "9"],
+          ["It finds the angle across from the side you type <b>last</b> (c). To get another angle, type the sides in a different order.",
+           "cos C is negative here, so C is obtuse. cos⁻¹ handles that correctly, which sin⁻¹ can't."],
+          "Three sides and no angles (SSS)."),
      walk("M3CTRIG", "3 sides (SSS)", "A triangle has sides 5, 7 and 9. Find all three angles and the area.",
           ["SOLVE A TRIANGLE", "3 SIDES (SSS)"], [5, 7, 9], ["5", "7", "9"],
           ["It finds the angle across from the <b>longest</b> side first with the Law of Cosines, so an obtuse angle can't trick it.",
@@ -141,11 +163,11 @@ def unit4_chapter():
            "If a were shorter than h it would say <b>no triangle</b>, and if a ≥ b only one."],
           "The angle you know (A) is not between the two sides you know. That's SSA."),
      walk("M3CTRIG", "Right triangle: a leg and an angle", "In a right triangle, A = 28° and the leg across from A is 12. Find the hypotenuse and the other leg.",
-          ["SOLVE A TRIANGLE", "RIGHT TRIANGLE", "LEG+ANGLE"], [28, "ACROSS FROM A", 12], ["28", "12"],
+          ["SOLVE A TRIANGLE", "MORE", "RIGHT TRIANGLE", "LEG+ANGLE"], [28, "ACROSS FROM A", 12], ["28", "12"],
           ["It asks whether your leg is <b>across from</b> the angle (opposite) or <b>next to</b> it (adjacent), then picks SIN or TAN for you."],
           "There's a 90° angle, so SOH CAH TOA is faster than the big laws."),
      walk("M3CTRIG", "Area from 3 sides (Heron)", "Find the area of a triangle with sides 5, 7 and 9.",
-          ["SOLVE A TRIANGLE", "AREA", "3 SIDES (HERON)"], [5, 7, 9], ["5", "7", "9"],
+          ["SOLVE A TRIANGLE", "MORE", "AREA", "3 SIDES (HERON)"], [5, 7, 9], ["5", "7", "9"],
           ["Heron's formula needs no angles. Same answer as ½ab sin C after the SSS solve (17.41)."]),
      walk("M3CTRIG", "Two paths from one point", "Two hikers leave camp. One walks 300 m, the other 400 m, and the angle between their paths is 60°. How far apart are they?",
           ["SOLVE A TRIANGLE", "MORE", "2 PATHS APART"], [300, 400, 60], ["300", "400", "60"],
@@ -160,7 +182,7 @@ def unit4_chapter():
     NOTES = f'''<p>Pick <b>NOTES</b> on the main menu for slides you can flip with {k('◀')} {k('▶')}: Which law?, Law of Sines, Law of Cosines, SSA cases, Area, Right triangle and Common mistakes. <b>MORE → WHICH LAW? NOTES</b> jumps straight to the "which law" slides.</p>'''
     return chapter("calc-ch-m4", "Calculator Program", "TI-84 program", [
         topic("calc-m4", "M3CTRIG: a triangle solver that shows the work", INTRO + install(["M3CTRIG"]), sub="TI-84 Plus CE program for Unit 4."),
-        topic("calc-map-m4", "The menus", map_html("M3CTRIG", ["M3CTRIG UNIT 4", "WHAT DO I KNOW?", "RIGHT TRIANGLE", "TRIANGLE AREA", "MORE"]) + NOTES,
+        topic("calc-map-m4", "The menus", map_html("M3CTRIG", ["M3CTRIG UNIT 4", "WHAT DO I KNOW?", "LAW OF SINES", "LAW OF COSINES", "MORE", "RIGHT TRIANGLE", "TRIANGLE AREA"]) + NOTES,
               sub="Every menu in the program. The highlighted item is where you'd go."),
         topic("calc-walk-m4", "Walkthroughs: every kind of triangle", "".join(W), sub="Real screens from the program, with the exact keys to press."),
         topic("calc-how-m4", "How the program thinks", HOW, sub="The logic inside, in plain words."),
@@ -182,7 +204,8 @@ def final_chapter():
 <tr><td>Tangent line to a circle</td><td>CIRCLES → TANGENT LINE</td></tr>
 <tr><td>Regular polygon area, 45-45-90 and 30-60-90</td><td>AREA+SECTORS → REGULAR POLYGON / SPECIAL RIGHT</td></tr>
 <tr><td>Volume, surface area, frustum, scale factor</td><td>3D SOLIDS</td></tr>
-<tr><td>Law of Sines or Cosines, SSA, triangle area</td><td>TRIANGLES</td></tr></table></div>
+<tr><td>Law of Sines or Law of Cosines on their own</td><td>TRIANGLES → LAW OF SINES or LAW OF COSINES</td></tr>
+<tr><td>Solve a whole triangle, SSA, area</td><td>TRIANGLES (area and right triangles are under MORE)</td></tr></table></div>
 {box("tip", "Typing π and √", f"When a problem gives an arc like 7π, type it with π ({k('2nd')} {k('^')}). Type √ with {k('2nd')} {k('x²')}. The program understands both.")}'''
     W = [
      walk("M3CFINAL", "Solve by factoring with terms on both sides", "Solve 3x² − 18x + 11 = −5x + 7.",

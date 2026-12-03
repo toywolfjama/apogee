@@ -55,13 +55,16 @@ def viewer(rets, fallback):
          "Str6+Str5→Str6", "J+1→I", "End",
          "sub(Str6,2,length(Str6)-1)→Str6", "length(Str6)/26→L",
          "Lbl WW", "0→T",
-         "Lbl WP", "ClrHome", "For(I,1,9", "If 9T+I≤L", "Output(I,1,sub(Str6,26(9T+I-1)+1,26", "End",
-         'Output(10,1,"UP/DOWN=MORE CLEAR=DONE"',
-         "0→K", "Repeat max(K={25,34,45,105", "getKey→K", "End",
+         # T = top line shown (0 = first). UP/DOWN move one line, LEFT/RIGHT move a page, CLEAR (or ENTER at the end) finishes
+         "Lbl WP", "ClrHome", "For(I,1,9", "If T+I≤L", "Output(I,1,sub(Str6,26(T+I-1)+1,26", "End",
+         'Output(10,1,"UP/DOWN CLEAR=DONE "+toString(min(L,T+9))+"/"+toString(L)',
+         "0→K", "Repeat max(K={24,25,26,34,45,105", "getKey→K", "End",
          "If K=45", "Goto WX",
-         "If K=105 and 9T+9≥L", "Goto WX",
+         "If K=105 and T+9≥L", "Goto WX",
          "If K=25 and T>0", "T-1→T",
-         "If (K=34 or K=105) and 9T+9<L", "T+1→T",
+         "If (K=34 or K=105) and T+9<L", "T+1→T",
+         "If K=26", "min(T+9,max(L-9,0))→T",
+         "If K=24", "max(T-9,0)→T",
          "Goto WP",
          "Lbl WX",
          'Menu("DONE","SEE WORK AGAIN",WW,"CONTINUE",WR,"MAIN MENU",M',
@@ -71,7 +74,7 @@ def viewer(rets, fallback):
         v += [f'If Str7="{r}"', f"Goto {r}"]
     return v + [f"Goto {fallback}"]
 
-ERR_BLOCK = ["Lbl ER", '"CHECK YOUR NUMBERS!A MASS, LENGTH, RADIUS OR!TIME IS 0 OR LESS, OR AN!ANGLE IS TOO BIG!TRY AGAIN WITH THE REAL!VALUES FROM THE PROBLEM"→Str0', "Goto WK"]
+ERR_BLOCK = ["Lbl ER", '"CHECK YOUR NUMBERS!A SIDE, LENGTH, MASS,!RADIUS OR TIME IS 0 OR!LESS, OR AN ANGLE IS OUT!OF RANGE. TRY AGAIN WITH!THE VALUES FROM THE PROBLEM"→Str0', "Goto WK"]
 
 def solver(lab, title, hints, inputs, calc, work, ret, extra=None, guard=None):
     """inputs: list of (var, name, unit). Prompt = 'NAME (UNIT) '.

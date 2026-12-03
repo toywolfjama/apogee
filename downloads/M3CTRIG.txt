@@ -30,9 +30,106 @@ Every line below is one program line. → is the STO> key.
 :Lbl M
 :Menu("M3CTRIG UNIT 4","SOLVE A TRIANGLE",T0,"NOTES",NM,"QUIT",Q
 :Lbl T0
-:Menu("WHAT DO I KNOW?","3 SIDES (SSS)",T1,"2 SIDES+ANGLE IN",T2,"2 ANGLES+A SIDE",T3,"2 SIDE+ANGLE OUT",T4,"RIGHT TRIANGLE",T5,"AREA",T9,"MORE",TM
+:Menu("WHAT DO I KNOW?","LAW OF SINES",LS,"LAW OF COSINES",LK,"3 SIDES (SSS)",T1,"2 SIDES+ANGLE IN",T2,"2 ANGLES+A SIDE",T3,"2 SIDE+ANGLE OUT",T4,"MORE",TM
 :Lbl TM
-:Menu("MORE","2 PATHS APART",TK,"WHICH LAW? NOTES",TW,"MAIN MENU",M
+:Menu("MORE","RIGHT TRIANGLE",T5,"AREA",T9,"2 PATHS APART",TK,"WHICH LAW? NOTES",TW,"BACK",T0,"MAIN MENU",M
+:Lbl LS
+:Menu("LAW OF SINES","FIND A SIDE",L1,"FIND AN ANGLE",L2,"BACK",T0
+:Lbl LK
+:Menu("LAW OF COSINES","FIND A SIDE",L3,"FIND AN ANGLE",L4,"BACK",T0
+:Lbl L1
+:ClrHome
+:Disp "LAW OF SINES: FIND A SIDE","a IS ACROSS FROM ANGLE A","FINDS b, ACROSS FROM B"
+:Input "ANGLE A (DEG) ",A
+:Input "SIDE a ",U
+:Input "ANGLE B (DEG) ",B
+:"LS"→Str7
+:If A≤0 or B≤0 or A+B≥180 or U≤0
+:Goto ER
+:Usin(B)/sin(A)→V
+:"GIVEN"+"!"+"ANGLE A="+toString(Y₀(A))+" DEG"+"!"+"SIDE a="+toString(Y₀(U))+"!"+"ANGLE B="+toString(Y₀(B))+" DEG"+"!"+"a/SIN A=b/SIN B"+"!"+"b=a*SIN B/SIN A"→Str0
+:Str0+"!"+"b="+toString(Y₀(U))+"*SIN "+toString(Y₀(B))+"/SIN "+toString(Y₀(A))+"!"+"b="+toString(Y₀(U))+"*"+toString(Y₀(sin(B)))+"/"+toString(Y₀(sin(A)))+"!"+"b="+toString(Y₀(V))+"!"+"3RD ANGLE C=180-A-B="+toString(Y₀(180-A-B))+"°"→Str0
+:"LS"→Str7
+:Goto WK
+:Lbl L2
+:ClrHome
+:Disp "LAW OF SINES: FIND ANGLE","a IS ACROSS FROM ANGLE A","FINDS B, ACROSS FROM b"
+:Input "ANGLE A (DEG) ",A
+:Input "SIDE a ",U
+:Input "SIDE b ",V
+:"LS"→Str7
+:If A≤0 or A≥180 or U≤0 or V≤0
+:Goto ER
+:Vsin(A)/U→S
+:0→E
+:If S>1
+:1→E
+:If E=0
+:Then
+:sin⁻¹(S)→B
+:180-B→D
+:End
+:"GIVEN"+"!"+"ANGLE A="+toString(Y₀(A))+" DEG"+"!"+"SIDE a="+toString(Y₀(U))+"!"+"SIDE b="+toString(Y₀(V))+"!"+"SIN B/b=SIN A/a"+"!"+"SIN B=b*SIN A/a"→Str0
+:Str0+"!"+"SIN B="+toString(Y₀(V))+"*SIN "+toString(Y₀(A))+"/"+toString(Y₀(U))+"!"+"SIN B="+toString(Y₀(S))→Str0
+:If E=1
+:Then
+:Str0+"!"+"SIN B>1, SO NO TRIANGLE"+"!"+"FITS THESE NUMBERS"→Str0
+:Else
+:Str0+"!"+"B=SIN⁻¹("+toString(Y₀(S))+")="+toString(Y₀(B))+"°"→Str0
+:End
+:If E=0 and A+D<180 and abs(D-B)>1ᴇ⁻9
+:Then
+:Str0+"!"+"B COULD ALSO BE OBTUSE"+"!"+"B'=180-B="+toString(Y₀(D))+"°"+"!"+"(CHECK THE PICTURE, OR USE"+"!"+"2 SIDE+ANGLE OUT)"→Str0
+:End
+:If E=0 and not(A+D<180 and abs(D-B)>1ᴇ⁻9)
+:Then
+:Str0+"!"+"ONLY ONE ANSWER WORKS HERE"→Str0
+:End
+:"LS"→Str7
+:Goto WK
+:Lbl L3
+:ClrHome
+:Disp "LAW OF COSINES: FIND SIDE","C IS THE ANGLE BETWEEN","a AND b. FINDS c"
+:Input "SIDE a ",U
+:Input "SIDE b ",V
+:Input "ANGLE C (DEG) ",C
+:"LK"→Str7
+:If U≤0 or V≤0 or C≤0 or C≥180
+:Goto ER
+:√(U²+V²-2UVcos(C))→W
+:"GIVEN"+"!"+"SIDE a="+toString(Y₀(U))+"!"+"SIDE b="+toString(Y₀(V))+"!"+"ANGLE C="+toString(Y₀(C))+" DEG"+"!"+"c²=a²+b²-2ab COS C"+"!"+"c²="+toString(Y₀(U))+"²+"+toString(Y₀(V))+"²-2*"+toString(Y₀(U))+"*"+toString(Y₀(V))+"*COS "+toString(Y₀(C))→Str0
+:Str0+"!"+"c²="+toString(Y₀(U²))+"+"+toString(Y₀(V²))+"-"+toString(Y₀(2UVcos(C)))+"!"+"c²="+toString(Y₀(W²))+"!"+"c=√("+toString(Y₀(W²))+")="+toString(Y₀(W))→Str0
+:"LK"→Str7
+:Goto WK
+:Lbl L4
+:ClrHome
+:Disp "LAW OF COSINES: FIND ANGLE","FINDS ANGLE C, THE ONE","ACROSS FROM SIDE c"
+:Input "SIDE a ",U
+:Input "SIDE b ",V
+:Input "SIDE c ",W
+:"LK"→Str7
+:If U≤0 or V≤0 or W≤0
+:Goto ER
+:0→E
+:If U+V≤W or U+W≤V or V+W≤U
+:1→E
+:(U²+V²-W²)/(2UV)→S
+:If E=0
+:cos⁻¹(S)→C
+:"GIVEN"+"!"+"SIDE a="+toString(Y₀(U))+"!"+"SIDE b="+toString(Y₀(V))+"!"+"SIDE c="+toString(Y₀(W))+"!"+"COS C=(a²+b²-c²)/(2ab)"+"!"+"=("+toString(Y₀(U))+"²+"+toString(Y₀(V))+"²-"+toString(Y₀(W))+"²)/(2*"+toString(Y₀(U))+"*"+toString(Y₀(V))+")"→Str0
+:Str0+"!"+"=("+toString(Y₀(U²))+"+"+toString(Y₀(V²))+"-"+toString(Y₀(W²))+")/"+toString(Y₀(2UV))+"!"+"COS C="+toString(Y₀(S))→Str0
+:If E=1
+:Then
+:Str0+"!"+"NOT A TRIANGLE 2 SIDES"+"!"+"MUST ADD TO MORE THAN 3RD"→Str0
+:Else
+:Str0+"!"+"C=COS⁻¹("+toString(Y₀(S))+")="+toString(Y₀(C))+"°"→Str0
+:End
+:If E=0 and S<0
+:Then
+:Str0+"!"+"COS C<0, SO C IS OBTUSE"→Str0
+:End
+:"LK"→Str7
+:Goto WK
 :Lbl T1
 :ClrHome
 :Disp "3 SIDES (SSS)","LAW OF COSINES TWICE"
@@ -141,6 +238,9 @@ Every line below is one program line. → is the STO> key.
 :Input "ANGLE A (DEG) ",A
 :Input "SIDE a ",U
 :Input "SIDE b ",V
+:"T0"→Str7
+:If A≤0 or A≥180 or U≤0 or V≤0
+:Goto ER
 :Vsin(A)/U→S
 :Vsin(A)→H
 :0→N
@@ -192,12 +292,15 @@ Every line below is one program line. → is the STO> key.
 :"T0"→Str7
 :Goto WK
 :Lbl T5
-:Menu("RIGHT TRIANGLE","2 LEGS",T6,"LEG+HYPOTENUSE",T7,"HYP+ANGLE",T8,"LEG+ANGLE",TH,"BACK",T0
+:Menu("RIGHT TRIANGLE","2 LEGS",T6,"LEG+HYPOTENUSE",T7,"HYP+ANGLE",T8,"LEG+ANGLE",TH,"BACK",TM
 :Lbl T6
 :ClrHome
 :Disp "RIGHT TRIANGLE: 2 LEGS","ANGLE A IS ACROSS FROM a"
 :Input "LEG a ",U
 :Input "LEG b ",V
+:"T5"→Str7
+:If U≤0 or V≤0
+:Goto ER
 :√(U²+V²)→W
 :tan⁻¹(U/V)→A
 :90-A→B
@@ -234,6 +337,9 @@ Every line below is one program line. → is the STO> key.
 :Disp "HYPOTENUSE + ANGLE","A IS ONE OF THE ACUTE","ANGLES"
 :Input "HYPOTENUSE ",W
 :Input "ANGLE A (DEG) ",A
+:"T5"→Str7
+:If W≤0 or A≤0 or A≥90
+:Goto ER
 :Wsin(A)→U
 :Wcos(A)→V
 :90-A→B
@@ -245,6 +351,9 @@ Every line below is one program line. → is the STO> key.
 :ClrHome
 :Disp "LEG + ANGLE"
 :Input "ANGLE A (DEG) ",A
+:"T5"→Str7
+:If A≤0 or A≥90
+:Goto ER
 :Menu("THE LEG YOU KNOW","ACROSS FROM A",TI,"NEXT TO A",TJ,"BACK",T5
 :Lbl TI
 :Input "LEG a ",U
@@ -265,13 +374,16 @@ Every line below is one program line. → is the STO> key.
 :"T5"→Str7
 :Goto WK
 :Lbl T9
-:Menu("TRIANGLE AREA","2 SIDES+ANGLE",TA,"3 SIDES (HERON)",TB,"BASE+HEIGHT",TC,"BACK",T0
+:Menu("TRIANGLE AREA","2 SIDES+ANGLE",TA,"3 SIDES (HERON)",TB,"BASE+HEIGHT",TC,"BACK",TM
 :Lbl TA
 :ClrHome
 :Disp "AREA: 2 SIDES + ANGLE","C IS THE ANGLE BETWEEN","SIDES a AND b"
 :Input "SIDE a ",U
 :Input "SIDE b ",V
 :Input "ANGLE C (DEG) ",C
+:"T9"→Str7
+:If U≤0 or V≤0 or C≤0 or C≥180
+:Goto ER
 :.5UVsin(C)→R
 :"GIVEN"+"!"+"SIDE a="+toString(Y₀(U))+"!"+"SIDE b="+toString(Y₀(V))+"!"+"ANGLE C="+toString(Y₀(C))+" DEG"+"!"+"AREA=1/2 ab SIN C"+"!"+"=1/2*"+toString(Y₀(U))+"*"+toString(Y₀(V))+"*SIN "+toString(Y₀(C))→Str0
 :Str0+"!"+"="+toString(Y₀(R))→Str0
@@ -303,6 +415,9 @@ Every line below is one program line. → is the STO> key.
 :Disp "AREA: BASE + HEIGHT","HEIGHT IS STRAIGHT UP","FROM THE BASE"
 :Input "BASE ",U
 :Input "HEIGHT ",H
+:"T9"→Str7
+:If U≤0 or H≤0
+:Goto ER
 :.5UH→R
 :"GIVEN"+"!"+"BASE="+toString(Y₀(U))+"!"+"HEIGHT="+toString(Y₀(H))+"!"+"AREA=1/2*BASE*HEIGHT"+"!"+"=1/2*"+toString(Y₀(U))+"*"+toString(Y₀(H))+"="+toString(Y₀(R))→Str0
 :"T9"→Str7
@@ -313,6 +428,9 @@ Every line below is one program line. → is the STO> key.
 :Input "PATH 1 ",U
 :Input "PATH 2 ",V
 :Input "ANGLE (DEG) ",C
+:"TM"→Str7
+:If U<0 or V<0
+:Goto ER
 :√(U²+V²-2UVcos(C))→W
 :"GIVEN"+"!"+"PATH 1="+toString(Y₀(U))+"!"+"PATH 2="+toString(Y₀(V))+"!"+"ANGLE="+toString(Y₀(C))+" DEG"+"!"+"IT'S SAS LAW OF COSINES"+"!"+"d²=a²+b²-2ab COS C"→Str0
 :Str0+"!"+"d²="+toString(Y₀(U))+"²+"+toString(Y₀(V))+"²-2*"+toString(Y₀(U))+"*"+toString(Y₀(V))+"*COS "+toString(Y₀(C))+"!"+"d²="+toString(Y₀(W²))+"!"+"d="+toString(Y₀(W))→Str0
@@ -373,6 +491,9 @@ Every line below is one program line. → is the STO> key.
 :If K=24 and N>A
 :N-1→N
 :Goto D
+:Lbl ER
+:"CHECK YOUR NUMBERS!A SIDE, LENGTH, MASS,!RADIUS OR TIME IS 0 OR!LESS, OR AN ANGLE IS OUT!OF RANGE. TRY AGAIN WITH!THE VALUES FROM THE PROBLEM"→Str0
+:Goto WK
 :Lbl WK
 :{I,J,K,L,T}→L₆
 :If sub(Str0,1,1)≠"!"
@@ -407,22 +528,26 @@ Every line below is one program line. → is the STO> key.
 :Lbl WP
 :ClrHome
 :For(I,1,9
-:If 9T+I≤L
-:Output(I,1,sub(Str6,26(9T+I-1)+1,26
+:If T+I≤L
+:Output(I,1,sub(Str6,26(T+I-1)+1,26
 :End
-:Output(10,1,"UP/DOWN=MORE CLEAR=DONE"
+:Output(10,1,"UP/DOWN CLEAR=DONE "+toString(min(L,T+9))+"/"+toString(L)
 :0→K
-:Repeat max(K={25,34,45,105
+:Repeat max(K={24,25,26,34,45,105
 :getKey→K
 :End
 :If K=45
 :Goto WX
-:If K=105 and 9T+9≥L
+:If K=105 and T+9≥L
 :Goto WX
 :If K=25 and T>0
 :T-1→T
-:If (K=34 or K=105) and 9T+9<L
+:If (K=34 or K=105) and T+9<L
 :T+1→T
+:If K=26
+:min(T+9,max(L-9,0))→T
+:If K=24
+:max(T-9,0)→T
 :Goto WP
 :Lbl WX
 :Menu("DONE","SEE WORK AGAIN",WW,"CONTINUE",WR,"MAIN MENU",M
@@ -432,6 +557,10 @@ Every line below is one program line. → is the STO> key.
 :L₆(3)→K
 :L₆(4)→L
 :L₆(5)→T
+:If Str7="LK"
+:Goto LK
+:If Str7="LS"
+:Goto LS
 :If Str7="T0"
 :Goto T0
 :If Str7="T5"
