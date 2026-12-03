@@ -180,6 +180,8 @@ CH = [
  chapter("walk-ch-mr", "Review #2 Explained", "Review #2", [WALK]),
  chapter("sheet-ch-mr", "Formula Sheet", "Formulas", [SHEET]),
 ]
+from ti_guide import final_chapter
+CH.append(final_chapter())
 build_m3c("m3c-review", None, "Cumulative Review", 'Semester<br><span class="hl">Cumulative Review</span>',
   f"Everything for the 12/16 cumulative: which tool to use, every Cumulative Review #2 problem type worked out, a formula sheet, {len(CONCEPT)} concept checks, {len(PQ) + len(CHAL)} mixed practice questions and a full timed practice test.",
   "Math 3C cumulative semester review: quadratics, radicals, circles, polygons and sectors, 3D figures and triangle laws, with mixed practice and a practice test.",

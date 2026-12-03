@@ -1,0 +1,2120 @@
+M3CFINAL (TI-84 Plus CE) - TI-BASIC source
+Every line below is one program line. → is the STO> key.
+
+:ClrHome
+:Disp "LOADING..."
+:"WHICH LAW?      RIGHT TRIANGLE    SOH CAH TOA   KNOW AN ANGLE   AND ITS OPPOSITESIDE              LAW OF SINES  "→Str9
+:Str9+"WHICH LAW? 2    SAS (ANGLE IN   THE MIDDLE)       LAW OF COSINESSSS (3 SIDES)     LAW OF COSINES                "→Str9
+:Str9+"WHICH LAW? 3    AAS OR ASA        3RD ANGLE=      180-THE OTHERS  THEN SINES    SSA- SINES, BUT CHECK 0/1/2 TRIS"→Str9
+:Str9+"LAW OF SINES    SIDE A/SIN(A)=  SIDE B/SIN(B)=  SIDE C/SIN(C)                   SIDE A IS ACROSSFROM ANGLE A    "→Str9
+:Str9+"USING IT        FIND THE PAIR   YOU KNOW BOTH OFRATIO=SIDE/SIN  OTHER SIDE=      RATIO*SIN(ANG)                 "→Str9
+:Str9+"FIND AN ANGLE   SIN(B)=          B*SIN(A)/A     B=SIN-1(THAT)   2ND SIN FOR     SIN-1                           "→Str9
+:Str9+"LAW OF COSINES  C²=A²+B²         -2AB*COS(C)                    ANGLE C IS      BETWEEN A AND B                 "→Str9
+:Str9+"FIND AN ANGLE   COS(C)=         (A²+B²-C²)/(2AB)C=COS-1(THAT)                   DO THE BIGGEST  ANGLE FIRST     "→Str9
+:Str9+"WHY IT WORKS    IT IS PYTHAGORASWITH A FIX      C=90 GIVES      COS(90)=0       SO C²=A²+B²                     "→Str9
+:Str9+"SSA (AMBIGUOUS) KNOW ANGLE A,   SIDE A ACROSS   FROM IT, SIDE B HEIGHT H=        B*SIN(A)                       "→Str9
+:Str9+"A IS ACUTE      A<H  0 TRIANGLESA=H  1 (RIGHT)  H<A<B 2 TRIS    A=B OR MORE       1 TRIANGLE                    "→Str9
+:Str9+"2 TRIANGLES     B1=SIN-1(...)   B2=180-B1       CHECK A+B2<180  THEN FINISH     EACH ONE                        "→Str9
+:Str9+"A IS OBTUSE     A>B  1 TRIANGLE A<B OR A=B        0 TRIANGLES                                                   "→Str9
+:Str9+"TRIANGLE AREA   1/2*A*B*SIN(C)  C IS BETWEEN    SIDES A AND B                   BASE+HEIGHT      1/2*B*H        "→Str9
+:Str9+"HERONS FORMULA  S=(A+B+C)/2     AREA=SQRT(       S(S-A)(S-B)     (S-C))                                         "→Str9
+:Str9+"SOH CAH TOA     SIN=OPP/HYP     COS=ADJ/HYP     TAN=OPP/ADJ     ANGLE- USE      SIN-1 COS-1     OR TAN-1        "→Str9
+:Str9+"PYTHAGORAS      A²+B²=C²        C=HYPOTENUSE    (ACROSS FROM 90)OTHER ANGLE=     90-FIRST ONE                   "→Str9
+:Str9+"CHECK FIRST     DEGREE MODE!    MODE, DEGREE    SIN(30)=.5                      THIS PROGRAM    SETS IT FOR YOU "→Str9
+:Str9+"MISTAKES        SSA- FORGETTING THE 2ND TRIANGLESINES FOR AN    OBTUSE ANGLE    (USE COSINES)                   "→Str9
+:Str9+"MISTAKES 2      ROUNDING EARLY  KEEP DECIMALS   TO THE END      ANGLES ADD      TO 180                          "→Str9
+:Str9+"SOLVE           GET =0 FIRST    1 FACTOR        2 SQUARE ROOTS  3 FORMULA       4 GRAPH- 2ND    TRACE ZERO      "→Str9
+:Str9+"FORMULA         X=(-B+-SQRT(D))   /(2A)         D=B²-4AC        D>0 2 REAL      D=0 1 REAL      D<0 2 COMPLEX   "→Str9
+:Str9+"VERTEX FORM     Y=A(X-H)²+K     VERTEX (H,K)    FLIP H'S SIGN   A>0 OPENS UP    A<0 DOWN        X=-B/(2A)       "→Str9
+:Str9+"COMPLEX         I=SQRT(-1)      I²=-1           SQRT(-25)=5I    ANSWER A+BI     A=-B/(2A)                       "→Str9
+:Str9+"RADICALS        PULL OUT        SQUARE FACTORS  SQRT(72)=         6SQRT(2)      ADD ONLY LIKE   RADICALS        "→Str9
+:Str9+"RATIONALIZE     6/SQRT(3)       *SQRT(3)/SQRT(3)=6SQRT(3)/3     =2SQRT(3)                                       "→Str9
+:Str9+"ABS VALUE       1 ISOLATE ABS   2 SPLIT IN TWO    =+N AND =-N   3 CHECK ANSWERS ABS=NEGATIVE?     NO SOLUTION   "→Str9
+:Str9+"CIRCLE          A=PI*R²         C=2*PI*R        (X-H)²+(Y-K)²     =R²           CENTER (H,K)    FLIP THE SIGNS  "→Str9
+:Str9+"ANGLES          CENTRAL=ARC     INSCRIBED=        1/2 ARC       SEMICIRCLE=90   INSCRIBED QUAD  OPPOSITES=180   "→Str9
+:Str9+"TANGENTS        TANGENT IS 90   TO THE RADIUS   2 TANGENTS FROM 1 POINT ARE =   SLOPE=NEGATIVE  RECIPROCAL      "→Str9
+:Str9+"COMPLETE SQ     GROUP X'S, Y'S  (HALF THE X      NUMBER)²       ADD TO BOTH     SIDES, SAME     FOR Y           "→Str9
+:Str9+"ARC + SECTOR    ARC=             (θ/360)2PI*R   SECTOR=          (θ/360)PI*R²   BIG SLICE?      USE 360-θ       "→Str9
+:Str9+"SPECIAL RIGHT   45-45-90          X, X, XSQRT(2)30-60-90          X, XSQRT(3),2XSHORT LEG IS    ACROSS FROM 30  "→Str9
+:Str9+"POLYGONS        CENTRAL=360/N   APOTHEM FROM    A RIGHT TRI     AREA=1/2*A*P    INTERIOR=       (N-2)180/N      "→Str9
+:Str9+"SHADED          WHOLE SHAPE     MINUS THE PART  CUT OUT         KEEP PI UNTIL   THE END                         "→Str9
+:Str9+"VOLUME          PRISM/CYL=BH    PYRAMID/CONE      =1/3 BH       SPHERE            4/3 PI R CUBED                "→Str9
+:Str9+"SURFACE AREA    CYL 2PIR²+2PIRH CONE PIR²+PIRL  SPHERE 4PIR²    L=SLANT         L²=H²+R²                        "→Str9
+:Str9+"FRUSTUM         BIG CONE MINUS  SMALL CONE                      SCALE K         LENGTH*K AREA*K²VOLUME*K CUBED  "→Str9
+:Degree
+:Lbl M
+:Menu("M3C FINAL REVIEW","TRIANGLES (U4)",T0,"QUADRATICS (U1)",Q0,"CIRCLES (U2)",C0,"AREA+SECTORS(3A)",A0,"3D SOLIDS (3B)",V0,"NOTES",NM,"QUIT",Q
+:Lbl T0
+:Menu("WHAT DO I KNOW?","3 SIDES (SSS)",T1,"2 SIDES+ANGLE IN",T2,"2 ANGLES+A SIDE",T3,"2 SIDE+ANGLE OUT",T4,"RIGHT TRIANGLE",T5,"AREA",T9,"MORE",TM
+:Lbl TM
+:Menu("MORE","2 PATHS APART",TK,"WHICH LAW? NOTES",TW,"MAIN MENU",M
+:Lbl T1
+:ClrHome
+:Disp "3 SIDES (SSS)","LAW OF COSINES TWICE"
+:Input "SIDE a ",U
+:Input "SIDE b ",V
+:Input "SIDE c ",W
+:0→E
+:If U+V≤W or U+W≤V or V+W≤U or min({U,V,W})≤0
+:1→E
+:If E=0
+:Then
+:cos⁻¹((U²+V²-W²)/(2UV))→C
+:cos⁻¹((V²+W²-U²)/(2VW))→A
+:180-A-C→B
+:.5UVsin(C)→R
+:End
+:"GIVEN"+"!"+"SIDE a="+toString(round(U,3))+"!"+"SIDE b="+toString(round(V,3))+"!"+"SIDE c="+toString(round(W,3))→Str0
+:If E=1
+:Then
+:Str0+"!"+"NOT A TRIANGLE"+"!"+"ANY 2 SIDES MUST ADD UP"+"!"+"TO MORE THAN THE 3RD"→Str0
+:Else
+:Str0+"!"+"LAW OF COSINES FOR C"+"!"+"COS C=(a²+b²-c²)/(2ab)"+"!"+"=("+toString(round(U,3))+"²+"+toString(round(V,3))+"²-"+toString(round(W,3))+"²)/(2*"+toString(round(U,3))+"*"+toString(round(V,3))+")"+"!"+"="+toString(round((U²+V²-W²)/(2UV),3))+"!"+"C=COS⁻¹("+toString(round((U²+V²-W²)/(2UV),3))+")"+"!"+"C="+toString(round(C,3))+"°"→Str0
+:Str0+"!"+"SAME WAY FOR A"+"!"+"COS A=(b²+c²-a²)/(2bc)"+"!"+"="+toString(round((V²+W²-U²)/(2VW),3))+"!"+"A="+toString(round(A,3))+"°"+"!"+"B=180-A-C="+toString(round(B,3))+"°"+"!"+"AREA=1/2 ab SIN C"→Str0
+:Str0+"!"+"AREA="+toString(round(R,3))→Str0
+:End
+:"T0"→Str7
+:Goto WK
+:Lbl T2
+:ClrHome
+:Disp "2 SIDES + ANGLE (SAS)","C IS THE ANGLE BETWEEN","SIDES a AND b"
+:Input "SIDE a ",U
+:Input "SIDE b ",V
+:Input "ANGLE C (DEG) ",C
+:0→E
+:If C≤0 or C≥180 or U≤0 or V≤0
+:1→E
+:If E=0
+:Then
+:√(U²+V²-2UVcos(C))→W
+:cos⁻¹((V²+W²-U²)/(2VW))→A
+:180-A-C→B
+:.5UVsin(C)→R
+:End
+:"GIVEN"+"!"+"SIDE a="+toString(round(U,3))+"!"+"SIDE b="+toString(round(V,3))+"!"+"ANGLE C="+toString(round(C,3))+" DEG"→Str0
+:If E=1
+:Then
+:Str0+"!"+"ANGLE MUST BE 0 TO 180"+"!"+"AND SIDES MORE THAN 0"→Str0
+:Else
+:Str0+"!"+"LAW OF COSINES"+"!"+"c²=a²+b²-2ab COS C"+"!"+"c²="+toString(round(U,3))+"²+"+toString(round(V,3))+"²-2*"+toString(round(U,3))+"*"+toString(round(V,3))+"*COS "+toString(round(C,3))+"!"+"c²="+toString(round(W²,3))+"!"+"c=√("+toString(round(W²,3))+")="+toString(round(W,3))+"!"+"NOW ANGLE A (COSINES AGAIN,"→Str0
+:Str0+"!"+"SAFE EVEN IF IT'S OBTUSE)"+"!"+"COS A=(b²+c²-a²)/(2bc)"+"!"+"="+toString(round((V²+W²-U²)/(2VW),3))+"!"+"A="+toString(round(A,3))+"°"+"!"+"B=180-A-C="+toString(round(B,3))+"°"+"!"+"AREA=1/2 ab SIN C="+toString(round(R,3))→Str0
+:End
+:"T0"→Str7
+:Goto WK
+:Lbl T3
+:ClrHome
+:Disp "2 ANGLES + A SIDE","(ASA OR AAS)"
+:Input "ANGLE A (DEG) ",A
+:Input "ANGLE B (DEG) ",B
+:180-A-B→C
+:"GIVEN"+"!"+"A="+toString(round(A,3))+"° B="+toString(round(B,3))+"°"→Str0
+:If not(C≤0 or A≤0 or B≤0)
+:Goto TN
+:Str0+"!"+"A+B="+toString(round(A+B,3))+"°"+"!"+"ANGLES ADD TO 180, SO"+"!"+"A+B MUST BE UNDER 180"→Str0
+:"T0"→Str7
+:Goto WK
+:Lbl TN
+:Menu("WHICH SIDE?","SIDE a (OPP A)",TD,"SIDE b (OPP B)",TE,"SIDE c (OPP C)",TF
+:Lbl TD
+:Input "SIDE a ",U
+:U/sin(A)→F
+:1→E
+:Goto TG
+:Lbl TE
+:Input "SIDE b ",V
+:V/sin(B)→F
+:2→E
+:Goto TG
+:Lbl TF
+:Input "SIDE c ",W
+:W/sin(C)→F
+:3→E
+:Lbl TG
+:Fsin(A)→U
+:Fsin(B)→V
+:Fsin(C)→W
+:.5UVsin(C)→R
+:If E=1
+:Then
+:Str0+"!"+"a="+toString(round(U,3))+" (ACROSS FROM A)"→Str0
+:End
+:If E=2
+:Then
+:Str0+"!"+"b="+toString(round(V,3))+" (ACROSS FROM B)"→Str0
+:End
+:If E=3
+:Then
+:Str0+"!"+"c="+toString(round(W,3))+" (ACROSS FROM C)"→Str0
+:End
+:Str0+"!"+"C=180-A-B="+toString(round(C,3))+"°"+"!"+"LAW OF SINES"+"!"+"a/SIN A=b/SIN B=c/SIN C"+"!"+"RATIO=GIVEN SIDE/SIN(ITS"+"!"+"ANGLE)="+toString(round(F,3))+"!"+"a="+toString(round(F,3))+"*SIN "+toString(round(A,3))+"="+toString(round(U,3))→Str0
+:Str0+"!"+"b="+toString(round(F,3))+"*SIN "+toString(round(B,3))+"="+toString(round(V,3))+"!"+"c="+toString(round(F,3))+"*SIN "+toString(round(C,3))+"="+toString(round(W,3))+"!"+"AREA=1/2 ab SIN C="+toString(round(R,3))→Str0
+:"T0"→Str7
+:Goto WK
+:Lbl T4
+:ClrHome
+:Disp "SSA (AMBIGUOUS CASE)","a IS ACROSS FROM ANGLE A","b IS THE OTHER SIDE"
+:Input "ANGLE A (DEG) ",A
+:Input "SIDE a ",U
+:Input "SIDE b ",V
+:Vsin(A)/U→S
+:Vsin(A)→H
+:0→N
+:If A>0 and A<180 and U>0 and V>0
+:Then
+:If A<90 and U<V and S<1
+:2→N
+:If A<90 and U<V and abs(S-1)<1ᴇ⁻9
+:1→N
+:If A<90 and U≥V
+:1→N
+:If A≥90 and U>V
+:1→N
+:End
+:If N≥1
+:Then
+:sin⁻¹(min(S,1))→B
+:180-A-B→C
+:Usin(C)/sin(A)→W
+:.5UVsin(C)→R
+:End
+:If N=2
+:Then
+:180-B→D
+:180-A-D→E
+:Usin(E)/sin(A)→F
+:.5UVsin(E)→G
+:End
+:"GIVEN"+"!"+"ANGLE A="+toString(round(A,3))+" DEG"+"!"+"SIDE a="+toString(round(U,3))+"!"+"SIDE b="+toString(round(V,3))+"!"+"LAW OF SINES"+"!"+"SIN B/b=SIN A/a"→Str0
+:Str0+"!"+"SIN B="+toString(round(V,3))+"*SIN "+toString(round(A,3))+"/"+toString(round(U,3))+"!"+"SIN B="+toString(round(S,3))+"!"+"HEIGHT h=b SIN A="+toString(round(H,3))→Str0
+:If N=0 and A<90
+:Then
+:Str0+"!"+"NO TRIANGLE"+"!"+"SIN B CAN'T BE OVER 1"+"!"+"a="+toString(round(U,3))+" IS SHORTER THAN"+"!"+"THE HEIGHT h="+toString(round(H,3))→Str0
+:End
+:If N=0 and A≥90
+:Then
+:Str0+"!"+"NO TRIANGLE"+"!"+"A IS 90 OR MORE, SO a"+"!"+"MUST BE THE LONGEST SIDE"→Str0
+:End
+:If N=1
+:Then
+:Str0+"!"+"ONE TRIANGLE"+"!"+"B=SIN⁻¹("+toString(round(S,3))+")="+toString(round(B,3))+"°"+"!"+"C=180-A-B="+toString(round(C,3))+"°"+"!"+"c=a SIN C/SIN A"+"!"+"c="+toString(round(U,3))+"*SIN "+toString(round(C,3))+"/SIN "+toString(round(A,3))+"!"+"c="+toString(round(W,3))→Str0
+:Str0+"!"+"AREA=1/2 ab SIN C="+toString(round(R,3))→Str0
+:End
+:If N=2
+:Then
+:Str0+"!"+"TWO TRIANGLES (h<a<b)"+"!"+"TRIANGLE 1 (B ACUTE)"+"!"+"B=SIN⁻¹("+toString(round(S,3))+")="+toString(round(B,3))+"°"+"!"+"C=180-A-B="+toString(round(C,3))+"°"+"!"+"c="+toString(round(W,3))+"!"+"AREA="+toString(round(R,3))→Str0
+:Str0+"!"+"TRIANGLE 2 (B OBTUSE)"+"!"+"B'=180-"+toString(round(B,3))+"="+toString(round(D,3))+"°"+"!"+"C'=180-A-B'="+toString(round(E,3))+"°"+"!"+"c'="+toString(round(F,3))+"!"+"AREA'="+toString(round(G,3))→Str0
+:End
+:"T0"→Str7
+:Goto WK
+:Lbl T5
+:Menu("RIGHT TRIANGLE","2 LEGS",T6,"LEG+HYPOTENUSE",T7,"HYP+ANGLE",T8,"LEG+ANGLE",TH,"BACK",T0
+:Lbl T6
+:ClrHome
+:Disp "RIGHT TRIANGLE: 2 LEGS","ANGLE A IS ACROSS FROM a"
+:Input "LEG a ",U
+:Input "LEG b ",V
+:√(U²+V²)→W
+:tan⁻¹(U/V)→A
+:90-A→B
+:.5UV→R
+:"GIVEN"+"!"+"LEG a="+toString(round(U,3))+"!"+"LEG b="+toString(round(V,3))+"!"+"PYTHAGORAS c²=a²+b²"+"!"+"c=√("+toString(round(U,3))+"²+"+toString(round(V,3))+"²)="+toString(round(W,3))+"!"+"TAN A=OPP/ADJ=a/b"→Str0
+:Str0+"!"+"TAN A="+toString(round(U,3))+"/"+toString(round(V,3))+"="+toString(round(U/V,3))+"!"+"A=TAN⁻¹("+toString(round(U/V,3))+")="+toString(round(A,3))+"°"+"!"+"B=90-A="+toString(round(B,3))+"°"+"!"+"AREA=1/2 ab="+toString(round(R,3))→Str0
+:"T5"→Str7
+:Goto WK
+:Lbl T7
+:ClrHome
+:Disp "LEG + HYPOTENUSE","ANGLE A IS ACROSS FROM a"
+:Input "LEG a ",U
+:Input "HYPOTENUSE ",W
+:0→E
+:If U≥W or U≤0
+:1→E
+:If E=0
+:Then
+:√(W²-U²)→V
+:sin⁻¹(U/W)→A
+:90-A→B
+:End
+:"GIVEN"+"!"+"LEG a="+toString(round(U,3))+"!"+"HYPOTENUSE="+toString(round(W,3))→Str0
+:If E=1
+:Then
+:Str0+"!"+"THE HYPOTENUSE MUST BE"+"!"+"THE LONGEST SIDE"→Str0
+:Else
+:Str0+"!"+"b=√(c²-a²)=√("+toString(round(W,3))+"²-"+toString(round(U,3))+"²)"+"!"+"b="+toString(round(V,3))+"!"+"SIN A=OPP/HYP="+toString(round(U,3))+"/"+toString(round(W,3))+"!"+"A=SIN⁻¹("+toString(round(U/W,3))+")="+toString(round(A,3))+"°"+"!"+"B=90-A="+toString(round(B,3))+"°"→Str0
+:End
+:"T5"→Str7
+:Goto WK
+:Lbl T8
+:ClrHome
+:Disp "HYPOTENUSE + ANGLE","A IS ONE OF THE ACUTE","ANGLES"
+:Input "HYPOTENUSE ",W
+:Input "ANGLE A (DEG) ",A
+:Wsin(A)→U
+:Wcos(A)→V
+:90-A→B
+:"GIVEN"+"!"+"HYPOTENUSE="+toString(round(W,3))+"!"+"ANGLE A="+toString(round(A,3))+" DEG"+"!"+"SIN A=OPP/HYP SO"+"!"+"a=c SIN A="+toString(round(W,3))+"*SIN "+toString(round(A,3))+"="+toString(round(U,3))+"!"+"COS A=ADJ/HYP SO"→Str0
+:Str0+"!"+"b=c COS A="+toString(round(W,3))+"*COS "+toString(round(A,3))+"="+toString(round(V,3))+"!"+"B=90-A="+toString(round(B,3))+"°"→Str0
+:"T5"→Str7
+:Goto WK
+:Lbl TH
+:ClrHome
+:Disp "LEG + ANGLE"
+:Input "ANGLE A (DEG) ",A
+:Menu("THE LEG YOU KNOW","ACROSS FROM A",TI,"NEXT TO A",TJ,"BACK",T5
+:Lbl TI
+:Input "LEG a ",U
+:U/sin(A)→W
+:U/tan(A)→V
+:90-A→B
+:"GIVEN"+"!"+"A="+toString(round(A,3))+"°"+"!"+"a="+toString(round(U,3))+" (ACROSS FROM A)"+"!"+"SIN A=a/c SO c=a/SIN A"+"!"+"c="+toString(round(U,3))+"/SIN "+toString(round(A,3))+"="+toString(round(W,3))+"!"+"TAN A=a/b SO b=a/TAN A"→Str0
+:Str0+"!"+"b="+toString(round(U,3))+"/TAN "+toString(round(A,3))+"="+toString(round(V,3))+"!"+"B=90-A="+toString(round(B,3))+"°"→Str0
+:"T5"→Str7
+:Goto WK
+:Lbl TJ
+:Input "LEG b ",V
+:V/cos(A)→W
+:Vtan(A)→U
+:90-A→B
+:"GIVEN"+"!"+"A="+toString(round(A,3))+"°"+"!"+"b="+toString(round(V,3))+" (NEXT TO A)"+"!"+"COS A=b/c SO c=b/COS A"+"!"+"c="+toString(round(V,3))+"/COS "+toString(round(A,3))+"="+toString(round(W,3))+"!"+"TAN A=a/b SO a=b TAN A"→Str0
+:Str0+"!"+"a="+toString(round(V,3))+"*TAN "+toString(round(A,3))+"="+toString(round(U,3))+"!"+"B=90-A="+toString(round(B,3))+"°"→Str0
+:"T5"→Str7
+:Goto WK
+:Lbl T9
+:Menu("TRIANGLE AREA","2 SIDES+ANGLE",TA,"3 SIDES (HERON)",TB,"BASE+HEIGHT",TC,"BACK",T0
+:Lbl TA
+:ClrHome
+:Disp "AREA: 2 SIDES + ANGLE","C IS THE ANGLE BETWEEN","SIDES a AND b"
+:Input "SIDE a ",U
+:Input "SIDE b ",V
+:Input "ANGLE C (DEG) ",C
+:.5UVsin(C)→R
+:"GIVEN"+"!"+"SIDE a="+toString(round(U,3))+"!"+"SIDE b="+toString(round(V,3))+"!"+"ANGLE C="+toString(round(C,3))+" DEG"+"!"+"AREA=1/2 ab SIN C"+"!"+"=1/2*"+toString(round(U,3))+"*"+toString(round(V,3))+"*SIN "+toString(round(C,3))→Str0
+:Str0+"!"+"="+toString(round(R,3))→Str0
+:"T9"→Str7
+:Goto WK
+:Lbl TB
+:ClrHome
+:Disp "AREA: 3 SIDES (HERON)"
+:Input "SIDE a ",U
+:Input "SIDE b ",V
+:Input "SIDE c ",W
+:0→E
+:If U+V≤W or U+W≤V or V+W≤U or min({U,V,W})≤0
+:1→E
+:(U+V+W)/2→S
+:If E=0
+:√(S(S-U)(S-V)(S-W))→R
+:"GIVEN"+"!"+"SIDE a="+toString(round(U,3))+"!"+"SIDE b="+toString(round(V,3))+"!"+"SIDE c="+toString(round(W,3))→Str0
+:If E=1
+:Then
+:Str0+"!"+"NOT A TRIANGLE"→Str0
+:Else
+:Str0+"!"+"s=(a+b+c)/2="+toString(round(S,3))+"!"+"AREA=√(s(s-a)(s-b)(s-c))"+"!"+"=√("+toString(round(S,3))+"*"+toString(round(S-U,3))+"*"+toString(round(S-V,3))+"*"+toString(round(S-W,3))+")"+"!"+"="+toString(round(R,3))→Str0
+:End
+:"T9"→Str7
+:Goto WK
+:Lbl TC
+:ClrHome
+:Disp "AREA: BASE + HEIGHT","HEIGHT IS STRAIGHT UP","FROM THE BASE"
+:Input "BASE ",U
+:Input "HEIGHT ",H
+:.5UH→R
+:"GIVEN"+"!"+"BASE="+toString(round(U,3))+"!"+"HEIGHT="+toString(round(H,3))+"!"+"AREA=1/2*BASE*HEIGHT"+"!"+"=1/2*"+toString(round(U,3))+"*"+toString(round(H,3))+"="+toString(round(R,3))→Str0
+:"T9"→Str7
+:Goto WK
+:Lbl TK
+:ClrHome
+:Disp "2 PATHS: HOW FAR APART","LENGTH=SPEED*TIME","ANGLE BETWEEN THE PATHS"
+:Input "PATH 1 ",U
+:Input "PATH 2 ",V
+:Input "ANGLE (DEG) ",C
+:√(U²+V²-2UVcos(C))→W
+:"GIVEN"+"!"+"PATH 1="+toString(round(U,3))+"!"+"PATH 2="+toString(round(V,3))+"!"+"ANGLE="+toString(round(C,3))+" DEG"+"!"+"IT'S SAS LAW OF COSINES"+"!"+"d²=a²+b²-2ab COS C"→Str0
+:Str0+"!"+"d²="+toString(round(U,3))+"²+"+toString(round(V,3))+"²-2*"+toString(round(U,3))+"*"+toString(round(V,3))+"*COS "+toString(round(C,3))+"!"+"d²="+toString(round(W²,3))+"!"+"d="+toString(round(W,3))→Str0
+:"TM"→Str7
+:Goto WK
+:Lbl Q0
+:Menu("QUADRATICS (U1)","SOLVE AX²+BX+C=0",Q1,"BOTH SIDES FORM",Q2,"FACTOR (AC)",Q4,"VERTEX+GRAPH",Q3,"VERTEX FORM",Q8,"RADICALS+ABS",QR,"BACK",M
+:Lbl QR
+:Menu("RADICALS+ABS","SIMPLIFY √(N)",R1,"ADD RADICALS",R2,"MULTIPLY RADICAL",R3,"RATIONALIZE",R4,"ABS(AX+B)+C=D",Q5,"ABS(AX+B)=CX+D",Q7,"BACK",Q0
+:Lbl Q1
+:ClrHome
+:Disp "SOLVE AX²+BX+C=0","GET IT EQUAL TO 0 FIRST"
+:Input "A ",A
+:Input "B ",B
+:Input "C ",C
+:" "→Str2
+:If A=1
+:Str2+"+X²"→Str2
+:If A=⁻1
+:Str2+"-X²"→Str2
+:If A>0 and A≠1
+:Str2+"+"+toString(A)+"X²"→Str2
+:If A<0 and A≠⁻1
+:Str2+"-"+toString(abs(A))+"X²"→Str2
+:If B=1
+:Str2+"+X"→Str2
+:If B=⁻1
+:Str2+"-X"→Str2
+:If B>0 and B≠1
+:Str2+"+"+toString(B)+"X"→Str2
+:If B<0 and B≠⁻1
+:Str2+"-"+toString(abs(B))+"X"→Str2
+:If C>0
+:Str2+"+"+toString(C)→Str2
+:If C<0
+:Str2+"-"+toString(abs(C))→Str2
+:If length(Str2)=1
+:" 0"→Str2
+:sub(Str2,2,length(Str2)-1)→Str2
+:If sub(Str2,1,1)="+"
+:sub(Str2,2,length(Str2)-1)→Str2
+:"GIVEN!"+Str2+"=0"→Str0
+:Goto QS
+:Lbl Q2
+:ClrHome
+:Disp "BOTH SIDES","AX²+BX+C=DX²+EX+F","TYPE 0 FOR A MISSING TERM"
+:Input "LEFT X² ",A
+:Input "LEFT X ",B
+:Input "LEFT NUMBER ",C
+:Input "RIGHT X² ",D
+:Input "RIGHT X ",E
+:Input "RIGHT NUMBER ",F
+:" "→Str3
+:If A=1
+:Str3+"+X²"→Str3
+:If A=⁻1
+:Str3+"-X²"→Str3
+:If A>0 and A≠1
+:Str3+"+"+toString(A)+"X²"→Str3
+:If A<0 and A≠⁻1
+:Str3+"-"+toString(abs(A))+"X²"→Str3
+:If B=1
+:Str3+"+X"→Str3
+:If B=⁻1
+:Str3+"-X"→Str3
+:If B>0 and B≠1
+:Str3+"+"+toString(B)+"X"→Str3
+:If B<0 and B≠⁻1
+:Str3+"-"+toString(abs(B))+"X"→Str3
+:If C>0
+:Str3+"+"+toString(C)→Str3
+:If C<0
+:Str3+"-"+toString(abs(C))→Str3
+:If length(Str3)=1
+:" 0"→Str3
+:sub(Str3,2,length(Str3)-1)→Str3
+:If sub(Str3,1,1)="+"
+:sub(Str3,2,length(Str3)-1)→Str3
+:" "→Str4
+:If D=1
+:Str4+"+X²"→Str4
+:If D=⁻1
+:Str4+"-X²"→Str4
+:If D>0 and D≠1
+:Str4+"+"+toString(D)+"X²"→Str4
+:If D<0 and D≠⁻1
+:Str4+"-"+toString(abs(D))+"X²"→Str4
+:If E=1
+:Str4+"+X"→Str4
+:If E=⁻1
+:Str4+"-X"→Str4
+:If E>0 and E≠1
+:Str4+"+"+toString(E)+"X"→Str4
+:If E<0 and E≠⁻1
+:Str4+"-"+toString(abs(E))+"X"→Str4
+:If F>0
+:Str4+"+"+toString(F)→Str4
+:If F<0
+:Str4+"-"+toString(abs(F))→Str4
+:If length(Str4)=1
+:" 0"→Str4
+:sub(Str4,2,length(Str4)-1)→Str4
+:If sub(Str4,1,1)="+"
+:sub(Str4,2,length(Str4)-1)→Str4
+:"GIVEN!"+Str3+"="+Str4→Str0
+:A-D→A
+:B-E→B
+:C-F→C
+:" "→Str3
+:If A=1
+:Str3+"+X²"→Str3
+:If A=⁻1
+:Str3+"-X²"→Str3
+:If A>0 and A≠1
+:Str3+"+"+toString(A)+"X²"→Str3
+:If A<0 and A≠⁻1
+:Str3+"-"+toString(abs(A))+"X²"→Str3
+:If B=1
+:Str3+"+X"→Str3
+:If B=⁻1
+:Str3+"-X"→Str3
+:If B>0 and B≠1
+:Str3+"+"+toString(B)+"X"→Str3
+:If B<0 and B≠⁻1
+:Str3+"-"+toString(abs(B))+"X"→Str3
+:If C>0
+:Str3+"+"+toString(C)→Str3
+:If C<0
+:Str3+"-"+toString(abs(C))→Str3
+:If length(Str3)=1
+:" 0"→Str3
+:sub(Str3,2,length(Str3)-1)→Str3
+:If sub(Str3,1,1)="+"
+:sub(Str3,2,length(Str3)-1)→Str3
+:Str0+"!"+"MOVE EVERYTHING LEFT"→Str0
+:Str0+"!"+Str3+"=0"→Str0
+:Lbl QS
+:If not(A=0)
+:Goto QT
+:Str0+"!"+"A=0 SO IT'S NOT QUADRATIC"+"!"+"IT'S LINEAR"→Str0
+:"Q0"→Str7
+:Goto WK
+:Lbl QT
+:B²-4AC→D
+:⁻B/(2A)→H
+:If D≥0
+:Then
+:(⁻B+√(D))/(2A)→X
+:(⁻B-√(D))/(2A)→Y
+:Else
+:√(⁻D)/(2abs(A))→Y
+:End
+:0→E
+:If fPart(A)=0 and fPart(B)=0 and fPart(C)=0 and D≠0
+:1→E
+:If E=1
+:Then
+:abs(D)→N
+:iPart(√(N)+1ᴇ⁻6)→K
+:If K<1
+:1→K
+:While K>1 and fPart(N/K²)≠0
+:K-1→K
+:End
+:N/K²→Z
+:⁻B→P
+:2A→M
+:If M<0
+:Then
+:⁻P→P
+:⁻M→M
+:End
+:gcd(gcd(abs(P),K),M)→G
+:P/G→P
+:K/G→K
+:M/G→M
+:"+/-"→Str2
+:If P>0
+:toString(P)+Str2→Str2
+:If P<0
+:"-"+toString(abs(P))+Str2→Str2
+:If K≠1 or (Z=1 and D>0)
+:Str2+toString(K)→Str2
+:If D<0
+:Str2+"i"→Str2
+:If Z≠1
+:Str2+"√("+toString(Z)+")"→Str2
+:If M≠1
+:"("+Str2+")/"+toString(M)→Str2
+:End
+:Str0+"!"+"DISCRIMINANT D=B²-4AC"+"!"+"D=("+toString(round(B,3))+")²-4("+toString(round(A,3))+")("+toString(round(C,3))+")"+"!"+"D="+toString(round(D,3))→Str0
+:If D>0
+:Then
+:Str0+"!"+"D>0 SO 2 REAL SOLUTIONS"+"!"+"X=(-B+/-√(D))/(2A)"+"!"+"X=("+toString(round(⁻B,3))+"+/-√("+toString(round(D,3))+"))/"+toString(round(2A,3))+"!"+"X="+toString(round(X,3))+"!"+"OR X="+toString(round(Y,3))→Str0
+:End
+:If D=0
+:Then
+:Str0+"!"+"D=0 SO 1 REAL SOLUTION"+"!"+"X=-B/(2A)="+toString(round(H,3))→Str0
+:End
+:If D<0
+:Then
+:Str0+"!"+"D<0 SO 2 COMPLEX SOLUTIONS"+"!"+"√("+toString(round(D,3))+")=i√("+toString(round(⁻D,3))+")"+"!"+"X=-B/(2A)+/-i√(-D)/(2A)"+"!"+"REAL PART="+toString(round(H,3))+"!"+"IMAGINARY PART="+toString(round(Y,3))+"!"+"X="+toString(round(H,3))+"+/-"+toString(round(Y,3))+"i"→Str0
+:End
+:If E=1
+:Then
+:Str0+"!"+"EXACT X="+Str2→Str0
+:End
+:If E=1 and D>0 and Z=1
+:Then
+:P+K→O
+:M→θ
+:If θ<0
+:Then
+:⁻O→O
+:⁻θ→θ
+:End
+:If fPart(O)=0 and fPart(θ)=0
+:Then
+:gcd(abs(O),θ)→Q
+:O/Q→O
+:θ/Q→θ
+:toString(abs(O))→Str3
+:If θ≠1
+:Str3+"/"+toString(θ)→Str3
+:Else
+:toString(round(abs(O/θ),4))→Str3
+:End
+:If O<0
+:"-"+Str3→Str3
+:P-K→O
+:M→θ
+:If θ<0
+:Then
+:⁻O→O
+:⁻θ→θ
+:End
+:If fPart(O)=0 and fPart(θ)=0
+:Then
+:gcd(abs(O),θ)→Q
+:O/Q→O
+:θ/Q→θ
+:toString(abs(O))→Str4
+:If θ≠1
+:Str4+"/"+toString(θ)→Str4
+:Else
+:toString(round(abs(O/θ),4))→Str4
+:End
+:If O<0
+:"-"+Str4→Str4
+:Str0+"!"+"AS FRACTIONS X="+Str3+" OR "+Str4→Str0
+:End
+:Str0+"!"+"VERTEX ("+toString(round(H,3))+","+toString(round(AH²+BH+C,3))+")"→Str0
+:"Q0"→Str7
+:Goto WK
+:Lbl Q4
+:ClrHome
+:Disp "FACTOR AX²+BX+C","WHOLE NUMBERS ONLY"
+:Input "A ",A
+:Input "B ",B
+:Input "C ",C
+:" "→Str3
+:If A=1
+:Str3+"+X²"→Str3
+:If A=⁻1
+:Str3+"-X²"→Str3
+:If A>0 and A≠1
+:Str3+"+"+toString(A)+"X²"→Str3
+:If A<0 and A≠⁻1
+:Str3+"-"+toString(abs(A))+"X²"→Str3
+:If B=1
+:Str3+"+X"→Str3
+:If B=⁻1
+:Str3+"-X"→Str3
+:If B>0 and B≠1
+:Str3+"+"+toString(B)+"X"→Str3
+:If B<0 and B≠⁻1
+:Str3+"-"+toString(abs(B))+"X"→Str3
+:If C>0
+:Str3+"+"+toString(C)→Str3
+:If C<0
+:Str3+"-"+toString(abs(C))→Str3
+:If length(Str3)=1
+:" 0"→Str3
+:sub(Str3,2,length(Str3)-1)→Str3
+:If sub(Str3,1,1)="+"
+:sub(Str3,2,length(Str3)-1)→Str3
+:"GIVEN!"+Str3→Str0
+:If not(A=0 or fPart(A)≠0 or fPart(B)≠0 or fPart(C)≠0)
+:Goto QF
+:Str0+"!"+"USE WHOLE NUMBERS AND A≠0"+"!"+"(OR USE SOLVE AX²+BX+C=0)"→Str0
+:"Q0"→Str7
+:Goto WK
+:Lbl QF
+:gcd(gcd(abs(A),abs(B)),abs(C))→G
+:If A<0
+:⁻G→G
+:A/G→D
+:B/G→F
+:C/G→H
+:DH→P
+:0→E
+:0→I
+:If H≠0
+:Then
+:For(J,1,abs(P))
+:If fPart(P/J)=0
+:Then
+:If E=0 and J+P/J=F
+:Then
+:J→I
+:1→E
+:End
+:If E=0 and ⁻J-P/J=F
+:Then
+:⁻J→I
+:1→E
+:End
+:End
+:End
+:End
+:If H=0
+:Then
+:2→E
+:End
+:""→Str2
+:If G=⁻1
+:"-"→Str2
+:If G>1
+:toString(G)→Str2
+:If G<⁻1
+:"-"+toString(abs(G))→Str2
+:If E=1
+:Then
+:P/I→Y
+:gcd(D,abs(I))→M
+:gcd(abs(Y),abs(H))→N
+:If Y<0
+:⁻N→N
+:If D/M≠Y/N or I/M≠H/N
+:Then
+:I→X
+:Y→I
+:X→Y
+:gcd(D,abs(I))→M
+:gcd(abs(Y),abs(H))→N
+:If Y<0
+:⁻N→N
+:End
+:If M=1
+:"(X"→Str3
+:If M=⁻1
+:"(-X"→Str3
+:If abs(M)≠1
+:"("+toString(M)+"X"→Str3
+:If N>0
+:Str3+"+"+toString(N)→Str3
+:If N<0
+:Str3+"-"+toString(abs(N))→Str3
+:Str3+")"→Str3
+:If D/M=1
+:"(X"→Str4
+:If D/M=⁻1
+:"(-X"→Str4
+:If abs(D/M)≠1
+:"("+toString(D/M)+"X"→Str4
+:If I/M>0
+:Str4+"+"+toString(I/M)→Str4
+:If I/M<0
+:Str4+"-"+toString(abs(I/M))→Str4
+:Str4+")"→Str4
+:Str2+Str3+Str4→Str2
+:End
+:If E=2
+:Then
+:If D=1
+:"(X"→Str4
+:If D=⁻1
+:"(-X"→Str4
+:If abs(D)≠1
+:"("+toString(D)+"X"→Str4
+:If F>0
+:Str4+"+"+toString(F)→Str4
+:If F<0
+:Str4+"-"+toString(abs(F))→Str4
+:Str4+")"→Str4
+:Str2+"X"+Str4→Str2
+:End
+:If abs(G)≠1
+:Then
+:Str0+"!"+"PULL OUT THE GCF "+toString(round(G,3))→Str0
+:" "→Str3
+:If D=1
+:Str3+"+X²"→Str3
+:If D=⁻1
+:Str3+"-X²"→Str3
+:If D>0 and D≠1
+:Str3+"+"+toString(D)+"X²"→Str3
+:If D<0 and D≠⁻1
+:Str3+"-"+toString(abs(D))+"X²"→Str3
+:If F=1
+:Str3+"+X"→Str3
+:If F=⁻1
+:Str3+"-X"→Str3
+:If F>0 and F≠1
+:Str3+"+"+toString(F)+"X"→Str3
+:If F<0 and F≠⁻1
+:Str3+"-"+toString(abs(F))+"X"→Str3
+:If H>0
+:Str3+"+"+toString(H)→Str3
+:If H<0
+:Str3+"-"+toString(abs(H))→Str3
+:If length(Str3)=1
+:" 0"→Str3
+:sub(Str3,2,length(Str3)-1)→Str3
+:If sub(Str3,1,1)="+"
+:sub(Str3,2,length(Str3)-1)→Str3
+:Str0+"!"+"LEFT WITH "+Str3→Str0
+:End
+:If E=1
+:Then
+:Str0+"!"+"AC METHOD"+"!"+"A*C="+toString(round(D,3))+"*"+toString(round(H,3))+"="+toString(round(P,3))+"!"+"FIND 2 NUMBERS THAT"+"!"+"MULTIPLY TO "+toString(round(P,3))+" AND"+"!"+"ADD TO "+toString(round(F,3))+"!"+"THEY ARE "+toString(round(I,3))+" AND "+toString(round(Y,3))→Str0
+:Str0+"!"+"SPLIT "+toString(round(F,3))+"X INTO "+toString(round(I,3))+"X+"+toString(round(Y,3))+"X"+"!"+"GROUP THE PAIRS AND"+"!"+"FACTOR EACH ONE"→Str0
+:End
+:If E=2
+:Then
+:Str0+"!"+"NO NUMBER TERM"+"!"+"SO PULL OUT AN X"→Str0
+:End
+:If E=0
+:Then
+:Str0+"!"+"NO WHOLE NUMBERS WORK,"+"!"+"SO IT DOESN'T FACTOR"+"!"+"USE SOLVE AX²+BX+C=0"→Str0
+:End
+:If E≥1
+:Then
+:Str0+"!"+"FACTORED "+Str2→Str0
+:End
+:If E=1
+:Then
+:⁻N→O
+:M→θ
+:If θ<0
+:Then
+:⁻O→O
+:⁻θ→θ
+:End
+:If fPart(O)=0 and fPart(θ)=0
+:Then
+:gcd(abs(O),θ)→Q
+:O/Q→O
+:θ/Q→θ
+:toString(abs(O))→Str3
+:If θ≠1
+:Str3+"/"+toString(θ)→Str3
+:Else
+:toString(round(abs(O/θ),4))→Str3
+:End
+:If O<0
+:"-"+Str3→Str3
+:⁻I→O
+:D→θ
+:If θ<0
+:Then
+:⁻O→O
+:⁻θ→θ
+:End
+:If fPart(O)=0 and fPart(θ)=0
+:Then
+:gcd(abs(O),θ)→Q
+:O/Q→O
+:θ/Q→θ
+:toString(abs(O))→Str4
+:If θ≠1
+:Str4+"/"+toString(θ)→Str4
+:Else
+:toString(round(abs(O/θ),4))→Str4
+:End
+:If O<0
+:"-"+Str4→Str4
+:Str0+"!"+"SET EACH =0 X="+Str3+" OR "+Str4→Str0
+:End
+:If E=2
+:Then
+:⁻F→O
+:D→θ
+:If θ<0
+:Then
+:⁻O→O
+:⁻θ→θ
+:End
+:If fPart(O)=0 and fPart(θ)=0
+:Then
+:gcd(abs(O),θ)→Q
+:O/Q→O
+:θ/Q→θ
+:toString(abs(O))→Str4
+:If θ≠1
+:Str4+"/"+toString(θ)→Str4
+:Else
+:toString(round(abs(O/θ),4))→Str4
+:End
+:If O<0
+:"-"+Str4→Str4
+:Str0+"!"+"SET EACH =0 X=0 OR "+Str4→Str0
+:End
+:"Q0"→Str7
+:Goto WK
+:Lbl Q3
+:ClrHome
+:Disp "VERTEX + GRAPH INFO","Y=AX²+BX+C"
+:Input "A ",A
+:Input "B ",B
+:Input "C ",C
+:0→E
+:If A=0
+:1→E
+:If E=0
+:Then
+:⁻B/(2A)→H
+:AH²+BH+C→V
+:B²-4AC→D
+:If D≥0
+:Then
+:(⁻B+√(D))/(2A)→X
+:(⁻B-√(D))/(2A)→Y
+:End
+:End
+:"GIVEN"+"!"+"A="+toString(round(A,3))+"!"+"B="+toString(round(B,3))+"!"+"C="+toString(round(C,3))→Str0
+:If E=1
+:Then
+:Str0+"!"+"A=0 SO IT'S A LINE"→Str0
+:Else
+:Str0+"!"+"VERTEX X=-B/(2A)="+toString(round(H,3))+"!"+"Y=A("+toString(round(H,3))+")²+B("+toString(round(H,3))+")+C="+toString(round(V,3))+"!"+"VERTEX ("+toString(round(H,3))+","+toString(round(V,3))+")"+"!"+"AXIS OF SYMMETRY X="+toString(round(H,3))→Str0
+:End
+:If E=0 and A>0
+:Then
+:Str0+"!"+"OPENS UP, MINIMUM="+toString(round(V,3))+"!"+"RANGE Y≥"+toString(round(V,3))→Str0
+:End
+:If E=0 and A<0
+:Then
+:Str0+"!"+"OPENS DOWN, MAXIMUM="+toString(round(V,3))+"!"+"RANGE Y≤"+toString(round(V,3))→Str0
+:End
+:If E=0
+:Then
+:Str0+"!"+"DOMAIN ALL REAL NUMBERS"+"!"+"Y-INTERCEPT (0,"+toString(round(C,3))+")"→Str0
+:End
+:If E=0 and D≥0
+:Then
+:Str0+"!"+"X-INTERCEPTS "+toString(round(X,3))+" AND "+toString(round(Y,3))→Str0
+:End
+:If E=0 and D<0
+:Then
+:Str0+"!"+"NO X-INTERCEPTS"+"!"+"(THE ROOTS ARE COMPLEX)"→Str0
+:End
+:If E=0
+:Then
+:"Y="+toString(round(A,4))→Str2
+:If A<0
+:"Y=-"+toString(round(abs(A),4))→Str2
+:If A=1
+:"Y="→Str2
+:If A=⁻1
+:"Y=-"→Str2
+:"X"→Str3
+:If H>0
+:"(X-"+toString(round(H,4))+")"→Str3
+:If H<0
+:"(X+"+toString(round(abs(H),4))+")"→Str3
+:" "→Str4
+:If V>0
+:"+"+toString(round(V,4))→Str4
+:If V<0
+:"-"+toString(round(abs(V),4))→Str4
+:Str0+"!"+"VERTEX FORM "+Str2+Str3+"²"+Str4→Str0
+:End
+:"Q0"→Str7
+:Goto WK
+:Lbl Q8
+:ClrHome
+:Disp "VERTEX FORM FROM 2 POINTS","THE VERTEX + ONE MORE","POINT ON THE PARABOLA"
+:Input "VERTEX X ",H
+:Input "VERTEX Y ",V
+:Input "POINT X ",X
+:Input "POINT Y ",Y
+:0→E
+:If X=H
+:1→E
+:If E=0
+:(Y-V)/(X-H)²→A
+:"GIVEN"+"!"+"VERTEX X="+toString(round(H,3))+"!"+"VERTEX Y="+toString(round(V,3))+"!"+"POINT X="+toString(round(X,3))+"!"+"POINT Y="+toString(round(Y,3))→Str0
+:If E=1
+:Then
+:Str0+"!"+"THE POINT CAN'T HAVE THE"+"!"+"SAME X AS THE VERTEX"→Str0
+:Else
+:Str0+"!"+"Y=A(X-H)²+K"+"!"+toString(round(Y,3))+"=A("+toString(round(X,3))+"-"+toString(round(H,3))+")²+"+toString(round(V,3))+"!"+toString(round(Y-V,3))+"=A*"+toString(round((X-H)²,3))+"!"+"A="+toString(round(A,3))→Str0
+:End
+:If E=0
+:Then
+:"Y="+toString(round(A,4))→Str2
+:If A<0
+:"Y=-"+toString(round(abs(A),4))→Str2
+:If A=1
+:"Y="→Str2
+:If A=⁻1
+:"Y=-"→Str2
+:"X"→Str3
+:If H>0
+:"(X-"+toString(round(H,4))+")"→Str3
+:If H<0
+:"(X+"+toString(round(abs(H),4))+")"→Str3
+:" "→Str4
+:If V>0
+:"+"+toString(round(V,4))→Str4
+:If V<0
+:"-"+toString(round(abs(V),4))→Str4
+:Str0+"!"+"ANSWER "+Str2+Str3+"²"+Str4→Str0
+:End
+:"Q0"→Str7
+:Goto WK
+:Lbl Q5
+:ClrHome
+:Disp "M*ABS(AX+B)+C=D","M=1 IF NOTHING IN FRONT"
+:Input "M ",M
+:Input "A ",A
+:Input "B ",B
+:Input "C ",C
+:Input "D ",D
+:0→E
+:If M=0 or A=0
+:1→E
+:If E=0
+:(D-C)/M→F
+:"GIVEN"+"!"+"M="+toString(round(M,3))+"!"+"A="+toString(round(A,3))+"!"+"B="+toString(round(B,3))+"!"+"C="+toString(round(C,3))+"!"+"D="+toString(round(D,3))→Str0
+:If E=1
+:Then
+:Str0+"!"+"M AND A CAN'T BE 0"→Str0
+:Else
+:Str0+"!"+"ISOLATE THE ABS VALUE"+"!"+"ABS("+toString(round(A,3))+"X+"+toString(round(B,3))+")=("+toString(round(D,3))+"-"+toString(round(C,3))+")/"+toString(round(M,3))+"!"+"ABS("+toString(round(A,3))+"X+"+toString(round(B,3))+")="+toString(round(F,3))→Str0
+:End
+:If E=0 and F<0
+:Then
+:Str0+"!"+"AN ABSOLUTE VALUE CAN'T"+"!"+"BE NEGATIVE"+"!"+"NO SOLUTION"→Str0
+:End
+:If E=0 and F=0
+:Then
+:Str0+"!"+"ONLY ONE CASE"+"!"+toString(round(A,3))+"X+"+toString(round(B,3))+"=0 SO X="+toString(round(⁻B/A,3))→Str0
+:End
+:If E=0 and F>0
+:Then
+:Str0+"!"+"SPLIT INTO TWO"+"!"+toString(round(A,3))+"X+"+toString(round(B,3))+"="+toString(round(F,3))+"!"+"X="+toString(round((F-B)/A,3))+"!"+toString(round(A,3))+"X+"+toString(round(B,3))+"=-"+toString(round(F,3))+"!"+"X="+toString(round((⁻F-B)/A,3))+"!"+"CHECK BOTH WORK BECAUSE"→Str0
+:Str0+"!"+"THE OTHER SIDE IS A NUMBER"→Str0
+:End
+:"QR"→Str7
+:Goto WK
+:Lbl Q7
+:ClrHome
+:Disp "ABS(AX+B)=CX+D","X ON BOTH SIDES: CHECK","FOR EXTRANEOUS ANSWERS"
+:Input "A ",A
+:Input "B ",B
+:Input "C ",C
+:Input "D ",D
+:0→E
+:0→F
+:If A≠C
+:Then
+:(D-B)/(A-C)→X
+:1→E
+:If CX+D<0
+:2→E
+:End
+:If A≠⁻C
+:Then
+:(⁻D-B)/(A+C)→Y
+:1→F
+:If CY+D<0
+:2→F
+:End
+:"GIVEN"+"!"+"A="+toString(round(A,3))+"!"+"B="+toString(round(B,3))+"!"+"C="+toString(round(C,3))+"!"+"D="+toString(round(D,3))+"!"+"CASE 1 "+toString(round(A,3))+"X+"+toString(round(B,3))+"="+toString(round(C,3))+"X+"+toString(round(D,3))→Str0
+:If E=0
+:Then
+:Str0+"!"+"NO SOLUTION IN CASE 1"→Str0
+:End
+:If E≥1
+:Then
+:Str0+"!"+"X="+toString(round(X,3))+"!"+"CHECK CX+D="+toString(round(CX+D,3))→Str0
+:End
+:If E=1
+:Then
+:Str0+"!"+"CHECKS OUT, KEEP IT"→Str0
+:End
+:If E=2
+:Then
+:Str0+"!"+"NEGATIVE, SO EXTRANEOUS"→Str0
+:End
+:Str0+"!"+"CASE 2 "+toString(round(A,3))+"X+"+toString(round(B,3))+"=-("+toString(round(C,3))+"X+"+toString(round(D,3))+")"→Str0
+:If F=0
+:Then
+:Str0+"!"+"NO SOLUTION IN CASE 2"→Str0
+:End
+:If F≥1
+:Then
+:Str0+"!"+"X="+toString(round(Y,3))+"!"+"CHECK CX+D="+toString(round(CY+D,3))→Str0
+:End
+:If F=1
+:Then
+:Str0+"!"+"CHECKS OUT, KEEP IT"→Str0
+:End
+:If F=2
+:Then
+:Str0+"!"+"NEGATIVE, SO EXTRANEOUS"→Str0
+:End
+:"QR"→Str7
+:Goto WK
+:Lbl R1
+:ClrHome
+:Disp "SIMPLIFY √(N)","PULL OUT THE BIGGEST","PERFECT SQUARE"
+:Input "N ",N
+:N→M
+:abs(N)→N
+:iPart(√(N)+1ᴇ⁻6)→K
+:If K<1
+:1→K
+:While K>1 and fPart(N/K²)≠0
+:K-1→K
+:End
+:N/K²→Z
+:"GIVEN"+"!"+"N="+toString(round(N,3))+"!"+"√("+toString(round(M,3))+")"→Str0
+:If M<0
+:Then
+:Str0+"!"+"NEGATIVE INSIDE √(-1)=i"→Str0
+:End
+:If fPart(N)≠0
+:Then
+:Str0+"!"+"NOT A WHOLE NUMBER"+"!"+"DECIMAL "+toString(round(√(N),3))→Str0
+:Else
+:Str0+"!"+"BIGGEST PERFECT SQUARE"+"!"+"FACTOR="+toString(round(K²,3))+"!"+"√("+toString(round(N,3))+")=√("+toString(round(K²,3))+")*√("+toString(round(Z,3))+")"→Str0
+:End
+:If fPart(N)=0 and Z=1
+:Then
+:Str0+"!"+"PERFECT SQUARE="+toString(round(K,3))→Str0
+:End
+:If fPart(N)=0 and Z≠1 and K=1
+:Then
+:Str0+"!"+"NO SQUARE FACTORS, SO"+"!"+"√("+toString(round(Z,3))+") IS SIMPLEST"→Str0
+:End
+:If fPart(N)=0 and Z≠1 and K≠1
+:Then
+:Str0+"!"+"="+toString(round(K,3))+"√("+toString(round(Z,3))+")"→Str0
+:End
+:If M<0 and fPart(N)=0
+:Then
+:Str0+"!"+"ANSWER PUT AN i IN FRONT"+"!"+"OF THE RADICAL"→Str0
+:End
+:If M≥0
+:Then
+:Str0+"!"+"DECIMAL "+toString(round(√(N),3))→Str0
+:End
+:"QR"→Str7
+:Goto WK
+:Lbl R2
+:ClrHome
+:Disp "ADD A√(B)+C√(D)","TYPE C NEGATIVE","TO SUBTRACT"
+:Input "A ",A
+:Input "B ",B
+:Input "C ",C
+:Input "D ",D
+:B→N
+:iPart(√(N)+1ᴇ⁻6)→K
+:If K<1
+:1→K
+:While K>1 and fPart(N/K²)≠0
+:K-1→K
+:End
+:N/K²→Z
+:AK→E
+:Z→F
+:D→N
+:iPart(√(N)+1ᴇ⁻6)→K
+:If K<1
+:1→K
+:While K>1 and fPart(N/K²)≠0
+:K-1→K
+:End
+:N/K²→Z
+:CK→X
+:Z→Y
+:"GIVEN"+"!"+"A="+toString(round(A,3))+"!"+"B="+toString(round(B,3))+"!"+"C="+toString(round(C,3))+"!"+"D="+toString(round(D,3))+"!"+"SIMPLIFY EACH FIRST"→Str0
+:Str0+"!"+toString(round(A,3))+"√("+toString(round(B,3))+")="+toString(round(E,3))+"√("+toString(round(F,3))+")"+"!"+toString(round(C,3))+"√("+toString(round(D,3))+")="+toString(round(X,3))+"√("+toString(round(Y,3))+")"→Str0
+:If F=Y
+:Then
+:Str0+"!"+"SAME RADICAND, SO ADD"+"!"+"("+toString(round(E,3))+"+"+toString(round(X,3))+")√("+toString(round(F,3))+")"+"!"+"ANSWER "+toString(round(E+X,3))+"√("+toString(round(F,3))+")"→Str0
+:Else
+:Str0+"!"+"DIFFERENT RADICANDS"+"!"+"SO THEY CAN'T COMBINE"+"!"+"ANSWER "+toString(round(E,3))+"√("+toString(round(F,3))+")+"+toString(round(X,3))+"√("+toString(round(Y,3))+")"→Str0
+:End
+:Str0+"!"+"DECIMAL "+toString(round(A√(B)+C√(D),3))→Str0
+:"QR"→Str7
+:Goto WK
+:Lbl R3
+:ClrHome
+:Disp "MULTIPLY A√(B)*C√(D)"
+:Input "A ",A
+:Input "B ",B
+:Input "C ",C
+:Input "D ",D
+:BD→N
+:iPart(√(N)+1ᴇ⁻6)→K
+:If K<1
+:1→K
+:While K>1 and fPart(N/K²)≠0
+:K-1→K
+:End
+:N/K²→Z
+:"GIVEN"+"!"+"A="+toString(round(A,3))+"!"+"B="+toString(round(B,3))+"!"+"C="+toString(round(C,3))+"!"+"D="+toString(round(D,3))+"!"+"OUTSIDES "+toString(round(A,3))+"*"+toString(round(C,3))+"="+toString(round(AC,3))→Str0
+:Str0+"!"+"INSIDES "+toString(round(B,3))+"*"+toString(round(D,3))+"="+toString(round(BD,3))+"!"+toString(round(AC,3))+"√("+toString(round(BD,3))+")"+"!"+"√("+toString(round(BD,3))+")="+toString(round(K,3))+"√("+toString(round(Z,3))+")"→Str0
+:If Z=1
+:Then
+:Str0+"!"+"ANSWER "+toString(round(ACK,3))→Str0
+:Else
+:Str0+"!"+"ANSWER "+toString(round(ACK,3))+"√("+toString(round(Z,3))+")"→Str0
+:End
+:Str0+"!"+"DECIMAL "+toString(round(ACK√(Z),3))→Str0
+:"QR"→Str7
+:Goto WK
+:Lbl R4
+:ClrHome
+:Disp "RATIONALIZE A/√(B)","NO RADICAL ALLOWED IN","THE BOTTOM"
+:Input "A ",A
+:Input "B ",B
+:B→N
+:iPart(√(N)+1ᴇ⁻6)→K
+:If K<1
+:1→K
+:While K>1 and fPart(N/K²)≠0
+:K-1→K
+:End
+:N/K²→Z
+:A→O
+:KZ→θ
+:If θ<0
+:Then
+:⁻O→O
+:⁻θ→θ
+:End
+:If fPart(O)=0 and fPart(θ)=0
+:Then
+:gcd(abs(O),θ)→Q
+:O/Q→O
+:θ/Q→θ
+:toString(abs(O))→Str3
+:If θ≠1
+:Str3+"/"+toString(θ)→Str3
+:Else
+:toString(round(abs(O/θ),4))→Str3
+:End
+:If O<0
+:"-"+Str3→Str3
+:If inString(Str3,"/")>0
+:"("+Str3+")"→Str3
+:"GIVEN"+"!"+"A="+toString(round(A,3))+"!"+"B="+toString(round(B,3))+"!"+"MULTIPLY TOP AND BOTTOM"+"!"+"BY √("+toString(round(B,3))+")"+"!"+toString(round(A,3))+"√("+toString(round(B,3))+")/"+toString(round(B,3))→Str0
+:Str0+"!"+"√("+toString(round(B,3))+")="+toString(round(K,3))+"√("+toString(round(Z,3))+")"→Str0
+:If Z=1
+:Then
+:Str0+"!"+"ANSWER "+Str3→Str0
+:Else
+:Str0+"!"+"ANSWER "+Str3+"√("+toString(Z)+")"→Str0
+:End
+:Str0+"!"+"DECIMAL "+toString(round(A/√(B),3))→Str0
+:"QR"→Str7
+:Goto WK
+:Lbl C0
+:Menu("CIRCLES (U2)","CENTER+RADIUS",C1,"WRITE EQUATION",CQ,"TANGENT LINE",C3,"AREA+CIRCUMF",C4,"TANGENT LENGTH",C9,"ANGLES+ARCS",CA,"BACK",M
+:Lbl CQ
+:Menu("WRITE EQUATION","CENTER+A POINT",C2,"CENTER+RADIUS",CF,"DIAMETER ENDS",CE,"BACK",C0
+:Lbl C1
+:ClrHome
+:Disp "CENTER + RADIUS","X²+Y²+DX+EY+F=0","IF X² HAS A NUMBER, DIVIDE","EVERYTHING BY IT FIRST"
+:Input "D ",D
+:Input "E ",E
+:Input "F ",F
+:⁻D/2→H
+:⁻E/2→V
+:H²+V²-F→W
+:"GIVEN"+"!"+"D="+toString(round(D,3))+"!"+"E="+toString(round(E,3))+"!"+"F="+toString(round(F,3))+"!"+"COMPLETE THE SQUARE"+"!"+"(HALF OF D)²="+toString(round((D/2)²,3))→Str0
+:Str0+"!"+"(HALF OF E)²="+toString(round((E/2)²,3))+"!"+"ADD BOTH TO EACH SIDE"+"!"+"R²="+toString(round(⁻F,3))+"+"+toString(round((D/2)²,3))+"+"+toString(round((E/2)²,3))+"="+toString(round(W,3))→Str0
+:"X"→Str3
+:If H>0
+:"(X-"+toString(round(H,4))+")"→Str3
+:If H<0
+:"(X+"+toString(round(abs(H),4))+")"→Str3
+:"Y"→Str4
+:If V>0
+:"(Y-"+toString(round(V,4))+")"→Str4
+:If V<0
+:"(Y+"+toString(round(abs(V),4))+")"→Str4
+:Str0+"!"+Str3+"²+"+Str4+"²="+toString(round(W,4))→Str0
+:Str0+"!"+"CENTER ("+toString(round(H,3))+","+toString(round(V,3))+")"→Str0
+:If W>0
+:Then
+:Str0+"!"+"R=√("+toString(round(W,3))+")="+toString(round(√(W),3))→Str0
+:Else
+:Str0+"!"+"R²≤0, NOT A REAL CIRCLE"→Str0
+:End
+:If W>0 and fPart(W)=0
+:Then
+:W→N
+:iPart(√(N)+1ᴇ⁻6)→K
+:If K<1
+:1→K
+:While K>1 and fPart(N/K²)≠0
+:K-1→K
+:End
+:N/K²→Z
+:If Z≠1 and K≠1
+:Then
+:Str0+"!"+"EXACT R="+toString(round(K,3))+"√("+toString(round(Z,3))+")"→Str0
+:End
+:If Z≠1 and K=1
+:Then
+:Str0+"!"+"EXACT R=√("+toString(round(Z,3))+")"→Str0
+:End
+:End
+:"C0"→Str7
+:Goto WK
+:Lbl C2
+:ClrHome
+:Disp "CENTER + A POINT","(X-H)²+(Y-K)²=R²"
+:Input "CENTER X ",H
+:Input "CENTER Y ",V
+:Input "POINT X ",X
+:Input "POINT Y ",Y
+:(X-H)²+(Y-V)²→W
+:"GIVEN"+"!"+"CENTER X="+toString(round(H,3))+"!"+"CENTER Y="+toString(round(V,3))+"!"+"POINT X="+toString(round(X,3))+"!"+"POINT Y="+toString(round(Y,3))+"!"+"R²=(X-H)²+(Y-K)²"→Str0
+:Str0+"!"+"R²=("+toString(round(X,3))+"-"+toString(round(H,3))+")²+("+toString(round(Y,3))+"-"+toString(round(V,3))+")²"+"!"+"R²="+toString(round((X-H)²,3))+"+"+toString(round((Y-V)²,3))+"="+toString(round(W,3))+"!"+"LEAVE IT AS R²"→Str0
+:"X"→Str3
+:If H>0
+:"(X-"+toString(round(H,4))+")"→Str3
+:If H<0
+:"(X+"+toString(round(abs(H),4))+")"→Str3
+:"Y"→Str4
+:If V>0
+:"(Y-"+toString(round(V,4))+")"→Str4
+:If V<0
+:"(Y+"+toString(round(abs(V),4))+")"→Str4
+:Str0+"!"+Str3+"²+"+Str4+"²="+toString(round(W,4))→Str0
+:Str0+"!"+"R=√("+toString(round(W,3))+")="+toString(round(√(W),3))→Str0
+:If W>0 and fPart(W)=0
+:Then
+:W→N
+:iPart(√(N)+1ᴇ⁻6)→K
+:If K<1
+:1→K
+:While K>1 and fPart(N/K²)≠0
+:K-1→K
+:End
+:N/K²→Z
+:If Z≠1 and K≠1
+:Then
+:Str0+"!"+"EXACT R="+toString(round(K,3))+"√("+toString(round(Z,3))+")"→Str0
+:End
+:If Z≠1 and K=1
+:Then
+:Str0+"!"+"EXACT R=√("+toString(round(Z,3))+")"→Str0
+:End
+:End
+:"C0"→Str7
+:Goto WK
+:Lbl CF
+:ClrHome
+:Disp "CENTER + RADIUS GIVEN","FOR √( PRESS 2ND X²"
+:Input "CENTER X ",H
+:Input "CENTER Y ",V
+:Input "RADIUS ",R
+:R^2→W
+:"GIVEN"+"!"+"CENTER X="+toString(round(H,3))+"!"+"CENTER Y="+toString(round(V,3))+"!"+"RADIUS="+toString(round(R,3))+"!"+"R²="+toString(round(R,3))+"²="+toString(round(W,3))→Str0
+:"X"→Str3
+:If H>0
+:"(X-"+toString(round(H,4))+")"→Str3
+:If H<0
+:"(X+"+toString(round(abs(H),4))+")"→Str3
+:"Y"→Str4
+:If V>0
+:"(Y-"+toString(round(V,4))+")"→Str4
+:If V<0
+:"(Y+"+toString(round(abs(V),4))+")"→Str4
+:Str0+"!"+Str3+"²+"+Str4+"²="+toString(round(W,4))→Str0
+:"CQ"→Str7
+:Goto WK
+:Lbl CE
+:ClrHome
+:Disp "DIAMETER ENDPOINTS"
+:Input "X1 ",X
+:Input "Y1 ",Y
+:Input "X2 ",S
+:Input "Y2 ",T
+:(X+S)/2→H
+:(Y+T)/2→V
+:((S-X)²+(T-Y)²)/4→W
+:"GIVEN"+"!"+"X1="+toString(round(X,3))+"!"+"Y1="+toString(round(Y,3))+"!"+"X2="+toString(round(S,3))+"!"+"Y2="+toString(round(T,3))+"!"+"CENTER=MIDPOINT"→Str0
+:Str0+"!"+"=(("+toString(round(X,3))+"+"+toString(round(S,3))+")/2,("+toString(round(Y,3))+"+"+toString(round(T,3))+")/2)"+"!"+"=("+toString(round(H,3))+","+toString(round(V,3))+")"+"!"+"DIAMETER=√("+toString(round((S-X)²+(T-Y)²,3))+")"+"!"+"="+toString(round(√((S-X)²+(T-Y)²),3))+"!"+"R=HALF="+toString(round(√(W),3))+", R²="+toString(round(W,3))→Str0
+:"X"→Str3
+:If H>0
+:"(X-"+toString(round(H,4))+")"→Str3
+:If H<0
+:"(X+"+toString(round(abs(H),4))+")"→Str3
+:"Y"→Str4
+:If V>0
+:"(Y-"+toString(round(V,4))+")"→Str4
+:If V<0
+:"(Y+"+toString(round(abs(V),4))+")"→Str4
+:Str0+"!"+Str3+"²+"+Str4+"²="+toString(round(W,4))→Str0
+:If W>0 and fPart(W)=0
+:Then
+:W→N
+:iPart(√(N)+1ᴇ⁻6)→K
+:If K<1
+:1→K
+:While K>1 and fPart(N/K²)≠0
+:K-1→K
+:End
+:N/K²→Z
+:If Z≠1 and K≠1
+:Then
+:Str0+"!"+"EXACT R="+toString(round(K,3))+"√("+toString(round(Z,3))+")"→Str0
+:End
+:If Z≠1 and K=1
+:Then
+:Str0+"!"+"EXACT R=√("+toString(round(Z,3))+")"→Str0
+:End
+:End
+:"CQ"→Str7
+:Goto WK
+:Lbl C3
+:ClrHome
+:Disp "TANGENT LINE","TANGENT IS 90 DEGREES","TO THE RADIUS"
+:Input "CENTER X ",H
+:Input "CENTER Y ",V
+:Input "POINT X ",X
+:Input "POINT Y ",Y
+:0→E
+:If X=H and Y=V
+:1→E
+:If X=H and Y≠V
+:2→E
+:If Y=V and X≠H
+:3→E
+:If E=0
+:Then
+:⁻(X-H)/(Y-V)→M
+:Y-MX→B
+:⁻(X-H)→O
+:Y-V→θ
+:If θ<0
+:Then
+:⁻O→O
+:⁻θ→θ
+:End
+:If fPart(O)=0 and fPart(θ)=0
+:Then
+:gcd(abs(O),θ)→Q
+:O/Q→O
+:θ/Q→θ
+:toString(abs(O))→Str3
+:If θ≠1
+:Str3+"/"+toString(θ)→Str3
+:Else
+:toString(round(abs(O/θ),4))→Str3
+:End
+:If O<0
+:"-"+Str3→Str3
+:Y(Y-V)+(X-H)X→O
+:Y-V→θ
+:If θ<0
+:Then
+:⁻O→O
+:⁻θ→θ
+:End
+:If fPart(O)=0 and fPart(θ)=0
+:Then
+:gcd(abs(O),θ)→Q
+:O/Q→O
+:θ/Q→θ
+:toString(abs(O))→Str4
+:If θ≠1
+:Str4+"/"+toString(θ)→Str4
+:Else
+:toString(round(abs(O/θ),4))→Str4
+:End
+:If O<0
+:"-"+Str4→Str4
+:"Y="+Str3+"X"→Str2
+:If B>0
+:Str2+"+"+Str4→Str2
+:If B<0
+:Str2+Str4→Str2
+:End
+:"GIVEN"+"!"+"CENTER X="+toString(round(H,3))+"!"+"CENTER Y="+toString(round(V,3))+"!"+"POINT X="+toString(round(X,3))+"!"+"POINT Y="+toString(round(Y,3))→Str0
+:If E=1
+:Then
+:Str0+"!"+"THE POINT CAN'T BE"+"!"+"THE CENTER"→Str0
+:End
+:If E=2
+:Then
+:Str0+"!"+"RADIUS IS STRAIGHT UP/DOWN"+"!"+"SO THE TANGENT IS FLAT"+"!"+"Y="+toString(round(Y,3))→Str0
+:End
+:If E=3
+:Then
+:Str0+"!"+"RADIUS IS FLAT, SO THE"+"!"+"TANGENT IS STRAIGHT UP"+"!"+"X="+toString(round(X,3))→Str0
+:End
+:If E=0
+:Then
+:Str0+"!"+"RADIUS SLOPE=(Y-K)/(X-H)"+"!"+"=("+toString(round(Y,3))+"-"+toString(round(V,3))+")/("+toString(round(X,3))+"-"+toString(round(H,3))+")="+toString(round((Y-V)/(X-H),3))+"!"+"TANGENT SLOPE=-1/THAT"→Str0
+:End
+:If E=0
+:Then
+:Str0+"!"+"="+Str3+"="+toString(round(M,4))→Str0
+:Str0+"!"+"POINT-SLOPE"+"!"+"Y-"+toString(round(Y,3))+"=M(X-"+toString(round(X,3))+")"+"!"+"B=Y-MX="+toString(round(Y,3))+"-("+toString(round(M,3))+")("+toString(round(X,3))+")="+toString(round(B,3))→Str0
+:Str0+"!"+"ANSWER "+Str2→Str0
+:End
+:"C0"→Str7
+:Goto WK
+:Lbl C4
+:Menu("YOU KNOW THE...","RADIUS",C5,"DIAMETER",C6,"CIRCUMFERENCE",C7,"AREA",C8,"BACK",C0
+:Lbl C5
+:ClrHome
+:Input "RADIUS ",R
+:"GIVEN!R="+toString(R)→Str0
+:Goto CR
+:Lbl C6
+:ClrHome
+:Input "DIAMETER ",D
+:D/2→R
+:"GIVEN!D="+toString(D)+"!R=D/2"→Str0
+:Goto CR
+:Lbl C7
+:ClrHome
+:Disp "TYPE π WITH 2ND ^"
+:Input "CIRCUMFERENCE ",C
+:C/(2pi)→R
+:"GIVEN!C="+toString(round(C,4))+"!C=2πR SO R=C/(2π)"→Str0
+:Goto CR
+:Lbl C8
+:ClrHome
+:Disp "TYPE π WITH 2ND ^"
+:Input "AREA ",A
+:√(A/pi)→R
+:"GIVEN!A="+toString(round(A,4))+"!A=πR² SO R=√(A/π)"→Str0
+:Lbl CR
+:Str0+"!"+"R="+toString(round(R,3))+"!"+"DIAMETER="+toString(round(2R,3))+"!"+"AREA=πR²="+toString(round(R^2,3))+"π"+"!"+"AREA="+toString(round(piR^2,3))+"!"+"CIRCUMF=2πR="+toString(round(2R,3))+"π"+"!"+"CIRCUMF="+toString(round(2piR,3))→Str0
+:"C4"→Str7
+:Goto WK
+:Lbl C9
+:ClrHome
+:Disp "TANGENT LENGTH","RADIUS MEETS TANGENT AT","90 DEGREES: PYTHAGORAS"
+:Input "RADIUS ",R
+:Input "TO CENTER ",D
+:0→E
+:If D≤R
+:1→E
+:If E=0
+:√(D²-R^2)→T
+:"GIVEN"+"!"+"RADIUS="+toString(round(R,3))+"!"+"TO CENTER="+toString(round(D,3))→Str0
+:If E=1
+:Then
+:Str0+"!"+"THE POINT MUST BE"+"!"+"OUTSIDE THE CIRCLE"→Str0
+:Else
+:Str0+"!"+"R²+T²=D²"+"!"+"T=√("+toString(round(D,3))+"²-"+toString(round(R,3))+"²)"+"!"+"T="+toString(round(T,3))+"!"+"2 TANGENTS FROM ONE"+"!"+"POINT ARE THE SAME LENGTH"→Str0
+:End
+:"C0"→Str7
+:Goto WK
+:Lbl CA
+:Menu("ANGLES+ARCS","KNOW THE ARC",CB,"KNOW INSCRIBED",CC,"INSCRIBED QUAD",CD,"BACK",C0
+:Lbl CB
+:ClrHome
+:Disp "KNOW THE ARC"
+:Input "ARC (DEG) ",X
+:"GIVEN"+"!"+"ARC="+toString(round(X,3))+" DEG"+"!"+"CENTRAL ANGLE=ARC="+toString(round(X,3))+"°"+"!"+"INSCRIBED=1/2 ARC="+toString(round(X/2,3))+"°"+"!"+"REST OF CIRCLE=360-ARC"+"!"+"="+toString(round(360-X,3))+"°"→Str0
+:"CA"→Str7
+:Goto WK
+:Lbl CC
+:ClrHome
+:Disp "KNOW INSCRIBED ANGLE"
+:Input "INSCRIBED (DEG) ",X
+:"GIVEN"+"!"+"INSCRIBED="+toString(round(X,3))+" DEG"+"!"+"ARC=2*INSCRIBED="+toString(round(2X,3))+"°"+"!"+"CENTRAL ANGLE="+toString(round(2X,3))+"°"+"!"+"SAME ARC=SAME INSCRIBED"+"!"+"ANGLE="+toString(round(X,3))+"°"→Str0
+:"CA"→Str7
+:Goto WK
+:Lbl CD
+:ClrHome
+:Disp "INSCRIBED QUADRILATERAL","OPPOSITE ANGLES ADD TO 180"
+:Input "ONE ANGLE (DEG) ",X
+:"GIVEN"+"!"+"ONE ANGLE="+toString(round(X,3))+" DEG"+"!"+"OPPOSITE ANGLE=180-"+toString(round(X,3))+"!"+"="+toString(round(180-X,3))+"°"→Str0
+:"CA"→Str7
+:Goto WK
+:Lbl A0
+:Menu("AREA+SECTORS(3A)","ARC+SECTOR",A1,"FIND ANGLE OR R",AH,"SEGMENT",A5,"REGULAR POLYGON",A6,"SPECIAL RIGHT",A7,"SHADED AREAS",AD,"BACK",M
+:Lbl AH
+:Menu("FIND...","ANGLE FROM ARC",A2,"ANGLE FROM AREA",A3,"R FROM ARC",A4,"R FROM AREA",AI,"BACK",A0
+:Lbl A1
+:ClrHome
+:Disp "ARC LENGTH + SECTOR AREA"
+:Input "RADIUS ",R
+:Input "ANGLE (DEG) ",X
+:X/360*2piR→L
+:X/360*piR^2→S
+:(360-X)/360*2piR→U
+:(360-X)/360*piR^2→V
+:XR→O
+:180→θ
+:If θ<0
+:Then
+:⁻O→O
+:⁻θ→θ
+:End
+:If fPart(O)=0 and fPart(θ)=0
+:Then
+:gcd(abs(O),θ)→Q
+:O/Q→O
+:θ/Q→θ
+:toString(abs(O))→Str3
+:If θ≠1
+:Str3+"/"+toString(θ)→Str3
+:Else
+:toString(round(abs(O/θ),4))→Str3
+:End
+:If O<0
+:"-"+Str3→Str3
+:inString(Str3,"/")→J
+:If J=0
+:Str3+"π"→Str3
+:If J>0
+:sub(Str3,1,J-1)+"π"+sub(Str3,J,length(Str3)-J+1)→Str3
+:XR^2→O
+:360→θ
+:If θ<0
+:Then
+:⁻O→O
+:⁻θ→θ
+:End
+:If fPart(O)=0 and fPart(θ)=0
+:Then
+:gcd(abs(O),θ)→Q
+:O/Q→O
+:θ/Q→θ
+:toString(abs(O))→Str4
+:If θ≠1
+:Str4+"/"+toString(θ)→Str4
+:Else
+:toString(round(abs(O/θ),4))→Str4
+:End
+:If O<0
+:"-"+Str4→Str4
+:inString(Str4,"/")→J
+:If J=0
+:Str4+"π"→Str4
+:If J>0
+:sub(Str4,1,J-1)+"π"+sub(Str4,J,length(Str4)-J+1)→Str4
+:"GIVEN"+"!"+"RADIUS="+toString(round(R,3))+"!"+"ANGLE="+toString(round(X,3))+" DEG"+"!"+"FRACTION OF THE CIRCLE"+"!"+"="+toString(round(X,3))+"/360="+toString(round(X/360,3))+"!"+"ARC=("+toString(round(X,3))+"/360)*2π*"+toString(round(R,3))→Str0
+:Str0+"!"+"="+Str3+"="+toString(round(L,3))→Str0
+:Str0+"!"+"SECTOR=("+toString(round(X,3))+"/360)*π*"+toString(round(R,3))+"²"→Str0
+:Str0+"!"+"="+Str4+"="+toString(round(S,3))→Str0
+:(360-X)R→O
+:180→θ
+:If θ<0
+:Then
+:⁻O→O
+:⁻θ→θ
+:End
+:If fPart(O)=0 and fPart(θ)=0
+:Then
+:gcd(abs(O),θ)→Q
+:O/Q→O
+:θ/Q→θ
+:toString(abs(O))→Str3
+:If θ≠1
+:Str3+"/"+toString(θ)→Str3
+:Else
+:toString(round(abs(O/θ),4))→Str3
+:End
+:If O<0
+:"-"+Str3→Str3
+:inString(Str3,"/")→J
+:If J=0
+:Str3+"π"→Str3
+:If J>0
+:sub(Str3,1,J-1)+"π"+sub(Str3,J,length(Str3)-J+1)→Str3
+:(360-X)R^2→O
+:360→θ
+:If θ<0
+:Then
+:⁻O→O
+:⁻θ→θ
+:End
+:If fPart(O)=0 and fPart(θ)=0
+:Then
+:gcd(abs(O),θ)→Q
+:O/Q→O
+:θ/Q→θ
+:toString(abs(O))→Str4
+:If θ≠1
+:Str4+"/"+toString(θ)→Str4
+:Else
+:toString(round(abs(O/θ),4))→Str4
+:End
+:If O<0
+:"-"+Str4→Str4
+:inString(Str4,"/")→J
+:If J=0
+:Str4+"π"→Str4
+:If J>0
+:sub(Str4,1,J-1)+"π"+sub(Str4,J,length(Str4)-J+1)→Str4
+:Str0+"!"+"BIG SLICE (360-"+toString(round(X,3))+"="+toString(round(360-X,3))+"°)"→Str0
+:Str0+"!"+"ARC="+Str3+"="+toString(round(U,3))→Str0
+:Str0+"!"+"AREA="+Str4+"="+toString(round(V,3))→Str0
+:"A0"→Str7
+:Goto WK
+:Lbl A2
+:ClrHome
+:Disp "ANGLE FROM ARC LENGTH","TYPE π WITH 2ND ^"
+:Input "RADIUS ",R
+:Input "ARC LENGTH ",L
+:360L/(2piR)→X
+:"GIVEN"+"!"+"RADIUS="+toString(round(R,3))+"!"+"ARC LENGTH="+toString(round(L,3))+"!"+"(θ/360)*2πR=ARC"+"!"+"θ=360*ARC/(2πR)"+"!"+"θ=360*"+toString(round(L,3))+"/(2π*"+toString(round(R,3))+")"→Str0
+:Str0+"!"+"θ="+toString(round(X,3))+"°"→Str0
+:"AH"→Str7
+:Goto WK
+:Lbl A3
+:ClrHome
+:Disp "ANGLE FROM SECTOR AREA","TYPE π WITH 2ND ^"
+:Input "RADIUS ",R
+:Input "SECTOR AREA ",S
+:360S/(piR^2)→X
+:"GIVEN"+"!"+"RADIUS="+toString(round(R,3))+"!"+"SECTOR AREA="+toString(round(S,3))+"!"+"(θ/360)*πR²=AREA"+"!"+"θ=360*AREA/(πR²)"+"!"+"θ=360*"+toString(round(S,3))+"/(π*"+toString(round(R,3))+"²)"→Str0
+:Str0+"!"+"θ="+toString(round(X,3))+"°"→Str0
+:"AH"→Str7
+:Goto WK
+:Lbl A4
+:ClrHome
+:Disp "RADIUS FROM ARC + ANGLE","TYPE π WITH 2ND ^"
+:Input "ARC LENGTH ",L
+:Input "ANGLE (DEG) ",X
+:360L/(2piX)→R
+:"GIVEN"+"!"+"ARC LENGTH="+toString(round(L,3))+"!"+"ANGLE="+toString(round(X,3))+" DEG"+"!"+"(θ/360)*2πR=ARC"+"!"+"R=360*ARC/(2πθ)"+"!"+"R=360*"+toString(round(L,3))+"/(2π*"+toString(round(X,3))+")"→Str0
+:Str0+"!"+"R="+toString(round(R,3))→Str0
+:"AH"→Str7
+:Goto WK
+:Lbl AI
+:ClrHome
+:Disp "RADIUS FROM AREA + ANGLE","TYPE π WITH 2ND ^"
+:Input "SECTOR AREA ",S
+:Input "ANGLE (DEG) ",X
+:√(360S/(piX))→R
+:"GIVEN"+"!"+"SECTOR AREA="+toString(round(S,3))+"!"+"ANGLE="+toString(round(X,3))+" DEG"+"!"+"(θ/360)*πR²=AREA"+"!"+"R²=360*AREA/(πθ)"+"!"+"R²="+toString(round(R^2,3))→Str0
+:Str0+"!"+"R="+toString(round(R,3))→Str0
+:"AH"→Str7
+:Goto WK
+:Lbl A5
+:ClrHome
+:Disp "SEGMENT AREA","AREA BETWEEN THE CHORD","AND THE ARC"
+:Input "RADIUS ",R
+:Input "ANGLE (DEG) ",X
+:X/360*piR^2→S
+:.5R^2sin(X)→T
+:S-T→U
+:"GIVEN"+"!"+"RADIUS="+toString(round(R,3))+"!"+"ANGLE="+toString(round(X,3))+" DEG"+"!"+"SEGMENT=SECTOR-TRIANGLE"+"!"+"SECTOR=("+toString(round(X,3))+"/360)π*"+toString(round(R,3))+"²="+toString(round(S,3))+"!"+"TRIANGLE=1/2 R² SIN θ"→Str0
+:Str0+"!"+"=1/2*"+toString(round(R,3))+"²*SIN "+toString(round(X,3))+"="+toString(round(T,3))+"!"+"SEGMENT="+toString(round(S,3))+"-"+toString(round(T,3))+"!"+"SEGMENT="+toString(round(U,3))→Str0
+:"A0"→Str7
+:Goto WK
+:Lbl A6
+:ClrHome
+:Disp "REGULAR POLYGON","N SIDES, EACH THE SAME"
+:Input "SIDES N ",N
+:Input "SIDE LENGTH ",S
+:0→E
+:If N<3 or fPart(N)≠0
+:1→E
+:If E=0
+:Then
+:360/N→C
+:(S/2)/tan(180/N)→U
+:NS→P
+:.5UP→R
+:180(N-2)/N→I
+:(S/2)/sin(180/N)→W
+:End
+:"GIVEN"+"!"+"SIDES N="+toString(round(N,3))+"!"+"SIDE LENGTH="+toString(round(S,3))→Str0
+:If E=1
+:Then
+:Str0+"!"+"N MUST BE A WHOLE NUMBER"+"!"+"3 OR MORE"→Str0
+:Else
+:Str0+"!"+"CENTRAL ANGLE=360/N="+toString(round(C,3))+"°"+"!"+"HALF OF IT="+toString(round(C/2,3))+"°"+"!"+"HALF A SIDE="+toString(round(S/2,3))+"!"+"APOTHEM=(S/2)/TAN("+toString(round(C/2,3))+")"+"!"+"APOTHEM="+toString(round(U,3))+"!"+"PERIMETER=N*S="+toString(round(P,3))→Str0
+:Str0+"!"+"AREA=1/2*APOTHEM*P"+"!"+"=1/2*"+toString(round(U,3))+"*"+toString(round(P,3))+"="+toString(round(R,3))+"!"+"INTERIOR ANGLE="+toString(round(I,3))+"°"+"!"+"RADIUS TO A CORNER="+toString(round(W,3))→Str0
+:End
+:If N=6
+:Then
+:Str0+"!"+"EXACT APOTHEM="+toString(round(S/2,3))+"√(3)"+"!"+"EXACT AREA="+toString(round(1.5S²,3))+"√(3)"→Str0
+:End
+:If N=3
+:Then
+:Str0+"!"+"EXACT AREA="+toString(round(S²/4,3))+"√(3)"→Str0
+:End
+:If N=4
+:Then
+:Str0+"!"+"EXACT AREA="+toString(round(S²,3))→Str0
+:End
+:"A0"→Str7
+:Goto WK
+:Lbl A7
+:Menu("SPECIAL RIGHT","45-45-90 LEG",A8,"45-45-90 HYP",A9,"30-60-90 SHORT",AA,"30-60-90 LONG",AB,"30-60-90 HYP",AC,"BACK",A0
+:Lbl A8
+:ClrHome
+:Disp "45-45-90: KNOW A LEG","SIDES X, X, X√(2)"
+:Input "LEG ",X
+:"GIVEN"+"!"+"LEG="+toString(round(X,3))+"!"+"OTHER LEG="+toString(round(X,3))+"!"+"HYPOTENUSE=LEG*√(2)"+"!"+"="+toString(round(X,3))+"√(2)="+toString(round(X√(2),3))→Str0
+:"A7"→Str7
+:Goto WK
+:Lbl A9
+:ClrHome
+:Disp "45-45-90: KNOW HYP","SIDES X, X, X√(2)"
+:Input "HYPOTENUSE ",H
+:"GIVEN"+"!"+"HYPOTENUSE="+toString(round(H,3))+"!"+"LEG=HYP/√(2)"+"!"+"="+toString(round(H/2,3))+"√(2)"+"!"+"="+toString(round(H/√(2),3))+" (BOTH LEGS)"→Str0
+:"A7"→Str7
+:Goto WK
+:Lbl AA
+:ClrHome
+:Disp "30-60-90: SHORT LEG","SIDES X, X√(3), 2X","SHORT LEG: ACROSS FROM 30"
+:Input "SHORT LEG ",X
+:"GIVEN"+"!"+"SHORT LEG="+toString(round(X,3))+"!"+"LONG LEG=X√(3)="+toString(round(X,3))+"√(3)"+"!"+"="+toString(round(X√(3),3))+"!"+"HYPOTENUSE=2X="+toString(round(2X,3))→Str0
+:"A7"→Str7
+:Goto WK
+:Lbl AB
+:ClrHome
+:Disp "30-60-90: LONG LEG","SIDES X, X√(3), 2X"
+:Input "LONG LEG ",L
+:"GIVEN"+"!"+"LONG LEG="+toString(round(L,3))+"!"+"SHORT=LONG/√(3)"+"!"+"="+toString(round(L/3,3))+"√(3)="+toString(round(L/√(3),3))+"!"+"HYPOTENUSE=2*SHORT"+"!"+"="+toString(round(2L/3,3))+"√(3)="+toString(round(2L/√(3),3))→Str0
+:"A7"→Str7
+:Goto WK
+:Lbl AC
+:ClrHome
+:Disp "30-60-90: HYPOTENUSE","SIDES X, X√(3), 2X"
+:Input "HYPOTENUSE ",H
+:"GIVEN"+"!"+"HYPOTENUSE="+toString(round(H,3))+"!"+"SHORT=HYP/2="+toString(round(H/2,3))+"!"+"LONG=SHORT*√(3)"+"!"+"="+toString(round(H/2,3))+"√(3)="+toString(round(H√(3)/2,3))→Str0
+:"A7"→Str7
+:Goto WK
+:Lbl AD
+:Menu("SHADED AREAS","SQUARE-CIRCLE IN",AE,"CIRCLE-SQUARE IN",AF,"RING",AG,"RECT+SEMICIRCLE",AJ,"BACK",A0
+:Lbl AE
+:ClrHome
+:Disp "SQUARE MINUS CIRCLE","CIRCLE FITS INSIDE","THE SQUARE"
+:Input "SQUARE SIDE ",S
+:"GIVEN"+"!"+"SQUARE SIDE="+toString(round(S,3))+"!"+"SQUARE="+toString(round(S,3))+"²="+toString(round(S²,3))+"!"+"CIRCLE R=S/2="+toString(round(S/2,3))+"!"+"CIRCLE=π("+toString(round(S/2,3))+")²="+toString(round(S²/4,3))+"π"+"!"+"SHADED="+toString(round(S²,3))+"-"+toString(round(S²/4,3))+"π"→Str0
+:Str0+"!"+"="+toString(round(S²-piS²/4,3))→Str0
+:"AD"→Str7
+:Goto WK
+:Lbl AF
+:ClrHome
+:Disp "CIRCLE MINUS SQUARE","SQUARE FITS INSIDE","THE CIRCLE"
+:Input "RADIUS ",R
+:"GIVEN"+"!"+"RADIUS="+toString(round(R,3))+"!"+"CIRCLE=π"+toString(round(R,3))+"²="+toString(round(R^2,3))+"π"+"!"+"SQUARE DIAGONAL=2R="+toString(round(2R,3))+"!"+"SQUARE SIDE=2R/√(2)="+toString(round(R√(2),3))+"!"+"SQUARE AREA=2R²="+toString(round(2R^2,3))→Str0
+:Str0+"!"+"SHADED="+toString(round(R^2,3))+"π-"+toString(round(2R^2,3))+"!"+"="+toString(round(piR^2-2R^2,3))→Str0
+:"AD"→Str7
+:Goto WK
+:Lbl AG
+:ClrHome
+:Disp "RING (WASHER)"
+:Input "BIG RADIUS ",R
+:Input "SMALL RADIUS ",S
+:"GIVEN"+"!"+"BIG RADIUS="+toString(round(R,3))+"!"+"SMALL RADIUS="+toString(round(S,3))+"!"+"RING=πR²-πr²=π(R²-r²)"+"!"+"=π("+toString(round(R,3))+"²-"+toString(round(S,3))+"²)"+"!"+"="+toString(round(R^2-S²,3))+"π"→Str0
+:Str0+"!"+"="+toString(round(pi(R^2-S²),3))→Str0
+:"AD"→Str7
+:Goto WK
+:Lbl AJ
+:ClrHome
+:Disp "RECTANGLE + SEMICIRCLE","SEMICIRCLE SITS ON","THE SIDE W"
+:Input "LENGTH L ",L
+:Input "SIDE W ",W
+:"GIVEN"+"!"+"LENGTH L="+toString(round(L,3))+"!"+"SIDE W="+toString(round(W,3))+"!"+"RECTANGLE="+toString(round(L,3))+"*"+toString(round(W,3))+"="+toString(round(LW,3))+"!"+"SEMICIRCLE R=W/2="+toString(round(W/2,3))+"!"+"HALF CIRCLE=1/2π("+toString(round(W/2,3))+")²"→Str0
+:Str0+"!"+"="+toString(round(W²/8,3))+"π="+toString(round(piW²/8,3))+"!"+"TOTAL="+toString(round(LW,3))+"+"+toString(round(W²/8,3))+"π"+"!"+"="+toString(round(LW+piW²/8,3))+"!"+"(SUBTRACT INSTEAD IF IT'S"+"!"+"CUT OUT)"→Str0
+:"AD"→Str7
+:Goto WK
+:Lbl V0
+:Menu("3D SOLIDS (3B)","CYLINDER",V1,"CONE",V2,"SPHERE/HEMI",V5,"PRISM/PYRAMID",VP,"FRUSTUM",V8,"SCALE FACTOR",V9,"BACK",M
+:Lbl V2
+:Menu("CONE: YOU KNOW","RADIUS+HEIGHT",V3,"RADIUS+SLANT",V4,"BACK",V0
+:Lbl VP
+:Menu("PRISM/PYRAMID","PRISM (B,P,H)",V7,"BOX (L,W,H)",VL,"SQUARE PYRAMID",V6,"BACK",V0
+:Lbl V9
+:Menu("SCALE: YOU KNOW","2 LENGTHS",VA,"2 AREAS",VB,"2 VOLUMES",VC,"BACK",V0
+:Lbl V1
+:ClrHome
+:Disp "CYLINDER"
+:Input "RADIUS ",R
+:Input "HEIGHT ",H
+:"GIVEN"+"!"+"RADIUS="+toString(round(R,3))+"!"+"HEIGHT="+toString(round(H,3))+"!"+"VOLUME=πR²H=π*"+toString(round(R,3))+"²*"+toString(round(H,3))+"!"+"="+toString(round(R^2H,3))+"π="+toString(round(piR^2H,3))+"!"+"SIDE (LABEL)=2πRH"→Str0
+:Str0+"!"+"="+toString(round(2RH,3))+"π="+toString(round(2piRH,3))+"!"+"SURFACE=2πR²+2πRH"+"!"+"="+toString(round(2R^2+2RH,3))+"π="+toString(round(2piR^2+2piRH,3))→Str0
+:"V0"→Str7
+:Goto WK
+:Lbl V3
+:ClrHome
+:Disp "CONE (KNOW HEIGHT)"
+:Input "RADIUS ",R
+:Input "HEIGHT ",H
+:√(R^2+H²)→L
+:"GIVEN"+"!"+"RADIUS="+toString(round(R,3))+"!"+"HEIGHT="+toString(round(H,3))+"!"+"SLANT L=√(R²+H²)"+"!"+"=√("+toString(round(R,3))+"²+"+toString(round(H,3))+"²)="+toString(round(L,3))+"!"+"VOLUME=1/3πR²H"→Str0
+:Str0+"!"+"=1/3π*"+toString(round(R,3))+"²*"+toString(round(H,3))+"!"+"="+toString(round(R^2H/3,3))+"π="+toString(round(piR^2H/3,3))+"!"+"SURFACE=πR²+πRL"+"!"+"=π*"+toString(round(R,3))+"²+π*"+toString(round(R,3))+"*"+toString(round(L,3))+"!"+"="+toString(round(R^2+RL,3))+"π="+toString(round(piR^2+piRL,3))→Str0
+:"V2"→Str7
+:Goto WK
+:Lbl V4
+:ClrHome
+:Disp "CONE (KNOW SLANT)"
+:Input "RADIUS ",R
+:Input "SLANT ",L
+:0→E
+:If L≤R
+:1→E
+:If E=0
+:√(L²-R^2)→H
+:"GIVEN"+"!"+"RADIUS="+toString(round(R,3))+"!"+"SLANT="+toString(round(L,3))→Str0
+:If E=1
+:Then
+:Str0+"!"+"SLANT MUST BE LONGER"+"!"+"THAN THE RADIUS"→Str0
+:Else
+:Str0+"!"+"HEIGHT H=√(L²-R²)"+"!"+"=√("+toString(round(L,3))+"²-"+toString(round(R,3))+"²)="+toString(round(H,3))+"!"+"VOLUME=1/3πR²H"+"!"+"=1/3π*"+toString(round(R,3))+"²*"+toString(round(H,3))+"!"+"="+toString(round(R^2H/3,3))+"π="+toString(round(piR^2H/3,3))+"!"+"SURFACE=πR²+πRL"→Str0
+:Str0+"!"+"=π*"+toString(round(R,3))+"²+π*"+toString(round(R,3))+"*"+toString(round(L,3))+"!"+"="+toString(round(R^2+RL,3))+"π="+toString(round(piR^2+piRL,3))→Str0
+:End
+:"V2"→Str7
+:Goto WK
+:Lbl V5
+:ClrHome
+:Disp "SPHERE + HEMISPHERE"
+:Input "RADIUS ",R
+:"GIVEN"+"!"+"RADIUS="+toString(round(R,3))+"!"+"SPHERE VOLUME=4/3πR³"+"!"+"="+toString(round(4R^3/3,3))+"π="+toString(round(4piR^3/3,3))+"!"+"SPHERE SURFACE=4πR²"+"!"+"="+toString(round(4R^2,3))+"π="+toString(round(4piR^2,3))→Str0
+:Str0+"!"+"HEMISPHERE VOLUME=HALF"+"!"+"="+toString(round(2R^3/3,3))+"π="+toString(round(2piR^3/3,3))+"!"+"HEMI CURVED SURFACE=2πR²"+"!"+"="+toString(round(2piR^2,3))+"!"+"HEMI WITH FLAT BASE=3πR²"+"!"+"="+toString(round(3R^2,3))+"π="+toString(round(3piR^2,3))→Str0
+:"V0"→Str7
+:Goto WK
+:Lbl V7
+:ClrHome
+:Disp "PRISM","B=BASE AREA","P=BASE PERIMETER"
+:Input "BASE AREA ",B
+:Input "PERIMETER ",P
+:Input "HEIGHT ",H
+:"GIVEN"+"!"+"BASE AREA="+toString(round(B,3))+"!"+"PERIMETER="+toString(round(P,3))+"!"+"HEIGHT="+toString(round(H,3))+"!"+"VOLUME=BH="+toString(round(B,3))+"*"+toString(round(H,3))+"="+toString(round(BH,3))+"!"+"SURFACE=2B+PH"→Str0
+:Str0+"!"+"=2*"+toString(round(B,3))+"+"+toString(round(P,3))+"*"+toString(round(H,3))+"="+toString(round(2B+PH,3))→Str0
+:"VP"→Str7
+:Goto WK
+:Lbl VL
+:ClrHome
+:Disp "BOX"
+:Input "LENGTH ",L
+:Input "WIDTH ",W
+:Input "HEIGHT ",H
+:"GIVEN"+"!"+"LENGTH="+toString(round(L,3))+"!"+"WIDTH="+toString(round(W,3))+"!"+"HEIGHT="+toString(round(H,3))+"!"+"VOLUME=LWH="+toString(round(LWH,3))+"!"+"SURFACE=2(LW+LH+WH)"→Str0
+:Str0+"!"+"=2("+toString(round(LW,3))+"+"+toString(round(LH,3))+"+"+toString(round(WH,3))+")"+"!"+"="+toString(round(2(LW+LH+WH),3))→Str0
+:"VP"→Str7
+:Goto WK
+:Lbl V6
+:ClrHome
+:Disp "SQUARE PYRAMID"
+:Input "BASE SIDE ",S
+:Input "HEIGHT ",H
+:√(H²+(S/2)²)→L
+:"GIVEN"+"!"+"BASE SIDE="+toString(round(S,3))+"!"+"HEIGHT="+toString(round(H,3))+"!"+"SLANT L=√(H²+(S/2)²)"+"!"+"=√("+toString(round(H,3))+"²+"+toString(round(S/2,3))+"²)="+toString(round(L,3))+"!"+"VOLUME=1/3*S²*H"→Str0
+:Str0+"!"+"=1/3*"+toString(round(S²,3))+"*"+toString(round(H,3))+"="+toString(round(S²H/3,3))+"!"+"SURFACE=S²+4(1/2*S*L)"+"!"+"="+toString(round(S²,3))+"+2*"+toString(round(S,3))+"*"+toString(round(L,3))+"="+toString(round(S²+2SL,3))→Str0
+:"VP"→Str7
+:Goto WK
+:Lbl V8
+:ClrHome
+:Disp "FRUSTUM","A CONE WITH THE TOP CUT","OFF, H=FRUSTUM HEIGHT"
+:Input "BIG RADIUS ",R
+:Input "SMALL RADIUS ",S
+:Input "HEIGHT ",H
+:piH/3*(R^2+RS+S²)→V
+:√(H²+(R-S)²)→L
+:"GIVEN"+"!"+"BIG RADIUS="+toString(round(R,3))+"!"+"SMALL RADIUS="+toString(round(S,3))+"!"+"HEIGHT="+toString(round(H,3))+"!"+"VOLUME=πH/3(R²+Rr+r²)"+"!"+"=π*"+toString(round(H,3))+"/3*("+toString(round(R^2,3))+"+"+toString(round(RS,3))+"+"+toString(round(S²,3))+")"→Str0
+:Str0+"!"+"="+toString(round(H(R^2+RS+S²)/3,3))+"π"+"!"+"="+toString(round(V,3))+"!"+"SAME AS BIG CONE MINUS"+"!"+"THE SMALL CONE"+"!"+"SLANT=√(H²+(R-r)²)="+toString(round(L,3))+"!"+"SIDE=π(R+r)*SLANT="+toString(round(pi(R+S)L,3))→Str0
+:Str0+"!"+"SURFACE=SIDE+πR²+πr²"+"!"+"="+toString(round(pi(R+S)L+piR^2+piS²,3))→Str0
+:"V0"→Str7
+:Goto WK
+:Lbl VA
+:ClrHome
+:Disp "SCALE: 2 LENGTHS","SMALL FIRST. TYPE 0 TO","SKIP AREA OR VOLUME"
+:Input "SMALL LENGTH ",X
+:Input "BIG LENGTH ",Y
+:Input "SMALL AREA ",A
+:Input "SMALL VOLUME ",V
+:Y/X→K
+:"GIVEN"+"!"+"SMALL LENGTH="+toString(round(X,3))+"!"+"BIG LENGTH="+toString(round(Y,3))+"!"+"SMALL AREA="+toString(round(A,3))+"!"+"SMALL VOLUME="+toString(round(V,3))+"!"+"K=BIG/SMALL="+toString(round(Y,3))+"/"+toString(round(X,3))+"="+toString(round(K,3))→Str0
+:Str0+"!"+"LENGTHS TIMES K="+toString(round(K,3))+"!"+"AREAS TIMES K²="+toString(round(K²,3))+"!"+"VOLUMES TIMES K³="+toString(round(K^3,3))+"!"+"SMALLBIG LENGTH 1"+toString(round(K,3))+"!"+"AREA 1"+toString(round(K²,3))+"!"+"VOLUME 1"+toString(round(K^3,3))→Str0
+:If A≠0
+:Then
+:Str0+"!"+"BIG AREA="+toString(round(A,3))+"*"+toString(round(K²,3))+"="+toString(round(AK²,3))→Str0
+:End
+:If V≠0
+:Then
+:Str0+"!"+"BIG VOLUME="+toString(round(V,3))+"*"+toString(round(K^3,3))+"="+toString(round(VK^3,3))→Str0
+:End
+:"V9"→Str7
+:Goto WK
+:Lbl VB
+:ClrHome
+:Disp "SCALE: 2 AREAS","SMALL FIRST"
+:Input "SMALL AREA ",X
+:Input "BIG AREA ",Y
+:√(Y/X)→K
+:"GIVEN"+"!"+"SMALL AREA="+toString(round(X,3))+"!"+"BIG AREA="+toString(round(Y,3))+"!"+"K²="+toString(round(Y,3))+"/"+toString(round(X,3))+"="+toString(round(Y/X,3))+"!"+"K=√("+toString(round(Y/X,3))+")="+toString(round(K,3))+"!"+"LENGTHS TIMES K="+toString(round(K,3))→Str0
+:Str0+"!"+"AREAS TIMES K²="+toString(round(K²,3))+"!"+"VOLUMES TIMES K³="+toString(round(K^3,3))+"!"+"SMALLBIG LENGTH 1"+toString(round(K,3))+"!"+"AREA 1"+toString(round(K²,3))+"!"+"VOLUME 1"+toString(round(K^3,3))→Str0
+:"V9"→Str7
+:Goto WK
+:Lbl VC
+:ClrHome
+:Disp "SCALE: 2 VOLUMES","SMALL FIRST"
+:Input "SMALL VOLUME ",X
+:Input "BIG VOLUME ",Y
+:(Y/X)^(1/3)→K
+:"GIVEN"+"!"+"SMALL VOLUME="+toString(round(X,3))+"!"+"BIG VOLUME="+toString(round(Y,3))+"!"+"K³="+toString(round(Y,3))+"/"+toString(round(X,3))+"="+toString(round(Y/X,3))+"!"+"K=CUBE ROOT="+toString(round(K,3))+"!"+"LENGTHS TIMES K="+toString(round(K,3))→Str0
+:Str0+"!"+"AREAS TIMES K²="+toString(round(K²,3))+"!"+"VOLUMES TIMES K³="+toString(round(K^3,3))+"!"+"SMALLBIG LENGTH 1"+toString(round(K,3))+"!"+"AREA 1"+toString(round(K²,3))+"!"+"VOLUME 1"+toString(round(K^3,3))→Str0
+:"V9"→Str7
+:Goto WK
+:Lbl TW
+:1→A
+:3→B
+:Goto S
+:Lbl NM
+:Menu("NOTES","WHICH LAW?",O1,"LAW OF SINES",O2,"LAW OF COSINES",O3,"SSA CASES",O4,"AREA",O5,"MORE",N1,"BACK",M
+:Lbl N1
+:Menu("NOTES 2","RIGHT TRIANGLE",O6,"MISTAKES",O7,"QUADRATICS",O8,"RADICALS+ABS",O9,"CIRCLES",OA,"MORE",N2,"BACK",NM
+:Lbl N2
+:Menu("NOTES 3","SECTORS+POLY",OB,"3D SOLIDS",OC,"BACK",N1
+:Lbl O1
+:1→A
+:3→B
+:Goto S
+:Lbl O2
+:4→A
+:6→B
+:Goto S
+:Lbl O3
+:7→A
+:9→B
+:Goto S
+:Lbl O4
+:10→A
+:13→B
+:Goto S
+:Lbl O5
+:14→A
+:15→B
+:Goto S
+:Lbl O6
+:16→A
+:17→B
+:Goto S
+:Lbl O7
+:18→A
+:20→B
+:Goto S
+:Lbl O8
+:21→A
+:24→B
+:Goto S
+:Lbl O9
+:25→A
+:27→B
+:Goto S
+:Lbl OA
+:28→A
+:31→B
+:Goto S
+:Lbl OB
+:32→A
+:35→B
+:Goto S
+:Lbl OC
+:36→A
+:38→B
+:Goto S
+:Lbl S
+:A→N
+:Lbl D
+:ClrHome
+:For(I,1,7
+:Output(I,1,sub(Str9,112(N-1)+16(I-1)+1,16
+:End
+:Output(8,1,"< >MOVE CLR=MENU"
+:0→K
+:Repeat max(K={24,26,45
+:getKey→K
+:End
+:If K=45
+:Goto NM
+:If K=26 and N<B
+:N+1→N
+:If K=24 and N>A
+:N-1→N
+:Goto D
+:Lbl WK
+:{I,J,K,L,T}→L₆
+:If sub(Str0,1,1)≠"!"
+:"!"+Str0→Str0
+:"WORK AND ANSWER"+Str0→Str0
+:" "→Str6
+:1→I
+:length(Str0)→L
+:While I≤L
+:inString(Str0,"!",I)→J
+:If J=0
+:L+1→J
+:If J>I
+:Then
+:sub(Str0,I,J-I)→Str5
+:Else
+:" "→Str5
+:End
+:While length(Str5)>26
+:Str6+sub(Str5,1,26)→Str6
+:sub(Str5,27,length(Str5)-26)→Str5
+:End
+:If length(Str5)<26
+:Str5+sub("                          ",1,26-length(Str5))→Str5
+:Str6+Str5→Str6
+:J+1→I
+:End
+:sub(Str6,2,length(Str6)-1)→Str6
+:length(Str6)/26→L
+:Lbl WW
+:0→T
+:Lbl WP
+:ClrHome
+:For(I,1,9
+:If 9T+I≤L
+:Output(I,1,sub(Str6,26(9T+I-1)+1,26
+:End
+:Output(10,1,"UP/DOWN=MORE CLEAR=DONE"
+:0→K
+:Repeat max(K={25,34,45,105
+:getKey→K
+:End
+:If K=45
+:Goto WX
+:If K=105 and 9T+9≥L
+:Goto WX
+:If K=25 and T>0
+:T-1→T
+:If (K=34 or K=105) and 9T+9<L
+:T+1→T
+:Goto WP
+:Lbl WX
+:Menu("DONE","SEE WORK AGAIN",WW,"CONTINUE",WR,"MAIN MENU",M
+:Lbl WR
+:L₆(1)→I
+:L₆(2)→J
+:L₆(3)→K
+:L₆(4)→L
+:L₆(5)→T
+:If Str7="A0"
+:Goto A0
+:If Str7="A7"
+:Goto A7
+:If Str7="AD"
+:Goto AD
+:If Str7="AH"
+:Goto AH
+:If Str7="C0"
+:Goto C0
+:If Str7="C4"
+:Goto C4
+:If Str7="CA"
+:Goto CA
+:If Str7="CQ"
+:Goto CQ
+:If Str7="Q0"
+:Goto Q0
+:If Str7="QR"
+:Goto QR
+:If Str7="T0"
+:Goto T0
+:If Str7="T5"
+:Goto T5
+:If Str7="T9"
+:Goto T9
+:If Str7="TM"
+:Goto TM
+:If Str7="V0"
+:Goto V0
+:If Str7="V2"
+:Goto V2
+:If Str7="V9"
+:Goto V9
+:If Str7="VP"
+:Goto VP
+:Goto M
+:Lbl Q
+:ClrHome
+:Disp "GOOD LUCK!"

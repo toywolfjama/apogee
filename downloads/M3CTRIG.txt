@@ -1,0 +1,443 @@
+M3CTRIG (TI-84 Plus CE) - TI-BASIC source
+Every line below is one program line. → is the STO> key.
+
+:ClrHome
+:Disp "LOADING..."
+:"WHICH LAW?      RIGHT TRIANGLE    SOH CAH TOA   KNOW AN ANGLE   AND ITS OPPOSITESIDE              LAW OF SINES  "→Str9
+:Str9+"WHICH LAW? 2    SAS (ANGLE IN   THE MIDDLE)       LAW OF COSINESSSS (3 SIDES)     LAW OF COSINES                "→Str9
+:Str9+"WHICH LAW? 3    AAS OR ASA        3RD ANGLE=      180-THE OTHERS  THEN SINES    SSA- SINES, BUT CHECK 0/1/2 TRIS"→Str9
+:Str9+"LAW OF SINES    SIDE A/SIN(A)=  SIDE B/SIN(B)=  SIDE C/SIN(C)                   SIDE A IS ACROSSFROM ANGLE A    "→Str9
+:Str9+"USING IT        FIND THE PAIR   YOU KNOW BOTH OFRATIO=SIDE/SIN  OTHER SIDE=      RATIO*SIN(ANG)                 "→Str9
+:Str9+"FIND AN ANGLE   SIN(B)=          B*SIN(A)/A     B=SIN-1(THAT)   2ND SIN FOR     SIN-1                           "→Str9
+:Str9+"LAW OF COSINES  C²=A²+B²         -2AB*COS(C)                    ANGLE C IS      BETWEEN A AND B                 "→Str9
+:Str9+"FIND AN ANGLE   COS(C)=         (A²+B²-C²)/(2AB)C=COS-1(THAT)                   DO THE BIGGEST  ANGLE FIRST     "→Str9
+:Str9+"WHY IT WORKS    IT IS PYTHAGORASWITH A FIX      C=90 GIVES      COS(90)=0       SO C²=A²+B²                     "→Str9
+:Str9+"SSA (AMBIGUOUS) KNOW ANGLE A,   SIDE A ACROSS   FROM IT, SIDE B HEIGHT H=        B*SIN(A)                       "→Str9
+:Str9+"A IS ACUTE      A<H  0 TRIANGLESA=H  1 (RIGHT)  H<A<B 2 TRIS    A=B OR MORE       1 TRIANGLE                    "→Str9
+:Str9+"2 TRIANGLES     B1=SIN-1(...)   B2=180-B1       CHECK A+B2<180  THEN FINISH     EACH ONE                        "→Str9
+:Str9+"A IS OBTUSE     A>B  1 TRIANGLE A<B OR A=B        0 TRIANGLES                                                   "→Str9
+:Str9+"TRIANGLE AREA   1/2*A*B*SIN(C)  C IS BETWEEN    SIDES A AND B                   BASE+HEIGHT      1/2*B*H        "→Str9
+:Str9+"HERONS FORMULA  S=(A+B+C)/2     AREA=SQRT(       S(S-A)(S-B)     (S-C))                                         "→Str9
+:Str9+"SOH CAH TOA     SIN=OPP/HYP     COS=ADJ/HYP     TAN=OPP/ADJ     ANGLE- USE      SIN-1 COS-1     OR TAN-1        "→Str9
+:Str9+"PYTHAGORAS      A²+B²=C²        C=HYPOTENUSE    (ACROSS FROM 90)OTHER ANGLE=     90-FIRST ONE                   "→Str9
+:Str9+"CHECK FIRST     DEGREE MODE!    MODE, DEGREE    SIN(30)=.5                      THIS PROGRAM    SETS IT FOR YOU "→Str9
+:Str9+"MISTAKES        SSA- FORGETTING THE 2ND TRIANGLESINES FOR AN    OBTUSE ANGLE    (USE COSINES)                   "→Str9
+:Str9+"MISTAKES 2      ROUNDING EARLY  KEEP DECIMALS   TO THE END      ANGLES ADD      TO 180                          "→Str9
+:Degree
+:Lbl M
+:Menu("M3CTRIG UNIT 4","SOLVE A TRIANGLE",T0,"NOTES",NM,"QUIT",Q
+:Lbl T0
+:Menu("WHAT DO I KNOW?","3 SIDES (SSS)",T1,"2 SIDES+ANGLE IN",T2,"2 ANGLES+A SIDE",T3,"2 SIDE+ANGLE OUT",T4,"RIGHT TRIANGLE",T5,"AREA",T9,"MORE",TM
+:Lbl TM
+:Menu("MORE","2 PATHS APART",TK,"WHICH LAW? NOTES",TW,"MAIN MENU",M
+:Lbl T1
+:ClrHome
+:Disp "3 SIDES (SSS)","LAW OF COSINES TWICE"
+:Input "SIDE a ",U
+:Input "SIDE b ",V
+:Input "SIDE c ",W
+:0→E
+:If U+V≤W or U+W≤V or V+W≤U or min({U,V,W})≤0
+:1→E
+:If E=0
+:Then
+:cos⁻¹((U²+V²-W²)/(2UV))→C
+:cos⁻¹((V²+W²-U²)/(2VW))→A
+:180-A-C→B
+:.5UVsin(C)→R
+:End
+:"GIVEN"+"!"+"SIDE a="+toString(round(U,3))+"!"+"SIDE b="+toString(round(V,3))+"!"+"SIDE c="+toString(round(W,3))→Str0
+:If E=1
+:Then
+:Str0+"!"+"NOT A TRIANGLE"+"!"+"ANY 2 SIDES MUST ADD UP"+"!"+"TO MORE THAN THE 3RD"→Str0
+:Else
+:Str0+"!"+"LAW OF COSINES FOR C"+"!"+"COS C=(a²+b²-c²)/(2ab)"+"!"+"=("+toString(round(U,3))+"²+"+toString(round(V,3))+"²-"+toString(round(W,3))+"²)/(2*"+toString(round(U,3))+"*"+toString(round(V,3))+")"+"!"+"="+toString(round((U²+V²-W²)/(2UV),3))+"!"+"C=COS⁻¹("+toString(round((U²+V²-W²)/(2UV),3))+")"+"!"+"C="+toString(round(C,3))+"°"→Str0
+:Str0+"!"+"SAME WAY FOR A"+"!"+"COS A=(b²+c²-a²)/(2bc)"+"!"+"="+toString(round((V²+W²-U²)/(2VW),3))+"!"+"A="+toString(round(A,3))+"°"+"!"+"B=180-A-C="+toString(round(B,3))+"°"+"!"+"AREA=1/2 ab SIN C"→Str0
+:Str0+"!"+"AREA="+toString(round(R,3))→Str0
+:End
+:"T0"→Str7
+:Goto WK
+:Lbl T2
+:ClrHome
+:Disp "2 SIDES + ANGLE (SAS)","C IS THE ANGLE BETWEEN","SIDES a AND b"
+:Input "SIDE a ",U
+:Input "SIDE b ",V
+:Input "ANGLE C (DEG) ",C
+:0→E
+:If C≤0 or C≥180 or U≤0 or V≤0
+:1→E
+:If E=0
+:Then
+:√(U²+V²-2UVcos(C))→W
+:cos⁻¹((V²+W²-U²)/(2VW))→A
+:180-A-C→B
+:.5UVsin(C)→R
+:End
+:"GIVEN"+"!"+"SIDE a="+toString(round(U,3))+"!"+"SIDE b="+toString(round(V,3))+"!"+"ANGLE C="+toString(round(C,3))+" DEG"→Str0
+:If E=1
+:Then
+:Str0+"!"+"ANGLE MUST BE 0 TO 180"+"!"+"AND SIDES MORE THAN 0"→Str0
+:Else
+:Str0+"!"+"LAW OF COSINES"+"!"+"c²=a²+b²-2ab COS C"+"!"+"c²="+toString(round(U,3))+"²+"+toString(round(V,3))+"²-2*"+toString(round(U,3))+"*"+toString(round(V,3))+"*COS "+toString(round(C,3))+"!"+"c²="+toString(round(W²,3))+"!"+"c=√("+toString(round(W²,3))+")="+toString(round(W,3))+"!"+"NOW ANGLE A (COSINES AGAIN,"→Str0
+:Str0+"!"+"SAFE EVEN IF IT'S OBTUSE)"+"!"+"COS A=(b²+c²-a²)/(2bc)"+"!"+"="+toString(round((V²+W²-U²)/(2VW),3))+"!"+"A="+toString(round(A,3))+"°"+"!"+"B=180-A-C="+toString(round(B,3))+"°"+"!"+"AREA=1/2 ab SIN C="+toString(round(R,3))→Str0
+:End
+:"T0"→Str7
+:Goto WK
+:Lbl T3
+:ClrHome
+:Disp "2 ANGLES + A SIDE","(ASA OR AAS)"
+:Input "ANGLE A (DEG) ",A
+:Input "ANGLE B (DEG) ",B
+:180-A-B→C
+:"GIVEN"+"!"+"A="+toString(round(A,3))+"° B="+toString(round(B,3))+"°"→Str0
+:If not(C≤0 or A≤0 or B≤0)
+:Goto TN
+:Str0+"!"+"A+B="+toString(round(A+B,3))+"°"+"!"+"ANGLES ADD TO 180, SO"+"!"+"A+B MUST BE UNDER 180"→Str0
+:"T0"→Str7
+:Goto WK
+:Lbl TN
+:Menu("WHICH SIDE?","SIDE a (OPP A)",TD,"SIDE b (OPP B)",TE,"SIDE c (OPP C)",TF
+:Lbl TD
+:Input "SIDE a ",U
+:U/sin(A)→F
+:1→E
+:Goto TG
+:Lbl TE
+:Input "SIDE b ",V
+:V/sin(B)→F
+:2→E
+:Goto TG
+:Lbl TF
+:Input "SIDE c ",W
+:W/sin(C)→F
+:3→E
+:Lbl TG
+:Fsin(A)→U
+:Fsin(B)→V
+:Fsin(C)→W
+:.5UVsin(C)→R
+:If E=1
+:Then
+:Str0+"!"+"a="+toString(round(U,3))+" (ACROSS FROM A)"→Str0
+:End
+:If E=2
+:Then
+:Str0+"!"+"b="+toString(round(V,3))+" (ACROSS FROM B)"→Str0
+:End
+:If E=3
+:Then
+:Str0+"!"+"c="+toString(round(W,3))+" (ACROSS FROM C)"→Str0
+:End
+:Str0+"!"+"C=180-A-B="+toString(round(C,3))+"°"+"!"+"LAW OF SINES"+"!"+"a/SIN A=b/SIN B=c/SIN C"+"!"+"RATIO=GIVEN SIDE/SIN(ITS"+"!"+"ANGLE)="+toString(round(F,3))+"!"+"a="+toString(round(F,3))+"*SIN "+toString(round(A,3))+"="+toString(round(U,3))→Str0
+:Str0+"!"+"b="+toString(round(F,3))+"*SIN "+toString(round(B,3))+"="+toString(round(V,3))+"!"+"c="+toString(round(F,3))+"*SIN "+toString(round(C,3))+"="+toString(round(W,3))+"!"+"AREA=1/2 ab SIN C="+toString(round(R,3))→Str0
+:"T0"→Str7
+:Goto WK
+:Lbl T4
+:ClrHome
+:Disp "SSA (AMBIGUOUS CASE)","a IS ACROSS FROM ANGLE A","b IS THE OTHER SIDE"
+:Input "ANGLE A (DEG) ",A
+:Input "SIDE a ",U
+:Input "SIDE b ",V
+:Vsin(A)/U→S
+:Vsin(A)→H
+:0→N
+:If A>0 and A<180 and U>0 and V>0
+:Then
+:If A<90 and U<V and S<1
+:2→N
+:If A<90 and U<V and abs(S-1)<1ᴇ⁻9
+:1→N
+:If A<90 and U≥V
+:1→N
+:If A≥90 and U>V
+:1→N
+:End
+:If N≥1
+:Then
+:sin⁻¹(min(S,1))→B
+:180-A-B→C
+:Usin(C)/sin(A)→W
+:.5UVsin(C)→R
+:End
+:If N=2
+:Then
+:180-B→D
+:180-A-D→E
+:Usin(E)/sin(A)→F
+:.5UVsin(E)→G
+:End
+:"GIVEN"+"!"+"ANGLE A="+toString(round(A,3))+" DEG"+"!"+"SIDE a="+toString(round(U,3))+"!"+"SIDE b="+toString(round(V,3))+"!"+"LAW OF SINES"+"!"+"SIN B/b=SIN A/a"→Str0
+:Str0+"!"+"SIN B="+toString(round(V,3))+"*SIN "+toString(round(A,3))+"/"+toString(round(U,3))+"!"+"SIN B="+toString(round(S,3))+"!"+"HEIGHT h=b SIN A="+toString(round(H,3))→Str0
+:If N=0 and A<90
+:Then
+:Str0+"!"+"NO TRIANGLE"+"!"+"SIN B CAN'T BE OVER 1"+"!"+"a="+toString(round(U,3))+" IS SHORTER THAN"+"!"+"THE HEIGHT h="+toString(round(H,3))→Str0
+:End
+:If N=0 and A≥90
+:Then
+:Str0+"!"+"NO TRIANGLE"+"!"+"A IS 90 OR MORE, SO a"+"!"+"MUST BE THE LONGEST SIDE"→Str0
+:End
+:If N=1
+:Then
+:Str0+"!"+"ONE TRIANGLE"+"!"+"B=SIN⁻¹("+toString(round(S,3))+")="+toString(round(B,3))+"°"+"!"+"C=180-A-B="+toString(round(C,3))+"°"+"!"+"c=a SIN C/SIN A"+"!"+"c="+toString(round(U,3))+"*SIN "+toString(round(C,3))+"/SIN "+toString(round(A,3))+"!"+"c="+toString(round(W,3))→Str0
+:Str0+"!"+"AREA=1/2 ab SIN C="+toString(round(R,3))→Str0
+:End
+:If N=2
+:Then
+:Str0+"!"+"TWO TRIANGLES (h<a<b)"+"!"+"TRIANGLE 1 (B ACUTE)"+"!"+"B=SIN⁻¹("+toString(round(S,3))+")="+toString(round(B,3))+"°"+"!"+"C=180-A-B="+toString(round(C,3))+"°"+"!"+"c="+toString(round(W,3))+"!"+"AREA="+toString(round(R,3))→Str0
+:Str0+"!"+"TRIANGLE 2 (B OBTUSE)"+"!"+"B'=180-"+toString(round(B,3))+"="+toString(round(D,3))+"°"+"!"+"C'=180-A-B'="+toString(round(E,3))+"°"+"!"+"c'="+toString(round(F,3))+"!"+"AREA'="+toString(round(G,3))→Str0
+:End
+:"T0"→Str7
+:Goto WK
+:Lbl T5
+:Menu("RIGHT TRIANGLE","2 LEGS",T6,"LEG+HYPOTENUSE",T7,"HYP+ANGLE",T8,"LEG+ANGLE",TH,"BACK",T0
+:Lbl T6
+:ClrHome
+:Disp "RIGHT TRIANGLE: 2 LEGS","ANGLE A IS ACROSS FROM a"
+:Input "LEG a ",U
+:Input "LEG b ",V
+:√(U²+V²)→W
+:tan⁻¹(U/V)→A
+:90-A→B
+:.5UV→R
+:"GIVEN"+"!"+"LEG a="+toString(round(U,3))+"!"+"LEG b="+toString(round(V,3))+"!"+"PYTHAGORAS c²=a²+b²"+"!"+"c=√("+toString(round(U,3))+"²+"+toString(round(V,3))+"²)="+toString(round(W,3))+"!"+"TAN A=OPP/ADJ=a/b"→Str0
+:Str0+"!"+"TAN A="+toString(round(U,3))+"/"+toString(round(V,3))+"="+toString(round(U/V,3))+"!"+"A=TAN⁻¹("+toString(round(U/V,3))+")="+toString(round(A,3))+"°"+"!"+"B=90-A="+toString(round(B,3))+"°"+"!"+"AREA=1/2 ab="+toString(round(R,3))→Str0
+:"T5"→Str7
+:Goto WK
+:Lbl T7
+:ClrHome
+:Disp "LEG + HYPOTENUSE","ANGLE A IS ACROSS FROM a"
+:Input "LEG a ",U
+:Input "HYPOTENUSE ",W
+:0→E
+:If U≥W or U≤0
+:1→E
+:If E=0
+:Then
+:√(W²-U²)→V
+:sin⁻¹(U/W)→A
+:90-A→B
+:End
+:"GIVEN"+"!"+"LEG a="+toString(round(U,3))+"!"+"HYPOTENUSE="+toString(round(W,3))→Str0
+:If E=1
+:Then
+:Str0+"!"+"THE HYPOTENUSE MUST BE"+"!"+"THE LONGEST SIDE"→Str0
+:Else
+:Str0+"!"+"b=√(c²-a²)=√("+toString(round(W,3))+"²-"+toString(round(U,3))+"²)"+"!"+"b="+toString(round(V,3))+"!"+"SIN A=OPP/HYP="+toString(round(U,3))+"/"+toString(round(W,3))+"!"+"A=SIN⁻¹("+toString(round(U/W,3))+")="+toString(round(A,3))+"°"+"!"+"B=90-A="+toString(round(B,3))+"°"→Str0
+:End
+:"T5"→Str7
+:Goto WK
+:Lbl T8
+:ClrHome
+:Disp "HYPOTENUSE + ANGLE","A IS ONE OF THE ACUTE","ANGLES"
+:Input "HYPOTENUSE ",W
+:Input "ANGLE A (DEG) ",A
+:Wsin(A)→U
+:Wcos(A)→V
+:90-A→B
+:"GIVEN"+"!"+"HYPOTENUSE="+toString(round(W,3))+"!"+"ANGLE A="+toString(round(A,3))+" DEG"+"!"+"SIN A=OPP/HYP SO"+"!"+"a=c SIN A="+toString(round(W,3))+"*SIN "+toString(round(A,3))+"="+toString(round(U,3))+"!"+"COS A=ADJ/HYP SO"→Str0
+:Str0+"!"+"b=c COS A="+toString(round(W,3))+"*COS "+toString(round(A,3))+"="+toString(round(V,3))+"!"+"B=90-A="+toString(round(B,3))+"°"→Str0
+:"T5"→Str7
+:Goto WK
+:Lbl TH
+:ClrHome
+:Disp "LEG + ANGLE"
+:Input "ANGLE A (DEG) ",A
+:Menu("THE LEG YOU KNOW","ACROSS FROM A",TI,"NEXT TO A",TJ,"BACK",T5
+:Lbl TI
+:Input "LEG a ",U
+:U/sin(A)→W
+:U/tan(A)→V
+:90-A→B
+:"GIVEN"+"!"+"A="+toString(round(A,3))+"°"+"!"+"a="+toString(round(U,3))+" (ACROSS FROM A)"+"!"+"SIN A=a/c SO c=a/SIN A"+"!"+"c="+toString(round(U,3))+"/SIN "+toString(round(A,3))+"="+toString(round(W,3))+"!"+"TAN A=a/b SO b=a/TAN A"→Str0
+:Str0+"!"+"b="+toString(round(U,3))+"/TAN "+toString(round(A,3))+"="+toString(round(V,3))+"!"+"B=90-A="+toString(round(B,3))+"°"→Str0
+:"T5"→Str7
+:Goto WK
+:Lbl TJ
+:Input "LEG b ",V
+:V/cos(A)→W
+:Vtan(A)→U
+:90-A→B
+:"GIVEN"+"!"+"A="+toString(round(A,3))+"°"+"!"+"b="+toString(round(V,3))+" (NEXT TO A)"+"!"+"COS A=b/c SO c=b/COS A"+"!"+"c="+toString(round(V,3))+"/COS "+toString(round(A,3))+"="+toString(round(W,3))+"!"+"TAN A=a/b SO a=b TAN A"→Str0
+:Str0+"!"+"a="+toString(round(V,3))+"*TAN "+toString(round(A,3))+"="+toString(round(U,3))+"!"+"B=90-A="+toString(round(B,3))+"°"→Str0
+:"T5"→Str7
+:Goto WK
+:Lbl T9
+:Menu("TRIANGLE AREA","2 SIDES+ANGLE",TA,"3 SIDES (HERON)",TB,"BASE+HEIGHT",TC,"BACK",T0
+:Lbl TA
+:ClrHome
+:Disp "AREA: 2 SIDES + ANGLE","C IS THE ANGLE BETWEEN","SIDES a AND b"
+:Input "SIDE a ",U
+:Input "SIDE b ",V
+:Input "ANGLE C (DEG) ",C
+:.5UVsin(C)→R
+:"GIVEN"+"!"+"SIDE a="+toString(round(U,3))+"!"+"SIDE b="+toString(round(V,3))+"!"+"ANGLE C="+toString(round(C,3))+" DEG"+"!"+"AREA=1/2 ab SIN C"+"!"+"=1/2*"+toString(round(U,3))+"*"+toString(round(V,3))+"*SIN "+toString(round(C,3))→Str0
+:Str0+"!"+"="+toString(round(R,3))→Str0
+:"T9"→Str7
+:Goto WK
+:Lbl TB
+:ClrHome
+:Disp "AREA: 3 SIDES (HERON)"
+:Input "SIDE a ",U
+:Input "SIDE b ",V
+:Input "SIDE c ",W
+:0→E
+:If U+V≤W or U+W≤V or V+W≤U or min({U,V,W})≤0
+:1→E
+:(U+V+W)/2→S
+:If E=0
+:√(S(S-U)(S-V)(S-W))→R
+:"GIVEN"+"!"+"SIDE a="+toString(round(U,3))+"!"+"SIDE b="+toString(round(V,3))+"!"+"SIDE c="+toString(round(W,3))→Str0
+:If E=1
+:Then
+:Str0+"!"+"NOT A TRIANGLE"→Str0
+:Else
+:Str0+"!"+"s=(a+b+c)/2="+toString(round(S,3))+"!"+"AREA=√(s(s-a)(s-b)(s-c))"+"!"+"=√("+toString(round(S,3))+"*"+toString(round(S-U,3))+"*"+toString(round(S-V,3))+"*"+toString(round(S-W,3))+")"+"!"+"="+toString(round(R,3))→Str0
+:End
+:"T9"→Str7
+:Goto WK
+:Lbl TC
+:ClrHome
+:Disp "AREA: BASE + HEIGHT","HEIGHT IS STRAIGHT UP","FROM THE BASE"
+:Input "BASE ",U
+:Input "HEIGHT ",H
+:.5UH→R
+:"GIVEN"+"!"+"BASE="+toString(round(U,3))+"!"+"HEIGHT="+toString(round(H,3))+"!"+"AREA=1/2*BASE*HEIGHT"+"!"+"=1/2*"+toString(round(U,3))+"*"+toString(round(H,3))+"="+toString(round(R,3))→Str0
+:"T9"→Str7
+:Goto WK
+:Lbl TK
+:ClrHome
+:Disp "2 PATHS: HOW FAR APART","LENGTH=SPEED*TIME","ANGLE BETWEEN THE PATHS"
+:Input "PATH 1 ",U
+:Input "PATH 2 ",V
+:Input "ANGLE (DEG) ",C
+:√(U²+V²-2UVcos(C))→W
+:"GIVEN"+"!"+"PATH 1="+toString(round(U,3))+"!"+"PATH 2="+toString(round(V,3))+"!"+"ANGLE="+toString(round(C,3))+" DEG"+"!"+"IT'S SAS LAW OF COSINES"+"!"+"d²=a²+b²-2ab COS C"→Str0
+:Str0+"!"+"d²="+toString(round(U,3))+"²+"+toString(round(V,3))+"²-2*"+toString(round(U,3))+"*"+toString(round(V,3))+"*COS "+toString(round(C,3))+"!"+"d²="+toString(round(W²,3))+"!"+"d="+toString(round(W,3))→Str0
+:"TM"→Str7
+:Goto WK
+:Lbl TW
+:1→A
+:3→B
+:Goto S
+:Lbl NM
+:Menu("NOTES","WHICH LAW?",O1,"LAW OF SINES",O2,"LAW OF COSINES",O3,"SSA CASES",O4,"AREA",O5,"MORE",N1,"BACK",M
+:Lbl N1
+:Menu("NOTES 2","RIGHT TRIANGLE",O6,"MISTAKES",O7,"BACK",NM
+:Lbl O1
+:1→A
+:3→B
+:Goto S
+:Lbl O2
+:4→A
+:6→B
+:Goto S
+:Lbl O3
+:7→A
+:9→B
+:Goto S
+:Lbl O4
+:10→A
+:13→B
+:Goto S
+:Lbl O5
+:14→A
+:15→B
+:Goto S
+:Lbl O6
+:16→A
+:17→B
+:Goto S
+:Lbl O7
+:18→A
+:20→B
+:Goto S
+:Lbl S
+:A→N
+:Lbl D
+:ClrHome
+:For(I,1,7
+:Output(I,1,sub(Str9,112(N-1)+16(I-1)+1,16
+:End
+:Output(8,1,"< >MOVE CLR=MENU"
+:0→K
+:Repeat max(K={24,26,45
+:getKey→K
+:End
+:If K=45
+:Goto NM
+:If K=26 and N<B
+:N+1→N
+:If K=24 and N>A
+:N-1→N
+:Goto D
+:Lbl WK
+:{I,J,K,L,T}→L₆
+:If sub(Str0,1,1)≠"!"
+:"!"+Str0→Str0
+:"WORK AND ANSWER"+Str0→Str0
+:" "→Str6
+:1→I
+:length(Str0)→L
+:While I≤L
+:inString(Str0,"!",I)→J
+:If J=0
+:L+1→J
+:If J>I
+:Then
+:sub(Str0,I,J-I)→Str5
+:Else
+:" "→Str5
+:End
+:While length(Str5)>26
+:Str6+sub(Str5,1,26)→Str6
+:sub(Str5,27,length(Str5)-26)→Str5
+:End
+:If length(Str5)<26
+:Str5+sub("                          ",1,26-length(Str5))→Str5
+:Str6+Str5→Str6
+:J+1→I
+:End
+:sub(Str6,2,length(Str6)-1)→Str6
+:length(Str6)/26→L
+:Lbl WW
+:0→T
+:Lbl WP
+:ClrHome
+:For(I,1,9
+:If 9T+I≤L
+:Output(I,1,sub(Str6,26(9T+I-1)+1,26
+:End
+:Output(10,1,"UP/DOWN=MORE CLEAR=DONE"
+:0→K
+:Repeat max(K={25,34,45,105
+:getKey→K
+:End
+:If K=45
+:Goto WX
+:If K=105 and 9T+9≥L
+:Goto WX
+:If K=25 and T>0
+:T-1→T
+:If (K=34 or K=105) and 9T+9<L
+:T+1→T
+:Goto WP
+:Lbl WX
+:Menu("DONE","SEE WORK AGAIN",WW,"CONTINUE",WR,"MAIN MENU",M
+:Lbl WR
+:L₆(1)→I
+:L₆(2)→J
+:L₆(3)→K
+:L₆(4)→L
+:L₆(5)→T
+:If Str7="T0"
+:Goto T0
+:If Str7="T5"
+:Goto T5
+:If Str7="T9"
+:Goto T9
+:If Str7="TM"
+:Goto TM
+:Goto M
+:Lbl Q
+:ClrHome
+:Disp "GOOD LUCK!"

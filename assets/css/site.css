@@ -2628,3 +2628,18 @@ svg.kgraph{width:100%;max-width:320px;height:auto;display:block}
 .tri-read div{display:flex;flex-wrap:wrap;gap:4px 18px}
 .tri-note{color:#0F2A5F}
 .howto-t{font-weight:600;margin:6px 0 4px}.box.howto ol.steps{margin:6px 0 0}
+/* TI-84 Plus CE screens for the calculator-program chapters */
+.ti-row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;margin:14px 0}
+.ti-row figure{margin:0}
+.ti-row figcaption{font-size:13px;opacity:.7;margin-top:6px}
+.ti-scr{display:block;margin:0;background:#FCFDFB;color:#14171C;border:10px solid #22262D;border-radius:12px;padding:6px 9px;font:500 13px/1.45 "JetBrains Mono",ui-monospace,monospace;white-space:pre;width:26ch;box-sizing:content-box;max-height:calc(10 * 1.45em);overflow:auto;box-shadow:0 8px 20px rgba(15,23,42,.18)}
+.ti-scr.tall{max-height:calc(16 * 1.45em)}
+.ti-scr .ti-hd{display:inline-block;width:100%;background:#1E3A8A;color:#fff}
+.ti-scr .ti-sel{background:#DBE4FF}
+.tikey{display:inline-block;font:700 12px/1.3 "JetBrains Mono",ui-monospace,monospace;border:1px solid currentColor;border-radius:5px;padding:1px 6px;white-space:nowrap;opacity:.9}
+.ti-walk{border-top:1px solid rgba(127,140,170,.3);padding-top:14px;margin-top:18px}
+.ti-walk h4{margin:0 0 6px}
+.ti-why{font-size:15px}
+.ti-steps li{margin:3px 0}
+.ti-notes li{margin:3px 0}
+@media(max-width:560px){.ti-scr{font-size:11.5px;border-width:7px}}

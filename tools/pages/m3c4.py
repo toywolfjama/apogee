@@ -220,6 +220,8 @@ CH = [
  chapter("choose-ch-m4", "Choosing & Applications", "Applications", [CHOOSE, APPS]),
  chapter("review-ch-m4", "Review", "Review", [REVIEW]),
 ]
+from ti_guide import unit4_chapter
+CH.append(unit4_chapter())
 build_m3c("m3c-4", 4, "Modeling with Geometry: Triangles", 'Solving<br><span class="hl">Any Triangle</span>',
   f"Area with sine, the Law of Sines (AAS and ASA), the ambiguous SSA case, the Law of Cosines (SAS and SSS) and application problems, plus a right-triangle trig review. Drag-the-corner triangle labs, step-by-step examples, {len(PQ) + len(CHAL)} practice questions and a timed practice test.",
   "Math 3C Unit 4: area of a triangle with sine, Law of Sines, the ambiguous case and Law of Cosines, with interactive triangles and practice.",

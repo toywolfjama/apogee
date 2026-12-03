@@ -153,7 +153,7 @@ def check(lines):
         if l.startswith("If ") and "Goto" in l: pass
         for m in re.finditer(r'"([^"]*)"', l):
             s = m.group(1)
-            assert "->" not in s and "@" not in s and ("π" not in s or l.endswith("→Str1")), ("bad string", l)
+            assert "->" not in s and "@" not in s and "QQ" not in s, ("bad string", l)
     # Str7 targets
     for l in lines:
         m = re.match(r'^"(\w+)"→Str7$', l)
@@ -174,6 +174,23 @@ def check(lines):
                     assert len(a) - 2 <= 26, ("disp too long", a)
     return labels
 
+def outside_q(l, f):
+    """apply f to the text INSIDE quotes"""
+    seg = l.split('"')
+    for k in range(1, len(seg), 2): seg[k] = f(seg[k])
+    return '"'.join(seg)
+
+def swap_q(enc):
+    out = bytearray(); inq = False; i = 0
+    while i < len(enc):
+        b = enc[i]
+        if b == 0x2A: inq = not inq
+        if inq and enc[i:i + 2] == b"QQ": out.append(0xAC); i += 2; continue
+        if b in (0x5C, 0x5D, 0x5E, 0x60, 0x61, 0x62, 0x63, 0x7E, 0xAA, 0xBB, 0xEF):
+            out += enc[i:i + 2]; i += 2; continue
+        out.append(b); i += 1
+    return bytes(out)
+
 def build(name, lines, outdir="."):
     lines = [fix_neg(l) for l in lines]
     labels = check(lines)
@@ -192,7 +209,12 @@ def build(name, lines, outdir="."):
         l = outside(l, lambda t: t.replace("inStr(", "inString(").replace("R²", "R^2").replace("π", "pi"))
         if mode == "max": l = l.replace("R²", "R^2").replace("π", "pi")
         fixed.append(l)
-        parts.append(encode(l, mode=mode)[0])
+        if mode == "smart":
+            # inside strings: ⁻¹ is the ^^-1 token; π is encoded as a placeholder and swapped for the π token (0xAC)
+            enc = encode(outside_q(l, lambda t: t.replace("⁻¹", "^^-1").replace("π", "QQ")), mode=mode)[0]
+            parts.append(swap_q(enc))
+        else:
+            parts.append(encode(l, mode=mode)[0])
     lines = fixed
     prog = TIProgram(name=name)
     prog.data = b"\x3f".join(parts)

@@ -11,6 +11,7 @@ FUNCS = {
  "√(": "_sqrt(", "round(": "_round(", "toString(": "_tostr(", "sub(": "_sub(", "inStr(": "_instr(",
  "length(": "_len(", "inString(": "_instr(", "max(": "_max(", "min(": "_min(", "abs(": "abs(", "R►Pr(": "_rpr(", "R►Pθ(": "_rpt(",
  "sum(": "_sum(", "int(": "_int(", "solve(": "_solve(", "dim(": "_len(",
+ "fPart(": "_fpart(", "not(": "_not(", "iPart(": "_ipart(", "gcd(": "_gcd(",
 }
 VARNAMES = {"θ": "TH"}
 
@@ -99,7 +100,7 @@ class Calc:
         self.labels = {l[4:]: i for i, l in enumerate(self.lines) if l.startswith("Lbl ")}
         self.V = {k: 0.0 for k in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}; self.V["TH"] = 0.0
         self.S = {}; self.L = {}; self.Y1 = None
-        self.script = list(script); self.works = []; self.screens = []; self.maxsteps = maxsteps
+        self.script = list(script); self.works = []; self.screens = []; self.prompts = []; self.maxsteps = maxsteps
         self.verbose = verbose; self.menus = []; self.leak = 0
     # ---- functions
     def env(self):
@@ -136,7 +137,11 @@ class Calc:
                 "_sub": sub, "_instr": instr, "_len": len, "_max": lambda *a: max(a[0]) if len(a) == 1 else max(a),
                 "_min": lambda *a: min(a[0]) if len(a) == 1 else min(a),
                 "_rpr": lambda x, y: math.hypot(x, y), "_rpt": lambda x, y: math.degrees(math.atan2(y, x)),
-                "_sum": sum, "_int": math.floor, "_solve": self.solve}
+                "_sum": sum, "_int": math.floor, "_solve": self.solve,
+                "_fpart": lambda x: math.fmod(x, 1), "_not": lambda x: float(not x), "_ipart": lambda x: float(int(x)), "_gcd": self.gcd}
+    def gcd(self, a, b):
+        if a < 0 or b < 0 or a != int(a) or b != int(b): raise TIError(f"DOMAIN gcd({a},{b})")
+        return float(math.gcd(int(a), int(b)))
     def Sget(self):
         me = self
         class SD(dict):
@@ -237,6 +242,7 @@ class Calc:
                 if l.startswith("Input"):
                     m = re.match(r'Input(?: "([^"]*)",)?\s*(\S+)$', l)
                     var = m.group(2)
+                    self.prompts.append(m.group(1) or "?")
                     v = self.take("in")
                     self.store(v, var); pc += 1; continue
                 if l.startswith("Disp "):
