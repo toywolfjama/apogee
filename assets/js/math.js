@@ -467,6 +467,35 @@
     el.querySelectorAll("input[type=range]").forEach(inp => inp.addEventListener("input", () => { P[inp.dataset.k] = +inp.value; el.querySelector(`[data-v="${inp.dataset.k}"]`).textContent = inp.value + "°"; draw(); }));
     new ResizeObserver(draw).observe(cv); draw();
   }
+  /* sector: arc length and sector area as a fraction of the circle */
+  function labSector(el, p) {
+    const W = 720, H = 320, cx = 170, cy = 160, R = 125;
+    const P = { t: p.t || 80, r: p.r || 9 };
+    const gcd = (a, b) => b ? gcd(b, a % b) : a;
+    const piFrac = (n, d) => { const g = gcd(n, d); n /= g; d /= g; return d === 1 ? `${n === 1 ? "" : n}π` : `${n}π/${d}`; };
+    el.innerHTML = `<div class="lab-h">${esc(p.title || "Arc length and sector area")} <span>${esc(p.sub || "A sector is a slice of the circle: the fraction is θ/360.")}</span></div>
+      <div class="mg-sl"><label><span class="mg-k">θ</span><input type="range" min="10" max="350" step="5" value="${P.t}" data-k="t"><b data-v="t">${P.t}°</b></label><label><span class="mg-k">r</span><input type="range" min="1" max="15" step="1" value="${P.r}" data-k="r"><b data-v="r">${P.r}</b></label></div>
+      <div class="mg-stage"><canvas width="${W}" height="${H}" role="img" aria-label="A circle with a shaded sector, its arc and its radii"></canvas></div>`;
+    const cv = el.querySelector("canvas");
+    function draw() {
+      const c = setup(cv, W, H); c.clearRect(0, 0, W, H);
+      const t = P.t, r = P.r;
+      c.fillStyle = "rgba(37,99,235,.16)"; c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, R, 0, -t * D2R, true); c.closePath(); c.fill();
+      c.strokeStyle = "rgba(15,42,95,.35)"; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke();
+      c.strokeStyle = ORANGE; c.lineWidth = 6; c.beginPath(); c.arc(cx, cy, R, 0, -t * D2R, true); c.stroke();
+      const e = [cx + R * Math.cos(t * D2R), cy - R * Math.sin(t * D2R)];
+      c.strokeStyle = BLUE; c.lineWidth = 3; c.beginPath(); c.moveTo(cx + R, cy); c.lineTo(cx, cy); c.lineTo(...e); c.stroke();
+      c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, 26, 0, -t * D2R, true); c.stroke();
+      label(c, t + "°", cx + 40 * Math.cos(t / 2 * D2R), cy - 40 * Math.sin(t / 2 * D2R), INK, 14);
+      label(c, "r = " + r, cx + R / 2, cy + 16, BLUE, 14);
+      const L = 2 * Math.PI * r * t / 360, A = Math.PI * r * r * t / 360;
+      c.font = "600 15px 'Plus Jakarta Sans', sans-serif"; c.textAlign = "left";
+      [[`fraction of circle = ${t}/360 = ${fm(t / 360, 3)}`, INK], [`arc length = ${t}/360 · 2π(${r})`, ORANGE], [`   = ${piFrac(t * r, 180)} ≈ ${fm(L, 2)}`, ORANGE], [`sector area = ${t}/360 · π(${r})²`, BLUE], [`   = ${piFrac(t * r * r, 360)} ≈ ${fm(A, 2)}`, BLUE], [`whole circle: C = ${2 * r}π, A = ${r * r}π`, "rgba(15,42,95,.6)"]]
+        .forEach(([s, col], i) => { c.fillStyle = col; c.fillText(s, 345, 70 + i * 34); });
+    }
+    el.querySelectorAll("input[type=range]").forEach(inp => inp.addEventListener("input", () => { P[inp.dataset.k] = +inp.value; el.querySelector(`[data-v="${inp.dataset.k}"]`).textContent = inp.value + (inp.dataset.k === "t" ? "°" : ""); draw(); }));
+    new ResizeObserver(draw).observe(cv); draw();
+  }
   /* regular polygon: apothem, perimeter, area */
   function labPoly(el, p) {
     const W = 720, H = 320, cx = 190, cy = 160;
@@ -502,7 +531,7 @@
   function mount(root) {
     (root || document).querySelectorAll(".mlab[data-lab]").forEach(el => {
       if (el.dataset.mounted) return; el.dataset.mounted = 1;
-      try { const p = JSON.parse(el.dataset.lab); ({ graph: labGraph, circle: labCircle, polar: labPolar, tri: labTri, ssa: labSSA, arc: labArc, poly: labPoly })[p.type](el, p); } catch (e) { console.error(e); }
+      try { const p = JSON.parse(el.dataset.lab); ({ graph: labGraph, circle: labCircle, polar: labPolar, tri: labTri, ssa: labSSA, arc: labArc, poly: labPoly, sector: labSector })[p.type](el, p); } catch (e) { console.error(e); }
     });
     (root || document).querySelectorAll(".msteps[data-w]").forEach(el => {
       if (el.dataset.mounted) return; el.dataset.mounted = 1;

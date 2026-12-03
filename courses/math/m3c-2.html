@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math 3C Unit 2: Circles | Margin</title>
+<meta name="description" content="Math 3C Unit 2: parts of a circle, inscribed and central angles, tangents, circle equations, completing the square and tangent lines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../../assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="th-grid" data-root="../../" data-course="math" data-unit="m3c-2">
+
+<div class="hero">
+  <span class="kicker">Math 3C · Unit 2</span>
+  <h1>Circles,<br><span class="hl">Arcs &amp; Tangents</span></h1>
+  <p>Parts of a circle, area and circumference, central and inscribed angles, tangents, the equation of a circle (with completing the square) and tangent lines. Labs, step-by-step examples, 30 practice questions and a practice test.</p>
+</div>
+
+<main class="page">
+<div class="chapter" id="overview-m2" data-title="Overview" data-short="Overview">
+<section class="topic" id="core-m2">
+  <h2>Core ideas</h2>
+  
+  <p>This unit is everything about circles: their parts, how big they are, the angles inside them, lines that just touch them, and how to write and graph a circle on the coordinate plane.</p>
+<div class="big-eq">A = πr² &nbsp;&nbsp; C = 2πr &nbsp;&nbsp; (x − h)² + (y − k)² = r²</div>
+<div class="box plain"><b class="lbl">In plain words</b>Almost every circle problem comes down to one fact: every point on a circle is the same distance (the radius) from the center. The equation of a circle is just the distance formula saying that. Tangent problems use it too: a radius to a tangent point makes a right angle, so the Pythagorean theorem shows up everywhere.</div>
+<div class="grid2"><div class="mini"><h4>Learning targets</h4><ul><li>Name the parts of a circle; find area and circumference.</li><li>Use central angles, inscribed angles and arcs.</li><li>Use tangent properties.</li><li>Write and graph the equation of a circle (no calculator), including completing the square.</li><li>Write the equation of a tangent line.</li><li>Give exact and approximate answers.</li></ul></div><div class="mini"><h4>Big formulas</h4><ul><li>Central angle = its arc</li><li>Inscribed angle = ½ its arc</li><li>Tangent ⟂ radius</li><li>Two tangents from one point are equal</li><li>Tangent slope = negative reciprocal of the radius slope</li></ul></div></div>
+  
+</section>
+</div>
+<div class="chapter" id="parts-ch-m2" data-title="Parts, Area & Circumference" data-short="Parts">
+<section class="topic" id="parts-m2">
+  <h2><span class="pill p">Parts</span>Parts of a circle, area and circumference</h2>
+  <p class="sub">Vocabulary, A = πr², C = 2πr.</p>
+  
+<svg viewBox="0 0 420 260" class="kgraph" role="img" aria-label="A circle labeled with center, radius, diameter, chord, tangent and secant" style="max-width:520px;width:100%;display:block;margin:10px auto">
+<circle cx="190" cy="130" r="100" fill="none" stroke="#0F2A5F" stroke-width="2"/>
+<line x1="90" y1="130" x2="290" y2="130" stroke="#2563EB" stroke-width="3"/><text x="150" y="150" fill="#2563EB" font-size="13" font-weight="700">diameter</text>
+<line x1="190" y1="130" x2="261" y2="59" stroke="#EA580C" stroke-width="3"/><text x="232" y="108" fill="#EA580C" font-size="13" font-weight="700">radius</text>
+<line x1="110" y1="190" x2="250" y2="210" stroke="#7C3AED" stroke-width="3"/><text x="150" y="222" fill="#7C3AED" font-size="13" font-weight="700">chord</text>
+<line x1="290" y1="20" x2="290" y2="240" stroke="#059669" stroke-width="2.5"/><text x="296" y="40" fill="#059669" font-size="13" font-weight="700">tangent</text>
+<line x1="40" y1="40" x2="250" y2="250" stroke="#DC2626" stroke-width="2" stroke-dasharray="6 4"/><text x="30" y="32" fill="#DC2626" font-size="13" font-weight="700">secant</text>
+<circle cx="190" cy="130" r="4" fill="#0F2A5F"/><text x="176" y="122" fill="#0F2A5F" font-size="13" font-weight="700">O</text>
+<circle cx="290" cy="130" r="4" fill="#059669"/><text x="300" y="150" fill="#059669" font-size="12">point of tangency</text>
+</svg>
+<div class="tblwrap"><table><tr><th>Part</th><th>What it is</th></tr><tr><td>Radius</td><td>center to the circle</td></tr><tr><td>Diameter</td><td>chord through the center; d = 2r</td></tr><tr><td>Chord</td><td>segment with both ends on the circle</td></tr><tr><td>Secant</td><td>line that cuts through the circle at 2 points</td></tr><tr><td>Tangent</td><td>line that touches the circle at exactly 1 point</td></tr><tr><td>Arc</td><td>piece of the circle. Minor arc &lt; 180°, major arc &gt; 180°, semicircle = 180°</td></tr><tr><td>Sector</td><td>pizza slice: two radii and the arc between them</td></tr></table></div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To find area or circumference:</div><ol class="steps"><li>Get the <b>radius</b>. If they give the diameter, halve it.</li><li>Area: A = πr². Circumference: C = 2πr (or πd).</li><li>Exact answer: leave π in (25π). Approximate: multiply it out at the very end (78.54).</li></ol></div>
+<div class="worked"><div class="q">Worked example: A circle has radius 5. Find the exact and approximate area and circumference.</div><div class="a">A = π(5)² = <b>25π ≈ 78.54</b>. C = 2π(5) = <b>10π ≈ 31.42</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Going backwards: C = 18π. Find the area.</div><div class="a">2πr = 18π → r = 9. A = π(9)² = <b>81π</b>.</div></div>
+<div class="worked"><div class="q">Worked example: A = 50π. Find the radius.</div><div class="a">πr² = 50π → r² = 50 → r = √50 = <b>5√2 ≈ 7.07</b>.</div></div>
+<div class="box trap"><b class="lbl">Common mistake</b>Using the diameter in A = πr². A circle with diameter 12 has area 36π, not 144π.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="angles-ch-m2" data-title="Angles & Arcs" data-short="Angles">
+<section class="topic" id="angles-m2">
+  <h2><span class="pill a">Angles</span>Central angles, inscribed angles and arcs</h2>
+  <p class="sub">Central = arc; inscribed = half the arc.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>An arc is measured in degrees by how far it turns around the center. A central angle sits at the center, so it matches its arc exactly. An inscribed angle sits out on the circle, farther away, so it only 'sees' half as much: it's half of its arc.</div>
+<div class="mlab" data-lab='{"type": "arc", "arc": 100, "r": 240}'></div>
+<div class="tblwrap"><table><tr><th>Angle</th><th>Vertex</th><th>Rule</th></tr><tr><td>Central angle</td><td>at the center</td><td>= its arc</td></tr><tr><td>Inscribed angle</td><td>on the circle</td><td>= ½ its arc</td></tr><tr><td>Tangent–chord angle</td><td>on the circle, one side tangent</td><td>= ½ its arc</td></tr><tr><td>Inscribed in a semicircle</td><td>on the circle, sides go to the ends of a diameter</td><td>= 90°</td></tr><tr><td>Opposite angles of an inscribed quadrilateral</td><td></td><td>add to 180°</td></tr></table></div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To solve an arc or angle problem:</div><ol class="steps"><li>Find the arc the angle 'opens up to' (its intercepted arc).</li><li>Is the vertex at the center? Angle = arc. On the circle? Angle = ½ arc.</li><li>Remember the whole circle is 360° and a semicircle is 180°.</li></ol></div>
+<div class="worked"><div class="q">Worked example: An inscribed angle intercepts an arc of 110°. Find the angle.</div><div class="a">½(110°) = <b>55°</b>.</div></div>
+<div class="worked"><div class="q">Worked example: An inscribed angle is 38°. Find its arc.</div><div class="a">Double it: <b>76°</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Quadrilateral ABCD is inscribed in a circle and ∠A = 70°. Find ∠C.</div><div class="a">Opposite angles add to 180°: ∠C = <b>110°</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Algebra: an inscribed angle is (3x − 5)° and its arc is (4x + 20)°. Find x.</div><div class="a">Arc = 2 × angle: 4x + 20 = 2(3x − 5) → 4x + 20 = 6x − 10 → x = 15. Angle 40°, arc 80°.</div></div>
+<div class="box tip"><b class="lbl">Arc measure vs. arc length</b>Arc measure is in degrees (how much it turns). Arc length is a distance (how long it is if you straightened it). Arc length and sector area are in Unit 3A, and on the cumulative review.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="tan-ch-m2" data-title="Tangents" data-short="Tangents">
+<section class="topic" id="tan-m2">
+  <h2><span class="pill t">Tangents</span>Tangent properties</h2>
+  <p class="sub">Tangent ⟂ radius; two tangents from a point are equal.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>A tangent just kisses the circle. The radius drawn to that point always hits it at a perfect right angle. So any picture with a radius, a tangent and a line to the center is a right triangle, and you can use a² + b² = c².</div>
+<svg viewBox="0 0 300 200" class="kgraph" role="img" aria-label="Tangent segment from an outside point P meets the radius at a right angle" style="max-width:420px;width:100%;display:block;margin:10px auto">
+<circle cx="120" cy="120" r="80" fill="none" stroke="#0F2A5F" stroke-width="2"/>
+<line x1="120" y1="120" x2="168" y2="56" stroke="#EA580C" stroke-width="3"/><text x="112" y="84" fill="#EA580C" font-size="13" font-weight="700">r = 6</text>
+<line x1="168" y1="56" x2="253.3" y2="120" stroke="#059669" stroke-width="3"/><text x="214" y="76" fill="#059669" font-size="13" font-weight="700">t = ?</text>
+<line x1="120" y1="120" x2="253.3" y2="120" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="6 4"/><text x="180" y="138" fill="#2563EB" font-size="13" font-weight="700">10</text>
+<path d="M 176 62 L 170 70 L 162 64" fill="none" stroke="#0F2A5F" stroke-width="1.5"/>
+<circle cx="120" cy="120" r="4" fill="#0F2A5F"/><circle cx="253.3" cy="120" r="4" fill="#0F2A5F"/><text x="260" y="124" font-size="13" font-weight="700" fill="#0F2A5F">P</text>
+</svg>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To solve a tangent problem:</div><ol class="steps"><li>Draw the radius to the point of tangency. Mark the right angle.</li><li>The segment from the center to the outside point is the <b>hypotenuse</b>.</li><li>Use a² + b² = c² to find the missing side.</li></ol></div>
+<div class="worked"><div class="q">Worked example: Radius 6, and the outside point is 10 from the center. Find the tangent length.</div><div class="a">6² + t² = 10² → t² = 64 → t = <b>8</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Is the line tangent? Radius 5, segment 12, distance to center 13.</div><div class="a">5² + 12² = 169 = 13². It's a right angle, so <b>yes</b>, it's tangent.</div></div>
+<p><b>Two tangents from the same outside point are equal.</b> (Think of an ice cream cone: both sides of the cone are the same length.)</p>
+<div class="worked"><div class="q">Worked example: PA and PB are tangent to the circle. PA = 3x + 2 and PB = 5x − 6. Find PA.</div><div class="a">3x + 2 = 5x − 6 → x = 4 → PA = <b>14</b>.</div></div>
+
+  
+</section>
+</div>
+<div class="chapter" id="eqn-ch-m2" data-title="Circle Equations" data-short="Equations">
+<section class="topic" id="eqn-m2">
+  <h2><span class="pill e">Equations</span>Equation of a circle and graphing it</h2>
+  <p class="sub">Center-radius form, from a point, and completing the square.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>(x − h)² + (y − k)² = r² is the distance formula in disguise: it says every point (x, y) is exactly r away from the center (h, k). Same sign flip as vertex form: (x − 3) means the center is at x = <b>+3</b>.</div>
+<div class="big-eq">(x − h)² + (y − k)² = r² &nbsp;&nbsp; center (h, k), radius r</div>
+<div class="mlab" data-lab='{"title": "Circle equation", "sub": "Change the center and radius and watch the equation.", "h": 540, "x": [-8, 8], "y": [-6, 6], "gx": 1, "gy": 1, "params": {"r": [0.5, 5, 0.5, 3, "r"], "h": [-4, 4, 0.5, 1, "h"], "k": [-3, 3, 0.5, -1, "k"]}, "fns": [{"e": "k+sqrt(r^2-(x-h)^2)", "label": "(x − h)² + (y − k)² = r²"}, {"e": "k-sqrt(r^2-(x-h)^2)", "c": "#2563EB", "hide": true}], "dots": [["h", "k", "center ({h}, {k})", "#EA580C"]], "read": [["r² =", "r^2"]], "type": "graph"}'></div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To graph a circle with no calculator:</div><ol class="steps"><li>Read the center (h, k). Flip the signs you see inside the parentheses.</li><li>r = √(right side). If the right side is 20, r = √20 = 2√5 ≈ 4.5.</li><li>From the center, count r right, left, up and down. Plot those 4 points.</li><li>Sketch a round circle through them.</li></ol></div>
+<h4>Writing the equation</h4>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To write the equation from a center and a point:</div><ol class="steps"><li>Plug the center into (x − h)² + (y − k)²</li><li>Find r² = (x₁ − h)² + (y₁ − k)² using the point. (You don't need r itself, just r².)</li><li>Write it: (x − h)² + (y − k)² = r².</li></ol></div>
+<div class="worked"><div class="q">Worked example: Center (2, 5), passes through (−10, 21).</div><div class="a">r² = (−10 − 2)² + (21 − 5)² = 144 + 256 = 400. Equation: <b>(x − 2)² + (y − 5)² = 400</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Center (0, 8), passes through (√40, 11).</div><div class="a">r² = (√40)² + (11 − 8)² = 40 + 9 = 49. Equation: <b>x² + (y − 8)² = 49</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Radius √27, center (2, 4).</div><div class="a">r² = 27: <b>(x − 2)² + (y − 4)² = 27</b>.</div></div>
+<h4>Completing the square (standard form)</h4>
+<div class="box plain"><b class="lbl">In plain words</b>When the equation is all multiplied out, like x² + y² − 6x + 4y − 12 = 0, you can't see the center. Completing the square packs it back into (x − h)² form. The trick: half of the x-coefficient, squared, is the number that makes a perfect square.</div>
+<div class="msteps" data-w='{"title": "x² + y² − 6x + 4y − 12 = 0", "frames": [{"t": ["a|x² − 6x + ___|s", "b|+ y² + 4y + ___|v", "c|= 12|e"], "note": "Group the x&#39;s, group the y&#39;s, move the plain number to the right."}, {"t": ["a|x² − 6x + 9|s", "b|+ y² + 4y + 4|v", "c|= 12 + 9 + 4|e"], "note": "Half of −6 is −3, squared is 9. Half of 4 is 2, squared is 4. Add both to BOTH sides."}, {"t": ["a|(x − 3)²|s", "b|+ (y + 2)²|v", "c|= 25|e"], "note": "Factor each group into a perfect square."}, {"t": ["d|center (3, −2), r = 5|g"], "note": "Flip the signs for the center; r = √25."}]}'></div>
+<div class="worked"><div class="q">Worked example: x² + y² + 12x + 20y + 36 = 0</div><div class="a">(x² + 12x + 36) + (y² + 20y + 100) = −36 + 36 + 100 → (x + 6)² + (y + 10)² = 100. <b>Center (−6, −10), radius 10.</b></div></div>
+<div class="worked"><div class="q">Worked example: x² + y² − 10x + 14y + 25 = 0</div><div class="a">(x − 5)² + (y + 7)² = −25 + 25 + 49 = 49. <b>Center (5, −7), radius 7.</b></div></div>
+<div class="box trap"><b class="lbl">Common mistake</b>Forgetting to add the 'completing' numbers to the right side too. Whatever you add on the left, add on the right.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="tline-ch-m2" data-title="Tangent Lines" data-short="Tangent lines">
+<section class="topic" id="tline-m2">
+  <h2><span class="pill l">Tangent lines</span>Equation of a tangent line</h2>
+  <p class="sub">Radius slope → negative reciprocal → point-slope.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>The tangent line is perpendicular to the radius at the point where it touches. Perpendicular lines have negative reciprocal slopes. So: find the radius slope, flip it and change the sign, then write the line through the point.</div>
+<div class="mlab" data-lab='{"title": "Tangent line lab", "sub": "Move the point around the circle. The tangent slope is always the negative reciprocal of the radius slope.", "h": 540, "x": [-7, 9], "y": [-4, 8], "gx": 1, "gy": 1, "params": {"t": [15, 345, 10, 55, "angle°"], "r": [2, 5, 0.5, 5, "r"]}, "fns": [{"e": "2+sqrt(r^2-(x-1)^2)", "label": "circle, center (1, 2)"}, {"e": "2-sqrt(r^2-(x-1)^2)", "c": "#2563EB", "hide": true}, {"e": "2+r*sin(t*pi/180)-(cos(t*pi/180)/sin(t*pi/180))*(x-1-r*cos(t*pi/180))", "label": "tangent line", "c": "#059669"}, {"e": "2+tan(t*pi/180)*(x-1)", "label": "radius", "c": "#EA580C", "dash": true, "dom": ["1+r*cos(t*pi/180)*(1-sign(cos(t*pi/180)))/2", "1+r*cos(t*pi/180)*(1+sign(cos(t*pi/180)))/2"]}], "dots": [["1", "2", "center", "#0F2A5F"], ["1+r*cos(t*pi/180)", "2+r*sin(t*pi/180)", "", "#059669"]], "read": [["radius slope =", "tan(t*pi/180)"], ["tangent slope =", "-1/tan(t*pi/180)"]], "type": "graph"}'></div>
+<div class="msteps" data-w='{"title": "Tangent to (x − 1)² + (y − 2)² = 25 at (4, 6)", "frames": [{"t": ["a|center (1, 2)|s"], "note": "Read the center."}, {"t": ["b|radius slope = (6 − 2)/(4 − 1) = 4/3|v"], "note": "Slope from the center to the point."}, {"t": ["c|tangent slope = −3/4|e"], "note": "Negative reciprocal: flip it, change the sign."}, {"t": ["d|y − 6 = −3/4 (x − 4)|e"], "note": "Point-slope form through (4, 6)."}, {"t": ["e|y = −3/4 x + 9|g"], "note": "Simplify: −3/4 · −4 = +3, and 3 + 6 = 9."}]}'></div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To write a tangent line:</div><ol class="steps"><li>Find the center.</li><li>Slope of the radius = (y − k)/(x − h), from the center to the point.</li><li>Tangent slope = −1 ÷ (radius slope).</li><li>Use y − y₁ = m(x − x₁) with the point of tangency. Simplify if they want y = mx + b.</li></ol></div>
+<div class="box tip"><b class="lbl">Special cases</b>If the radius is horizontal, the tangent is vertical (x = number). If the radius is vertical, the tangent is horizontal (y = number).</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="exact-ch-m2" data-title="Exact vs Approximate" data-short="Exact">
+<section class="topic" id="exact-m2">
+  <h2>Exact and approximate answers</h2>
+  <p class="sub">Keep π and radicals until the very end.</p>
+  
+<div class="tblwrap"><table><tr><th>Exact</th><th>Approximate</th><th>When</th></tr><tr><td>25π</td><td>78.54</td><td>areas and circumferences</td></tr><tr><td>2√5</td><td>4.47</td><td>radii from r² = 20</td></tr><tr><td>14π/3</td><td>14.66</td><td>arc lengths</td></tr></table></div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To get both:</div><ol class="steps"><li>Do all the work with π and radicals kept as symbols.</li><li>Simplify the exact answer (5√2, not √50).</li><li>Only at the end, type it into the calculator and round as asked (usually hundredths).</li></ol></div>
+<div class="box trap"><b class="lbl">Common mistake</b>Rounding in the middle of a problem. If you round r to 4.5 and then square it, your area will be off.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="review-ch-m2" data-title="Review" data-short="Review">
+<section class="topic" id="review-m2">
+  <h2>Review sheet</h2>
+  <p class="sub">The whole unit on one screen.</p>
+  
+<div class="tblwrap"><table><tr><th>Topic</th><th>Remember</th></tr><tr><td>Area / circumference</td><td>A = πr², C = 2πr; use the radius</td></tr><tr><td>Central angle</td><td>= its arc</td></tr><tr><td>Inscribed angle</td><td>= ½ its arc; in a semicircle = 90°</td></tr><tr><td>Inscribed quadrilateral</td><td>opposite angles add to 180°</td></tr><tr><td>Tangent</td><td>⟂ radius; two tangents from one point are equal</td></tr><tr><td>Circle equation</td><td>(x − h)² + (y − k)² = r²; flip the signs for the center</td></tr><tr><td>Completing the square</td><td>(half the coefficient)², added to both sides</td></tr><tr><td>Tangent line</td><td>slope = negative reciprocal of the radius slope</td></tr><tr><td>Exact vs approximate</td><td>keep π and √ until the end</td></tr></table></div>
+
+  
+</section>
+</div>
+<div class="chapter" id="concept-m3c-2" data-title="Concept Check" data-short="Concepts">
+<section class="topic" id="concept-quiz-m3c-2">
+  <h2>Concept check</h2>
+  <p class="sub">7 quick 'do you get why?' questions. Light on arithmetic: if you can explain these, you understand the unit, not just the steps.</p>
+  <div class="quiz" data-src="quiz-concept-m3c-2" data-tags='{"p": "Parts & measure", "a": "Angles & arcs", "t": "Tangents", "e": "Circle equations", "l": "Tangent lines"}'></div>
+</section>
+</div>
+<div class="chapter" id="practice-m3c-2" data-title="Practice Questions" data-short="Practice">
+<section class="topic" id="practice-quiz-m3c-2">
+  <h2>Practice questions</h2>
+  <p class="sub">24 questions on everything in this unit. Work each one on paper before you pick.</p>
+  <div class="quiz" data-src="quiz-m3c-2" data-tags='{"p": "Parts & measure", "a": "Angles & arcs", "t": "Tangents", "e": "Circle equations", "l": "Tangent lines"}'></div>
+</section>
+</div>
+<div class="chapter" id="challenge-m3c-2" data-title="Challenge Questions" data-short="Challenge" data-hard="1">
+<section class="topic" id="challenge-quiz-m3c-2">
+  <h2>Challenge questions</h2>
+  <p class="sub">Harder, multi-step problems like the last questions on a summative.</p>
+  <div class="quiz" data-src="quiz-challenge-m3c-2" data-tags='{"p": "Parts & measure", "a": "Angles & arcs", "t": "Tangents", "e": "Circle equations", "l": "Tangent lines"}'></div>
+</section>
+</div>
+<div class="chapter" id="exam-ch-m3c-2" data-title="Practice Test" data-short="Practice Test">
+<section class="topic" id="exam-box-m3c-2"><h2>Practice test</h2><p class="sub">12 multiple-choice questions (24 minutes) and 1 written problems (15 minutes). No feedback until you submit. Grade the written problems with the rubric.</p><div class="exam" data-src="exam-m3c-2"></div></section>
+</div>
+</main>
+
+<footer>Margin · Math 3C · Work it on paper, then check</footer>
+
+<script type="application/json" id="quiz-m3c-2">
+[
+ {
+  "t": "p",
+  "q": "Find the area of a circle with diameter 12.",
+  "o": [
+   "24π",
+   "12π",
+   "36π",
+   "144π"
+  ],
+  "a": 2,
+  "x": "r = 6, so A = 36π."
+ },
+ {
+  "t": "p",
+  "q": "Find the circumference of a circle with radius 7, to the nearest hundredth.",
+  "o": [
+   "153.94",
+   "49.00",
+   "21.99",
+   "43.98"
+  ],
+  "a": 3,
+  "x": "2π(7) = 14π ≈ 43.98."
+ },
+ {
+  "t": "p",
+  "q": "A circle has circumference 18π. What is its area?",
+  "o": [
+   "18π",
+   "324π",
+   "36π",
+   "81π"
+  ],
+  "a": 3,
+  "x": "r = 9, A = 81π."
+ },
+ {
+  "t": "p",
+  "q": "A circle has area 50π. What is its exact radius?",
+  "o": [
+   "5√2",
+   "10√5",
+   "√25",
+   "25"
+  ],
+  "a": 0,
+  "x": "r² = 50 → r = 5√2."
+ },
+ {
+  "t": "p",
+  "q": "A line that touches a circle at exactly one point is a…",
+  "o": [
+   "tangent",
+   "chord",
+   "diameter",
+   "secant"
+  ],
+  "a": 0,
+  "x": "A secant hits it twice; a chord is a segment inside."
+ },
+ {
+  "t": "a",
+  "q": "A central angle measures 110°. What is its arc?",
+  "o": [
+   "220°",
+   "110°",
+   "55°",
+   "70°"
+  ],
+  "a": 1,
+  "x": "Central angle = its arc."
+ },
+ {
+  "t": "a",
+  "q": "An inscribed angle intercepts a 110° arc. What is the angle?",
+  "o": [
+   "110°",
+   "55°",
+   "70°",
+   "220°"
+  ],
+  "a": 1,
+  "x": "Half the arc."
+ },
+ {
+  "t": "a",
+  "q": "An inscribed angle measures 38°. What is its intercepted arc?",
+  "o": [
+   "76°",
+   "19°",
+   "142°",
+   "38°"
+  ],
+  "a": 0,
+  "x": "Double it."
+ },
+ {
+  "t": "a",
+  "q": "A triangle is inscribed in a circle with one side a diameter. The angle opposite the diameter is…",
+  "o": [
+   "60°",
+   "180°",
+   "90°",
+   "45°"
+  ],
+  "a": 2,
+  "x": "It intercepts a semicircle (180°), and half of 180° is 90°."
+ },
+ {
+  "t": "a",
+  "q": "Quadrilateral ABCD is inscribed in a circle. ∠A = 70°. Find ∠C.",
+  "o": [
+   "70°",
+   "110°",
+   "20°",
+   "140°"
+  ],
+  "a": 1,
+  "x": "Opposite angles add to 180°."
+ },
+ {
+  "t": "a",
+  "q": "Two inscribed angles intercept the same arc. One is 40°. The other is…",
+  "o": [
+   "80°",
+   "20°",
+   "140°",
+   "40°"
+  ],
+  "a": 3,
+  "x": "Same arc, same inscribed angle."
+ },
+ {
+  "t": "t",
+  "q": "A radius is 6 and an outside point is 10 from the center. How long is the tangent segment?",
+  "o": [
+   "16",
+   "4",
+   "√136",
+   "8"
+  ],
+  "a": 3,
+  "x": "6² + t² = 10²."
+ },
+ {
+  "t": "t",
+  "q": "PA and PB are tangents from P. PA = 3x + 2 and PB = 5x − 6. Find PA.",
+  "o": [
+   "14",
+   "4",
+   "26",
+   "8"
+  ],
+  "a": 0,
+  "x": "Set equal: x = 4."
+ },
+ {
+  "t": "t",
+  "q": "Radius 5, segment 12, distance from center to the outside point 13. Is the segment tangent?",
+  "o": [
+   "Can't tell",
+   "Yes, because 5² + 12² = 13²",
+   "No, because 5 + 12 ≠ 13",
+   "Yes, because 13 > 12"
+  ],
+  "a": 1,
+  "x": "A right angle at the radius means tangent."
+ },
+ {
+  "t": "e",
+  "q": "What are the center and radius of (x − 3)² + (y + 2)² = 25?",
+  "o": [
+   "(3, −2), 25",
+   "(−3, 2), 5",
+   "(3, 2), 5",
+   "(3, −2), 5"
+  ],
+  "a": 3,
+  "x": "Flip the signs; r = √25."
+ },
+ {
+  "t": "e",
+  "q": "What are the center and radius of (x + 1)² + y² = 20?",
+  "o": [
+   "(−1, 0), 10",
+   "(1, 0), 2√5",
+   "(−1, 0), 20",
+   "(−1, 0), 2√5"
+  ],
+  "a": 3,
+  "x": "r = √20 = 2√5."
+ },
+ {
+  "t": "e",
+  "q": "Write the circle with center (2, 5) through (−10, 21).",
+  "o": [
+   "(x − 2)² + (y − 5)² = 28",
+   "(x − 2)² + (y − 5)² = 400",
+   "(x + 2)² + (y + 5)² = 400",
+   "(x − 2)² + (y − 5)² = 20"
+  ],
+  "a": 1,
+  "x": "r² = 12² + 16² = 400."
+ },
+ {
+  "t": "e",
+  "q": "Write the circle with center (0, 8) through (√40, 11).",
+  "o": [
+   "x² + (y − 8)² = 43",
+   "x² + (y − 8)² = 7",
+   "x² + (y + 8)² = 49",
+   "x² + (y − 8)² = 49"
+  ],
+  "a": 3,
+  "x": "r² = 40 + 9 = 49."
+ },
+ {
+  "t": "e",
+  "q": "Find the center and radius of x² + y² + 12x + 20y + 36 = 0.",
+  "o": [
+   "(−6, −10), 100",
+   "(6, 10), 10",
+   "(−12, −20), 6",
+   "(−6, −10), 10"
+  ],
+  "a": 3,
+  "x": "(x + 6)² + (y + 10)² = 100."
+ },
+ {
+  "t": "e",
+  "q": "Find the center and radius of x² + y² − 10x + 14y + 25 = 0.",
+  "o": [
+   "(−5, 7), 7",
+   "(5, −7), 49",
+   "(5, −7), 7",
+   "(10, −14), 5"
+  ],
+  "a": 2,
+  "x": "(x − 5)² + (y + 7)² = 49."
+ },
+ {
+  "t": "e",
+  "q": "Write the circle with radius √27 and center (2, 4).",
+  "o": [
+   "(x − 2)² + (y − 4)² = 27",
+   "(x + 2)² + (y + 4)² = 27",
+   "(x − 2)² + (y − 4)² = √27",
+   "(x − 2)² + (y − 4)² = 729"
+  ],
+  "a": 0,
+  "x": "r² = 27."
+ },
+ {
+  "t": "l",
+  "q": "Find the tangent line to (x − 1)² + (y − 2)² = 25 at (4, 6).",
+  "o": [
+   "y = −3/4x + 9",
+   "y = 4/3x + 2/3",
+   "y = 3/4x + 3",
+   "y = −4/3x + 34/3"
+  ],
+  "a": 0,
+  "x": "Radius slope 4/3, tangent slope −3/4, through (4, 6)."
+ },
+ {
+  "t": "l",
+  "q": "The radius to a point of tangency has slope 2/5. What is the slope of the tangent line?",
+  "o": [
+   "5/2",
+   "−2/5",
+   "2/5",
+   "−5/2"
+  ],
+  "a": 3,
+  "x": "Negative reciprocal."
+ },
+ {
+  "t": "p",
+  "q": "What is the exact circumference of a circle with radius 4?",
+  "o": [
+   "8π",
+   "4π",
+   "25.13",
+   "16π"
+  ],
+  "a": 0,
+  "x": "2π(4) = 8π. 25.13 is the approximate answer."
+ }
+]
+</script>
+<script type="application/json" id="exam-m3c-2">
+{
+ "title": "Math 3C Unit 2 Practice Test: Circles",
+ "mcqMinutes": 24,
+ "frqMinutes": 15,
+ "tags": {
+  "p": "Parts & measure",
+  "a": "Angles & arcs",
+  "t": "Tangents",
+  "e": "Circle equations",
+  "l": "Tangent lines"
+ },
+ "mcq": [
+  {
+   "t": "p",
+   "q": "A circle has diameter 20. Its area is…",
+   "o": [
+    "40π",
+    "20π",
+    "400π",
+    "100π"
+   ],
+   "a": 3,
+   "x": "r = 10.",
+   "k": "calc"
+  },
+  {
+   "t": "p",
+   "q": "Which describes a chord?",
+   "o": [
+    "A segment with both endpoints on the circle",
+    "A segment from the center to the circle",
+    "A line touching the circle once",
+    "A line through the circle twice"
+   ],
+   "a": 0,
+   "x": "That's the definition.",
+   "k": "concept"
+  },
+  {
+   "t": "a",
+   "q": "An inscribed angle intercepts a 150° arc. Find the angle.",
+   "o": [
+    "300°",
+    "150°",
+    "75°",
+    "30°"
+   ],
+   "a": 2,
+   "x": "Half.",
+   "k": "calc"
+  },
+  {
+   "t": "a",
+   "q": "Quadrilateral PQRS is inscribed in a circle; ∠Q = 95°. Find ∠S.",
+   "o": [
+    "85°",
+    "190°",
+    "95°",
+    "5°"
+   ],
+   "a": 0,
+   "x": "180 − 95.",
+   "k": "calc"
+  },
+  {
+   "t": "t",
+   "q": "Radius 9, tangent segment 12. How far is the outside point from the center?",
+   "o": [
+    "15",
+    "3",
+    "21",
+    "√63"
+   ],
+   "a": 0,
+   "x": "81 + 144 = 225.",
+   "k": "calc"
+  },
+  {
+   "t": "e",
+   "q": "The center and radius of (x + 4)² + (y − 1)² = 49 are…",
+   "o": [
+    "(−4, 1), 7",
+    "(−4, 1), 49",
+    "(4, −1), 7",
+    "(4, 1), 7"
+   ],
+   "a": 0,
+   "x": "Flip signs; √49.",
+   "k": "concept"
+  },
+  {
+   "t": "e",
+   "q": "Write the circle with center (6, 3) through (15, −1).",
+   "o": [
+    "(x − 6)² + (y − 3)² = 13",
+    "(x − 6)² + (y − 3)² = 97",
+    "(x − 6)² + (y − 3)² = 65",
+    "(x + 6)² + (y + 3)² = 97"
+   ],
+   "a": 1,
+   "x": "81 + 16 = 97.",
+   "k": "calc"
+  },
+  {
+   "t": "e",
+   "q": "Write the circle with center (0, 3) through (√60, −6).",
+   "o": [
+    "x² + (y + 3)² = 141",
+    "x² + (y − 3)² = 51",
+    "x² + (y − 3)² = 141",
+    "x² + (y − 3)² = 69"
+   ],
+   "a": 2,
+   "x": "60 + 81 = 141.",
+   "k": "calc"
+  },
+  {
+   "t": "e",
+   "q": "Find the center and radius of x² + y² − 4x + 10y + 13 = 0.",
+   "o": [
+    "(−2, 5), 4",
+    "(2, −5), √13",
+    "(2, −5), 16",
+    "(2, −5), 4"
+   ],
+   "a": 3,
+   "x": "(x − 2)² + (y + 5)² = −13 + 4 + 25 = 16.",
+   "k": "calc"
+  },
+  {
+   "t": "l",
+   "q": "The radius to a point has slope −3. The tangent slope is…",
+   "o": [
+    "−1/3",
+    "3",
+    "1/3",
+    "−3"
+   ],
+   "a": 2,
+   "x": "Negative reciprocal of −3.",
+   "k": "concept"
+  },
+  {
+   "t": "l",
+   "q": "Tangent to (x − 2)² + (y − 1)² = 10 at (5, 2):",
+   "o": [
+    "y = −3x + 17",
+    "y = 3x − 13",
+    "y = −1/3x + 11/3",
+    "y = 1/3x + 1/3"
+   ],
+   "a": 0,
+   "x": "Radius slope 1/3 → tangent −3; y − 2 = −3(x − 5).",
+   "k": "calc"
+  },
+  {
+   "t": "p",
+   "q": "Which is the exact area of a circle with r² = 20?",
+   "o": [
+    "62.83",
+    "20π",
+    "2√5π",
+    "400π"
+   ],
+   "a": 1,
+   "x": "A = πr² = 20π; 62.83 is approximate.",
+   "k": "concept"
+  }
+ ],
+ "frq": [
+  {
+   "q": "A circle has equation x² + y² − 4x + 6y − 12 = 0.",
+   "parts": [
+    {
+     "p": "(a) Complete the square to find the center and radius.",
+     "rubric": [
+      [
+       "(x − 2)² + (y + 3)² = 25",
+       1
+      ],
+      [
+       "Center (2, −3), radius 5",
+       1
+      ]
+     ],
+     "answer": "(x² − 4x + 4) + (y² + 6y + 9) = 12 + 4 + 9 → (x − 2)² + (y + 3)² = 25. Center (2, −3), r = 5."
+    },
+    {
+     "p": "(b) Show that (5, 1) is on the circle.",
+     "rubric": [
+      [
+       "(5 − 2)² + (1 + 3)² = 9 + 16 = 25",
+       1
+      ]
+     ],
+     "answer": "9 + 16 = 25, which equals r², so it's on the circle."
+    },
+    {
+     "p": "(c) Write the equation of the tangent line at (5, 1).",
+     "rubric": [
+      [
+       "Radius slope 4/3",
+       1
+      ],
+      [
+       "Tangent slope −3/4",
+       1
+      ],
+      [
+       "y − 1 = −3/4(x − 5), or y = −3/4x + 19/4",
+       1
+      ]
+     ],
+     "answer": "Radius slope (1 + 3)/(5 − 2) = 4/3. Tangent slope −3/4. y − 1 = −3/4(x − 5) → y = −3/4x + 19/4."
+    },
+    {
+     "p": "(d) Give the exact and approximate area and circumference.",
+     "rubric": [
+      [
+       "A = 25π ≈ 78.54",
+       1
+      ],
+      [
+       "C = 10π ≈ 31.42",
+       1
+      ]
+     ],
+     "answer": "A = 25π ≈ 78.54; C = 10π ≈ 31.42."
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/json" id="quiz-challenge-m3c-2">
+[
+ {
+  "t": "e",
+  "q": "Find the center and radius of x² + y² + 8x − 6y = 0.",
+  "o": [
+   "(−4, 3), 25",
+   "(−8, 6), 0",
+   "(−4, 3), 5",
+   "(4, −3), 5"
+  ],
+  "a": 2,
+  "x": "(x + 4)² + (y − 3)² = 16 + 9 = 25."
+ },
+ {
+  "t": "l",
+  "q": "Find the tangent line to x² + y² = 25 at (3, −4).",
+  "o": [
+   "y = −4/3x",
+   "y = 4/3x − 8",
+   "y = 3/4x − 25/4",
+   "y = −3/4x − 7/4"
+  ],
+  "a": 2,
+  "x": "Radius slope −4/3, tangent 3/4: y + 4 = 3/4(x − 3)."
+ },
+ {
+  "t": "t",
+  "q": "A circle is inscribed in a triangle. The tangent lengths from the three corners are 5, 7 and 4. What is the triangle's perimeter?",
+  "o": [
+   "16",
+   "28",
+   "36",
+   "32"
+  ],
+  "a": 3,
+  "x": "Each tangent length shows up twice: 2(5 + 7 + 4)."
+ },
+ {
+  "t": "a",
+  "q": "An inscribed angle is (3x − 5)° and its arc is (4x + 20)°. Find the angle.",
+  "o": [
+   "40°",
+   "80°",
+   "15°",
+   "35°"
+  ],
+  "a": 0,
+  "x": "4x + 20 = 2(3x − 5) → x = 15."
+ },
+ {
+  "t": "e",
+  "q": "Is (5, 1) inside, on or outside (x − 2)² + (y + 3)² = 25?",
+  "o": [
+   "can't tell",
+   "inside",
+   "on",
+   "outside"
+  ],
+  "a": 2,
+  "x": "9 + 16 = 25, exactly r²."
+ },
+ {
+  "t": "e",
+  "q": "A diameter has endpoints (−3, 4) and (5, −2). Write the circle.",
+  "o": [
+   "(x − 4)² + (y − 3)² = 25",
+   "(x − 1)² + (y − 1)² = 100",
+   "(x − 1)² + (y − 1)² = 25",
+   "(x + 1)² + (y + 1)² = 25"
+  ],
+  "a": 2,
+  "x": "Center = midpoint (1, 1); diameter = √(64 + 36) = 10, so r = 5."
+ }
+]
+</script>
+<script type="application/json" id="quiz-concept-m3c-2">
+[
+ {
+  "t": "a",
+  "q": "Why is an inscribed angle half its arc while a central angle equals its arc?",
+  "o": [
+   "Because the arc is measured from the edge",
+   "The inscribed vertex is out on the circle, so it 'sees' the arc at half the angle",
+   "They're actually equal",
+   "Inscribed angles are always smaller than 90°"
+  ],
+  "a": 1,
+  "x": "That's the inscribed angle theorem."
+ },
+ {
+  "t": "e",
+  "q": "What does (x − h)² + (y − k)² = r² really say?",
+  "o": [
+   "The circle passes through the origin",
+   "The slope is r",
+   "Every point (x, y) is distance r from the center (h, k)",
+   "The area is r²"
+  ],
+  "a": 2,
+  "x": "It's the distance formula, squared."
+ },
+ {
+  "t": "t",
+  "q": "Why is a tangent line perpendicular to the radius?",
+  "o": [
+   "Only sometimes",
+   "The radius is the shortest path to the line, and the shortest path to a line is perpendicular",
+   "Because tangents are horizontal",
+   "All lines through a circle are perpendicular"
+  ],
+  "a": 1,
+  "x": "The touching point is the closest point of the line to the center."
+ },
+ {
+  "t": "e",
+  "q": "When you complete the square, why do you add the same numbers to both sides?",
+  "o": [
+   "Because the center moves",
+   "To keep the equation balanced",
+   "To make r bigger",
+   "You only add to the left"
+  ],
+  "a": 1,
+  "x": "Anything added to one side has to be added to the other."
+ },
+ {
+  "t": "a",
+  "q": "Why must an angle inscribed in a semicircle be 90°?",
+  "o": [
+   "It's only true for small circles",
+   "Because the diameter is 2r",
+   "Semicircles are always right angles",
+   "Its arc is 180°, and half of 180° is 90°"
+  ],
+  "a": 3,
+  "x": "Inscribed angle = ½ arc."
+ },
+ {
+  "t": "p",
+  "q": "Why do we say 25π is 'exact' but 78.54 is 'approximate'?",
+  "o": [
+   "25π is easier",
+   "They're both exact",
+   "78.54 is wrong",
+   "π goes on forever, so any decimal is rounded"
+  ],
+  "a": 3,
+  "x": "Rounding loses a tiny bit."
+ },
+ {
+  "t": "t",
+  "q": "Two tangents from the same point P touch a circle at A and B. Why is PA = PB?",
+  "o": [
+   "The two right triangles share the hypotenuse OP and have equal radii, so they're congruent",
+   "Only if P is far away",
+   "All tangents are the same length",
+   "Because A and B are on a diameter"
+  ],
+  "a": 0,
+  "x": "HL congruence."
+ }
+]
+</script>
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/wa.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="../../assets/js/tp.js"></script>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/exam.js"></script>
+</body>
+</html>

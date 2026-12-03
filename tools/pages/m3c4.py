@@ -35,6 +35,7 @@ RT = topic("rt-m4", "Review: right-triangle trig", f'''
 AREA = topic("area-m4", "Area of a triangle with sine", f'''
 <p>You know Area = ½ × base × height. If you don't know the height but you do know two sides and the angle <b>between</b> them, the height is b·sin C, so:</p>
 {eq("Area = ½ab sin C")}
+{plain("It's still ½ · base · height. You just don't have the height, so sine builds it for you: tip side b up at angle C, and its height is b · sin C.")}
 <p>Any pair works, as long as the angle is the one between the two sides: ½ab sin C = ½bc sin A = ½ac sin B.</p>
 {lab(type="tri", show="area", title="Where ½ab sin C comes from", sub="The green dashed height is b·sin A. Drag C and watch both area formulas agree.")}
 {steps("Area with sides 8 and 11 and a 40° angle between them", [
@@ -47,6 +48,7 @@ AREA = topic("area-m4", "Area of a triangle with sine", f'''
 ''', pill=("p", "Area"), sub="Two sides and the angle between them.")
 
 LOS = topic("los-m4", "4.1 Law of Sines (AAS and ASA)", f'''
+{plain("Big angles sit across from big sides. The Law of Sines makes that exact: the ratio side ÷ sin(opposite angle) is the same number for all three pairs. So if you know one full pair, any other side or angle is one proportion away.")}
 {eq("a / sin A = b / sin B = c / sin C")}
 <p>Each side divided by the sine of its opposite angle gives the same number. Use it when you know a <b>side and the angle across from it</b>, plus one more piece. That happens when you're given two angles and any side (AAS or ASA): the third angle is 180° minus the other two, so you always have a matching pair.</p>
 {lab(type="tri", show="sines", title="Law of Sines lab", sub="Reshape the triangle: the three ratios change, but they always stay equal to each other.")}
@@ -82,7 +84,9 @@ SSA = topic("ssa-m4", "4.2 The ambiguous case (SSA, the \"donkey\" case)", f'''
 ''', pill=("p", "4.2"), sub="Zero, one or two triangles.")
 
 LOC = topic("loc-m4", "4.3 Law of Cosines (SAS and SSS)", f'''
+{plain("The Law of Cosines is the Pythagorean theorem with a fix-it term. If the angle C is bigger than 90°, the side across from it is longer than a right triangle would give, so −2ab cos C adds a bit. If C is smaller than 90°, it takes a bit away.")}
 {eq("c² = a² + b² − 2ab cos C")}
+{howto("use it", ["SAS: plug the two sides and the angle between them into c² = a² + b² − 2ab cos C. Take √.", "SSS: solve for the angle across from the longest side first: cos C = (a² + b² − c²) / (2ab), then C = cos⁻¹(…).", "Finish the other angles with the Law of Sines or 180° − the rest."])}
 <p>Use it when there's no matching side-and-angle pair: two sides and the angle between them (SAS), or all three sides (SSS). It's the Pythagorean theorem with a correction term: when C = 90°, cos C = 0 and you get c² = a² + b².</p>
 {lab(type="tri", show="cosines", title="Law of Cosines lab", sub="Drag C toward 90° and the correction term disappears.")}
 <p>To find an angle from three sides, rearrange:</p>
@@ -197,6 +201,15 @@ FRQS = [
  ]},
 ]
 
+CONCEPT = check([
+ q("When do you need the Law of Cosines instead of the Law of Sines?", ["When you don't know any angle-side pair (SAS or SSS)", "Always", "When the triangle is right", "When you know two angles"], 0, "The Law of Sines needs a matching angle and opposite side.", "k"),
+ q("Why does ½ab sin C give the area?", ["b sin C is the height when a is the base", "sin C is always ½", "It's the Law of Sines", "Only for right triangles"], 0, "Area = ½ · base · height.", "a"),
+ q("Why can SSA give two different triangles?", ["The side opposite the angle can swing to two positions and still reach", "Because sine is positive in two quadrants only for right angles", "It can't", "Because of rounding"], 0, "Sine of B and 180° − B are equal.", "m"),
+ q("If C = 90°, what happens to the Law of Cosines?", ["It becomes a² + b² = c² because cos 90° = 0", "It stops working", "It becomes the Law of Sines", "c = a + b"], 0, "The correction term is 0.", "k"),
+ q("In any triangle, the biggest angle is across from…", ["the longest side", "the shortest side", "the base", "the height"], 0, "Bigger opening, longer side.", "s"),
+ q("Why must you check for a second triangle in SSA but not AAS?", ["In AAS the third angle is fixed, so the triangle is fixed", "AAS has two triangles", "SSA never has two", "Because of the Law of Cosines"], 0, "Two angles lock the shape.", "m"),
+])
+
 CH = [
  chapter("overview-m4", "Overview", "Overview", [topic("core-m4", "Core ideas", CORE)]),
  chapter("rt-ch-m4", "Right-Triangle Review", "Review: SOH-CAH-TOA", [RT]),
@@ -210,4 +223,4 @@ CH = [
 build_m3c("m3c-4", 4, "Modeling with Geometry: Triangles", 'Solving<br><span class="hl">Any Triangle</span>',
   f"Area with sine, the Law of Sines (AAS and ASA), the ambiguous SSA case, the Law of Cosines (SAS and SSS) and application problems, plus a right-triangle trig review. Drag-the-corner triangle labs, step-by-step examples, {len(PQ) + len(CHAL)} practice questions and a timed practice test.",
   "Math 3C Unit 4: area of a triangle with sine, Law of Sines, the ambiguous case and Law of Cosines, with interactive triangles and practice.",
-  CH, PQ, CHAL, EXQ, FRQS, TAGS, minutes=(30, 25), calc_note="Calculator in degree mode. ")
+  CH, PQ, CHAL, EXQ, FRQS, TAGS, minutes=(30, 25), calc_note="Calculator in degree mode. ", concept=CONCEPT)

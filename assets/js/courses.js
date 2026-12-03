@@ -70,11 +70,12 @@ window.SITE_COURSES = [
     viewNames: ["AP Precalc", "My class"],
     // Math 3C, in the order of the user's class ("My class" in the course menu)
     classUnits: [
-      { id: "m3c-1", name: "Math 3C Unit 1: Quadratics", path: "courses/math/m3c-1.html", ready: false },
-      { id: "m3c-2", name: "Math 3C Unit 2: Circles", path: "courses/math/m3c-2.html", ready: false },
-      { id: "m3c-3a", name: "Math 3C Unit 3A: Polygons & Area", path: "courses/math/m3c-3a.html", ready: false },
-      { id: "m3c-3b", name: "Math 3C Unit 3B: 3D Figures", path: "courses/math/m3c-3b.html", ready: false },
-      { id: "m3c-4", name: "Math 3C Unit 4: Solving Triangles", path: "courses/math/m3c-4.html", ready: true }
+      { id: "m3c-1", name: "Math 3C Unit 1: Quadratics", path: "courses/math/m3c-1.html", ready: true },
+      { id: "m3c-2", name: "Math 3C Unit 2: Circles", path: "courses/math/m3c-2.html", ready: true },
+      { id: "m3c-3a", name: "Math 3C Unit 3A: Polygons & Area", path: "courses/math/m3c-3a.html", ready: true },
+      { id: "m3c-3b", name: "Math 3C Unit 3B: 3D Figures", path: "courses/math/m3c-3b.html", ready: true },
+      { id: "m3c-4", name: "Math 3C Unit 4: Solving Triangles", path: "courses/math/m3c-4.html", ready: true },
+      { id: "m3c-review", name: "Math 3C Cumulative Review (12/16)", path: "courses/math/m3c-review.html", ready: true }
     ],
     units: [
       { id: "workshop", group: "Workshop", name: "Workshop: 8 hands-on missions", path: "courses/math/workshop.html", ready: true, workshop: 8 },

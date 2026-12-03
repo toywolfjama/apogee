@@ -53,6 +53,7 @@
   
 <p>You know Area = ½ × base × height. If you don't know the height but you do know two sides and the angle <b>between</b> them, the height is b·sin C, so:</p>
 <div class="big-eq">Area = ½ab sin C</div>
+<div class="box plain"><b class="lbl">In plain words</b>It's still ½ · base · height. You just don't have the height, so sine builds it for you: tip side b up at angle C, and its height is b · sin C.</div>
 <p>Any pair works, as long as the angle is the one between the two sides: ½ab sin C = ½bc sin A = ½ac sin B.</p>
 <div class="mlab" data-lab='{"type": "tri", "show": "area", "title": "Where ½ab sin C comes from", "sub": "The green dashed height is b·sin A. Drag C and watch both area formulas agree."}'></div>
 <div class="msteps" data-w='{"title": "Area with sides 8 and 11 and a 40° angle between them", "frames": [{"t": ["a|Area|s", "b|=", "c|½ · 8 · 11 · sin 40°|v"], "note": "Two sides and the included angle."}, {"t": ["d|= 44 · 0.6428|e"], "note": "½ × 8 × 11 = 44."}, {"t": ["e|≈ 28.28 square units|g"], "note": "Done."}]}'></div>
@@ -67,6 +68,7 @@
   <h2><span class="pill p">4.1</span>4.1 Law of Sines (AAS and ASA)</h2>
   <p class="sub">Side over the sine of its opposite angle is always the same.</p>
   
+<div class="box plain"><b class="lbl">In plain words</b>Big angles sit across from big sides. The Law of Sines makes that exact: the ratio side ÷ sin(opposite angle) is the same number for all three pairs. So if you know one full pair, any other side or angle is one proportion away.</div>
 <div class="big-eq">a / sin A = b / sin B = c / sin C</div>
 <p>Each side divided by the sine of its opposite angle gives the same number. Use it when you know a <b>side and the angle across from it</b>, plus one more piece. That happens when you're given two angles and any side (AAS or ASA): the third angle is 180° minus the other two, so you always have a matching pair.</p>
 <div class="mlab" data-lab='{"type": "tri", "show": "sines", "title": "Law of Sines lab", "sub": "Reshape the triangle: the three ratios change, but they always stay equal to each other."}'></div>
@@ -102,7 +104,9 @@
   <h2><span class="pill p">4.3</span>4.3 Law of Cosines (SAS and SSS)</h2>
   <p class="sub">When there's no side-angle pair to use.</p>
   
+<div class="box plain"><b class="lbl">In plain words</b>The Law of Cosines is the Pythagorean theorem with a fix-it term. If the angle C is bigger than 90°, the side across from it is longer than a right triangle would give, so −2ab cos C adds a bit. If C is smaller than 90°, it takes a bit away.</div>
 <div class="big-eq">c² = a² + b² − 2ab cos C</div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To use it:</div><ol class="steps"><li>SAS: plug the two sides and the angle between them into c² = a² + b² − 2ab cos C. Take √.</li><li>SSS: solve for the angle across from the longest side first: cos C = (a² + b² − c²) / (2ab), then C = cos⁻¹(…).</li><li>Finish the other angles with the Law of Sines or 180° − the rest.</li></ol></div>
 <p>Use it when there's no matching side-and-angle pair: two sides and the angle between them (SAS), or all three sides (SSS). It's the Pythagorean theorem with a correction term: when C = 90°, cos C = 0 and you get c² = a² + b².</p>
 <div class="mlab" data-lab='{"type": "tri", "show": "cosines", "title": "Law of Cosines lab", "sub": "Drag C toward 90° and the correction term disappears."}'></div>
 <p>To find an angle from three sides, rearrange:</p>
@@ -149,6 +153,13 @@
 <ul><li>Calculator in radian mode.</li><li>Forgetting the second triangle in an SSA problem.</li><li>Using sin⁻¹ to find an angle that's actually obtuse (find the largest angle with the Law of Cosines instead).</li><li>Rounding in the middle of a problem; keep full calculator values until the end.</li><li>Pairing a side with the wrong angle in the Law of Sines.</li><li>Using ½ab sin C with an angle that isn't between a and b.</li></ul>
 
   
+</section>
+</div>
+<div class="chapter" id="concept-m3c-4" data-title="Concept Check" data-short="Concepts">
+<section class="topic" id="concept-quiz-m3c-4">
+  <h2>Concept check</h2>
+  <p class="sub">6 quick 'do you get why?' questions. Light on arithmetic: if you can explain these, you understand the unit, not just the steps.</p>
+  <div class="quiz" data-src="quiz-concept-m3c-4" data-tags='{"r": "Right-triangle trig", "a": "Area", "s": "Law of Sines", "m": "Ambiguous case", "k": "Law of Cosines", "w": "Applications"}'></div>
 </section>
 </div>
 <div class="chapter" id="practice-m3c-4" data-title="Practice Questions" data-short="Practice">
@@ -473,106 +484,6 @@
   ],
   "a": 1,
   "x": "In degree mode sin 30° = 0.5."
- }
-]
-</script>
-<script type="application/json" id="quiz-challenge-m3c-4">
-[
- {
-  "t": "a",
-  "q": "A triangle has sides 8 and 10 and an area of 30. What could the angle between those sides be?",
-  "o": [
-   "41.4° only",
-   "48.6° or 131.4°",
-   "36.9° or 143.1°",
-   "48.6° only"
-  ],
-  "a": 1,
-  "x": "½(8)(10) sin C = 30 → sin C = 0.75. Both 48.6° and 180° − 48.6° = 131.4° have that sine."
- },
- {
-  "t": "m",
-  "q": "SSA: A = 40°, a = 9, b = 12. Find every possible length of side c.",
-  "o": [
-   "4.56 only",
-   "10.97 or 6.20",
-   "13.83 or 4.56",
-   "13.83 only"
-  ],
-  "a": 2,
-  "x": "sin B = 12 sin 40°/9 = 0.857 → B = 58.99° or 121.01°. C = 81.01° or 18.99°, so c = 9 sin C/sin 40° = 13.83 or 4.56."
- },
- {
-  "t": "k",
-  "q": "A parallelogram has sides 10 and 14 with a 65° angle between them. How long is its longer diagonal?",
-  "o": [
-   "24.00",
-   "20.36",
-   "17.20",
-   "13.33"
-  ],
-  "a": 1,
-  "x": "The longer diagonal is across the 115° angle: d² = 100 + 196 − 280 cos 115° = 414.3 → 20.36."
- },
- {
-  "t": "w",
-  "q": "From A, the angle of elevation to a hilltop is 25°. After walking 300 m toward it, the angle is 38°. How tall is the hill?",
-  "o": [
-   "140 m",
-   "347 m",
-   "564 m",
-   "234 m"
-  ],
-  "a": 1,
-  "x": "Angle at the top = 13°. BT = 300 sin 25°/sin 13° = 563.6 m; height = 563.6 sin 38° = 347 m."
- },
- {
-  "t": "w",
-  "q": "Ship A sails on a bearing of 040° at 20 km/h and ship B on a bearing of 160° at 15 km/h, both from the same port. How far apart are they after 3 hours?",
-  "o": [
-   "105.0 km",
-   "52.7 km",
-   "75.0 km",
-   "91.2 km"
-  ],
-  "a": 3,
-  "x": "The angle between the bearings is 120°. Sides 60 and 45: d² = 3600 + 2025 − 5400 cos 120° = 8325 → 91.2 km."
- },
- {
-  "t": "a",
-  "q": "Find the area of a triangle with sides 7, 9 and 12.",
-  "o": [
-   "26.0",
-   "63.0",
-   "37.8",
-   "31.3"
-  ],
-  "a": 3,
-  "x": "Law of Cosines: C = 96.38°. Area = ½(7)(9) sin 96.38° = 31.3. (Heron's formula agrees: √(14·7·5·2) = 31.3.)"
- },
- {
-  "t": "m",
-  "q": "In an SSA setup with A = 30° and b = 10, which value of a (besides a ≥ 10) gives exactly one triangle?",
-  "o": [
-   "5",
-   "9",
-   "7",
-   "4"
-  ],
-  "a": 0,
-  "x": "a = h = 10 sin 30° = 5 gives a single right triangle."
- },
- {
-  "t": "k",
-  "q": "A regular pentagon has sides of 6 and interior angles of 108°. How long is a diagonal?",
-  "o": [
-   "11.41",
-   "7.05",
-   "8.66",
-   "9.71"
-  ],
-  "a": 3,
-  "x": "Two sides and the 108° angle between them: d² = 36 + 36 − 72 cos 108° = 94.2 → 9.71."
  }
 ]
 </script>
@@ -911,6 +822,182 @@
   }
  ]
 }
+</script>
+<script type="application/json" id="quiz-challenge-m3c-4">
+[
+ {
+  "t": "a",
+  "q": "A triangle has sides 8 and 10 and an area of 30. What could the angle between those sides be?",
+  "o": [
+   "41.4° only",
+   "48.6° or 131.4°",
+   "36.9° or 143.1°",
+   "48.6° only"
+  ],
+  "a": 1,
+  "x": "½(8)(10) sin C = 30 → sin C = 0.75. Both 48.6° and 180° − 48.6° = 131.4° have that sine."
+ },
+ {
+  "t": "m",
+  "q": "SSA: A = 40°, a = 9, b = 12. Find every possible length of side c.",
+  "o": [
+   "4.56 only",
+   "10.97 or 6.20",
+   "13.83 or 4.56",
+   "13.83 only"
+  ],
+  "a": 2,
+  "x": "sin B = 12 sin 40°/9 = 0.857 → B = 58.99° or 121.01°. C = 81.01° or 18.99°, so c = 9 sin C/sin 40° = 13.83 or 4.56."
+ },
+ {
+  "t": "k",
+  "q": "A parallelogram has sides 10 and 14 with a 65° angle between them. How long is its longer diagonal?",
+  "o": [
+   "24.00",
+   "20.36",
+   "17.20",
+   "13.33"
+  ],
+  "a": 1,
+  "x": "The longer diagonal is across the 115° angle: d² = 100 + 196 − 280 cos 115° = 414.3 → 20.36."
+ },
+ {
+  "t": "w",
+  "q": "From A, the angle of elevation to a hilltop is 25°. After walking 300 m toward it, the angle is 38°. How tall is the hill?",
+  "o": [
+   "140 m",
+   "347 m",
+   "564 m",
+   "234 m"
+  ],
+  "a": 1,
+  "x": "Angle at the top = 13°. BT = 300 sin 25°/sin 13° = 563.6 m; height = 563.6 sin 38° = 347 m."
+ },
+ {
+  "t": "w",
+  "q": "Ship A sails on a bearing of 040° at 20 km/h and ship B on a bearing of 160° at 15 km/h, both from the same port. How far apart are they after 3 hours?",
+  "o": [
+   "105.0 km",
+   "52.7 km",
+   "75.0 km",
+   "91.2 km"
+  ],
+  "a": 3,
+  "x": "The angle between the bearings is 120°. Sides 60 and 45: d² = 3600 + 2025 − 5400 cos 120° = 8325 → 91.2 km."
+ },
+ {
+  "t": "a",
+  "q": "Find the area of a triangle with sides 7, 9 and 12.",
+  "o": [
+   "26.0",
+   "63.0",
+   "37.8",
+   "31.3"
+  ],
+  "a": 3,
+  "x": "Law of Cosines: C = 96.38°. Area = ½(7)(9) sin 96.38° = 31.3. (Heron's formula agrees: √(14·7·5·2) = 31.3.)"
+ },
+ {
+  "t": "m",
+  "q": "In an SSA setup with A = 30° and b = 10, which value of a (besides a ≥ 10) gives exactly one triangle?",
+  "o": [
+   "5",
+   "9",
+   "7",
+   "4"
+  ],
+  "a": 0,
+  "x": "a = h = 10 sin 30° = 5 gives a single right triangle."
+ },
+ {
+  "t": "k",
+  "q": "A regular pentagon has sides of 6 and interior angles of 108°. How long is a diagonal?",
+  "o": [
+   "11.41",
+   "7.05",
+   "8.66",
+   "9.71"
+  ],
+  "a": 3,
+  "x": "Two sides and the 108° angle between them: d² = 36 + 36 − 72 cos 108° = 94.2 → 9.71."
+ }
+]
+</script>
+<script type="application/json" id="quiz-concept-m3c-4">
+[
+ {
+  "t": "k",
+  "q": "When do you need the Law of Cosines instead of the Law of Sines?",
+  "o": [
+   "When you know two angles",
+   "Always",
+   "When the triangle is right",
+   "When you don't know any angle-side pair (SAS or SSS)"
+  ],
+  "a": 3,
+  "x": "The Law of Sines needs a matching angle and opposite side."
+ },
+ {
+  "t": "a",
+  "q": "Why does ½ab sin C give the area?",
+  "o": [
+   "b sin C is the height when a is the base",
+   "sin C is always ½",
+   "It's the Law of Sines",
+   "Only for right triangles"
+  ],
+  "a": 0,
+  "x": "Area = ½ · base · height."
+ },
+ {
+  "t": "m",
+  "q": "Why can SSA give two different triangles?",
+  "o": [
+   "Because sine is positive in two quadrants only for right angles",
+   "It can't",
+   "The side opposite the angle can swing to two positions and still reach",
+   "Because of rounding"
+  ],
+  "a": 2,
+  "x": "Sine of B and 180° − B are equal."
+ },
+ {
+  "t": "k",
+  "q": "If C = 90°, what happens to the Law of Cosines?",
+  "o": [
+   "It stops working",
+   "It becomes the Law of Sines",
+   "c = a + b",
+   "It becomes a² + b² = c² because cos 90° = 0"
+  ],
+  "a": 3,
+  "x": "The correction term is 0."
+ },
+ {
+  "t": "s",
+  "q": "In any triangle, the biggest angle is across from…",
+  "o": [
+   "the height",
+   "the shortest side",
+   "the base",
+   "the longest side"
+  ],
+  "a": 3,
+  "x": "Bigger opening, longer side."
+ },
+ {
+  "t": "m",
+  "q": "Why must you check for a second triangle in SSA but not AAS?",
+  "o": [
+   "Because of the Law of Cosines",
+   "SSA never has two",
+   "In AAS the third angle is fixed, so the triangle is fixed",
+   "AAS has two triangles"
+  ],
+  "a": 2,
+  "x": "Two angles lock the shape."
+ }
+]
 </script>
 <script src="../../assets/js/courses.js"></script>
 <script src="../../assets/js/wa.js"></script>

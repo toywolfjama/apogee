@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math 3C Unit 3A: Polygons & Area | Margin</title>
+<meta name="description" content="Math 3C Unit 3A: right-triangle trig, special right triangles, regular polygon area, arc length, sector area and shaded areas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../../assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="th-grid" data-root="../../" data-course="math" data-unit="m3c-3a">
+
+<div class="hero">
+  <span class="kicker">Math 3C · Unit 3A</span>
+  <h1>Polygons<br><span class="hl">&amp; Area</span></h1>
+  <p>Right-triangle trig, special right triangles, regular polygons, arc length, sector area and shaded regions. Labs, step-by-step examples, 30 practice questions and a practice test.</p>
+</div>
+
+<main class="page">
+<div class="chapter" id="overview-m3a" data-title="Overview" data-short="Overview">
+<section class="topic" id="core-m3a">
+  <h2>Core ideas</h2>
+  
+  <p>This unit is about finding areas of shapes that aren't just rectangles: regular polygons, slices of circles and odd combined shapes. The two tools you need are right-triangle trig and the two special right triangles, because almost every polygon problem turns into a right triangle.</p>
+<div class="big-eq">A = ½ · apothem · perimeter &nbsp;&nbsp; arc = θ/360 · 2πr &nbsp;&nbsp; sector = θ/360 · πr²</div>
+<div class="box plain"><b class="lbl">In plain words</b>Two big ideas run this whole unit. One: chop hard shapes into easy ones (triangles, rectangles, circle slices). Two: shaded area = big shape − the part cut out.</div>
+<div class="grid2"><div class="mini"><h4>Learning targets</h4><ul><li>Use SOH CAH TOA to find sides and angles.</li><li>Use 45-45-90 and 30-60-90 triangles.</li><li>Find area and perimeter of regular polygons.</li><li>Find arc length and sector area.</li><li>Find areas of irregular polygons and shaded regions.</li></ul></div><div class="mini"><h4>Remember</h4><ul><li>sin = opp/hyp, cos = adj/hyp, tan = opp/adj</li><li>45-45-90: x, x, x√2</li><li>30-60-90: x, x√3, 2x</li><li>Central angle of a regular n-gon: 360°/n</li></ul></div></div>
+  
+</section>
+</div>
+<div class="chapter" id="rt-ch-m3a" data-title="Right-Triangle Trig" data-short="Trig">
+<section class="topic" id="rt-m3a">
+  <h2><span class="pill t">Trig</span>Right-triangle trig</h2>
+  <p class="sub">SOH CAH TOA and inverse trig.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>In a right triangle, the angles decide the shape and the ratios of the sides. sin, cos and tan are just those ratios. Pick the one that uses the side you know and the side you want.</div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To find a missing side:</div><ol class="steps"><li>Label the sides from the angle you're using: <b>opposite</b>, <b>adjacent</b>, <b>hypotenuse</b> (across from the right angle).</li><li>Pick the ratio with the side you have and the side you want: SOH (sin = O/H), CAH (cos = A/H), TOA (tan = O/A).</li><li>Set it up: sin 35° = x/20.</li><li>Solve. If x is on top, multiply. If x is on the bottom, divide: x = 12/tan 28°.</li></ol></div>
+<div class="worked"><div class="q">Worked example: Angle 35°, hypotenuse 20. Find the opposite side.</div><div class="a">sin 35° = x/20 → x = 20 sin 35° ≈ <b>11.47</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Angle 28°, opposite side 12. Find the adjacent side.</div><div class="a">tan 28° = 12/x → x = 12/tan 28° ≈ <b>22.57</b>.</div></div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To find a missing angle:</div><ol class="steps"><li>Pick the ratio with the two sides you know.</li><li>Use the inverse button: θ = tan⁻¹(opp/adj).</li></ol></div>
+<div class="worked"><div class="q">Worked example: Opposite 5, adjacent 12. Find the angle.</div><div class="a">θ = tan⁻¹(5/12) ≈ <b>22.62°</b>.</div></div>
+<div class="box trap"><b class="lbl">Common mistake</b>Calculator in radian mode. Check: sin 30 should give 0.5.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="spec-ch-m3a" data-title="Special Right Triangles" data-short="Special">
+<section class="topic" id="spec-m3a">
+  <h2><span class="pill s">Special</span>Special right triangles</h2>
+  <p class="sub">45-45-90 and 30-60-90: exact answers without trig.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>A 45-45-90 triangle is half of a square (cut along the diagonal). A 30-60-90 triangle is half of an equilateral triangle. That's why their sides always come in the same pattern, and you can get exact answers with no trig.</div>
+<div class="kgraphs" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin:10px 0">
+<svg viewBox="0 0 220 190" class="kgraph" role="img" aria-label="45-45-90 triangle with legs x and hypotenuse x root 2" style="width:240px">
+<polygon points="30,160 170,160 30,20" fill="rgba(37,99,235,.08)" stroke="#0F2A5F" stroke-width="2.5"/>
+<path d="M30 145 L45 145 L45 160" fill="none" stroke="#0F2A5F" stroke-width="1.5"/>
+<text x="92" y="180" font-size="15" font-weight="700" fill="#2563EB">x</text><text x="10" y="95" font-size="15" font-weight="700" fill="#2563EB">x</text>
+<text x="108" y="84" font-size="15" font-weight="700" fill="#EA580C">x√2</text>
+<text x="138" y="154" font-size="13" fill="#0F2A5F">45°</text><text x="36" y="48" font-size="13" fill="#0F2A5F">45°</text></svg>
+<svg viewBox="0 0 260 190" class="kgraph" role="img" aria-label="30-60-90 triangle with short leg x, long leg x root 3 and hypotenuse 2x" style="width:280px">
+<polygon points="30,160 222,160 30,49" fill="rgba(234,88,12,.08)" stroke="#0F2A5F" stroke-width="2.5"/>
+<path d="M30 145 L45 145 L45 160" fill="none" stroke="#0F2A5F" stroke-width="1.5"/>
+<text x="110" y="180" font-size="15" font-weight="700" fill="#2563EB">x√3</text><text x="10" y="110" font-size="15" font-weight="700" fill="#2563EB">x</text>
+<text x="128" y="92" font-size="15" font-weight="700" fill="#EA580C">2x</text>
+<text x="184" y="154" font-size="13" fill="#0F2A5F">30°</text><text x="36" y="76" font-size="13" fill="#0F2A5F">60°</text></svg></div>
+<div class="tblwrap"><table><tr><th>Triangle</th><th>Short side(s)</th><th>Long leg</th><th>Hypotenuse</th></tr><tr><td>45-45-90</td><td>x and x</td><td></td><td>x√2</td></tr><tr><td>30-60-90</td><td>x (across from 30°)</td><td>x√3 (across from 60°)</td><td>2x</td></tr></table></div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To use them:</div><ol class="steps"><li>Find which side you were given (leg? hypotenuse? short or long leg?).</li><li>Get back to x first. Hypotenuse 10 in a 45-45-90: x√2 = 10 → x = 10/√2 = 5√2.</li><li>Build the other sides from x.</li></ol></div>
+<div class="worked"><div class="q">Worked example: 45-45-90 with hypotenuse 10. Find a leg.</div><div class="a">x√2 = 10 → x = 10/√2 = <b>5√2 ≈ 7.07</b>.</div></div>
+<div class="worked"><div class="q">Worked example: 30-60-90 with long leg 9. Find the short leg and hypotenuse.</div><div class="a">x√3 = 9 → x = 9/√3 = <b>3√3</b>. Hypotenuse 2x = <b>6√3</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Equilateral triangle with side 12. Find its height and area.</div><div class="a">Cut it in half: a 30-60-90 with hypotenuse 12, short leg 6, height 6√3. Area = ½ · 12 · 6√3 = <b>36√3 ≈ 62.35</b>.</div></div>
+<div class="box trap"><b class="lbl">Common mistake</b>Mixing up which leg is which in a 30-60-90. The short leg is across from 30°, the smallest angle. The hypotenuse is always the longest side.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="poly-ch-m3a" data-title="Regular Polygons" data-short="Polygons">
+<section class="topic" id="poly-m3a">
+  <h2><span class="pill p">Polygons</span>Regular polygons: area and perimeter</h2>
+  <p class="sub">A = ½aP, and the apothem comes from a right triangle.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>A regular polygon is made of identical triangles meeting in the middle, like pizza slices. Each triangle has base s and height a (the apothem). Add them all up and you get ½ · a · perimeter.</div>
+<div class="mlab" data-lab='{"type": "poly", "n": 6, "s": 8}'></div>
+<div class="tblwrap"><table><tr><th>Word</th><th>Meaning</th></tr><tr><td>Apothem a</td><td>center to the middle of a side (it's perpendicular to the side)</td></tr><tr><td>Radius</td><td>center to a corner</td></tr><tr><td>Central angle</td><td>360° ÷ n</td></tr><tr><td>Each interior angle</td><td>(n − 2) · 180° ÷ n</td></tr></table></div>
+<div class="msteps" data-w='{"title": "Area of a regular hexagon with side 8", "frames": [{"t": ["a|central angle = 360°/6 = 60°|s"], "note": "Six identical triangles meet in the middle."}, {"t": ["b|half of it: 30°, half the side: 4|v"], "note": "The apothem cuts one triangle into two right triangles."}, {"t": ["c|apothem = 4√3|e"], "note": "30-60-90: the short leg 4 is across from 30°, so the long leg (apothem) is 4√3."}, {"t": ["d|P = 6 · 8 = 48|e"], "note": "Perimeter."}, {"t": ["e|A = ½ · 4√3 · 48 = 96√3 ≈ 166.28|g"], "note": "A = ½aP."}]}'></div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To find the area of any regular polygon:</div><ol class="steps"><li>Central angle = 360°/n. Cut it in half.</li><li>Make a right triangle: half the side across from the half-angle, apothem next to it.</li><li>Apothem = (s/2) ÷ tan(half-angle). (Or a special triangle if the angle is 30°, 45° or 60°.)</li><li>Perimeter P = n · s.</li><li>A = ½ · a · P.</li></ol></div>
+<div class="worked"><div class="q">Worked example: Regular pentagon with side 10.</div><div class="a">Central angle 72°, half 36°. a = 5/tan 36° ≈ 6.882. P = 50. A = ½(6.882)(50) ≈ <b>172.05</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Each interior angle of a regular octagon.</div><div class="a">(8 − 2)(180°)/8 = <b>135°</b>.</div></div>
+
+  
+</section>
+</div>
+<div class="chapter" id="sect-ch-m3a" data-title="Arc Length & Sectors" data-short="Sectors">
+<section class="topic" id="sect-m3a">
+  <h2><span class="pill c">Sectors</span>Arc length and sector area</h2>
+  <p class="sub">It's all θ/360 of the whole circle.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>A sector is a slice of the circle. If the slice is 80° out of 360°, it's 80/360 of the whole. So the arc is that fraction of the circumference, and the sector is that fraction of the area.</div>
+<div class="mlab" data-lab='{"type": "sector", "t": 80, "r": 9}'></div>
+<div class="big-eq">arc length = (θ/360) · 2πr &nbsp;&nbsp;&nbsp; sector area = (θ/360) · πr²</div>
+<div class="worked"><div class="q">Worked example: r = 9, θ = 80°. Find the arc length and sector area.</div><div class="a">L = 80/360 · 18π = <b>4π ≈ 12.57</b>. A = 80/360 · 81π = <b>18π ≈ 56.55</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Circle P: ∠NPQ = 82°, NP = 17. Find arc NQ to the nearest hundredth.</div><div class="a">82/360 · 2π(17) ≈ <b>24.33</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Circle P: ∠NPQ = 60°, NP = 15. Find the sector area.</div><div class="a">60/360 · π(15)² = 37.5π ≈ <b>117.81</b>.</div></div>
+<h4>Working backwards</h4>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To find the angle or the radius:</div><ol class="steps"><li>Write the formula with what you know.</li><li>The π's usually cancel.</li><li>Solve for the missing piece.</li></ol></div>
+<div class="worked"><div class="q">Worked example: AB = 9 (radius) and arc BC = 7π. Find ∠BAC.</div><div class="a">θ/360 · 2π(9) = 7π → θ/360 · 18 = 7 → θ = <b>140°</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Radius 2 and the shaded sector is 8π/5. Find the angle.</div><div class="a">θ/360 · 4π = 8π/5 → θ/360 = 2/5 → θ = <b>144°</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Arc MN = 11π/9 and ∠MLN = 110°. Find the area of the <i>other</i> (bigger) sector.</div><div class="a">First the radius: 110/360 · 2πr = 11π/9 → r = 2. The big sector is 360 − 110 = 250°: 250/360 · π(4) = <b>25π/9</b>.</div></div>
+<h4>Segment of a circle</h4>
+<div class="worked"><div class="q">Worked example: r = 10, central angle 60°. Find the area between the chord and the arc.</div><div class="a">Sector: 60/360 · 100π ≈ 52.36. Triangle: it's equilateral (two radii and 60°), area = (√3/4)(10)² ≈ 43.30. Segment = 52.36 − 43.30 ≈ <b>9.06</b>.</div></div>
+<div class="box trap"><b class="lbl">Common mistake</b>Using the wrong slice. If the shaded part is the big one, use 360° − θ.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="comp-ch-m3a" data-title="Composite & Shaded Areas" data-short="Shaded">
+<section class="topic" id="comp-m3a">
+  <h2><span class="pill a">Composite</span>Irregular polygons and shaded areas</h2>
+  <p class="sub">Add the pieces, or subtract the hole.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>You already know the area of rectangles, triangles and circles. Any weird shape is either those added together, or a big shape with a piece cut out.</div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To find a shaded area:</div><ol class="steps"><li>Name the whole outer shape and the piece that's cut out.</li><li>Find both areas. Keep π until the end.</li><li>Shaded = whole − cut out.</li><li>Round at the very end.</li></ol></div>
+<div class="worked"><div class="q">Worked example: A square with side 10 has a circle inscribed in it. Find the shaded area outside the circle.</div><div class="a">Square 100. Circle r = 5: 25π. Shaded = <b>100 − 25π ≈ 21.46</b>.</div></div>
+<div class="worked"><div class="q">Worked example: A ring (washer) with outer radius 7 and inner radius 4.</div><div class="a">π(7²) − π(4²) = <b>33π ≈ 103.67</b>.</div></div>
+<div class="worked"><div class="q">Worked example: A 12 × 8 rectangle with a semicircle on one 8-unit side.</div><div class="a">Rectangle 96. Semicircle r = 4: ½π(16) = 8π. Total <b>96 + 8π ≈ 121.13</b>.</div></div>
+<h4>Irregular polygon on a grid (box method)</h4>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To find the area of a slanted polygon on a grid:</div><ol class="steps"><li>Draw a rectangle (box) around it touching its corners.</li><li>The extra space is right triangles (and sometimes rectangles).</li><li>Area = box − the extra pieces.</li></ol></div>
+<div class="worked"><div class="q">Worked example: Triangle with vertices (0, 0), (6, 2) and (2, 5).</div><div class="a">Box 6 × 5 = 30. Corner triangles: ½(6)(2) = 6, ½(4)(3) = 6, ½(2)(5) = 5. Area = 30 − 17 = <b>13</b>.</div></div>
+<div class="box tip"><b class="lbl">Perimeter of composite shapes</b>Only count the outside edges. A semicircle on a rectangle adds half a circumference (πr) and removes the side it sits on.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="review-ch-m3a" data-title="Review" data-short="Review">
+<section class="topic" id="review-m3a">
+  <h2>Review sheet</h2>
+  <p class="sub">The whole unit on one screen.</p>
+  
+<div class="tblwrap"><table><tr><th>Topic</th><th>Remember</th></tr><tr><td>SOH CAH TOA</td><td>sin = O/H, cos = A/H, tan = O/A; inverse for angles</td></tr><tr><td>45-45-90</td><td>x, x, x√2</td></tr><tr><td>30-60-90</td><td>x, x√3, 2x (short leg across from 30°)</td></tr><tr><td>Regular polygon</td><td>central angle 360/n; apothem from a right triangle; A = ½aP</td></tr><tr><td>Interior angle</td><td>(n − 2)180/n</td></tr><tr><td>Arc length</td><td>θ/360 · 2πr</td></tr><tr><td>Sector area</td><td>θ/360 · πr²</td></tr><tr><td>Segment</td><td>sector − triangle</td></tr><tr><td>Shaded area</td><td>whole − cut out</td></tr></table></div>
+
+  
+</section>
+</div>
+<div class="chapter" id="concept-m3c-3a" data-title="Concept Check" data-short="Concepts">
+<section class="topic" id="concept-quiz-m3c-3a">
+  <h2>Concept check</h2>
+  <p class="sub">6 quick 'do you get why?' questions. Light on arithmetic: if you can explain these, you understand the unit, not just the steps.</p>
+  <div class="quiz" data-src="quiz-concept-m3c-3a" data-tags='{"t": "Right-triangle trig", "s": "Special right triangles", "p": "Regular polygons", "c": "Arcs & sectors", "a": "Composite & shaded"}'></div>
+</section>
+</div>
+<div class="chapter" id="practice-m3c-3a" data-title="Practice Questions" data-short="Practice">
+<section class="topic" id="practice-quiz-m3c-3a">
+  <h2>Practice questions</h2>
+  <p class="sub">24 questions on everything in this unit. Work each one on paper before you pick.</p>
+  <div class="quiz" data-src="quiz-m3c-3a" data-tags='{"t": "Right-triangle trig", "s": "Special right triangles", "p": "Regular polygons", "c": "Arcs & sectors", "a": "Composite & shaded"}'></div>
+</section>
+</div>
+<div class="chapter" id="challenge-m3c-3a" data-title="Challenge Questions" data-short="Challenge" data-hard="1">
+<section class="topic" id="challenge-quiz-m3c-3a">
+  <h2>Challenge questions</h2>
+  <p class="sub">Harder, multi-step problems like the last questions on a summative.</p>
+  <div class="quiz" data-src="quiz-challenge-m3c-3a" data-tags='{"t": "Right-triangle trig", "s": "Special right triangles", "p": "Regular polygons", "c": "Arcs & sectors", "a": "Composite & shaded"}'></div>
+</section>
+</div>
+<div class="chapter" id="exam-ch-m3c-3a" data-title="Practice Test" data-short="Practice Test">
+<section class="topic" id="exam-box-m3c-3a"><h2>Practice test</h2><p class="sub">12 multiple-choice questions (24 minutes) and 1 written problems (15 minutes). No feedback until you submit. Calculator in degree mode. Grade the written problems with the rubric.</p><div class="exam" data-src="exam-m3c-3a"></div></section>
+</div>
+</main>
+
+<footer>Margin · Math 3C · Work it on paper, then check</footer>
+
+<script type="application/json" id="quiz-m3c-3a">
+[
+ {
+  "t": "t",
+  "q": "Angle 35°, hypotenuse 20. The opposite side is about…",
+  "o": [
+   "11.47",
+   "28.56",
+   "16.38",
+   "14.00"
+  ],
+  "a": 0,
+  "x": "20 sin 35°."
+ },
+ {
+  "t": "t",
+  "q": "Angle 28°, opposite 12. The adjacent side is about…",
+  "o": [
+   "10.60",
+   "6.38",
+   "22.57",
+   "25.56"
+  ],
+  "a": 2,
+  "x": "12/tan 28°."
+ },
+ {
+  "t": "t",
+  "q": "Opposite 5, adjacent 12. The angle is about…",
+  "o": [
+   "24.62°",
+   "67.38°",
+   "65.38°",
+   "22.62°"
+  ],
+  "a": 3,
+  "x": "tan⁻¹(5/12)."
+ },
+ {
+  "t": "t",
+  "q": "Which ratio do you use with the adjacent side and the hypotenuse?",
+  "o": [
+   "Pythagorean theorem only",
+   "sine",
+   "tangent",
+   "cosine"
+  ],
+  "a": 3,
+  "x": "CAH."
+ },
+ {
+  "t": "s",
+  "q": "A 45-45-90 triangle has hypotenuse 10. Each leg is…",
+  "o": [
+   "5√2",
+   "5",
+   "√50/2",
+   "10√2"
+  ],
+  "a": 0,
+  "x": "x√2 = 10."
+ },
+ {
+  "t": "s",
+  "q": "A 45-45-90 triangle has legs 6. The hypotenuse is…",
+  "o": [
+   "6√3",
+   "12",
+   "6√2",
+   "3√2"
+  ],
+  "a": 2,
+  "x": "x√2."
+ },
+ {
+  "t": "s",
+  "q": "A 30-60-90 triangle has short leg 5. The hypotenuse and long leg are…",
+  "o": [
+   "10 and 5√2",
+   "10 and 5√3",
+   "5√3 and 10",
+   "5√2 and 10"
+  ],
+  "a": 1,
+  "x": "2x and x√3."
+ },
+ {
+  "t": "s",
+  "q": "A 30-60-90 triangle has long leg 9. The short leg is…",
+  "o": [
+   "18",
+   "3√3",
+   "9√3",
+   "4.5"
+  ],
+  "a": 1,
+  "x": "x√3 = 9 → x = 9/√3 = 3√3."
+ },
+ {
+  "t": "s",
+  "q": "An equilateral triangle has side 12. Its area is…",
+  "o": [
+   "36√3",
+   "72√3",
+   "144",
+   "36"
+  ],
+  "a": 0,
+  "x": "Height 6√3; ½ · 12 · 6√3."
+ },
+ {
+  "t": "p",
+  "q": "What is the central angle of a regular pentagon?",
+  "o": [
+   "108°",
+   "72°",
+   "60°",
+   "36°"
+  ],
+  "a": 1,
+  "x": "360/5."
+ },
+ {
+  "t": "p",
+  "q": "Each interior angle of a regular octagon is…",
+  "o": [
+   "45°",
+   "120°",
+   "1080°",
+   "135°"
+  ],
+  "a": 3,
+  "x": "(6)(180)/8."
+ },
+ {
+  "t": "p",
+  "q": "A regular hexagon has side 8. Its apothem is…",
+  "o": [
+   "4",
+   "4√3",
+   "8",
+   "8√3"
+  ],
+  "a": 1,
+  "x": "30-60-90 with short leg 4."
+ },
+ {
+  "t": "p",
+  "q": "A regular hexagon has side 8. Its area is…",
+  "o": [
+   "384",
+   "192√3",
+   "96√3",
+   "48√3"
+  ],
+  "a": 2,
+  "x": "½ · 4√3 · 48."
+ },
+ {
+  "t": "p",
+  "q": "A regular polygon has apothem 6 and perimeter 40. Its area is…",
+  "o": [
+   "120",
+   "60",
+   "240",
+   "46"
+  ],
+  "a": 0,
+  "x": "½ · 6 · 40."
+ },
+ {
+  "t": "c",
+  "q": "r = 9, θ = 80°. The arc length is…",
+  "o": [
+   "18π",
+   "8π",
+   "4π",
+   "2π"
+  ],
+  "a": 2,
+  "x": "80/360 · 18π."
+ },
+ {
+  "t": "c",
+  "q": "r = 9, θ = 80°. The sector area is…",
+  "o": [
+   "9π",
+   "36π",
+   "4π",
+   "18π"
+  ],
+  "a": 3,
+  "x": "80/360 · 81π."
+ },
+ {
+  "t": "c",
+  "q": "∠NPQ = 82°, NP = 17. Arc NQ ≈",
+  "o": [
+   "12.17",
+   "24.33",
+   "48.66",
+   "206.82"
+  ],
+  "a": 1,
+  "x": "82/360 · 34π."
+ },
+ {
+  "t": "c",
+  "q": "∠NPQ = 60°, NP = 15. Sector NPQ ≈",
+  "o": [
+   "15.71",
+   "117.81",
+   "706.86",
+   "235.62"
+  ],
+  "a": 1,
+  "x": "60/360 · 225π."
+ },
+ {
+  "t": "c",
+  "q": "AB = 9 is a radius and arc BC = 7π. Find ∠BAC.",
+  "o": [
+   "70°",
+   "126°",
+   "280°",
+   "140°"
+  ],
+  "a": 3,
+  "x": "θ/360 · 18π = 7π."
+ },
+ {
+  "t": "c",
+  "q": "Radius 2, shaded sector 8π/5. Find the angle.",
+  "o": [
+   "288°",
+   "72°",
+   "144°",
+   "216°"
+  ],
+  "a": 2,
+  "x": "θ/360 · 4π = 8π/5."
+ },
+ {
+  "t": "a",
+  "q": "A square of side 10 has an inscribed circle. The area outside the circle is…",
+  "o": [
+   "100 − 100π",
+   "100 − 25π",
+   "25π − 100",
+   "100 − 10π"
+  ],
+  "a": 1,
+  "x": "Circle radius 5."
+ },
+ {
+  "t": "a",
+  "q": "A ring has outer radius 7 and inner radius 4. Its area is…",
+  "o": [
+   "3π",
+   "65π",
+   "33π",
+   "9π"
+  ],
+  "a": 2,
+  "x": "49π − 16π."
+ },
+ {
+  "t": "a",
+  "q": "A 12 × 8 rectangle has a semicircle on an 8-unit side. Total area ≈",
+  "o": [
+   "146.27",
+   "108.57",
+   "121.13",
+   "96"
+  ],
+  "a": 2,
+  "x": "96 + 8π."
+ },
+ {
+  "t": "a",
+  "q": "Triangle with vertices (0, 0), (6, 2), (2, 5). Area?",
+  "o": [
+   "17",
+   "30",
+   "13",
+   "15"
+  ],
+  "a": 2,
+  "x": "Box 30 minus 17."
+ }
+]
+</script>
+<script type="application/json" id="exam-m3c-3a">
+{
+ "title": "Math 3C Unit 3A Practice Test: Polygons & Area",
+ "mcqMinutes": 24,
+ "frqMinutes": 15,
+ "tags": {
+  "t": "Right-triangle trig",
+  "s": "Special right triangles",
+  "p": "Regular polygons",
+  "c": "Arcs & sectors",
+  "a": "Composite & shaded"
+ },
+ "mcq": [
+  {
+   "t": "t",
+   "q": "Angle 40°, adjacent 15. Opposite side ≈",
+   "o": [
+    "12.59",
+    "17.88",
+    "11.49",
+    "9.64"
+   ],
+   "a": 0,
+   "x": "15 tan 40°.",
+   "k": "calc"
+  },
+  {
+   "t": "t",
+   "q": "Hypotenuse 13, opposite 5. The angle ≈",
+   "o": [
+    "68.96°",
+    "22.62°",
+    "67.38°",
+    "21.04°"
+   ],
+   "a": 1,
+   "x": "sin⁻¹(5/13).",
+   "k": "calc"
+  },
+  {
+   "t": "s",
+   "q": "45-45-90 with leg 7. Hypotenuse =",
+   "o": [
+    "49",
+    "7√2",
+    "14",
+    "7√3"
+   ],
+   "a": 1,
+   "x": "x√2.",
+   "k": "concept"
+  },
+  {
+   "t": "s",
+   "q": "30-60-90 with hypotenuse 20. The long leg is…",
+   "o": [
+    "10",
+    "10√3",
+    "10√2",
+    "20√3"
+   ],
+   "a": 1,
+   "x": "x = 10, long leg x√3.",
+   "k": "calc"
+  },
+  {
+   "t": "p",
+   "q": "Interior angle of a regular hexagon:",
+   "o": [
+    "135°",
+    "120°",
+    "60°",
+    "720°"
+   ],
+   "a": 1,
+   "x": "4 · 180/6.",
+   "k": "calc"
+  },
+  {
+   "t": "p",
+   "q": "A regular hexagon has side 6. Its area is…",
+   "o": [
+    "27√3",
+    "108√3",
+    "54√3",
+    "36√3"
+   ],
+   "a": 2,
+   "x": "Apothem 3√3, P = 36; ½ · 3√3 · 36.",
+   "k": "calc"
+  },
+  {
+   "t": "p",
+   "q": "Why is the area of a regular polygon ½aP?",
+   "o": [
+    "It's half a circle",
+    "It's the apothem squared",
+    "It's n triangles, each with base s and height a",
+    "It's a rectangle a by P"
+   ],
+   "a": 2,
+   "x": "n · ½ · s · a = ½ · a · (ns).",
+   "k": "concept"
+  },
+  {
+   "t": "c",
+   "q": "r = 6, θ = 120°. Arc length =",
+   "o": [
+    "6π",
+    "2π",
+    "4π",
+    "12π"
+   ],
+   "a": 2,
+   "x": "1/3 of 12π.",
+   "k": "calc"
+  },
+  {
+   "t": "c",
+   "q": "r = 6, θ = 120°. Sector area =",
+   "o": [
+    "12π",
+    "4π",
+    "36π",
+    "24π"
+   ],
+   "a": 0,
+   "x": "1/3 of 36π.",
+   "k": "calc"
+  },
+  {
+   "t": "c",
+   "q": "A sector has area 6π and radius 6. Its angle is…",
+   "o": [
+    "120°",
+    "30°",
+    "6°",
+    "60°"
+   ],
+   "a": 3,
+   "x": "θ/360 · 36π = 6π → 1/6 of 360.",
+   "k": "calc"
+  },
+  {
+   "t": "a",
+   "q": "Shaded = circle of radius 5 minus a square of side 4 inside it:",
+   "o": [
+    "25π + 16",
+    "25π − 4",
+    "25π − 16",
+    "10π − 16"
+   ],
+   "a": 2,
+   "x": "Whole − cut out.",
+   "k": "concept"
+  },
+  {
+   "t": "a",
+   "q": "Triangle with vertices (1, 1), (7, 1), (4, 6). Area?",
+   "o": [
+    "15",
+    "12",
+    "18",
+    "30"
+   ],
+   "a": 0,
+   "x": "Base 6, height 5: ½ · 6 · 5.",
+   "k": "calc"
+  }
+ ],
+ "frq": [
+  {
+   "q": "A regular hexagon with side 10 is inscribed in a circle.",
+   "parts": [
+    {
+     "p": "(a) Find the radius of the circle and the apothem of the hexagon (exact).",
+     "rubric": [
+      [
+       "Radius 10 (hexagon side = radius)",
+       1
+      ],
+      [
+       "Apothem 5√3 (30-60-90)",
+       1
+      ]
+     ],
+     "answer": "The six triangles are equilateral, so r = 10. The apothem is the long leg of a 30-60-90 with short leg 5: 5√3."
+    },
+    {
+     "p": "(b) Find the area of the hexagon, exact and to the nearest hundredth.",
+     "rubric": [
+      [
+       "P = 60",
+       1
+      ],
+      [
+       "A = ½(5√3)(60) = 150√3 ≈ 259.81",
+       1
+      ]
+     ],
+     "answer": "150√3 ≈ 259.81."
+    },
+    {
+     "p": "(c) Find the area inside the circle but outside the hexagon.",
+     "rubric": [
+      [
+       "Circle 100π",
+       1
+      ],
+      [
+       "100π − 150√3 ≈ 54.35",
+       1
+      ]
+     ],
+     "answer": "100π − 150√3 ≈ 314.16 − 259.81 = 54.35."
+    },
+    {
+     "p": "(d) One of the six arcs between two corners: find its arc length and the area of its sector.",
+     "rubric": [
+      [
+       "Arc = 60/360 · 20π = 10π/3 ≈ 10.47",
+       1
+      ],
+      [
+       "Sector = 60/360 · 100π = 50π/3 ≈ 52.36",
+       1
+      ]
+     ],
+     "answer": "Arc 10π/3 ≈ 10.47; sector 50π/3 ≈ 52.36."
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/json" id="quiz-challenge-m3c-3a">
+[
+ {
+  "t": "c",
+  "q": "Arc MN = 11π/9 and ∠MLN = 110°. Find the area of the larger sector.",
+  "o": [
+   "25π/9",
+   "4π",
+   "11π/18",
+   "11π/9"
+  ],
+  "a": 0,
+  "x": "r = 2; 250/360 · 4π."
+ },
+ {
+  "t": "c",
+  "q": "r = 10, central angle 60°. Area of the segment (between chord and arc) ≈",
+  "o": [
+   "9.06",
+   "52.36",
+   "43.30",
+   "95.66"
+  ],
+  "a": 0,
+  "x": "Sector − equilateral triangle."
+ },
+ {
+  "t": "p",
+  "q": "A regular pentagon has side 10. Its area is about…",
+  "o": [
+   "172.05",
+   "68.82",
+   "86.02",
+   "250"
+  ],
+  "a": 0,
+  "x": "a = 5/tan 36° ≈ 6.882; ½ · a · 50."
+ },
+ {
+  "t": "a",
+  "q": "A square is inscribed in a circle of radius 6. The area inside the circle but outside the square is…",
+  "o": [
+   "12π − 72",
+   "36π − 144",
+   "36π − 36",
+   "36π − 72"
+  ],
+  "a": 3,
+  "x": "The square's diagonal is 12, so its side is 6√2 and its area 72."
+ },
+ {
+  "t": "a",
+  "q": "A regular hexagon is inscribed in a circle of radius 4. The area between them is…",
+  "o": [
+   "16π − 48√3",
+   "8π − 24√3",
+   "16π − 12√3",
+   "16π − 24√3"
+  ],
+  "a": 3,
+  "x": "Hexagon side = radius = 4; apothem 2√3; A = ½ · 2√3 · 24 = 24√3."
+ },
+ {
+  "t": "s",
+  "q": "A 30-60-90 triangle has hypotenuse 14. Its area is…",
+  "o": [
+   "14√3",
+   "98",
+   "24.5√3",
+   "49√3"
+  ],
+  "a": 2,
+  "x": "Short leg 7, long leg 7√3; ½ · 7 · 7√3."
+ }
+]
+</script>
+<script type="application/json" id="quiz-concept-m3c-3a">
+[
+ {
+  "t": "s",
+  "q": "Why is a 45-45-90 triangle's hypotenuse x√2?",
+  "o": [
+   "It's a rule with no reason",
+   "Because sin 45 = 1",
+   "Because 45 + 45 = 90",
+   "It's half a square, and a square's diagonal is side × √2 (Pythagorean theorem)"
+  ],
+  "a": 3,
+  "x": "x² + x² = 2x², and √(2x²) = x√2."
+ },
+ {
+  "t": "p",
+  "q": "Why is the area of a regular polygon ½ · apothem · perimeter?",
+  "o": [
+   "It's an approximation of a circle",
+   "The apothem is half the perimeter",
+   "It's made of n triangles, each ½ · side · apothem",
+   "It's a rectangle"
+  ],
+  "a": 2,
+  "x": "Add up the triangles."
+ },
+ {
+  "t": "c",
+  "q": "A sector is 90° of a circle. What fraction of the circle's area is it?",
+  "o": [
+   "1/2",
+   "1/90",
+   "1/4",
+   "1/3"
+  ],
+  "a": 2,
+  "x": "90/360."
+ },
+ {
+  "t": "c",
+  "q": "What's the difference between arc length and arc measure?",
+  "o": [
+   "They're the same",
+   "Arc length is a distance; arc measure is in degrees",
+   "Arc length is in degrees",
+   "Arc measure depends on the radius"
+  ],
+  "a": 1,
+  "x": "Two circles can have the same arc measure but different lengths."
+ },
+ {
+  "t": "a",
+  "q": "How do you find a shaded area between a square and the circle inside it?",
+  "o": [
+   "Multiply them",
+   "Circle area − square area",
+   "Square area − circle area",
+   "Add them"
+  ],
+  "a": 2,
+  "x": "Whole − cut out."
+ },
+ {
+  "t": "s",
+  "q": "Why does the short leg of a 30-60-90 equal half the hypotenuse?",
+  "o": [
+   "Coincidence",
+   "Because 30 is half of 60",
+   "It's half of an equilateral triangle, so it's half of a side",
+   "It doesn't"
+  ],
+  "a": 2,
+  "x": "Cut an equilateral triangle down the middle."
+ }
+]
+</script>
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/wa.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="../../assets/js/tp.js"></script>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/exam.js"></script>
+</body>
+</html>

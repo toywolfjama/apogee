@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math 3C Unit 3B: 3D Figures | Margin</title>
+<meta name="description" content="Math 3C Unit 3B: surface area and volume, frustums, volumes of revolution and scale factors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../../assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="th-grid" data-root="../../" data-course="math" data-unit="m3c-3b">
+
+<div class="hero">
+  <span class="kicker">Math 3C · Unit 3B</span>
+  <h1>3D<br><span class="hl">Figures</span></h1>
+  <p>Surface area and volume of prisms, cylinders, pyramids, cones and spheres, plus frustums, volumes of revolution and scaling. Diagrams, step-by-step examples, 30 practice questions and a practice test.</p>
+</div>
+
+<main class="page">
+<div class="chapter" id="overview-m3b" data-title="Overview" data-short="Overview">
+<section class="topic" id="core-m3b">
+  <h2>Core ideas</h2>
+  
+  <p>Unit 3B moves from flat shapes to solids. You'll find how much a solid holds (volume) and how much material covers it (surface area). You'll also cut cones into frustums, spin flat shapes into solids, and scale things up and down.</p>
+<svg viewBox="0 0 640 200" class="kgraph" role="img" aria-label="Sketches of a cylinder, a cone, a square pyramid and a sphere with radius, height and slant height marked" style="width:100%;max-width:680px;display:block;margin:10px auto">
+<g fill="none" stroke="#0F2A5F" stroke-width="2">
+<ellipse cx="80" cy="35" rx="45" ry="12"/><line x1="35" y1="35" x2="35" y2="145"/><line x1="125" y1="35" x2="125" y2="145"/>
+<path d="M35 145 A45 12 0 0 0 125 145"/><path d="M35 145 A45 12 0 0 1 125 145" stroke-dasharray="4 4"/>
+<path d="M200 145 A45 12 0 0 0 290 145"/><path d="M200 145 A45 12 0 0 1 290 145" stroke-dasharray="4 4"/><line x1="245" y1="25" x2="200" y2="145"/><line x1="245" y1="25" x2="290" y2="145"/>
+<polygon points="360,150 440,150 470,125 390,125" /><line x1="415" y1="25" x2="360" y2="150"/><line x1="415" y1="25" x2="440" y2="150"/><line x1="415" y1="25" x2="470" y2="125"/><line x1="415" y1="25" x2="390" y2="125" stroke-dasharray="4 4"/>
+<circle cx="565" cy="88" r="60"/><ellipse cx="565" cy="88" rx="60" ry="14" stroke-dasharray="4 4"/></g>
+<g stroke-width="2.5"><line x1="80" y1="145" x2="125" y2="145" stroke="#EA580C"/><line x1="80" y1="35" x2="80" y2="145" stroke="#2563EB" stroke-dasharray="5 3"/>
+<line x1="245" y1="145" x2="290" y2="145" stroke="#EA580C"/><line x1="245" y1="25" x2="245" y2="145" stroke="#2563EB" stroke-dasharray="5 3"/><line x1="245" y1="25" x2="290" y2="145" stroke="#059669"/>
+<line x1="415" y1="25" x2="415" y2="137" stroke="#2563EB" stroke-dasharray="5 3"/><line x1="415" y1="25" x2="455" y2="137" stroke="#059669"/>
+<line x1="565" y1="88" x2="625" y2="88" stroke="#EA580C"/></g>
+<g font-size="13" font-weight="700"><text x="98" y="174" fill="#EA580C">r</text><text x="64" y="95" fill="#2563EB">h</text><text x="52" y="196" fill="#0F2A5F">cylinder</text>
+<text x="264" y="174" fill="#EA580C">r</text><text x="230" y="100" fill="#2563EB">h</text><text x="274" y="85" fill="#059669">ℓ</text><text x="230" y="196" fill="#0F2A5F">cone</text>
+<text x="400" y="95" fill="#2563EB">h</text><text x="447" y="66" fill="#059669">ℓ</text><text x="388" y="196" fill="#0F2A5F">pyramid</text>
+<text x="590" y="82" fill="#EA580C">r</text><text x="545" y="196" fill="#0F2A5F">sphere</text></g></svg>
+<div class="tblwrap"><table><tr><th>Solid</th><th>Volume</th><th>Surface area</th></tr><tr><td>Prism</td><td>V = Bh</td><td>SA = 2B + Ph</td></tr><tr><td>Cylinder</td><td>V = πr²h</td><td>SA = 2πr² + 2πrh</td></tr><tr><td>Pyramid</td><td>V = ⅓Bh</td><td>SA = B + ½Pℓ</td></tr><tr><td>Cone</td><td>V = ⅓πr²h</td><td>SA = πr² + πrℓ</td></tr><tr><td>Sphere</td><td>V = 4/3 πr³</td><td>SA = 4πr²</td></tr></table></div>
+<p class="sub">B = area of the base, P = perimeter of the base, h = height, ℓ = slant height.</p>
+<div class="box plain"><b class="lbl">In plain words</b>Volume is how many unit cubes fit inside. Surface area is how much wrapping paper you'd need to cover the outside. For any solid that goes 'straight up' (prism, cylinder), volume is just the base area stacked up h times: V = Bh. Anything that comes to a point (pyramid, cone) holds exactly one third of that.</div>
+<div class="grid2"><div class="mini"><h4>Learning targets</h4><ul><li>Surface area and volume of prisms, cylinders, pyramids, cones and spheres.</li><li>Volume of a frustum.</li><li>Volumes of revolution.</li><li>Effects of scaling on length, area and volume.</li></ul></div><div class="mini"><h4>Watch out</h4><ul><li>h (straight up) vs ℓ (slant, along the face)</li><li>Radius vs diameter</li><li>Units: area in units², volume in units³</li></ul></div></div>
+  
+</section>
+</div>
+<div class="chapter" id="prism-ch-m3b" data-title="Prisms & Cylinders" data-short="Prisms">
+<section class="topic" id="prism-m3b">
+  <h2><span class="pill p">Prisms</span>Prisms and cylinders</h2>
+  <p class="sub">V = Bh; SA = 2B + Ph.</p>
+  
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To find the volume:</div><ol class="steps"><li>Find the area of the base B (the shape that's the same all the way through).</li><li>Multiply by the height: V = Bh. For a cylinder, B = πr², so V = πr²h.</li></ol></div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To find the surface area:</div><ol class="steps"><li>Two bases: 2B.</li><li>The sides unroll into one big rectangle: (perimeter of the base) × h. For a cylinder that's 2πr × h.</li><li>Add them: SA = 2B + Ph.</li></ol></div>
+<div class="box plain"><b class="lbl">In plain words</b>Peel the label off a soup can and it's a rectangle. Its width is the height of the can, and its length is the distance around the can, 2πr. That's where 2πrh comes from.</div>
+<div class="worked"><div class="q">Worked example: Cylinder with r = 3, h = 10.</div><div class="a">V = π(9)(10) = <b>90π ≈ 282.74</b>. SA = 2π(9) + 2π(3)(10) = 18π + 60π = <b>78π ≈ 245.04</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Rectangular prism 4 × 5 × 6.</div><div class="a">V = 120. SA = 2(4·5 + 4·6 + 5·6) = 2(74) = <b>148</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Triangular prism: base is a right triangle with legs 3 and 4 (hypotenuse 5), length 10.</div><div class="a">B = ½(3)(4) = 6, so V = 60. SA = 2(6) + (3 + 4 + 5)(10) = 12 + 120 = <b>132</b>.</div></div>
+
+  
+</section>
+</div>
+<div class="chapter" id="pyr-ch-m3b" data-title="Pyramids & Cones" data-short="Cones">
+<section class="topic" id="pyr-m3b">
+  <h2><span class="pill y">Cones</span>Pyramids and cones</h2>
+  <p class="sub">One third of the prism or cylinder.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>Fill a cone with water and pour it into a cylinder with the same base and height. It takes exactly three cones to fill it. That's the ⅓ in V = ⅓Bh.</div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To find the volume:</div><ol class="steps"><li>Find the base area B (πr² for a cone).</li><li>Use the <b>height</b> (straight up from the base to the tip), not the slant.</li><li>V = ⅓ · B · h.</li></ol></div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To find the surface area:</div><ol class="steps"><li>Base: B.</li><li>Sides: for a pyramid, each triangle face is ½ · side · ℓ, so all of them together are ½Pℓ. For a cone, the side is πrℓ.</li><li>If you only have h, find ℓ with the Pythagorean theorem: ℓ² = h² + r² (cone) or ℓ² = h² + (half the base side)² (square pyramid).</li></ol></div>
+<div class="worked"><div class="q">Worked example: Cone with r = 5, h = 12.</div><div class="a">ℓ = √(25 + 144) = 13. V = ⅓π(25)(12) = <b>100π ≈ 314.16</b>. SA = π(25) + π(5)(13) = 25π + 65π = <b>90π ≈ 282.74</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Square pyramid with base 10 and height 12.</div><div class="a">Slant: √(5² + 12²) = 13. V = ⅓(100)(12) = <b>400</b>. SA = 100 + ½(40)(13) = <b>360</b>.</div></div>
+<div class="box trap"><b class="lbl">Common mistake</b>Using the slant height ℓ in the volume formula. Volume always uses the straight-up height h. Surface area uses ℓ.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="sph-ch-m3b" data-title="Spheres" data-short="Spheres">
+<section class="topic" id="sph-m3b">
+  <h2><span class="pill s">Spheres</span>Spheres</h2>
+  <p class="sub">4/3πr³ and 4πr².</p>
+  
+<div class="big-eq">V = 4/3 πr³ &nbsp;&nbsp;&nbsp; SA = 4πr²</div>
+<div class="box plain"><b class="lbl">In plain words</b>A sphere's surface area is exactly 4 circles' worth (4πr²), like the peel of an orange covering four orange-sized circles. Volume is cubed (r³) because it's 3D. Area is squared because it's 2D.</div>
+<div class="worked"><div class="q">Worked example: Sphere with r = 6.</div><div class="a">V = 4/3 π(216) = <b>288π ≈ 904.78</b>. SA = 4π(36) = <b>144π ≈ 452.39</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Hemisphere (half sphere) with r = 3, including the flat bottom.</div><div class="a">V = ½ · 4/3 π(27) = <b>18π</b>. SA = ½ · 4π(9) + π(9) = 18π + 9π = <b>27π</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Going backwards: a sphere has SA = 100π. Find its volume.</div><div class="a">4πr² = 100π → r = 5. V = 4/3 π(125) = <b>500π/3 ≈ 523.60</b>.</div></div>
+
+  
+</section>
+</div>
+<div class="chapter" id="frus-ch-m3b" data-title="Frustums & Composites" data-short="Frustums">
+<section class="topic" id="frus-m3b">
+  <h2><span class="pill f">Frustums</span>Frustums and composite solids</h2>
+  <p class="sub">Big cone − little cone.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>A frustum is a cone (or pyramid) with its top chopped off, like a lampshade or a cup. Easiest way: find the volume of the whole cone, then subtract the little cone that got cut off.</div>
+<svg viewBox="0 0 360 210" class="kgraph" role="img" aria-label="A cone with its top cut off, leaving a frustum" style="max-width:380px;width:100%;display:block;margin:10px auto">
+<g fill="none" stroke="#0F2A5F" stroke-width="2"><path d="M100 170 A80 16 0 0 0 260 170"/><path d="M100 170 A80 16 0 0 1 260 170" stroke-dasharray="4 4"/>
+<line x1="180" y1="20" x2="100" y2="170" stroke-dasharray="4 4"/><line x1="180" y1="20" x2="260" y2="170" stroke-dasharray="4 4"/>
+<line x1="140" y1="95" x2="100" y2="170"/><line x1="220" y1="95" x2="260" y2="170"/><ellipse cx="180" cy="95" rx="40" ry="8" fill="rgba(37,99,235,.15)"/></g>
+<g stroke-width="2.5"><line x1="180" y1="170" x2="260" y2="170" stroke="#EA580C"/><line x1="180" y1="95" x2="220" y2="95" stroke="#EA580C"/><line x1="290" y1="95" x2="290" y2="170" stroke="#2563EB"/></g>
+<g font-size="13" font-weight="700"><text x="206" y="204" fill="#EA580C">R = 6</text><text x="228" y="90" fill="#EA580C">r = 3</text><text x="296" y="136" fill="#2563EB">h = 6</text><text x="186" y="40" fill="#0F2A5F">cut-off cone</text></g></svg>
+<div class="msteps" data-w='{"title": "Frustum: cone r = 6, h = 12, cut at mid-height", "frames": [{"t": ["a|big cone: ⅓π(6²)(12) = 144π|s"], "note": "Whole cone before the cut."}, {"t": ["b|small cone: ⅓π(3²)(6) = 18π|v"], "note": "Cut at half the height, so the top cone is half size: r = 3, h = 6."}, {"t": ["c|frustum = 144π − 18π = 126π ≈ 395.84|g"], "note": "Whole minus the piece removed."}]}'></div>
+<div class="box tip"><b class="lbl">Frustum formula (optional shortcut)</b>V = (πh/3)(R² + Rr + r²), where h is the frustum's own height. Here: (6π/3)(36 + 18 + 9) = 2π(63) = 126π. Same answer.</div>
+<h4>Composite solids</h4>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To find the volume of a combined solid:</div><ol class="steps"><li>Split it into solids you know.</li><li>Find each volume.</li><li>Add them (or subtract a hollow part).</li></ol></div>
+<div class="worked"><div class="q">Worked example: Ice cream cone: cone r = 3, h = 8, with a hemisphere of ice cream on top.</div><div class="a">Cone ⅓π(9)(8) = 24π. Hemisphere ½ · 4/3π(27) = 18π. Total <b>42π ≈ 131.95</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Capsule: cylinder r = 3, h = 10, with a hemisphere on each end.</div><div class="a">Cylinder 90π + two hemispheres (one whole sphere) 36π = <b>126π</b>.</div></div>
+
+  
+</section>
+</div>
+<div class="chapter" id="rev-ch-m3b" data-title="Volumes of Revolution" data-short="Revolution">
+<section class="topic" id="rev-m3b">
+  <h2><span class="pill r">Revolution</span>Volumes of revolution</h2>
+  <p class="sub">Spin a flat shape, get a solid.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>Spin a flat shape around a line (the axis) really fast and it sweeps out a solid. A rectangle spun around one side makes a cylinder. A right triangle spun around a leg makes a cone. A semicircle spun around its diameter makes a sphere.</div>
+<svg viewBox="0 0 520 180" class="kgraph" role="img" aria-label="A right triangle spun around one leg makes a cone" style="width:100%;max-width:560px;display:block;margin:10px auto">
+<g stroke="#0F2A5F" stroke-width="2" fill="none"><line x1="60" y1="20" x2="60" y2="160" stroke-dasharray="6 4"/>
+<polygon points="60,40 60,150 140,150" fill="rgba(37,99,235,.15)"/>
+<path d="M90 30 A30 8 0 1 1 40 34" stroke="#EA580C"/><path d="M40 34 l-3 -8 m3 8 l8 -3" stroke="#EA580C"/>
+<line x1="210" y1="95" x2="270" y2="95" stroke-width="2.5"/><path d="M262 88 L272 95 L262 102" stroke-width="2.5"/>
+<line x1="400" y1="20" x2="400" y2="160" stroke-dasharray="6 4"/><line x1="400" y1="40" x2="320" y2="150"/><line x1="400" y1="40" x2="480" y2="150"/>
+<path d="M320 150 A80 14 0 0 0 480 150"/><path d="M320 150 A80 14 0 0 1 480 150" stroke-dasharray="4 4"/></g>
+<g font-size="13" font-weight="700"><text x="38" y="100" fill="#2563EB">3</text><text x="95" y="170" fill="#EA580C">4</text><text x="408" y="100" fill="#2563EB">h = 3</text><text x="430" y="175" fill="#EA580C">r = 4</text><text x="98" y="22" fill="#EA580C">spin</text></g></svg>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To find a volume of revolution:</div><ol class="steps"><li>Sketch the shape and the axis. Imagine it spinning.</li><li>Name the solid it makes (cylinder, cone, sphere, or a cylinder with a hole).</li><li>The side touching the axis is the <b>height</b>. The distance out from the axis is the <b>radius</b>.</li><li>Use the volume formula.</li></ol></div>
+<div class="tblwrap"><table><tr><th>Spin this</th><th>Around</th><th>Get</th><th>Volume</th></tr><tr><td>Rectangle 2 × 5</td><td>the side of length 5</td><td>cylinder r = 2, h = 5</td><td>20π</td></tr><tr><td>Rectangle 2 × 5</td><td>the side of length 2</td><td>cylinder r = 5, h = 2</td><td>50π</td></tr><tr><td>Right triangle legs 3, 4</td><td>the leg of 3</td><td>cone r = 4, h = 3</td><td>16π</td></tr><tr><td>Right triangle legs 3, 4</td><td>the leg of 4</td><td>cone r = 3, h = 4</td><td>12π</td></tr><tr><td>Semicircle r = 3</td><td>its diameter</td><td>sphere r = 3</td><td>36π</td></tr></table></div>
+<div class="worked"><div class="q">Worked example: The rectangle from x = 1 to x = 3, y = 0 to y = 4 is spun around the y-axis.</div><div class="a">It makes a cylinder with a hole (a washer). Outer r = 3, inner r = 1, h = 4. V = π(3²)(4) − π(1²)(4) = <b>32π</b>.</div></div>
+<div class="box trap"><b class="lbl">Common mistake</b>Spinning around a different side changes everything. Always check which side is on the axis.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="scale-ch-m3b" data-title="Scaling" data-short="Scaling">
+<section class="topic" id="scale-m3b">
+  <h2><span class="pill k">Scaling</span>Scaling: lengths, areas and volumes</h2>
+  <p class="sub">k, k², k³.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>Double every edge of a cube and you can fit 8 of the old cubes inside (2 × 2 × 2). Area goes up by 4 (2 × 2), because area has two directions. Volume goes up by 8, because volume has three.</div>
+<div class="big-eq">lengths × k &nbsp;&nbsp; areas × k² &nbsp;&nbsp; volumes × k³</div>
+<div class="mlab" data-lab='{"title": "Scale factor lab", "sub": "Drag k. Length, area and volume all grow, but not at the same rate.", "x": [0, 4], "y": [0, 30], "gx": 0.5, "gy": 5, "params": {"k": [0.25, 3, 0.25, 2, "k"]}, "fns": [{"e": "x", "label": "length × k"}, {"e": "x^2", "label": "area × k²", "c": "#EA580C"}, {"e": "x^3", "label": "volume × k³", "c": "#059669"}], "dots": [["k", "k", "", "#2563EB"], ["k", "k^2", "", "#EA580C"], ["k", "k^3", "", "#059669"]], "read": [["k =", "k"], ["k² =", "k^2"], ["k³ =", "k^3"]], "type": "graph"}'></div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To solve a scaling problem:</div><ol class="steps"><li>Find k from the measurement type you're given. Lengths: k = new/old. Areas: k² = ratio, so k = √ratio. Volumes: k³ = ratio, so k = ∛ratio.</li><li>Convert k to what's asked: k, k² or k³.</li><li>Multiply.</li></ol></div>
+<div class="worked"><div class="q">Worked example: Two similar cylinders have heights 4 and 10. The small one holds 40 cm³. What does the big one hold?</div><div class="a">k = 10/4 = 2.5. Volume × k³ = 15.625. 40 × 15.625 = <b>625 cm³</b>.</div></div>
+<div class="worked"><div class="q">Worked example: Two similar solids have volumes 27 and 64. What is the ratio of their surface areas?</div><div class="a">k³ = 27:64 → k = 3:4. Areas: k² = <b>9:16</b>.</div></div>
+<div class="worked"><div class="q">Worked example: A model is built at 1:20. The model's area is 15 in². What's the real area?</div><div class="a">Areas × 20² = 400. 15 × 400 = <b>6000 in²</b>.</div></div>
+<div class="box trap"><b class="lbl">Common mistake</b>Multiplying a volume by k instead of k³. If the sides triple, the volume is 27 times as big.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="review-ch-m3b" data-title="Review" data-short="Review">
+<section class="topic" id="review-m3b">
+  <h2>Review sheet</h2>
+  <p class="sub">The whole unit on one screen.</p>
+  
+<div class="tblwrap"><table><tr><th>Topic</th><th>Remember</th></tr><tr><td>Prism / cylinder</td><td>V = Bh; SA = 2B + Ph</td></tr><tr><td>Pyramid / cone</td><td>V = ⅓Bh; SA = B + ½Pℓ (cone: πr² + πrℓ)</td></tr><tr><td>Sphere</td><td>V = 4/3πr³; SA = 4πr²</td></tr><tr><td>Slant height</td><td>ℓ² = h² + r²</td></tr><tr><td>Frustum</td><td>big cone − small cone</td></tr><tr><td>Revolution</td><td>side on the axis = height; distance from the axis = radius</td></tr><tr><td>Scaling</td><td>k, k², k³</td></tr></table></div>
+
+  
+</section>
+</div>
+<div class="chapter" id="concept-m3c-3b" data-title="Concept Check" data-short="Concepts">
+<section class="topic" id="concept-quiz-m3c-3b">
+  <h2>Concept check</h2>
+  <p class="sub">6 quick 'do you get why?' questions. Light on arithmetic: if you can explain these, you understand the unit, not just the steps.</p>
+  <div class="quiz" data-src="quiz-concept-m3c-3b" data-tags='{"p": "Prisms & cylinders", "y": "Pyramids & cones", "s": "Spheres", "f": "Frustums & composites", "r": "Revolution", "k": "Scaling"}'></div>
+</section>
+</div>
+<div class="chapter" id="practice-m3c-3b" data-title="Practice Questions" data-short="Practice">
+<section class="topic" id="practice-quiz-m3c-3b">
+  <h2>Practice questions</h2>
+  <p class="sub">24 questions on everything in this unit. Work each one on paper before you pick.</p>
+  <div class="quiz" data-src="quiz-m3c-3b" data-tags='{"p": "Prisms & cylinders", "y": "Pyramids & cones", "s": "Spheres", "f": "Frustums & composites", "r": "Revolution", "k": "Scaling"}'></div>
+</section>
+</div>
+<div class="chapter" id="challenge-m3c-3b" data-title="Challenge Questions" data-short="Challenge" data-hard="1">
+<section class="topic" id="challenge-quiz-m3c-3b">
+  <h2>Challenge questions</h2>
+  <p class="sub">Harder, multi-step problems like the last questions on a summative.</p>
+  <div class="quiz" data-src="quiz-challenge-m3c-3b" data-tags='{"p": "Prisms & cylinders", "y": "Pyramids & cones", "s": "Spheres", "f": "Frustums & composites", "r": "Revolution", "k": "Scaling"}'></div>
+</section>
+</div>
+<div class="chapter" id="exam-ch-m3c-3b" data-title="Practice Test" data-short="Practice Test">
+<section class="topic" id="exam-box-m3c-3b"><h2>Practice test</h2><p class="sub">12 multiple-choice questions (24 minutes) and 1 written problems (15 minutes). No feedback until you submit. Grade the written problems with the rubric.</p><div class="exam" data-src="exam-m3c-3b"></div></section>
+</div>
+</main>
+
+<footer>Margin · Math 3C · Work it on paper, then check</footer>
+
+<script type="application/json" id="quiz-m3c-3b">
+[
+ {
+  "t": "p",
+  "q": "Volume of a cylinder with r = 3, h = 10:",
+  "o": [
+   "90π",
+   "60π",
+   "300π",
+   "30π"
+  ],
+  "a": 0,
+  "x": "π(9)(10)."
+ },
+ {
+  "t": "p",
+  "q": "Surface area of a cylinder with r = 3, h = 10:",
+  "o": [
+   "78π",
+   "60π",
+   "69π",
+   "96π"
+  ],
+  "a": 0,
+  "x": "18π + 60π."
+ },
+ {
+  "t": "p",
+  "q": "Surface area of a 4 × 5 × 6 box:",
+  "o": [
+   "148",
+   "240",
+   "74",
+   "120"
+  ],
+  "a": 0,
+  "x": "2(20 + 24 + 30)."
+ },
+ {
+  "t": "p",
+  "q": "A triangular prism has a base triangle with area 6 and length 10. Volume?",
+  "o": [
+   "120",
+   "20",
+   "30",
+   "60"
+  ],
+  "a": 3,
+  "x": "V = Bh."
+ },
+ {
+  "t": "p",
+  "q": "What does 2πrh measure on a cylinder?",
+  "o": [
+   "the two bases",
+   "the circumference",
+   "the volume",
+   "the curved side (label area)"
+  ],
+  "a": 3,
+  "x": "Unrolled, it's a rectangle 2πr by h."
+ },
+ {
+  "t": "y",
+  "q": "Volume of a cone with r = 5, h = 12:",
+  "o": [
+   "130π",
+   "60π",
+   "100π",
+   "300π"
+  ],
+  "a": 2,
+  "x": "⅓π(25)(12)."
+ },
+ {
+  "t": "y",
+  "q": "Slant height of a cone with r = 5, h = 12:",
+  "o": [
+   "7",
+   "√119",
+   "17",
+   "13"
+  ],
+  "a": 3,
+  "x": "√(25 + 144)."
+ },
+ {
+  "t": "y",
+  "q": "Surface area of a cone with r = 5 and slant height 13:",
+  "o": [
+   "90π",
+   "25π",
+   "65π",
+   "100π"
+  ],
+  "a": 0,
+  "x": "25π + 65π."
+ },
+ {
+  "t": "y",
+  "q": "Volume of a square pyramid, base 10 and height 12:",
+  "o": [
+   "600",
+   "1200",
+   "400",
+   "360"
+  ],
+  "a": 2,
+  "x": "⅓(100)(12)."
+ },
+ {
+  "t": "y",
+  "q": "Surface area of that pyramid (slant 13):",
+  "o": [
+   "360",
+   "260",
+   "400",
+   "620"
+  ],
+  "a": 0,
+  "x": "100 + ½(40)(13)."
+ },
+ {
+  "t": "y",
+  "q": "A cone and a cylinder have the same base and height. The cone's volume is…",
+  "o": [
+   "the same",
+   "3 times the cylinder's",
+   "⅓ of the cylinder's",
+   "½ of the cylinder's"
+  ],
+  "a": 2,
+  "x": "Three cones fill the cylinder."
+ },
+ {
+  "t": "s",
+  "q": "Volume of a sphere with r = 6:",
+  "o": [
+   "288π",
+   "864π",
+   "144π",
+   "216π"
+  ],
+  "a": 0,
+  "x": "4/3 π(216)."
+ },
+ {
+  "t": "s",
+  "q": "Surface area of a sphere with r = 6:",
+  "o": [
+   "144π",
+   "48π",
+   "36π",
+   "288π"
+  ],
+  "a": 0,
+  "x": "4π(36)."
+ },
+ {
+  "t": "s",
+  "q": "Volume of a hemisphere with r = 3:",
+  "o": [
+   "36π",
+   "18π",
+   "27π",
+   "9π"
+  ],
+  "a": 1,
+  "x": "Half of 36π."
+ },
+ {
+  "t": "s",
+  "q": "A sphere has surface area 100π. Its radius is…",
+  "o": [
+   "√100π",
+   "5",
+   "25",
+   "10"
+  ],
+  "a": 1,
+  "x": "4πr² = 100π → r² = 25."
+ },
+ {
+  "t": "f",
+  "q": "A cone (r = 6, h = 12) is cut at mid-height. Volume of the frustum?",
+  "o": [
+   "126π",
+   "108π",
+   "72π",
+   "144π"
+  ],
+  "a": 0,
+  "x": "144π − 18π."
+ },
+ {
+  "t": "f",
+  "q": "Ice cream cone: cone r = 3, h = 8 plus a hemisphere of r = 3. Total volume?",
+  "o": [
+   "24π",
+   "33π",
+   "60π",
+   "42π"
+  ],
+  "a": 3,
+  "x": "24π + 18π."
+ },
+ {
+  "t": "r",
+  "q": "A 2 × 5 rectangle is spun around its side of length 5. Volume?",
+  "o": [
+   "50π",
+   "100π",
+   "10π",
+   "20π"
+  ],
+  "a": 3,
+  "x": "Cylinder r = 2, h = 5."
+ },
+ {
+  "t": "r",
+  "q": "A right triangle with legs 3 and 4 is spun around the leg of 3. Volume?",
+  "o": [
+   "48π",
+   "12π",
+   "16π",
+   "36π"
+  ],
+  "a": 2,
+  "x": "Cone r = 4, h = 3."
+ },
+ {
+  "t": "r",
+  "q": "A semicircle with radius 3 is spun around its diameter. The solid is…",
+  "o": [
+   "a cone with volume 9π",
+   "a hemisphere with volume 18π",
+   "a sphere with volume 36π",
+   "a cylinder with volume 27π"
+  ],
+  "a": 2,
+  "x": "Spinning a half circle makes a whole sphere."
+ },
+ {
+  "t": "k",
+  "q": "Two similar cylinders have heights 4 and 10. The small one holds 40. The big one holds…",
+  "o": [
+   "625",
+   "250",
+   "1000",
+   "100"
+  ],
+  "a": 0,
+  "x": "k = 2.5, k³ = 15.625."
+ },
+ {
+  "t": "k",
+  "q": "Two similar solids have volumes 27 and 64. Ratio of surface areas?",
+  "o": [
+   "9:16",
+   "27:64",
+   "81:256",
+   "3:4"
+  ],
+  "a": 0,
+  "x": "k = 3/4, k² = 9/16."
+ },
+ {
+  "t": "k",
+  "q": "If every length of a solid triples, its volume is multiplied by…",
+  "o": [
+   "9",
+   "6",
+   "3",
+   "27"
+  ],
+  "a": 3,
+  "x": "3³."
+ },
+ {
+  "t": "k",
+  "q": "A model is 1:20. Model area 15 in². Real area?",
+  "o": [
+   "120,000 in²",
+   "750 in²",
+   "6000 in²",
+   "300 in²"
+  ],
+  "a": 2,
+  "x": "× 20² = 400."
+ }
+]
+</script>
+<script type="application/json" id="exam-m3c-3b">
+{
+ "title": "Math 3C Unit 3B Practice Test: 3D Figures",
+ "mcqMinutes": 24,
+ "frqMinutes": 15,
+ "tags": {
+  "p": "Prisms & cylinders",
+  "y": "Pyramids & cones",
+  "s": "Spheres",
+  "f": "Frustums & composites",
+  "r": "Revolution",
+  "k": "Scaling"
+ },
+ "mcq": [
+  {
+   "t": "p",
+   "q": "Volume of a cylinder with diameter 8 and height 5:",
+   "o": [
+    "40π",
+    "160π",
+    "320π",
+    "80π"
+   ],
+   "a": 3,
+   "x": "r = 4: π(16)(5).",
+   "k": "calc"
+  },
+  {
+   "t": "p",
+   "q": "Lateral (side) area of a cylinder, r = 4, h = 5:",
+   "o": [
+    "72π",
+    "20π",
+    "40π",
+    "80π"
+   ],
+   "a": 2,
+   "x": "2π(4)(5).",
+   "k": "calc"
+  },
+  {
+   "t": "y",
+   "q": "Volume of a cone, r = 3, h = 4:",
+   "o": [
+    "36π",
+    "15π",
+    "12π",
+    "9π"
+   ],
+   "a": 2,
+   "x": "⅓π(9)(4).",
+   "k": "calc"
+  },
+  {
+   "t": "y",
+   "q": "Surface area of a cone, r = 3, h = 4:",
+   "o": [
+    "15π",
+    "24π",
+    "21π",
+    "33π"
+   ],
+   "a": 1,
+   "x": "ℓ = 5: 9π + 15π.",
+   "k": "calc"
+  },
+  {
+   "t": "y",
+   "q": "Which formula uses the slant height?",
+   "o": [
+    "volume of a cylinder",
+    "volume of a cone",
+    "surface area of a cone",
+    "volume of a pyramid"
+   ],
+   "a": 2,
+   "x": "Volume always uses the true height.",
+   "k": "concept"
+  },
+  {
+   "t": "s",
+   "q": "Volume of a sphere with diameter 6:",
+   "o": [
+    "72π",
+    "288π",
+    "36π",
+    "12π"
+   ],
+   "a": 2,
+   "x": "r = 3: 4/3π(27).",
+   "k": "calc"
+  },
+  {
+   "t": "f",
+   "q": "A cone with r = 4, h = 9 is cut at one-third of the way down from the tip. The removed top cone has…",
+   "o": [
+    "r = 4, h = 3",
+    "r = 2, h = 3",
+    "r = 4/3, h = 3",
+    "r = 4/3, h = 6"
+   ],
+   "a": 2,
+   "x": "Similar cones: everything scales by 1/3.",
+   "k": "concept"
+  },
+  {
+   "t": "f",
+   "q": "Frustum from the cone above (r = 4, h = 9, top third removed). Volume?",
+   "o": [
+    "416π/9",
+    "48π",
+    "16π/9",
+    "52π"
+   ],
+   "a": 0,
+   "x": "48π − ⅓π(16/9)(3) = 48π − 16π/9 = 416π/9.",
+   "k": "calc"
+  },
+  {
+   "t": "r",
+   "q": "Right triangle with legs 6 and 8 spun around the leg of 8. Volume?",
+   "o": [
+    "288π",
+    "128π",
+    "48π",
+    "96π"
+   ],
+   "a": 3,
+   "x": "Cone r = 6, h = 8.",
+   "k": "calc"
+  },
+  {
+   "t": "r",
+   "q": "A square of side 4 spun around one side makes…",
+   "o": [
+    "a cylinder with volume 16π",
+    "a cone with volume 64π/3",
+    "a cylinder with volume 64π",
+    "a cube"
+   ],
+   "a": 2,
+   "x": "r = 4, h = 4.",
+   "k": "concept"
+  },
+  {
+   "t": "k",
+   "q": "Similar prisms: the scale factor is 2. If the small one has surface area 30, the large one has…",
+   "o": [
+    "60",
+    "240",
+    "120",
+    "90"
+   ],
+   "a": 2,
+   "x": "k² = 4.",
+   "k": "calc"
+  },
+  {
+   "t": "k",
+   "q": "Similar solids with volume ratio 8:125. Ratio of heights?",
+   "o": [
+    "√8:√125",
+    "2:5",
+    "4:25",
+    "8:125"
+   ],
+   "a": 1,
+   "x": "Cube root.",
+   "k": "calc"
+  }
+ ],
+ "frq": [
+  {
+   "q": "A paper cup is a frustum. It was made from a cone with radius 4 cm and height 12 cm by cutting off the top 6 cm (the tip end).",
+   "parts": [
+    {
+     "p": "(a) Find the radius of the removed small cone. Explain how you know.",
+     "rubric": [
+      [
+       "r = 2",
+       1
+      ],
+      [
+       "Similar cones: half the height means half the radius",
+       1
+      ]
+     ],
+     "answer": "The small cone is similar with height 6 out of 12, so k = ½ and r = 2."
+    },
+    {
+     "p": "(b) Find the volume of the cup, exact and to the nearest hundredth.",
+     "rubric": [
+      [
+       "Big cone 64π",
+       1
+      ],
+      [
+       "Small cone 8π",
+       1
+      ],
+      [
+       "Cup 56π ≈ 175.93 cm³",
+       1
+      ]
+     ],
+     "answer": "⅓π(16)(12) = 64π; ⅓π(4)(6) = 8π; 56π ≈ 175.93 cm³."
+    },
+    {
+     "p": "(c) A similar cup is 1.5 times as tall. How much does it hold?",
+     "rubric": [
+      [
+       "k³ = 3.375",
+       1
+      ],
+      [
+       "56π × 3.375 = 189π ≈ 593.76 cm³",
+       1
+      ]
+     ],
+     "answer": "Volume × 1.5³ = 3.375: 189π ≈ 593.76 cm³."
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/json" id="quiz-challenge-m3c-3b">
+[
+ {
+  "t": "s",
+  "q": "A cylinder and a sphere both have radius 3, and the cylinder's height is 4. Which holds more?",
+  "o": [
+   "they hold the same (36π each)",
+   "the cylinder",
+   "can't tell",
+   "the sphere"
+  ],
+  "a": 0,
+  "x": "Sphere 4/3π(27) = 36π; cylinder π(9)(4) = 36π. Equal!"
+ },
+ {
+  "t": "r",
+  "q": "The rectangle from x = 1 to x = 3, y = 0 to 4 is spun around the y-axis. Volume?",
+  "o": [
+   "16π",
+   "32π",
+   "36π",
+   "4π"
+  ],
+  "a": 1,
+  "x": "Outer cylinder 36π minus hole 4π."
+ },
+ {
+  "t": "f",
+  "q": "A frustum has R = 6, r = 3 and height 6. Using V = (πh/3)(R² + Rr + r²), V =",
+  "o": [
+   "63π",
+   "126π",
+   "90π",
+   "252π"
+  ],
+  "a": 1,
+  "x": "2π(36 + 18 + 9)."
+ },
+ {
+  "t": "k",
+  "q": "Two similar cones have surface areas 50 and 200. The small one's volume is 10. The big one's volume is…",
+  "o": [
+   "40",
+   "80",
+   "160",
+   "20"
+  ],
+  "a": 1,
+  "x": "k² = 4 → k = 2 → k³ = 8."
+ },
+ {
+  "t": "f",
+  "q": "A sphere fits exactly inside a cube with edge 10. The empty space in the cube is about…",
+  "o": [
+   "685.84",
+   "476.40",
+   "523.60",
+   "1000"
+  ],
+  "a": 1,
+  "x": "1000 − 4/3π(125) ≈ 1000 − 523.60."
+ },
+ {
+  "t": "y",
+  "q": "A cone has volume 96π and radius 6. Its slant height is…",
+  "o": [
+   "14",
+   "√52",
+   "10",
+   "8"
+  ],
+  "a": 2,
+  "x": "⅓π(36)h = 96π → h = 8; ℓ = √(64 + 36)."
+ }
+]
+</script>
+<script type="application/json" id="quiz-concept-m3c-3b">
+[
+ {
+  "t": "y",
+  "q": "Why does a cone's volume have a ⅓?",
+  "o": [
+   "A cone holds exactly one third of the cylinder with the same base and height",
+   "Because of π",
+   "Cones have 3 parts",
+   "It's ½, not ⅓"
+  ],
+  "a": 0,
+  "x": "Three cones of water fill the cylinder."
+ },
+ {
+  "t": "y",
+  "q": "What's the difference between h and ℓ for a cone?",
+  "o": [
+   "They're the same",
+   "h goes straight up through the inside; ℓ runs along the slanted side",
+   "ℓ is the radius",
+   "h is the slant"
+  ],
+  "a": 1,
+  "x": "Volume uses h; surface area uses ℓ."
+ },
+ {
+  "t": "k",
+  "q": "If you double all the edges of a box, why does the volume go up 8 times?",
+  "o": [
+   "Only the height matters",
+   "Volume doubles too",
+   "Because 2 + 2 + 2 = 6 ≈ 8",
+   "It doubles in each of 3 directions: 2 × 2 × 2"
+  ],
+  "a": 3,
+  "x": "Volume scales by k³."
+ },
+ {
+  "t": "r",
+  "q": "Spinning a rectangle around one of its sides makes which solid?",
+  "o": [
+   "a sphere",
+   "a cone",
+   "a prism",
+   "a cylinder"
+  ],
+  "a": 3,
+  "x": "The side on the axis becomes the height."
+ },
+ {
+  "t": "f",
+  "q": "Why is a frustum's volume 'big cone − small cone'?",
+  "o": [
+   "That's just a formula",
+   "Frustums are two cones added",
+   "A frustum is a cone with its top cone cut off",
+   "It isn't"
+  ],
+  "a": 2,
+  "x": "Whole − removed."
+ },
+ {
+  "t": "p",
+  "q": "Surface area is measured in units² and volume in units³ because…",
+  "o": [
+   "they're both units³",
+   "it's a convention with no reason",
+   "area is 2D (covering) and volume is 3D (filling)",
+   "volume is bigger"
+  ],
+  "a": 2,
+  "x": "Squares cover, cubes fill."
+ }
+]
+</script>
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/wa.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="../../assets/js/tp.js"></script>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/exam.js"></script>
+</body>
+</html>

@@ -2627,3 +2627,4 @@ svg.kgraph{width:100%;max-width:320px;height:auto;display:block}
 .tri-read{display:flex;flex-direction:column;gap:4px;margin:10px 0 0}
 .tri-read div{display:flex;flex-wrap:wrap;gap:4px 18px}
 .tri-note{color:#0F2A5F}
+.howto-t{font-weight:600;margin:6px 0 4px}.box.howto ol.steps{margin:6px 0 0}

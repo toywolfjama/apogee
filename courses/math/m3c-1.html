@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math 3C Unit 1: Quadratics | Margin</title>
+<meta name="description" content="Math 3C Unit 1: factoring, graphing and solving quadratics (including complex solutions), radicals, absolute value and piecewise functions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../../assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="th-grid" data-root="../../" data-course="math" data-unit="m3c-1">
+
+<div class="hero">
+  <span class="kicker">Math 3C · Unit 1</span>
+  <h1>Quadratics<br><span class="hl">&amp; Functions</span></h1>
+  <p>Factoring, vertex form, solving with real and complex answers, the graphing calculator, radicals, absolute value and piecewise functions. Live graphs, step-by-step examples, 30 practice questions and a practice test.</p>
+</div>
+
+<main class="page">
+<div class="chapter" id="overview-m1" data-title="Overview" data-short="Overview">
+<section class="topic" id="core-m1">
+  <h2>Core ideas</h2>
+  
+  <p>A quadratic is any function with an x² term as its highest power: y = ax² + bx + c. Its graph is a parabola, and solving ax² + bx + c = 0 means finding where that parabola crosses the x-axis. This unit is about getting those answers four different ways, plus three tools you'll keep using all year: radicals, absolute value and piecewise functions.</p>
+<div class="big-eq">y = a(x − h)² + k &nbsp;&nbsp;&nbsp; x = (−b ± √(b² − 4ac)) / 2a</div>
+<div class="mlab" data-lab='{"title": "Vertex form lab", "sub": "y = a(x − h)² + k. Negative a flips it; bigger |a| makes it narrower.", "x": [-8, 8], "y": [-8, 10], "gx": 1, "gy": 1, "params": {"a": [-3, 3, 0.1, 1, "a"], "h": [-5, 5, 0.5, 1, "h"], "k": [-6, 6, 0.5, -3, "k"]}, "fns": [{"e": "a*(x-h)^2+k", "label": "y = a(x − h)² + k"}], "dots": [["h", "k", "vertex ({h}, {k})", "#EA580C"]], "type": "graph"}'></div>
+<div class="grid2"><div class="mini"><h4>Learning targets</h4><ul><li>Factor a quadratic.</li><li>Solve quadratics by graphing, square roots, factoring and the quadratic formula, including complex solutions.</li><li>Graph a quadratic from vertex form.</li><li>Solve and graph absolute value equations and functions.</li><li>Graph, write and interpret piecewise functions; write absolute value as piecewise.</li><li>Find function values, domain and range.</li></ul></div><div class="mini"><h4>Also in this unit</h4>Using the graphing calculator (calc zero and calc intersect) and operations with radicals.</div></div>
+  
+</section>
+</div>
+<div class="chapter" id="fact-ch-m1" data-title="Factoring" data-short="Factoring">
+<section class="topic" id="fact-m1">
+  <h2><span class="pill p">1.1</span>Factoring</h2>
+  <p class="sub">GCF, difference of squares, trinomials, AC method.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>Factoring is multiplication run backwards. (x + 7)(x − 2) multiplies out to x² + 5x − 14, so factoring x² + 5x − 14 just means finding the two pieces that were multiplied. Why bother? Because if two things multiply to 0, one of them has to be 0. That's how factoring solves equations.</div>
+<p>Work down this list every time:</p>
+<ol class="steps"><li><b>GCF first.</b> 4x² − 12x = 4x(x − 3).</li><li><b>Two terms?</b> Difference of squares: a² − b² = (a + b)(a − b). x² − 49 = (x + 7)(x − 7). (A <i>sum</i> of squares doesn't factor over the reals.)</li><li><b>Three terms with a = 1?</b> Find two numbers that multiply to c and add to b. x² + 5x − 14 = (x + 7)(x − 2).</li><li><b>Three terms with a ≠ 1?</b> AC method (below).</li><li><b>Check</b> by multiplying back out.</li></ol>
+<div class="msteps" data-w='{"title": "AC method: 6x² + 7x − 3", "frames": [{"t": ["a|a · c = 6 · (−3) = −18|s"], "note": "Multiply a and c."}, {"t": ["b|9 · (−2) = −18, 9 + (−2) = 7|v"], "note": "Two numbers that multiply to −18 and add to 7."}, {"t": ["c|6x² + 9x − 2x − 3|e"], "note": "Split the middle term."}, {"t": ["d|3x(2x + 3) − 1(2x + 3)|e"], "note": "Factor each pair."}, {"t": ["e|(3x − 1)(2x + 3)|g"], "note": "Pull out the common binomial."}]}'></div>
+<div class="box tip"><b class="lbl">Perfect squares</b>x² + 10x + 25 = (x + 5)². Spot them: first and last terms are squares and the middle is 2 × (√first)(√last).</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="graph-ch-m1" data-title="Graphing Quadratics" data-short="Graphing">
+<section class="topic" id="graph-m1">
+  <h2><span class="pill g">Graphs</span>Graphing quadratics</h2>
+  <p class="sub">Vertex form: read the vertex, the direction and the width.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>Every parabola is just y = x² that's been slid around and stretched. Vertex form tells you exactly how: h slides it left/right, k slides it up/down, and a stretches or flips it. So the vertex (h, k) is where the bottom (or top) of the U moved to.</div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To graph y = a(x − h)² + k by hand:</div><ol class="steps"><li>Plot the vertex (h, k).</li><li>From the vertex, go right 1 and up a. Go left 1 and up a. (That's because (±1)² = 1.)</li><li>From the vertex, go right 2 and up 4a. Go left 2 and up 4a. (Because (±2)² = 4.)</li><li>Connect the dots with a smooth U.</li></ol></div>
+<p>In <b>vertex form</b> y = a(x − h)² + k you can read the graph right off the equation:</p>
+<div class="tblwrap"><table><tr><th>Piece</th><th>Tells you</th></tr><tr><td>(h, k)</td><td>the vertex (careful: x − h means h is positive when you see a minus)</td></tr><tr><td>x = h</td><td>the axis of symmetry</td></tr><tr><td>a > 0 / a < 0</td><td>opens up (minimum) / opens down (maximum)</td></tr><tr><td>|a| > 1 / |a| < 1</td><td>narrower / wider than y = x²</td></tr></table></div>
+<div class="worked"><div class="q">Worked example: Graph y = −2(x − 1)² + 8. Give the vertex, axis, max or min, zeros and y-intercept.</div><div class="a">Vertex (1, 8), axis x = 1, opens down so the maximum is 8. Zeros: −2(x − 1)² + 8 = 0 → (x − 1)² = 4 → x = −1 or 3. y-intercept: −2(1) + 8 = 6.</div></div>
+<p>From <b>standard form</b> y = ax² + bx + c, the vertex is at x = −b/(2a); plug that x back in for y.</p>
+<div class="worked"><div class="q">Worked example: Find the vertex of y = x² − 6x + 5.</div><div class="a">x = −(−6)/(2·1) = 3. y = 9 − 18 + 5 = −4. Vertex (3, −4).</div></div>
+
+  
+</section>
+</div>
+<div class="chapter" id="solve-ch-m1" data-title="Solving (Real & Complex)" data-short="Solving">
+<section class="topic" id="solve-m1">
+  <h2><span class="pill p">1.2</span>Solving quadratics (real and complex solutions)</h2>
+  <p class="sub">Four methods, and what to do when b² − 4ac is negative.</p>
+  
+<div class="tblwrap"><table><tr><th>Method</th><th>Best when</th><th>Example</th></tr><tr><td>Square roots</td><td>no x term: ax² + c = 0 or (x − h)² = k</td><td>(x − 3)² = 16 → x = 3 ± 4 → 7, −1</td></tr><tr><td>Factoring</td><td>it factors nicely</td><td>x² + 5x − 14 = 0 → x = −7, 2</td></tr><tr><td>Quadratic formula</td><td>always works</td><td>x² − 2x − 5 = 0 → x = 1 ± √6</td></tr><tr><td>Graphing</td><td>you need decimals fast</td><td>the x-intercepts are the solutions</td></tr></table></div>
+<div class="msteps" data-w='{"title": "Quadratic formula: x² − 4x + 13 = 0", "frames": [{"t": ["a|a = 1, b = −4, c = 13|s"], "note": "Read off a, b, c."}, {"t": ["b|x = (4 ± √(16 − 52)) / 2|v"], "note": "Plug in: −b = 4, b² − 4ac = 16 − 52."}, {"t": ["c|x = (4 ± √(−36)) / 2|e"], "note": "Negative under the root: complex solutions."}, {"t": ["d|x = (4 ± 6i) / 2|e"], "note": "√(−36) = 6i."}, {"t": ["e|x = 2 ± 3i|g"], "note": "Two complex solutions."}]}'></div>
+<div class="box fix howto"><b class="lbl">How to do it</b><div class="howto-t">To pick a method:</div><ol class="steps"><li>No x term (like 2x² − 50 = 0)? <b>Square roots</b>: get x² alone, then ± √.</li><li>Looks like it factors? <b>Factor</b>, set each piece = 0.</li><li>Ugly numbers or doesn't factor? <b>Quadratic formula</b>. Always works.</li><li>Need decimals or a check? <b>Graph</b> it (calc zero).</li></ol></div>
+<div class="box trap"><b class="lbl">Common mistake</b>Before you do anything, get everything on one side so it equals 0. 3x² − 18x + 11 = −5x + 7 becomes 3x² − 13x + 4 = 0 first. Factoring only works when one side is 0.</div>
+<h4>Imaginary and complex numbers</h4>
+<div class="box plain"><b class="lbl">In plain words</b>No real number squared gives a negative, so mathematicians made up one: i, where i² = −1. Complex answers mean the parabola never touches the x-axis. The equation has answers, they just aren't points on the graph.</div>
+<p>i = √(−1), so i² = −1. √(−25) = 5i. A complex number looks like a + bi. When b² − 4ac &lt; 0 the parabola never touches the x-axis and the solutions come in a pair a ± bi.</p>
+<div class="tblwrap"><table><tr><th>Discriminant b² − 4ac</th><th>Solutions</th><th>Graph</th></tr><tr><td>positive</td><td>2 real</td><td>crosses the x-axis twice</td></tr><tr><td>zero</td><td>1 real (double root)</td><td>touches the axis at the vertex</td></tr><tr><td>negative</td><td>2 complex (a ± bi)</td><td>never touches the axis</td></tr></table></div>
+<div class="mlab" data-lab='{"title": "Slide c and watch the solutions", "sub": "y = x² + bx + c. When the discriminant goes negative, the real zeros disappear.", "x": [-8, 8], "y": [-8, 10], "gx": 1, "gy": 1, "params": {"c": [-6, 8, 0.25, 2, "c"], "b": [-6, 6, 0.5, -3, "b"]}, "fns": [{"e": "x^2+b*x+c", "label": "y = x² + bx + c"}], "read": [["b² − 4ac =", "b^2-4*c"]], "dots": [["(-b+sqrt(b^2-4*c))/2", "0", "", "#059669"], ["(-b-sqrt(b^2-4*c))/2", "0", "", "#059669"]], "type": "graph"}'></div>
+<div class="worked"><div class="q">Worked example: Solve 2x² + 18 = 0.</div><div class="a">2x² = −18 → x² = −9 → x = ±3i.</div></div>
+
+  
+</section>
+</div>
+<div class="chapter" id="calc-ch-m1" data-title="Graphing Calculator" data-short="Calculator">
+<section class="topic" id="calc-m1">
+  <h2><span class="pill p">1.3</span>1.3 Solving with the graphing calculator</h2>
+  <p class="sub">Calc zero and calc intersect, step by step.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>The calculator can't do algebra, but it can find exactly where a graph crosses something. The solutions of an equation are the x-values where the graph hits zero (calc zero), or where two graphs meet (calc intersect).</div>
+<h4>Calc zero (TI-84)</h4>
+<ol class="steps"><li>Get the equation equal to 0 and type the left side into <b>Y=</b>.</li><li><b>GRAPH</b> (use <b>ZOOM 6</b> or adjust the window until you see the crossings).</li><li><b>2nd TRACE → 2: zero</b>.</li><li>Left bound: move left of one crossing, ENTER. Right bound: move right of it, ENTER. Guess: ENTER.</li><li>Repeat for the other crossing.</li></ol>
+<div class="worked"><div class="q">Worked example: Solve x² − 3x − 7 = 0 on the calculator.</div><div class="a">Y1 = x² − 3x − 7. Calc zero gives x ≈ <b>−1.54</b> and x ≈ <b>4.54</b>. (Exact: (3 ± √37)/2.)</div></div>
+<h4>Calc intersect</h4>
+<ol class="steps"><li>Put each side in its own line: Y1 = left side, Y2 = right side.</li><li><b>2nd TRACE → 5: intersect</b>, ENTER, ENTER, then move near the crossing and ENTER.</li><li>The x-value is the solution.</li></ol>
+<div class="worked"><div class="q">Worked example: Solve x² = 2x + 5.</div><div class="a">Y1 = x², Y2 = 2x + 5. Intersect: x ≈ <b>−1.45</b> and x ≈ <b>3.45</b> (exact 1 ± √6).</div></div>
+<div class="box tip"><b class="lbl">Checking answers</b>Type your factored or formula answers into Y1 with the table (2nd GRAPH) or plug them in to check they give 0.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="rad-ch-m1" data-title="Radicals" data-short="Radicals">
+<section class="topic" id="rad-m1">
+  <h2><span class="pill p">1.4</span>1.4 Operations with radicals</h2>
+  <p class="sub">Simplify, combine, multiply, rationalize.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>A radical is in simplest form when nothing inside is a perfect square factor. Think of √72 as √36 · √2: the √36 comes out as a 6, and the √2 has to stay inside. Like radicals add like like terms: 3√2 + 10√2 = 13√2, the same way 3x + 10x = 13x.</div>
+<div class="tblwrap"><table><tr><th>Skill</th><th>Example</th></tr><tr><td>Simplify: pull out perfect squares</td><td>√72 = √(36 · 2) = 6√2</td></tr><tr><td>Add/subtract like radicals only</td><td>3√2 + 5√8 = 3√2 + 10√2 = 13√2</td></tr><tr><td>Multiply: multiply the insides</td><td>√6 · √15 = √90 = 3√10</td></tr><tr><td>Conjugates</td><td>(2 + √3)(2 − √3) = 4 − 3 = 1</td></tr><tr><td>Rationalize the denominator</td><td>6/√3 = 6√3/3 = 2√3</td></tr><tr><td>Negative inside</td><td>√(−48) = i√48 = 4i√3</td></tr></table></div>
+<div class="msteps" data-w='{"title": "Simplify √75 + √12", "frames": [{"t": ["a|√75 = √(25 · 3) = 5√3|s"], "note": "Biggest perfect-square factor of 75 is 25."}, {"t": ["b|√12 = √(4 · 3) = 2√3|v"], "note": "Biggest perfect-square factor of 12 is 4."}, {"t": ["c|5√3 + 2√3 = 7√3|g"], "note": "Now they&#39;re like radicals: add the outsides."}]}'></div>
+<div class="box tip"><b class="lbl">Exact vs. approximate</b>Exact answers keep the radical (7√3); approximate answers are decimals (12.12). Your tests often want both.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="abs-ch-m1" data-title="Absolute Value" data-short="Abs value">
+<section class="topic" id="abs-m1">
+  <h2><span class="pill a">Abs</span>Absolute value equations and graphs</h2>
+  <p class="sub">Isolate, split, check.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>|x| = 5 asks: which numbers are 5 steps from zero? Two of them: 5 and −5. That's why absolute value equations usually give two answers. And no number is −2 steps from zero, so |x| = −2 has none.</div>
+<p>|x| is the distance from 0, so it's never negative. To solve, <b>isolate the absolute value first</b>, then split into two equations.</p>
+<div class="msteps" data-w='{"title": "Solve |2x + 1| − 4 = 3", "frames": [{"t": [["a", "|2x + 1| = 7", "s"]], "note": "Add 4: isolate the absolute value first."}, {"t": [["b", "2x + 1 = 7", "v"], ["c", "or", ""], ["d", "2x + 1 = −7", "v"]], "note": "Split into two cases: the inside is 7 or −7."}, {"t": [["e", "x = 3", "g"], ["c", "or", ""], ["f", "x = −4", "g"]], "note": "Solve each one."}]}'></div>
+<ul><li>|x − 3| = 5 → x = 8 or −2.</li><li>|x| = −2 → <b>no solution</b> (distance can't be negative).</li><li>If there's an x on the other side, <b>check both answers</b>: |x + 2| = 2x − 1 gives x = 3 (works) and x = −1/3, which makes the right side negative, so it's extraneous.</li></ul>
+<h4>Graphing y = a|x − h| + k</h4>
+<p>A V shape with its corner (vertex) at (h, k). The slopes of the two sides are a and −a. Negative a flips it upside down.</p>
+<div class="mlab" data-lab='{"title": "Absolute value lab", "sub": "y = a|x − h| + k", "x": [-8, 8], "y": [-8, 8], "gx": 1, "gy": 1, "params": {"a": [-3, 3, 0.25, 1, "a"], "h": [-5, 5, 0.5, 2, "h"], "k": [-5, 5, 0.5, -3, "k"]}, "fns": [{"e": "a*abs(x-h)+k", "label": "y = a|x − h| + k"}], "dots": [["h", "k", "vertex ({h}, {k})", "#EA580C"]], "type": "graph"}'></div>
+
+  
+</section>
+</div>
+<div class="chapter" id="piece-ch-m1" data-title="Piecewise, Domain & Range" data-short="Piecewise">
+<section class="topic" id="piece-m1">
+  <h2><span class="pill p">Functions</span>Piecewise functions, domain and range</h2>
+  <p class="sub">Pick the piece, then evaluate; read domain and range off the graph.</p>
+  
+<div class="box plain"><b class="lbl">In plain words</b>A piecewise function is like a phone plan: one price rule for the first few gigabytes, another rule after that. The x-value tells you which rule you're in. Only use one rule at a time.</div>
+<p>A piecewise function uses different rules on different parts of the x-axis. To evaluate, find which piece the x-value belongs to, then use only that rule.</p>
+<div class="big-eq">f(x) = { x + 2 if x &lt; 1; −x + 5 if x ≥ 1 }</div>
+<div class="mlab" data-lab='{"title": "Piecewise graph", "sub": "Open dot: that endpoint is not included (<). Closed dot: it is (≤ or ≥).", "x": [-6, 7], "y": [-4, 7], "gx": 1, "gy": 1, "fns": [{"e": "x+2", "label": "x + 2, x < 1", "dom": ["-6", "1"]}, {"e": "-x+5", "label": "−x + 5, x ≥ 1", "c": "#EA580C", "dom": ["1", "7"]}], "dots": [["1", "3", "open at (1, 3)", "open"], ["1", "4", "closed at (1, 4)", "#EA580C"]], "type": "graph"}'></div>
+<div class="worked"><div class="q">Worked example: For the function above, find f(−2), f(1) and f(4).</div><div class="a">f(−2): −2 &lt; 1, so use x + 2 → 0. f(1): 1 ≥ 1, so use −x + 5 → 4. f(4) = −4 + 5 = 1.</div></div>
+<h4>Writing a piecewise function from a graph</h4>
+<ol class="steps"><li>Find where the graph changes (the break points).</li><li>Write the equation of each piece (slope-intercept for lines).</li><li>Use &lt; or ≤ to match open and closed dots.</li></ol>
+<h4>Absolute value as piecewise</h4>
+<p>|x − 2| = x − 2 when x ≥ 2, and −(x − 2) = −x + 2 when x &lt; 2. The break is at the vertex.</p>
+<h4>Domain and range</h4>
+<p><b>Domain</b>: all the x-values the graph uses (read left to right). <b>Range</b>: all the y-values (read bottom to top). Write them as inequalities or in interval notation, using ( ) for open ends and [ ] for closed ones.</p>
+<div class="worked"><div class="q">Worked example: Give the domain and range of y = −2(x − 1)² + 8.</div><div class="a">Domain: all real numbers, (−∞, ∞). Range: y ≤ 8, (−∞, 8], since the maximum is the vertex height.</div></div>
+<div class="box tip"><b class="lbl">Interpreting a piecewise graph</b>In word problems (a phone plan, a parking garage, a car speeding up then cruising), each piece is a different stage. Read what the slope and the break points mean in the story.</div>
+
+  
+</section>
+</div>
+<div class="chapter" id="review-ch-m1" data-title="Review" data-short="Review">
+<section class="topic" id="review-m1">
+  <h2>Review sheet</h2>
+  <p class="sub">The whole unit on one screen.</p>
+  
+<div class="tblwrap"><table><tr><th>Topic</th><th>Remember</th></tr><tr><td>Factoring</td><td>GCF → difference of squares → trinomial / AC method → check</td></tr><tr><td>Vertex form</td><td>y = a(x − h)² + k: vertex (h, k), a sets direction and width</td></tr><tr><td>Quadratic formula</td><td>x = (−b ± √(b² − 4ac))/2a</td></tr><tr><td>Discriminant</td><td>+ two real, 0 one real, − two complex</td></tr><tr><td>i</td><td>i = √−1, i² = −1</td></tr><tr><td>Radicals</td><td>Simplify before adding; rationalize denominators</td></tr><tr><td>Absolute value</td><td>Isolate, split into two, check for extraneous answers</td></tr><tr><td>Piecewise</td><td>Pick the piece from the x-value; open vs. closed dots</td></tr><tr><td>Domain / range</td><td>x-values left to right / y-values bottom to top</td></tr></table></div>
+<h4>Common mistakes</h4>
+<ul><li>Reading the vertex of y = (x + 3)² − 1 as (3, −1). It's (−3, −1).</li><li>Forgetting the ± when you take a square root.</li><li>Writing √(−9) = −3 instead of 3i.</li><li>Splitting an absolute value before isolating it.</li><li>Adding unlike radicals: √2 + √3 ≠ √5.</li></ul>
+
+  
+</section>
+</div>
+<div class="chapter" id="concept-m3c-1" data-title="Concept Check" data-short="Concepts">
+<section class="topic" id="concept-quiz-m3c-1">
+  <h2>Concept check</h2>
+  <p class="sub">8 quick 'do you get why?' questions. Light on arithmetic: if you can explain these, you understand the unit, not just the steps.</p>
+  <div class="quiz" data-src="quiz-concept-m3c-1" data-tags='{"f": "Factoring", "s": "Solving & complex", "g": "Graphs", "r": "Radicals", "a": "Absolute value", "p": "Piecewise & functions"}'></div>
+</section>
+</div>
+<div class="chapter" id="practice-m3c-1" data-title="Practice Questions" data-short="Practice">
+<section class="topic" id="practice-quiz-m3c-1">
+  <h2>Practice questions</h2>
+  <p class="sub">24 questions on everything in this unit. Work each one on paper before you pick.</p>
+  <div class="quiz" data-src="quiz-m3c-1" data-tags='{"f": "Factoring", "s": "Solving & complex", "g": "Graphs", "r": "Radicals", "a": "Absolute value", "p": "Piecewise & functions"}'></div>
+</section>
+</div>
+<div class="chapter" id="challenge-m3c-1" data-title="Challenge Questions" data-short="Challenge" data-hard="1">
+<section class="topic" id="challenge-quiz-m3c-1">
+  <h2>Challenge questions</h2>
+  <p class="sub">Harder, multi-step problems like the last questions on a summative.</p>
+  <div class="quiz" data-src="quiz-challenge-m3c-1" data-tags='{"f": "Factoring", "s": "Solving & complex", "g": "Graphs", "r": "Radicals", "a": "Absolute value", "p": "Piecewise & functions"}'></div>
+</section>
+</div>
+<div class="chapter" id="exam-ch-m3c-1" data-title="Practice Test" data-short="Practice Test">
+<section class="topic" id="exam-box-m3c-1"><h2>Practice test</h2><p class="sub">12 multiple-choice questions (24 minutes) and 1 written problems (15 minutes). No feedback until you submit. Grade the written problems with the rubric.</p><div class="exam" data-src="exam-m3c-1"></div></section>
+</div>
+</main>
+
+<footer>Margin · Math 3C · Work it on paper, then check</footer>
+
+<script type="application/json" id="quiz-m3c-1">
+[
+ {
+  "t": "f",
+  "q": "Factor x² + 5x − 14.",
+  "o": [
+   "(x + 14)(x − 1)",
+   "(x − 7)(x + 2)",
+   "(x + 5)(x − 14)",
+   "(x + 7)(x − 2)"
+  ],
+  "a": 3,
+  "x": "7 × (−2) = −14 and 7 + (−2) = 5."
+ },
+ {
+  "t": "f",
+  "q": "Factor 6x² + 7x − 3.",
+  "o": [
+   "(2x − 1)(3x + 3)",
+   "(3x + 1)(2x − 3)",
+   "(6x − 1)(x + 3)",
+   "(3x − 1)(2x + 3)"
+  ],
+  "a": 3,
+  "x": "AC = −18: 9 and −2. 6x² + 9x − 2x − 3 = 3x(2x + 3) − 1(2x + 3)."
+ },
+ {
+  "t": "f",
+  "q": "Factor completely: 2x² − 50.",
+  "o": [
+   "(2x + 10)(x − 5)",
+   "2(x + 5)(x − 5)",
+   "2(x − 5)²",
+   "(x + 5)(2x − 10)"
+  ],
+  "a": 1,
+  "x": "GCF 2, then difference of squares."
+ },
+ {
+  "t": "f",
+  "q": "Which does NOT factor over the real numbers?",
+  "o": [
+   "x² + 16",
+   "x² + 8x + 16",
+   "x² − 16",
+   "x² − 8x + 16"
+  ],
+  "a": 0,
+  "x": "A sum of squares doesn't factor (its zeros are ±4i)."
+ },
+ {
+  "t": "g",
+  "q": "What is the vertex of y = −2(x − 1)² + 8?",
+  "o": [
+   "(1, 8)",
+   "(8, 1)",
+   "(1, −8)",
+   "(−1, 8)"
+  ],
+  "a": 0,
+  "x": "y = a(x − h)² + k with h = 1, k = 8."
+ },
+ {
+  "t": "g",
+  "q": "What is the vertex of y = (x + 3)² − 1?",
+  "o": [
+   "(3, 1)",
+   "(−1, −3)",
+   "(3, −1)",
+   "(−3, −1)"
+  ],
+  "a": 3,
+  "x": "x + 3 = x − (−3), so h = −3."
+ },
+ {
+  "t": "g",
+  "q": "Find the vertex of y = x² − 6x + 5.",
+  "o": [
+   "(3, −4)",
+   "(−3, 32)",
+   "(3, 4)",
+   "(6, 5)"
+  ],
+  "a": 0,
+  "x": "x = −b/2a = 3; y = 9 − 18 + 5 = −4."
+ },
+ {
+  "t": "s",
+  "q": "Solve (x − 3)² = 16.",
+  "o": [
+   "x = 19 or −13",
+   "x = 4 or −4",
+   "x = 7 or −1",
+   "x = 7 only"
+  ],
+  "a": 2,
+  "x": "x − 3 = ±4."
+ },
+ {
+  "t": "s",
+  "q": "Solve x² + 5x − 14 = 0.",
+  "o": [
+   "x = −7 or 2",
+   "x = −14 or 1",
+   "x = 7 or −2",
+   "x = 5 or −14"
+  ],
+  "a": 0,
+  "x": "(x + 7)(x − 2) = 0."
+ },
+ {
+  "t": "s",
+  "q": "Solve x² − 4x + 13 = 0.",
+  "o": [
+   "x = 2 ± 3i",
+   "x = 2 ± 3",
+   "x = −2 ± 3i",
+   "x = 4 ± 6i"
+  ],
+  "a": 0,
+  "x": "(4 ± √(16 − 52))/2 = (4 ± 6i)/2."
+ },
+ {
+  "t": "s",
+  "q": "Solve 2x² + 18 = 0.",
+  "o": [
+   "x = ±3i",
+   "x = ±3",
+   "no solution",
+   "x = ±9i"
+  ],
+  "a": 0,
+  "x": "x² = −9 → x = ±3i."
+ },
+ {
+  "t": "s",
+  "q": "The discriminant of a quadratic is −20. How many times does its graph cross the x-axis?",
+  "o": [
+   "0",
+   "It depends on a",
+   "2",
+   "1"
+  ],
+  "a": 0,
+  "x": "Negative discriminant: two complex solutions, no x-intercepts."
+ },
+ {
+  "t": "r",
+  "q": "Simplify √72.",
+  "o": [
+   "2√18",
+   "36√2",
+   "6√2",
+   "8√9"
+  ],
+  "a": 2,
+  "x": "72 = 36 × 2."
+ },
+ {
+  "t": "r",
+  "q": "Simplify 3√2 + 5√8.",
+  "o": [
+   "3√2 + 10√8",
+   "8√10",
+   "13√2",
+   "8√2"
+  ],
+  "a": 2,
+  "x": "5√8 = 10√2, then 3 + 10 = 13."
+ },
+ {
+  "t": "r",
+  "q": "Rationalize 6/√3.",
+  "o": [
+   "6√3",
+   "3√6",
+   "√2",
+   "2√3"
+  ],
+  "a": 3,
+  "x": "6√3/3 = 2√3."
+ },
+ {
+  "t": "r",
+  "q": "Simplify √(−48).",
+  "o": [
+   "−4√3",
+   "4√3",
+   "16i√3",
+   "4i√3"
+  ],
+  "a": 3,
+  "x": "√(−1)·√(16·3) = 4i√3."
+ },
+ {
+  "t": "a",
+  "q": "Solve |x − 3| = 5.",
+  "o": [
+   "no solution",
+   "x = 8 only",
+   "x = 8 or −2",
+   "x = 2 or −8"
+  ],
+  "a": 2,
+  "x": "x − 3 = 5 or x − 3 = −5."
+ },
+ {
+  "t": "a",
+  "q": "Solve |2x + 1| − 4 = 3.",
+  "o": [
+   "x = 3 or −4",
+   "x = 1 or −1",
+   "x = 3 or −3",
+   "x = 3.5 or −4.5"
+  ],
+  "a": 0,
+  "x": "|2x + 1| = 7 → x = 3 or −4."
+ },
+ {
+  "t": "a",
+  "q": "Solve |x + 4| = −6.",
+  "o": [
+   "x = −10",
+   "No solution",
+   "x = 2",
+   "x = 2 or −10"
+  ],
+  "a": 1,
+  "x": "An absolute value can't be negative."
+ },
+ {
+  "t": "a",
+  "q": "Where is the vertex of y = −|x − 2| + 5, and which way does it open?",
+  "o": [
+   "(2, 5), opens up",
+   "(−2, 5), opens down",
+   "(5, 2), opens down",
+   "(2, 5), opens down"
+  ],
+  "a": 3,
+  "x": "a = −1 flips the V."
+ },
+ {
+  "t": "p",
+  "q": "f(x) = x + 2 for x < 1 and −x + 5 for x ≥ 1. Find f(1).",
+  "o": [
+   "6",
+   "5",
+   "3",
+   "4"
+  ],
+  "a": 3,
+  "x": "1 ≥ 1 uses the second rule: −1 + 5."
+ },
+ {
+  "t": "p",
+  "q": "Write |x − 2| as a piecewise function.",
+  "o": [
+   "−x − 2 for x ≥ 2; x − 2 for x < 2",
+   "x − 2 for x ≥ 2; −x + 2 for x < 2",
+   "x − 2 for x < 2; x + 2 for x ≥ 2",
+   "x + 2 for all x"
+  ],
+  "a": 1,
+  "x": "The break is at the vertex, x = 2."
+ },
+ {
+  "t": "p",
+  "q": "What is the range of y = −2(x − 1)² + 8?",
+  "o": [
+   "y ≥ 8",
+   "y ≤ 8",
+   "all real numbers",
+   "x ≤ 1"
+  ],
+  "a": 1,
+  "x": "Opens down from a maximum of 8."
+ },
+ {
+  "t": "s",
+  "q": "On the calculator, which menu finds where a graph crosses the x-axis?",
+  "o": [
+   "2nd TRACE → maximum",
+   "2nd TRACE → zero",
+   "2nd GRAPH → table",
+   "ZOOM → square"
+  ],
+  "a": 1,
+  "x": "Calc zero finds x-intercepts; intersect finds where two graphs meet."
+ }
+]
+</script>
+<script type="application/json" id="exam-m3c-1">
+{
+ "title": "Math 3C Unit 1 Practice Test: Quadratics",
+ "mcqMinutes": 24,
+ "frqMinutes": 15,
+ "tags": {
+  "f": "Factoring",
+  "s": "Solving & complex",
+  "g": "Graphs",
+  "r": "Radicals",
+  "a": "Absolute value",
+  "p": "Piecewise & functions"
+ },
+ "mcq": [
+  {
+   "t": "f",
+   "q": "Factor x² − 49.",
+   "o": [
+    "(x + 7)²",
+    "(x − 49)(x + 1)",
+    "(x + 7)(x − 7)",
+    "(x − 7)²"
+   ],
+   "a": 2,
+   "x": "Difference of squares.",
+   "k": "concept"
+  },
+  {
+   "t": "f",
+   "q": "Factor 3x² − 10x − 8.",
+   "o": [
+    "(3x − 2)(x + 4)",
+    "(x − 8)(3x + 1)",
+    "(3x + 2)(x − 4)",
+    "(3x − 4)(x + 2)"
+   ],
+   "a": 2,
+   "x": "AC = −24: −12 and 2.",
+   "k": "calc"
+  },
+  {
+   "t": "s",
+   "q": "Solve x² − 2x − 5 = 0.",
+   "o": [
+    "−1 ± √6",
+    "1 ± 2√6",
+    "2 ± √6",
+    "1 ± √6"
+   ],
+   "a": 3,
+   "x": "(2 ± √24)/2 = 1 ± √6.",
+   "k": "calc"
+  },
+  {
+   "t": "s",
+   "q": "Solve x² + 6x + 13 = 0.",
+   "o": [
+    "−3 ± 2i",
+    "3 ± 2i",
+    "−3 ± 4i",
+    "−6 ± 2i"
+   ],
+   "a": 0,
+   "x": "(−6 ± √(36 − 52))/2 = (−6 ± 4i)/2.",
+   "k": "calc"
+  },
+  {
+   "t": "g",
+   "q": "What is the axis of symmetry of y = 3(x + 4)² − 2?",
+   "o": [
+    "y = −2",
+    "x = 4",
+    "x = −4",
+    "x = −2"
+   ],
+   "a": 2,
+   "x": "h = −4.",
+   "k": "concept"
+  },
+  {
+   "t": "p",
+   "q": "A parabola opens down with vertex (−1, 6). What is its range?",
+   "o": [
+    "all real numbers",
+    "y ≥ 6",
+    "y ≤ 6",
+    "x ≤ −1"
+   ],
+   "a": 2,
+   "x": "The vertex is the highest point.",
+   "k": "concept"
+  },
+  {
+   "t": "r",
+   "q": "Simplify √50 − √18.",
+   "o": [
+    "8√2",
+    "2√2",
+    "√32",
+    "4√2"
+   ],
+   "a": 1,
+   "x": "5√2 − 3√2.",
+   "k": "calc"
+  },
+  {
+   "t": "r",
+   "q": "Simplify 10/√5.",
+   "o": [
+    "√50",
+    "2√5",
+    "5√2",
+    "10√5"
+   ],
+   "a": 1,
+   "x": "10√5/5.",
+   "k": "calc"
+  },
+  {
+   "t": "a",
+   "q": "Solve |3x − 6| = 9.",
+   "o": [
+    "x = 5 or −1",
+    "x = 3 or −3",
+    "x = 5 only",
+    "x = 1 or −5"
+   ],
+   "a": 0,
+   "x": "3x − 6 = ±9.",
+   "k": "calc"
+  },
+  {
+   "t": "a",
+   "q": "Which describes y = 2|x + 1| − 3?",
+   "o": [
+    "V with vertex (1, −3), opening up",
+    "V with vertex (−3, −1), slopes ±2",
+    "V with vertex (−1, −3), opening down",
+    "V with vertex (−1, −3), opening up, slopes ±2"
+   ],
+   "a": 3,
+   "x": "h = −1, k = −3, a = 2.",
+   "k": "concept"
+  },
+  {
+   "t": "p",
+   "q": "f(x) = x² for x ≤ 0 and 2x + 1 for x > 0. Find f(−3) + f(3).",
+   "o": [
+    "14",
+    "2",
+    "4",
+    "16"
+   ],
+   "a": 3,
+   "x": "9 + 7.",
+   "k": "calc"
+  },
+  {
+   "t": "s",
+   "q": "How many real solutions does 4x² − 4x + 1 = 0 have?",
+   "o": [
+    "infinitely many",
+    "0",
+    "2",
+    "1"
+   ],
+   "a": 3,
+   "x": "Discriminant 16 − 16 = 0.",
+   "k": "concept"
+  }
+ ],
+ "frq": [
+  {
+   "q": "Consider f(x) = −(x − 2)² + 9.",
+   "parts": [
+    {
+     "p": "(a) Give the vertex, axis of symmetry and whether it has a maximum or minimum.",
+     "rubric": [
+      [
+       "Vertex (2, 9), axis x = 2",
+       1
+      ],
+      [
+       "Maximum of 9 (opens down)",
+       1
+      ]
+     ],
+     "answer": "Vertex (2, 9), axis x = 2, maximum 9."
+    },
+    {
+     "p": "(b) Find the zeros by the square root method.",
+     "rubric": [
+      [
+       "(x − 2)² = 9",
+       1
+      ],
+      [
+       "x = 5 or x = −1",
+       1
+      ]
+     ],
+     "answer": "(x − 2)² = 9 → x − 2 = ±3 → x = 5 or −1."
+    },
+    {
+     "p": "(c) State the domain and range.",
+     "rubric": [
+      [
+       "Domain: all real numbers",
+       1
+      ],
+      [
+       "Range: y ≤ 9",
+       1
+      ]
+     ],
+     "answer": "Domain (−∞, ∞); range (−∞, 9]."
+    },
+    {
+     "p": "(d) Solve f(x) = 13 and explain what the answer means for the graph.",
+     "rubric": [
+      [
+       "(x − 2)² = −4 → x = 2 ± 2i",
+       1
+      ],
+      [
+       "The graph never reaches y = 13 (above the maximum)",
+       1
+      ]
+     ],
+     "answer": "−(x − 2)² = 4 → x = 2 ± 2i. Complex answers: the parabola never reaches 13 because its maximum is 9."
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/json" id="quiz-challenge-m3c-1">
+[
+ {
+  "t": "s",
+  "q": "For what value of k does x² + kx + 9 = 0 have exactly one real solution (k > 0)?",
+  "o": [
+   "18",
+   "9",
+   "6",
+   "3"
+  ],
+  "a": 2,
+  "x": "b² − 4ac = k² − 36 = 0 → k = 6."
+ },
+ {
+  "t": "a",
+  "q": "Solve |x + 2| = 2x − 1.",
+  "o": [
+   "x = 3 or −1/3",
+   "no solution",
+   "x = −1/3 only",
+   "x = 3 only"
+  ],
+  "a": 3,
+  "x": "x = 3 checks; x = −1/3 makes the right side negative, so it's extraneous."
+ },
+ {
+  "t": "g",
+  "q": "Write the quadratic in vertex form with vertex (2, −3) that passes through (4, 5).",
+  "o": [
+   "y = 2(x + 2)² − 3",
+   "y = (x − 2)² − 3",
+   "y = 4(x − 2)² − 3",
+   "y = 2(x − 2)² − 3"
+  ],
+  "a": 3,
+  "x": "5 = a(2)² − 3 → a = 2."
+ },
+ {
+  "t": "r",
+  "q": "Simplify (3 + √5)(3 − √5) + √20.",
+  "o": [
+   "4 + 2√5",
+   "9 − √5",
+   "14 + 2√5",
+   "4"
+  ],
+  "a": 0,
+  "x": "9 − 5 = 4, and √20 = 2√5."
+ },
+ {
+  "t": "p",
+  "q": "A parking garage charges $3 for up to 2 hours and $2 for each additional hour (or part). What is the cost for 4.5 hours?",
+  "o": [
+   "$9",
+   "$12",
+   "$9.50",
+   "$7"
+  ],
+  "a": 0,
+  "x": "First 2 hours: $3. Then 2.5 hours rounds up to 3 extra hours: $6. Total $9."
+ },
+ {
+  "t": "s",
+  "q": "Which quadratic has solutions 1 ± 2i?",
+  "o": [
+   "x² − 2x − 3 = 0",
+   "x² − 2x + 5 = 0",
+   "x² + 2x + 5 = 0",
+   "x² + 5 = 0"
+  ],
+  "a": 1,
+  "x": "(x − 1)² = −4 → x² − 2x + 1 + 4 = 0."
+ }
+]
+</script>
+<script type="application/json" id="quiz-concept-m3c-1">
+[
+ {
+  "t": "f",
+  "q": "Why does factoring help solve x² + 5x − 14 = 0?",
+  "o": [
+   "It finds the vertex",
+   "It turns it into a linear equation automatically",
+   "Factoring makes the numbers smaller",
+   "If (x + 7)(x − 2) = 0, one of the factors must be 0"
+  ],
+  "a": 3,
+  "x": "Zero product property: the only way a product is 0 is if a factor is 0."
+ },
+ {
+  "t": "s",
+  "q": "The solutions of ax² + bx + c = 0 are the same as…",
+  "o": [
+   "the x-intercepts of y = ax² + bx + c",
+   "the vertex",
+   "the y-intercept",
+   "the axis of symmetry"
+  ],
+  "a": 0,
+  "x": "Solving = 0 means finding where y is 0."
+ },
+ {
+  "t": "s",
+  "q": "A quadratic has complex solutions 3 ± 2i. What does its graph do?",
+  "o": [
+   "It crosses at x = 3 and x = 2",
+   "It crosses at x = 3",
+   "It never crosses the x-axis",
+   "It touches the axis once"
+  ],
+  "a": 2,
+  "x": "Complex solutions = no x-intercepts."
+ },
+ {
+  "t": "a",
+  "q": "Why does |x| = −4 have no solution?",
+  "o": [
+   "Distance from zero can't be negative",
+   "−4 is not an integer",
+   "You can't take the absolute value of a negative",
+   "It has one solution, x = −4"
+  ],
+  "a": 0,
+  "x": "|x| is a distance."
+ },
+ {
+  "t": "g",
+  "q": "In y = (x − 4)² + 1, why is the vertex at x = +4 and not −4?",
+  "o": [
+   "x = 4 is what makes (x − 4)² equal 0, its smallest value",
+   "It's at −4",
+   "The sign is always positive",
+   "Because k = 1"
+  ],
+  "a": 0,
+  "x": "The square is smallest (0) when x − 4 = 0."
+ },
+ {
+  "t": "r",
+  "q": "Why can you add 3√2 + 5√2 but not 3√2 + 5√3?",
+  "o": [
+   "Only like radicals combine, the same way 3x + 5x works but 3x + 5y doesn't",
+   "Because 2 is prime",
+   "You can add both",
+   "Because 3 is odd"
+  ],
+  "a": 0,
+  "x": "√2 acts like a variable."
+ },
+ {
+  "t": "p",
+  "q": "In a piecewise function, what does an open dot at x = 1 mean?",
+  "o": [
+   "The function is undefined everywhere",
+   "That piece does not include x = 1",
+   "The graph is vertical there",
+   "x = 1 is a zero"
+  ],
+  "a": 1,
+  "x": "Open = not included (< or >)."
+ },
+ {
+  "t": "p",
+  "q": "A parabola opens down from a vertex at (2, 7). Why is the range y ≤ 7?",
+  "o": [
+   "Parabolas always have range y ≤ k",
+   "Because a > 0",
+   "7 is the highest point; every other y is below it",
+   "The domain is x ≤ 2"
+  ],
+  "a": 2,
+  "x": "The vertex is the maximum."
+ }
+]
+</script>
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/wa.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="../../assets/js/tp.js"></script>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/exam.js"></script>
+</body>
+</html>
