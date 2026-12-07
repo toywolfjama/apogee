@@ -611,14 +611,14 @@
       (hero.querySelector("p") || hero).after(a);
     }
   } catch (e) {}
-  /* AP Physics 1 unit pages: switch between the AP-order version and the "My class" version */
+  /* unit pages with a "My class" version: switch between the AP-order version and the class version */
   try {
     const c = courses.find(x => x.id === body.dataset.course), hero = document.querySelector(".hero"), u = body.dataset.unit || "";
     if (c && c.classUnits && hero && u) {
       const isClass = /^class-/.test(u), me = (isClass ? c.classUnits : c.units).find(x => x.id === u);
       const other = me && (isClass ? me.ap : me.cls);
       if (other) {
-        const href = root + "courses/ap-physics-1/" + other, sw = document.createElement("div");
+        const href = root + "courses/" + c.id + "/" + other, sw = document.createElement("div");
         sw.className = "vswitch"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Unit order");
         sw.innerHTML = isClass ? `<a href="${href}" data-vt="ap">AP version</a><span aria-current="page">My class</span>` : `<span aria-current="page">AP version</span><a href="${href}" data-vt="class">My class</a>`;
         sw.addEventListener("click", e => { const a = e.target.closest("a[data-vt]"); if (a) setCourseView(c, a.dataset.vt); });

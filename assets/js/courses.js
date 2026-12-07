@@ -36,8 +36,15 @@ window.SITE_COURSES = [
       { id: "workshop", name: "Workshop: 7 hands-on missions", path: "courses/ap-csa/workshop.html", ready: true, workshop: 7 },
       { id: "unit-1", name: "Unit 1: Using Objects and Methods", path: "courses/ap-csa/unit-1.html", ready: true },
       { id: "unit-2", name: "Unit 2: Selection and Iteration", path: "courses/ap-csa/unit-2.html", ready: true },
-      { id: "unit-3", name: "Unit 3: Class Creation", path: "courses/ap-csa/unit-3.html", ready: true },
+      { id: "unit-3", name: "Unit 3: Class Creation", path: "courses/ap-csa/unit-3.html", ready: true, cls: "class-3.html" },
       { id: "unit-4", name: "Unit 4: Data Collections" }
+    ],
+    // the user's own class ("My class" in the course menu). Units 1 and 2 follow the AP order, so they link to the AP pages.
+    classUnits: [
+      { id: "class-1", name: "Unit 1: Using Objects and Methods", path: "courses/ap-csa/unit-1.html", ready: true },
+      { id: "class-2", name: "Unit 2: Selection and Iteration", path: "courses/ap-csa/unit-2.html", ready: true },
+      { id: "class-3", name: "Unit 3: Class Creation (review packet)", path: "courses/ap-csa/class-3.html", ready: true, ap: "unit-3.html" },
+      { id: "class-4", name: "Unit 4: Data Collections" }
     ]
   },
   {

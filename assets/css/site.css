@@ -704,6 +704,7 @@ body.th-term pre.code .k{color:#729FCF;font-weight:700}body.th-term pre.code .t{
 body.th-term .out-box{border-radius:0;color:#D3D7CF;position:relative;padding-top:30px}
 body.th-term .out-box::before{content:"$ java Main";position:absolute;top:6px;left:14px;color:#8AE234;font-size:12px}
 body.th-term code.ic,body.th-term .qt code,body.th-term .opt code,body.th-term .mini code,body.th-term td code,body.th-term li code,body.th-term p code{background:#1C1C1C;border-radius:0;color:#FCE94F}
+body.th-term pre.code code,body.th-term .qt pre.code code,body.th-term .opt pre.code code{background:none;color:inherit;padding:0}
 body.th-term .eq{border-radius:0;background:#1C1C1C}
 body.th-term .big-eq{border-radius:0}
 body.th-term .cslab{border-radius:0;border-color:#444}
