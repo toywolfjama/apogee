@@ -162,6 +162,214 @@ GAME = '''class Game
 jcheck('Game a = new Game(5), b = new Game(5), c = new Game(9);\nSystem.out.println(a.equalsI(b) + " " + a.equalsI(c) + " " + a.equalsII(b) + " " + a.equalsII(c) + " " + a.equalsIV(c));',
        "true false true false true", cls=GAME)
 
+# ======================================================================= labeled diagrams (every part of a class)
+from anatomy import labeled, strip as astrip
+G1, G2, G3, G4 = "Class header", "Instance variables", "Constructors", "Methods"
+CIRCLE_L = '''[[public|pubc]] [[class|classkw]] [[Circle|cname]]
+[[{|body]]
+    [[private|priv]] [[int|ivtype]] [[radius|ivar]][[;|semi]]
+
+    [[public|pubk]] [[Circle|ctorname]][[()|noparams]]
+    {
+        [[radius = 1;|setdef]]
+    }
+
+    public Circle([[int|ptype]] [[r|pname]])
+    {
+        [[radius|ivleft]] [[=|assign]] [[r|pright]];
+    }
+
+    [[// returns the area of the circle|comment]]
+    [[public|pubm]] [[double|rettype]] [[getArea|mname]]()
+    [[{|mbody]]
+        [[return|ret]] [[Math.PI|mathpi]] * [[radius|ivuse]] * radius;
+    [[}|mbody]]
+
+    // returns the circumference of the circle
+    public double getCircumference()
+    {
+        return [[2 * Math.PI * radius|expr]];
+    }
+
+    [[public int getRadius()|getter]]
+    {
+        return radius;
+    }
+
+    public [[void|void]] [[setRadius|setter]](int r)
+    {
+        radius = r;
+    }
+[[}|body]]'''
+assert astrip(CIRCLE_L) == CIRCLE, "labeled Circle must match the tested Circle"
+CIRCLE_LB = {
+ "pubc": ("access modifier", "<code>public</code> means any other class can use Circle.", "mod", G1),
+ "classkw": ("class keyword", "Tells Java you're defining a brand new type.", "mod", G1),
+ "cname": ("class name", "The new type's name. Capitalized, no parentheses after it, and the file has to be named <code>Circle.java</code>.", "name", G1),
+ "body": ("class body", "Everything in the class goes between this opening brace and the very last closing brace.", "struct", G1, "{ }"),
+ "priv": ("private", "Only code inside Circle can see or change this variable. Every instance variable should be private. That's encapsulation.", "mod", G2),
+ "ivtype": ("data type", "What kind of value the variable holds: <code>int</code>, <code>double</code>, <code>boolean</code>, <code>String</code>, or another class.", "type", G2),
+ "ivar": ("instance variable", "Declared inside the class but outside every method. Every Circle object gets its own radius, and it lasts as long as the object does. Any method in the class can use it.", "name", G2),
+ "semi": ("semicolon", "Ends every declaration and statement. Headers and braces don't get one.", "struct", G2),
+ "pubk": ("public constructor", "public so other classes can make Circles with <code>new</code>.", "mod", G3),
+ "ctorname": ("constructor name", "Exactly the class name and <b>no return type</b>, not even void. That's how Java knows it's a constructor and not a method.", "name", G3),
+ "noparams": ("empty parameter list", "Nothing has to be passed in. A constructor like this is the no-argument (default) constructor, used by <code>new Circle()</code>.", "struct", G3),
+ "setdef": ("default value", "With no information given, the constructor picks a sensible starting value itself.", "stmt", G3),
+ "ptype": ("parameter type", "The type of value the caller has to pass in. <code>new Circle(3)</code> matches because 3 is an int.", "type", G3),
+ "pname": ("parameter", "A temporary name for the value that was passed in. It only exists inside this constructor.", "param", G3),
+ "ivleft": ("instance variable (left side)", "The left side of <code>=</code> is what changes. Here it's this object's radius.", "name", G3),
+ "assign": ("assignment", "Copies the value on the right into the variable on the left. Right to left, always.", "struct", G3),
+ "pright": ("parameter (right side)", "The value that was passed in. After this line the object remembers it, even though r disappears when the constructor ends.", "param", G3),
+ "comment": ("comment", "Starts with <code>//</code>. Java ignores it. It's a note for people reading the code.", "struct", G4),
+ "pubm": ("public method", "Other classes can call this method.", "mod", G4),
+ "rettype": ("return type", "The type of value the method gives back. The <code>return</code> statement has to give back that type.", "type", G4),
+ "mname": ("method name", "Starts lowercase and is usually a verb. Called like <code>c.getArea()</code>.", "name", G4),
+ "mbody": ("method body", "The braces holding the method's statements. Variables declared in here only exist in here.", "struct", G4, "{ }"),
+ "ret": ("return statement", "Ends the method and hands the value back to whoever called it. Printing is not the same as returning.", "mod", G4),
+ "mathpi": ("Math.PI", "A constant in the Math class, 3.14159…. Use it instead of typing 3.14.", "name", G4),
+ "ivuse": ("using an instance variable", "Methods use radius directly. It reads the radius of whichever object the method was called on.", "name", G4),
+ "expr": ("expression", "Any calculation that makes a value. The method returns the value it works out to (2πr).", "stmt", G4),
+ "getter": ("accessor (getter)", "public, returns an instance variable's type, takes nothing, and changes nothing. Named get + the variable.", "stmt", G4),
+ "void": ("void", "This method gives nothing back. Mutators are usually void.", "type", G4),
+ "setter": ("mutator (setter)", "Changes an instance variable to the value passed in. Named set + the variable.", "name", G4),
+}
+CIRCLE_ANA = labeled(CIRCLE_L, CIRCLE_LB, "Circle, every part labeled")
+
+HEADER_L = '''[[public|h1]] [[static|h2]] [[double|h3]] [[average|h4]][[(|h5]][[int|h6]] [[a|h7]][[,|h8]] int b[[)|h5]]'''
+HEADER_ANA = labeled(HEADER_L, {
+ "h1": ("access modifier", "<code>public</code>: other classes can call it. <code>private</code>: only this class can.", "mod", "A method header"),
+ "h2": ("static (optional)", "Only when the method belongs to the class instead of one object. It's called with the class name, like <code>Math.sqrt</code>. Normal getters and setters don't have it.", "mod", "A method header"),
+ "h3": ("return type", "What comes back: <code>int</code>, <code>double</code>, <code>boolean</code>, <code>String</code>, a class, or <code>void</code> for nothing.", "type", "A method header"),
+ "h4": ("method name", "Lowercase, usually a verb.", "name", "A method header"),
+ "h5": ("parameter list", "Everything the caller has to pass in, in order. Empty <code>()</code> if nothing is needed.", "struct", "A method header", "( )"),
+ "h6": ("parameter type", "Each parameter needs its own type, even if they match: <code>int a, int b</code>, not <code>int a, b</code>.", "type", "A method header"),
+ "h7": ("parameter name", "Used inside the method only.", "param", "A method header"),
+ "h8": ("comma", "Separates parameters. The name plus the parameter types is the method's <b>signature</b>. Overloaded methods have the same name and different signatures.", "struct", "A method header"),
+}, "A method header, labeled")
+USE_L = '''[[Circle|o1]] [[c|o2]] [[=|o3]] [[new|o4]] [[Circle(3)|o5]];
+
+[[c|c1]][[.|c2]][[setRadius|c3]]([[4|c4]]);
+[[double area =|c5]] c.getArea();
+[[Circle|c6]] d = [[c|c7]];
+int sold = [[Ticket|c8]].getSold();'''
+USE_ANA = labeled(USE_L, {
+ "o1": ("declared type", "The variable can hold a reference to a Circle.", "type", "Making an object"),
+ "o2": ("reference variable", "Holds an arrow to the object, not the object itself. That's why == compares arrows.", "name", "Making an object"),
+ "o3": ("assignment", "Stores the new object's reference in c.", "struct", "Making an object"),
+ "o4": ("new", "Builds a brand new object in memory. Every new is a separate object.", "mod", "Making an object"),
+ "o5": ("constructor call", "Runs the constructor whose parameters match the arguments. One int, so <code>Circle(int r)</code>.", "name", "Making an object"),
+ "c1": ("object reference", "Which object to use. The method works on c's data.", "name", "Calling methods"),
+ "c2": ("dot operator", "Reach into that object to call one of its public methods. You can't use it on private variables from another class.", "struct", "Calling methods"),
+ "c3": ("method name", "A setter, which returns nothing, so the call is a statement on its own line.", "name", "Calling methods"),
+ "c4": ("argument", "The value sent in. It's copied into the parameter r.", "param", "Calling methods"),
+ "c5": ("using a return value", "A getter returns something, so store it, print it, or use it in math. Calling it on its own line wastes the result.", "stmt", "Calling methods"),
+ "c6": ("alias", "<code>d = c</code> copies the arrow, not the object. Now d and c are the same Circle, so changing one changes \"both\".", "type", "Calling methods"),
+ "c7": ("copied reference", "No new here, so no new object.", "name", "Calling methods"),
+ "c8": ("static call", "A static method is called with the class name. No object needed.", "type", "Calling methods"),
+}, "Using a class from another class, labeled")
+
+MOVIE_L = r'''public class Movie
+{
+    [[private String title;|ivars]]
+    [[private String director;|ivars]]
+    [[private int releaseYear;|ivars]]
+
+    [[public Movie(String t, String d, int y)|ctorh]]
+    {
+        [[title = t;|ctorset]]
+        [[director = d;|ctorset]]
+        [[setReleaseYear(y);|callown]]
+    }
+
+    [[public String toString()|tos]]
+    {
+        return title + [["\n\t"|escs]] + director + "\n\t" + releaseYear;
+    }
+
+    [[public int getReleaseYear()|acc]]
+    {
+        return releaseYear;
+    }
+
+    [[public void setReleaseYear(int y)|mut]]
+    {
+        // Movies started being made in the 1890s
+        [[if (y >= 1890)|valid]]
+        {
+            releaseYear = y;
+        }
+        else
+        {
+            [[releaseYear = 1890;|fallback]]
+        }
+    }
+
+    [[public boolean equals(Movie other)|eqh]]
+    {
+        if ([[this.title|thisf]][[.equals|streq]]([[other.title|otherf]]) && this.director.equals(other.director)
+            [[&&|andop]] this.releaseYear [[==|inteq]] other.releaseYear)
+        {
+            [[return true;|rets]]
+        }
+        [[return false;|rets]]
+    }
+}'''
+assert astrip(MOVIE_L) == MOVIE, "labeled Movie must match the tested Movie"
+GM = "Packet Movie class"
+MOVIE_ANA = labeled(MOVIE_L, {
+ "ivars": ("private instance variables", "Every Movie remembers its own title, director and year. Two Strings and an int.", "name", GM),
+ "ctorh": ("constructor header (#12)", "The part missing from the packet: public, the class name, no return type, then the three parameters in order.", "mod", GM),
+ "ctorset": ("instance variable = parameter", "Stores what was passed in. The instance variable is on the left.", "stmt", GM),
+ "callown": ("calling its own method", "A constructor can call the class's own methods. Sending the year through the setter means the 1890 rule applies to new Movies too.", "stmt", GM),
+ "tos": ("toString (#14)", "<code>System.out.println(m)</code> and <code>\"text\" + m</code> call this automatically. Without it you'd see <code>Movie@1b6d3586</code>.", "name", GM),
+ "escs": ("escape sequences", "Inside a String, <code>\\n</code> starts a new line and <code>\\t</code> adds a tab. That's why #14 prints on three lines with the last two indented.", "type", GM),
+ "acc": ("accessor (#13)", "Returns the private year so other classes can read it: <code>m.getReleaseYear()</code>.", "stmt", GM),
+ "mut": ("mutator", "void, and takes the new year as its parameter.", "stmt", GM),
+ "valid": ("validation", "The setter checks the value before saving it. This is the whole reason instance variables are private (#2): outside code can't skip the check.", "stmt", GM),
+ "fallback": ("fallback value", "A bad year is replaced with 1890, so a Movie can never hold an impossible year.", "stmt", GM),
+ "eqh": ("equals header (#15)", "Takes another Movie as its parameter so it can compare two objects' data. Returns boolean.", "mod", GM),
+ "thisf": ("this.title", "This object's title: the Movie that equals was called on (m1 in <code>m1.equals(m2)</code>).", "name", GM),
+ "streq": (".equals for Strings", "Strings are objects, so their text is compared with .equals, not ==.", "name", GM),
+ "otherf": ("other.title", "The other Movie's title. Reading another object's private variable is allowed because this code is inside Movie (#20).", "param", GM),
+ "andop": ("&& (and)", "All three comparisons have to be true.", "struct", GM),
+ "inteq": ("== for ints", "Right for primitives like int: it compares the numbers.", "struct", GM),
+ "rets": ("return true / false", "Returns true only if everything matched. Otherwise it skips the if and reaches return false.", "mod", GM),
+}, "Packet Movie class (#12–15), labeled")
+
+RAT_L = '''class Rational
+{
+    [[private int numerator;|rv]]
+    [[private int denominator;|rv]]
+
+    [[public Rational()|r0]]
+    {
+        numerator = 0;
+        denominator = 1;
+    }
+
+    [[public Rational(int n)|r1]]
+    {
+        numerator = n;
+        [[denominator = 1;|rd]]
+    }
+
+    [[public Rational(int num, int den)|r2]]
+    {
+        [[numerator = num;|rb]]
+        denominator = den;
+    }
+}'''
+GR = "Packet Rational class"
+RAT_ANA = labeled(RAT_L, {
+ "rv": ("instance variables", "Every fraction has its own top and bottom.", "name", GR),
+ "r0": ("no-argument constructor", "<code>new Rational()</code> makes 0/1.", "mod", GR),
+ "r1": ("one-int constructor", "<code>new Rational(5)</code> makes 5/1: a whole number.", "mod", GR),
+ "rd": ("filling in the rest", "Every constructor must set every instance variable, even the ones the caller didn't give.", "stmt", GR),
+ "r2": ("two-int constructor (#16)", "<code>new Rational(3, 4)</code> makes 3/4. Three constructors with different parameter lists is overloading (#4). None take doubles, so <code>new Rational(3.0, 4.0)</code> is a compile error (#17).", "mod", GR),
+ "rb": ("the #16 answer", "Instance variable on the left, parameter on the right.", "stmt", GR),
+}, "Packet Rational class (#16–17), labeled")
+
+
 # ======================================================================= chapter 1: how the unit works
 mem_obj = {"type": "memory", "frames": [
   {"note": "Circle c = new Circle(3);  new builds an object, the constructor sets radius to 3, and c holds an arrow (reference) to it.", "vars": [["c", "Circle", "@a"]], "objs": [["a", "Circle", [["radius", 3]]]]},
@@ -177,7 +385,9 @@ MAP = f'''<div class="tblwrap"><table><tr><th>Packet questions</th><th>Topic</th
 <tr><td>5, 6, 7, 8</td><td>Program design and its impact</td><td>{L("design-cc3", "Design and impact")}</td></tr>
 <tr><td>23, 24</td><td>Writing a whole class (like FRQ 2)</td><td>{L("frq-how-cc3", "FRQ 2: Class Design")}</td></tr></table></div>'''
 BIG = f'''<p>Units 1 and 2 had you <b>use</b> classes someone else wrote, like <code>String</code> and <code>Math</code>. Unit 3 is about <b>writing</b> your own. A class is a blueprint. Each object you make from it with <code>new</code> is one separate thing built from that blueprint, with its own data.</p>
-{code(CIRCLE)}
+<p>Every underlined part of this class has a number and a label. Point at it (or tap it on a phone) to see what it's called and what it does. The colors match the key at the top: blue for keywords, cyan for types, yellow for names, purple for parameters, green for statements.</p>
+{CIRCLE_ANA}
+<h3>The parts in one table</h3>
 <div class="tblwrap"><table><tr><th>Part</th><th>In Circle</th><th>Its job</th></tr>
 <tr><td>Class header</td><td><code>public class Circle</code></td><td>Names the new type. No parentheses.</td></tr>
 <tr><td>Instance variables</td><td><code>private int radius;</code></td><td>What every object remembers. Always private.</td></tr>
@@ -196,6 +406,7 @@ EXAM = '''<div class="grid2"><div class="mini"><h4>Multiple choice</h4><p>42 que
 <p>The rest of this page goes topic by topic, then covers the small mistakes that cost points, how to move faster on multiple choice, how FRQ 2 is graded, and your whole review packet worked out.</p>'''
 CH = [chapter("how-ch-cc3", "How This Unit Works", "Overview", [
     topic("big-cc3", "The big picture: what a class is", BIG, sub="Every class you'll write has the same few parts."),
+    topic("anatomy-cc3", "Headers, objects and method calls, labeled", f"""<p>The same labeling for the lines you write <b>outside</b> a class: a method header broken into pieces, making an object, and calling its methods. Most "which header" and "which call" questions (#10, #12, #13, #22) are just these pieces in the right order.</p>{HEADER_ANA}{USE_ANA}""", sub="Every piece of a header and a call, named."),
     topic("map-cc3", "Your packet, mapped to topics", MAP + EXAM, sub="Which packet questions test which idea, and how the AP exam uses this unit.")])]
 
 # ======================================================================= chapter 2: every topic
@@ -293,10 +504,34 @@ COUNT = '''class Ticket
     public static int getSold() { return sold; }
 }'''
 jcheck('Ticket a = new Ticket();\nTicket b = new Ticket();\nTicket c = new Ticket();\nSystem.out.println(a.getSeat() + " " + c.getSeat() + " " + Ticket.getSold());', "1 3 3", cls=COUNT)
+TICKET_L = '''class Ticket
+{
+    [[private static int sold = 0;|tsv]]
+    [[private int seat;|tiv]]
+
+    public Ticket()
+    {
+        [[sold++;|tct]]
+        [[seat = sold;|tst]]
+    }
+
+    [[public int getSeat()|tgs]] { return seat; }
+    [[public static int getSold()|tsm]] { return sold; }
+}'''
+jcheck('Ticket a = new Ticket();\nTicket b = new Ticket();\nTicket c = new Ticket();\nSystem.out.println(a.getSeat() + " " + c.getSeat() + " " + Ticket.getSold());', "1 3 3", cls=astrip(TICKET_L))
+GT = "static vs instance"
+TICKET_ANA = labeled(TICKET_L, {
+ "tsv": ("static variable", "One copy shared by every Ticket, stored with the class. It can start with a value right where it's declared.", "mod", GT),
+ "tiv": ("instance variable", "Every Ticket gets its own seat.", "name", GT),
+ "tct": ("counting objects", "The constructor runs once per new Ticket, so the shared counter goes up every time one is made.", "stmt", GT),
+ "tst": ("instance = static", "Each ticket copies the current count, so the 1st gets seat 1, the 3rd gets seat 3.", "stmt", GT),
+ "tgs": ("instance method", "Needs an object: <code>a.getSeat()</code>. It can use both seat and sold.", "name", GT),
+ "tsm": ("static method", "No object needed: <code>Ticket.getSold()</code>. It can use sold but not seat or this, because there's no particular ticket.", "mod", GT),
+}, "Ticket: static and instance side by side, labeled")
 STATIC = topic("static-cc3", "static vs instance", f'''
 <div class="grid2"><div class="mini"><h4>Instance variable</h4><p>Every object gets <b>its own copy</b>. Changing one object's doesn't touch the others. <i>(#9a, #9b)</i></p></div>
 <div class="mini"><h4>static (class) variable</h4><p>There's <b>one copy for the whole class</b>, stored in one shared place. If any object changes it, everyone sees the new value. <i>(#9c, #9d)</i></p></div></div>
-{code(COUNT)}
+{TICKET_ANA}
 {code('Ticket a = new Ticket();\nTicket b = new Ticket();\nTicket c = new Ticket();\nSystem.out.println(a.getSeat() + " " + c.getSeat() + " " + Ticket.getSold());')}
 {outbox("1 3 3")}
 <p>The classic use of a static variable is a counter of how many objects have been made: the constructor adds 1 to it every time.</p>
@@ -713,6 +948,121 @@ RECT = '''public class Rectangle
 }'''
 jcheck('Book b = new Book("Dune", 412);\nb.checkOut(); b.returnBook();\nSystem.out.println(b.getTitle() + " " + b.getPages() + " " + new Book().getPages());', "Dune 412 0", cls=BOOK.replace("public class", "class"))
 jcheck('Rectangle r = new Rectangle(4, 6);\nSystem.out.println(r.isSquare());\nr.setWidth(4);\nSystem.out.println(r.isSquare() + " " + new Rectangle().isSquare());', "false true true", cls=RECT.replace("public class", "class"))
+BOOK_L = '''public class Book
+{
+    [[private String title;|b1]]
+    [[private int pages;|b2]]
+    [[private boolean checkedOut;|b3]]
+
+    [[// default constructor|bc]]
+    [[public Book()|b4]]
+    {
+        [[title = "";|b5]]
+        pages = 0;
+        checkedOut = false;
+    }
+
+    // parameter constructor
+    [[public Book(String t, int p)|b6]]
+    {
+        title = t;
+        pages = p;
+        [[checkedOut = false;|b7]]
+    }
+
+    [[public String getTitle()|b8]]
+    {
+        return title;
+    }
+
+    [[public int getPages()|b9]]
+    {
+        return pages;
+    }
+
+    [[public void checkOut()|b10]]
+    {
+        [[checkedOut = true;|b11]]
+    }
+
+    [[public void returnBook()|b12]]
+    {
+        checkedOut = false;
+    }
+}'''
+assert astrip(BOOK_L) == BOOK
+GB = "UML to Java"
+BOOK_ANA = labeled(BOOK_L, {
+ "b1": ("from − title: String", "Minus means private. UML writes name: Type, and Java flips it to <code>private Type name;</code>", "name", GB),
+ "b2": ("from − pages: int", "Same pattern: private, then the type, then the name.", "name", GB),
+ "b3": ("from − checkedOut: boolean", "Whether the book is out right now. It's a boolean because it's yes or no.", "name", GB),
+ "bc": ("comment", "Optional, but it makes it obvious to the grader which constructor is which.", "struct", GB),
+ "b4": ("default constructor", "No parameters. It still has to set every instance variable to something sensible.", "mod", GB),
+ "b5": ("empty String", "<code>\"\"</code> is a String with no letters. <code>\"Unknown\"</code> would be fine too.", "stmt", GB),
+ "b6": ("parameter constructor", "Takes the information a new book needs: its title and page count.", "mod", GB),
+ "b7": ("starting state", "A brand new book isn't checked out yet, so checkedOut starts false in both constructors.", "stmt", GB),
+ "b8": ("from + getTitle(): String", "Plus means public. In UML the return type comes after the colon, so it becomes <code>public String getTitle()</code>.", "type", GB),
+ "b9": ("from + getPages(): int", "Accessor: returns pages, changes nothing.", "type", GB),
+ "b10": ("from + checkOut(): void", "void, so it returns nothing. The name says what it does.", "type", GB),
+ "b11": ("the change", "Checking a book out sets checkedOut to true. returnBook sets it back to false.", "stmt", GB),
+ "b12": ("from + returnBook(): void", "Not named return(), because <code>return</code> is a Java keyword.", "type", GB),
+}, "#23 Book, every part matched to the UML")
+RECT_L = '''public class Rectangle
+{
+    [[private int length;|r1]]
+    private int width;
+
+    // default constructor
+    [[public Rectangle()|r2]]
+    {
+        length = 1;
+        width = 1;
+    }
+
+    // parameter constructor
+    [[public Rectangle(int l, int w)|r3]]
+    {
+        length = l;
+        width = w;
+    }
+
+    [[public int getLength()|r4]]
+    {
+        return length;
+    }
+
+    public int getWidth()
+    {
+        return width;
+    }
+
+    [[public void setLength(int l)|r5]]
+    {
+        length = l;
+    }
+
+    public void setWidth(int w)
+    {
+        width = w;
+    }
+
+    [[public boolean isSquare()|r6]]
+    {
+        [[return length == width;|r7]]
+    }
+}'''
+assert astrip(RECT_L) == RECT
+GRc = "Rectangle"
+RECT_ANA = labeled(RECT_L, {
+ "r1": ("instance variables", "Two private ints. Doubles would also work.", "name", GRc),
+ "r2": ("default constructor", "Picks a starting size. It just has to set both variables.", "mod", GRc),
+ "r3": ("parameter constructor", "Takes a length and a width, in that order, and stores them.", "mod", GRc),
+ "r4": ("accessors", "One getter per variable: getLength and getWidth.", "type", GRc),
+ "r5": ("mutators", "One setter per variable: setLength and setWidth. void, with the new value as a parameter.", "type", GRc),
+ "r6": ("isSquare header", "Returns true or false, so the return type is boolean. It needs no parameters because the rectangle already knows its own size.", "mod", GRc),
+ "r7": ("returning a comparison", "<code>length == width</code> is already true or false, so return it directly. No if needed.", "stmt", GRc),
+}, "#24 Rectangle, labeled")
+
 CIRCLE_BLANKS = '''public class Circle
 {
     private int radius;
@@ -764,12 +1114,12 @@ CODEQ = f'''
 <li><code>getTitle(): String</code> means <code>public String getTitle()</code>. In UML the return type comes last.</li>
 <li>The method names tell you what they do: checkOut sets checkedOut to true, returnBook sets it back to false.</li>
 <li>A new book usually isn't checked out, so both constructors set checkedOut to false. The parameter constructor takes the title and pages.</li></ul>
-{ans("#23 Book", code(BOOK) + "<p>Taking checkedOut as a third constructor parameter is also fine, as long as every instance variable gets set. The UML doesn't list a getter for checkedOut, so you don't need one.</p>")}
+{ans("#23 Book", BOOK_ANA + "<p>Taking checkedOut as a third constructor parameter is also fine, as long as every instance variable gets set. The UML doesn't list a getter for checkedOut, so you don't need one.</p>")}
 {pq(24, "Create a Rectangle class with length and width, a method isSquare() that returns true or false, a default constructor, a parameter constructor, and accessors and mutators.")}
 <ul><li>Two private instance variables. <code>int</code> is fine, and <code>double</code> also works.</li>
 <li>A rectangle is a square when its length equals its width, so <code>isSquare</code> is just <code>return length == width;</code>. The comparison is already true or false, so you don't need an if.</li>
 <li>"Appropriate accessors and mutators" means a getter and a setter for <b>each</b> variable.</li></ul>
-{ans("#24 Rectangle", code(RECT) + "<p>The default constructor can use any reasonable starting size (1 by 1 or 0 by 0). What matters is that it sets both variables.</p>")}'''
+{ans("#24 Rectangle", RECT_ANA + "<p>The default constructor can use any reasonable starting size (1 by 1 or 0 by 0). What matters is that it sets both variables.</p>")}'''
 
 # ======================================================================= more practice
 M = []
@@ -848,7 +1198,8 @@ if __name__ == "__main__":
     import re as _re
     for it in P: it["x"] = _re.sub(r"^\([A-D]\)\. ", "", it["x"])
     balance(M, 61)
-    PK_SECS = [topic("pk-short-cc3", "#1–4: short answers", SA, sub="Try each one yourself, then open the answer. Each has a short version you can write on the packet."),
+    PK_SECS = [topic("pk-classes-cc3", "The packet's classes, labeled", "<p>The Movie and Rational classes that #12–17 are about, with every important line labeled and tied to its question number.</p>" + MOVIE_ANA + RAT_ANA, sub="Read these first, then do the questions."),
+               topic("pk-short-cc3", "#1–4: short answers", SA, sub="Try each one yourself, then open the answer. Each has a short version you can write on the packet."),
                quiz_section("pk-mcq-cc3", "#5–8, #10–20: multiple choice", f"{len(P)} questions in the packet's own order, so the letters match your paper. Every code answer was checked by running it in Java.", "quiz-pk-cc3", TAGS),
                quiz_section("pk-tf-cc3", "#9: true or false", "For each false one, the explanation shows how to fix the sentence so it's true.", "quiz-tf-cc3", TAGS),
                topic("pk-code-cc3", "#21–24: write the code", CODEQ, sub="How to think about each one, then the full answer. All four were compiled and tested.")]
@@ -859,6 +1210,6 @@ if __name__ == "__main__":
                 f"Your Unit 3 review packet, explained: constructors, private and encapsulation, getters and setters, toString, == vs equals, static, pass by value and program design. All 24 packet questions are worked out, plus the small mistakes that cost points, faster multiple choice, how FRQ 2 is graded, and {len(M)} more practice questions.",
                 "AP CSA Unit 3 (Class Creation) review packet worked out, with FRQ 2 class design strategy and multiple-choice tactics.",
                 CH, {"quiz-pk-cc3": strip_private(P), "quiz-tf-cc3": strip_private(TF), "quiz-more-cc3": strip_private(M)},
-                course="ap-csa", footer="Margin · AP Computer Science A · Java", extra_js=("cs-sims.js",))
+                course="ap-csa", footer="Margin · AP Computer Science A · Java", extra_js=("cs-sims.js", "anatomy.js"))
     open("/home/claude/ap-physics-study/courses/ap-csa/class-3.html", "w").write(HTML)
     print("CSA class 3 written:", len(P), len(TF), len(M))
